@@ -13,10 +13,14 @@ frame and title bar, runs the loop and the timers, and the app implements a few 
 (`on_create`, `on_update`, `on_event`, ...) and draws inside its window.
 
 What a WebAssembly app may call — drawing, text and Japanese text, pictures, sound, files,
-the log, the clocks, the app's own information and input — is the same set of functions
-Ruby, Lua and MicroPython apps get. They are defined once, in the firmware's type
-definitions (RBS), and every language's bindings are generated from there, with a thin
-hand-written layer on top that makes them read naturally in that language.
+a serial port (UART), the log, the clocks, the app's own information and input — is the
+same set of functions Ruby, Lua and MicroPython apps get. They are defined once, in the
+firmware's type definitions (RBS), and every language's bindings are generated from there,
+with a thin hand-written layer on top that makes them read naturally in that language.
+
+The UART and the drawing functions added in 3.1 (a tile drawn larger or smaller, a picture
+file's size, pixels written into a sprite image) need SDK 0.1.1 or later. The browser build
+has no UART: opening one is refused with `not available in this environment`.
 
 ## Where they run
 
