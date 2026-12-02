@@ -8,6 +8,15 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.2.0 — 2026-12-02
+
+The NARYA v3 desktop starts again on a freshly written machine (it is now compiled with Spinel
+and needs half the memory). The Linux program can show its screen and play its sound on an HDMI
+monitor beside the panel, and a PC on USB can read and write the machine's files over the
+serial line.
+
+The display firmware stays 3.1.0, so NARYA v3's WROVER does not need rewriting.
+
 ## 3.1.1 — 2026-11-28
 
 A fix release. The Tab5 no longer restarts when a button in the Wi-Fi window is pressed, some
