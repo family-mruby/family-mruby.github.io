@@ -10,6 +10,7 @@ a board.
 |---|---|---|---|---|---|---|---|
 | [Remote Desktop](remote_desktop.md) | The screen in a browser on your PC, driven with the PC's keyboard and mouse | Yes | — | — | — | — | Wi-Fi |
 | [Files and apps over Wi-Fi](remote_desktop.md#files-and-apps-over-wi-fi) | The `fmrb_rd_*.rb` tools: put and get files, launch and kill apps, back up `/home` | Yes | Yes | Development builds only | — | — | Wi-Fi |
+| [Files over serial](serial_files.md) | `fmrb_serial_fs.rb`: files to and from a running board over its USB cable, keys included; keeps `/home` across a full flash (3.2.0 firmware) | Yes | Yes | Yes | — | — | USB (serial) |
 | [Editor debugger](debugging.md#on-the-device-the-editors-debugger) | Breakpoints, stepping and variables in the on-device editor | Builds with the mruby editor | Builds with the mruby editor | — | Builds with the mruby editor | — | None |
 | [Remote debugger](debugging.md#from-your-pc-the-remote-debugger) | The same, driven from a PC: a command-line client and a DAP adapter for VS Code and other editors | Yes | Yes | Setup mode only | Yes | — | BLE (boards), TCP (Linux) |
 | [Family mruby Console](console.md) | Files, the live log, sprite and map editing and a debug panel, in a browser | Yes | Yes | Setup mode only | — | — | BLE (Web Bluetooth) |

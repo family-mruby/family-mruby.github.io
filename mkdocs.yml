@@ -96,6 +96,7 @@ plugins:
             Image & Icon Files: 画像・アイコンファイル
             Tools: 開発ツール
             Remote Desktop: リモートデスクトップ
+            Files over Serial: シリアルでファイルを扱う
             Debugging: デバッグ
             Other Languages: 他の言語
             Limitations: 制約事項
@@ -317,6 +318,7 @@ nav:
   - Tools:
       - Overview: tools/index.md
       - Remote Desktop: tools/remote_desktop.md
+      - Files over Serial: tools/serial_files.md
       - Debugging: tools/debugging.md
       - Family mruby Console: tools/console.md
       - Simulator: tools/simulator.md

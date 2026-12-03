@@ -5,8 +5,8 @@ boards — the desktop, the editor, the shell, the bundled apps, the Ruby API �
 screen scaled up to fill the display. Picked at the login screen, it *is* the desktop: the
 PC's own applications (a terminal, a browser) open as Family mruby windows beside your apps.
 
-Items marked **(development version)** are on the development branch and in neither 3.0.0
-nor its packages yet; they come with the next release.
+Items marked **(3.2.0)** came with Family mruby 3.2.0; the packages of earlier releases do
+not have them.
 
 ## Installing
 
@@ -14,8 +14,8 @@ The package is a `.deb` attached to each [release on GitHub](https://github.com/
 
 | Package | For | Status |
 |---|---|---|
-| amd64 | A PC with **Ubuntu 26.04 or newer** (or a distribution with the same wlroots 0.19) | Attached to 3.0.0 |
-| arm64 | Small arm64 Linux machines that use M5Stack's APPLaunch launcher (the Cardputer Zero), with an entry for the built-in screen and one for HDMI | **(development version)**. Built, not yet checked on that hardware |
+| amd64 | A PC with **Ubuntu 26.04 or newer** (or a distribution with the same wlroots 0.19) | Attached to each release since 3.0.0 |
+| arm64 | Small arm64 Linux machines that use M5Stack's APPLaunch launcher (the Cardputer Zero), with an entry for the built-in screen and one for HDMI | Attached to each release since 3.1.0. Not yet checked on that hardware |
 
 Install it with apt, which pulls in the libraries it needs:
 
@@ -91,7 +91,8 @@ refused with the reason (exit code 3) rather than quietly falling back to someth
 ### The login-screen session
 
 The session reads `/etc/default/family-mruby-session` (a shell fragment; create it as root
-if it is not there):
+if it is not there), then your own `~/.config/family-mruby/session` **(3.2.0)**, which needs
+no root and wins where both set the same variable:
 
 ```sh
 ROTATE=90                     # 0, 90, 180 or 270: turn a display mounted sideways
@@ -102,7 +103,39 @@ In a virtual machine the session draws without the GPU (`WLR_RENDERER=pixman`) a
 pointer itself, because a virtual display adapter rarely gives the compositor a GPU it can
 use. Setting `WLR_RENDERER=gles2` in the file tries the GPU anyway.
 
-### The CRT look **(development version)**
+### An HDMI monitor beside the panel **(3.2.0)**
+
+On a PC with its own panel (a laptop or a small handheld), the session can use an HDMI or
+DisplayPort monitor instead. Name the output in `display.output`, in either settings file:
+
+```sh
+# ~/.config/family-mruby/session
+FMRB_ARGS="--set display.output=HDMI-A-1 --set audio.output=display"
+```
+
+The names are the kernel's connector names: `ls /sys/class/drm` lists them after the card
+(`card1-HDMI-A-1` is `HDMI-A-1`; the panel is usually `eDP-1` or `DSI-1`). When the named
+output is not there, the session log says `output HDMI-A-1 not found` and the first output
+is used, as without the setting.
+
+- **The monitor is the main output.** When it is plugged in at the start, Family mruby draws
+  on it, unturned: `ROTATE` (`display.rotate`) is for a panel mounted sideways and applies to
+  the panel only.
+- **The panel mirrors it**, turned by `ROTATE`, with the mouse pointer over Linux windows too.
+  The CRT look stays on the monitor; the panel shows the picture sharp.
+- **Unplugging** the monitor keeps the session running: the panel becomes the main output.
+  **Plugging it back** returns the picture to the monitor and the panel mirrors it again.
+  Family mruby's screen keeps the size chosen at the start; an output of another size shows it
+  at the largest whole scale, with black around. Other outputs plugged in are not used.
+- **`audio.output = "display"`** sends the sound to the monitor's HDMI (or DisplayPort), when
+  the monitor has speakers. Only Family mruby's sound and the Linux applications it starts go
+  there, and the volume keys move that output; the system's default stays as it is. When the
+  sound card is on its analog profile, which has no HDMI output at all, the card is switched
+  to its HDMI profile and switched back when Family mruby ends. The sound follows the monitor
+  when it is unplugged and plugged back. A sink's own name (from `pactl list sinks short`)
+  picks that sink instead; without the setting the system's default is used.
+
+### The CRT look
 
 The whole screen — Linux windows included — can be drawn as a CRT, with scanlines, a shadow
 mask, glow, curvature and a vignette, plus NTSC colour bleed, flicker and noise. It needs the
@@ -119,7 +152,7 @@ acts:
 |---|---|
 | Lock | Locks the screen (needs `swaylock`; it asks for your Linux password) |
 | Suspend | Suspends the PC |
-| Log Out | Ends the session and returns to the login screen. Linux applications started inside are asked to close first, and ended if they are still there after a few seconds. The name is **(development version)**: 3.0.0 calls the same entry **Exit** |
+| Log Out | Ends the session and returns to the login screen. Linux applications started inside are asked to close first, and ended if they are still there after a few seconds. 3.0.0 calls the same entry **Exit** |
 | Restart | Restarts the PC |
 | Power off | Shuts the PC down |
 
@@ -140,6 +173,12 @@ Window keys on the PC:
 | Double-click a title bar | Maximize, or restore |
 | `Super` + arrows | Lay the window out: left or right half, maximize, restore |
 | `Ctrl` + `Tab`, `Ctrl` + `,` | Always go to Family mruby, even when a Linux window has the keyboard |
+
+### Fullscreen Linux windows **(3.2.0)**
+
+A Linux window that asks for fullscreen — a browser's fullscreen key, a presentation, a video
+player — gets the whole output, over Family mruby's picture. `Ctrl` + `Tab` to another window
+hides it, coming back shows it again, and leaving fullscreen puts it back in its frame.
 
 ### Opening files with Linux applications
 
@@ -200,10 +239,9 @@ Without NetworkManager or BlueZ the network status still shows, and those pages 
 
 The package has no router set. Put the router in `/home/asterism/config.toml` as on a board
 (see [Network](../api/network.md#asterism-objects-and-topics-across-machines)). A router
-with TLS (`tls/...`) and the credentials `.tar` from the console work from the PC too
-**(development version)**.
+with TLS (`tls/...`) and the credentials `.tar` from the console work from the PC too.
 
-## Touchpad and touch screen **(development version)**
+## Touchpad and touch screen
 
 In the compositor session a tap on the touchpad clicks (one finger left, two right; tap and
 drag to drag), two-finger scrolling scrolls by wheel steps, and a touch screen clicks and
@@ -215,8 +253,9 @@ pressed down, and touch screens are not taken.
 - **Screen.** Family mruby's own screen is the display's resolution divided by two
   (1280x800 gives 640x400); a portrait or small display gets 426x240. Scaling is by whole
   numbers only, with black around. A fullscreen app shows Modern's 426x240 (or 640x360 for a
-  high-resolution app) at the largest whole scale. One display only.
-- **Linux windows** cannot go fullscreen on their own; maximize is the largest they get.
+  high-resolution app) at the largest whole scale. One picture only: a second display shows
+  the same picture (see [An HDMI monitor beside the panel](#an-hdmi-monitor-beside-the-panel-320)),
+  never a desktop of its own.
 - **Shell's `!`** handles lines and colours only (`TERM=dumb`).
 - **No SD card.** `/mnt/sd` and `/sd` do not exist; use `/mnt/host`.
 - **No hardware pins.** GPIO, I2C, the GROVE port and the boards' sensors are not there.
