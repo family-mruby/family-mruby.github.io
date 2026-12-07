@@ -77,10 +77,11 @@ live = GC.stat[:live] || 0
 
 Zero the pause statistics
 
-**Only in a measurement build (`FMRB_GC_PROFILE=1`).** An ordinary build raises
-NoMethodError, so check `GC.respond_to?(:reset_stat)` first. Returns nil.
+The statistics it zeroes exist **only in a measurement build
+(`FMRB_GC_PROFILE=1`)**; an ordinary build has the method too, and it does
+nothing there. Returns nil.
 ```ruby
-GC.reset_stat if GC.respond_to?(:reset_stat)
+GC.reset_stat
 ```
 
 ### GC.interval_ratio
@@ -270,4 +271,4 @@ GC.step
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

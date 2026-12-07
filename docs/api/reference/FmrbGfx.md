@@ -648,9 +648,10 @@ gfx.draw_text_raw(10, 20, "hi",
 Choose the font and size
 
 family is :default (6x8 ASCII), :ja (Japanese) or :ja_bold (:ja in bold).
-size is the height in pixels: 8, 12 and 16 for :ja, 12 for :ja_bold.
-Which faces exist differs by machine (Retro stops at 12), so asking for a
-size or a weight it has not got gets you the nearest one. What comes back
+size is the height in pixels: 8 (misaki), 10, 12 and 16 (efont) for :ja,
+12 for :ja_bold. Which faces exist can differ by machine (a build without
+the Japanese fonts has 8 only), so asking for a size or a weight it has
+not got gets you the nearest one (mostly 12). What comes back
 is the [family, size] actually chosen -- which is also how you find out
 that bold was unavailable and you should thicken the text yourself.
 ```ruby
@@ -664,8 +665,8 @@ got = gfx.set_font(:ja, 12)
 set_font with nothing left out
 
 The simple form, with no argument left out. It does not pick the nearest
-face this machine has, so a size it lacks is an error (:ja takes 8, 12
-and 16, :ja_bold 12; :default ignores size). current_font is left as it
+face this machine has, so a size it lacks is an error (:ja takes 8, 10,
+12 and 16, :ja_bold 12; :default ignores size). current_font is left as it
 is. The wrapper is set_font.
 ```ruby
 gfx.set_font_raw(:ja, 12)
@@ -700,19 +701,21 @@ gfx.set_text_size_raw(2)
 
 ### FmrbGfx#text_width
 
-<pre class="fmrb-sig"><code>text_width(<a href="../String/">String</a> text) -&gt; <a href="../Integer/">Integer</a></code></pre>
+<pre class="fmrb-sig"><code>text_width(<a href="../String/">String</a> text, ?<a href="../Symbol/">Symbol</a> family, ?<a href="../Integer/">Integer</a> size) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
 Measure how wide text would be
 
 Measured with the font set_font selected and the multiplier set_text_size
 set, so measure again after changing either. It walks the UTF-8, so a
 mixed Japanese and ASCII string gives a real pixel width rather than a
-character count.
+character count. Given family and size (as set_font takes them), it
+measures with that font instead, without selecting it.
 
 ```ruby
 w = gfx.text_width(text)
 x = (gfx.area_width - w) / 2
 gfx.draw_text(x, 20, text, FmrbGfx::WHITE)
+w12 = gfx.text_width(text, :ja, 12)
 ```
 
 ### FmrbGfx#font_height
@@ -1359,12 +1362,33 @@ gfx.write_sprite_image(img.id, 0, 0,
 Draw into a sprite image
 
 What is drawn next goes into that image, in its own coordinates (no
-origin added); 0 goes back to the canvas. The wrappers are SpriteImage#set_target, #reset_target and
-#draw.
+origin added); 0 goes back to the canvas. Only this canvas's drawing
+goes there: other apps keep drawing on their own canvases meanwhile.
+The wrappers are SpriteImage#set_target, #reset_target and #draw.
 ```ruby
 gfx.set_sprite_image_target(id)
 gfx.fill_rect(0, 0, 16, 16, FmrbGfx::RED)
 gfx.set_sprite_image_target(0)
+```
+
+### FmrbGfx#set_sprite_image_transparent
+
+<pre class="fmrb-sig"><code>set_sprite_image_transparent(
+  <a href="../Integer/">Integer</a> image_id,
+  <a href="../Integer/">Integer</a> transparent_color,
+  bool use_transparent
+) -&gt; FmrbGfx</code></pre>
+
+Change a sprite image's see-through colour
+
+From now on the pixels of transparent_color are left out where the
+image is placed, stamped or masked (use_transparent false: every pixel
+is drawn). It travels with the drawing commands, so a draw_tile asked
+for earlier still uses the old colour. The wrapper is
+SpriteImage#set_transparent.
+```ruby
+gfx.set_sprite_image_transparent(
+  img.id, 0xE3, true)
 ```
 
 ### FmrbGfx#create_sprite_instance
@@ -1592,4 +1616,4 @@ st[:size]
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

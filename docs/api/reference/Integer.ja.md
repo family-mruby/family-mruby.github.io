@@ -218,6 +218,107 @@ v[0]  # 一番下のビット
 d = (a - b).abs
 ```
 
+### Integer#between?
+
+<pre class="fmrb-sig"><code>between?(Integer | <a href="../Float/">Float</a> min, Integer | <a href="../Float/">Float</a> max) -&gt; bool</code></pre>
+
+2 つの値の間にあるか
+
+両端を含む。`clamp` は無い。
+```ruby
+x.between?(0, 9)
+```
+
+### Integer#ceil
+
+<pre class="fmrb-sig"><code>ceil(?Integer ndigits) -&gt; Integer</code></pre>
+
+切り上げる (負の桁で十の位などに)
+
+```ruby
+15.ceil(-1)  #=> 20
+```
+
+### Integer#div
+
+<pre class="fmrb-sig"><code>div(Integer | <a href="../Float/">Float</a> other) -&gt; Integer</code></pre>
+
+割り算の商 (小さい方へ丸める)
+
+```ruby
+-7.div(2)  #=> -4
+```
+
+### Integer#divmod
+
+<pre class="fmrb-sig"><code>divmod(Integer | <a href="../Float/">Float</a> other) -&gt; <a href="../Array/">Array</a>[Integer | <a href="../Float/">Float</a>]</code></pre>
+
+商と余りの組を返す
+
+```ruby
+q, r = 7.divmod(2)  #=> [3, 1]
+```
+
+### Integer#fdiv
+
+<pre class="fmrb-sig"><code>fdiv(Integer | <a href="../Float/">Float</a> other) -&gt; <a href="../Float/">Float</a></code></pre>
+
+割り算を小数で返す
+
+```ruby
+7.fdiv(2)  #=> 3.5
+```
+
+### Integer#finite?
+
+<pre class="fmrb-sig"><code>finite?() -&gt; bool</code></pre>
+
+有限か (整数はいつも true)
+
+```ruby
+n.finite?  #=> true
+```
+
+### Integer#floor
+
+<pre class="fmrb-sig"><code>floor(?Integer ndigits) -&gt; Integer</code></pre>
+
+切り捨てる (負の桁で十の位などに)
+
+```ruby
+15.floor(-1)  #=> 10
+```
+
+### Integer#infinite?
+
+<pre class="fmrb-sig"><code>infinite?() -&gt; (Integer | nil)</code></pre>
+
+無限か (整数はいつも nil)
+
+```ruby
+n.infinite?  #=> nil
+```
+
+### Integer#next
+
+<pre class="fmrb-sig"><code>next() -&gt; Integer</code></pre>
+
+1 足した数を返す
+
+```ruby
+1.next  #=> 2
+```
+
+### Integer#quo
+
+<pre class="fmrb-sig"><code>quo(Integer | <a href="../Float/">Float</a> other) -&gt; <a href="../Float/">Float</a></code></pre>
+
+割り算を小数で返す (fdiv と同じ)
+
+```ruby
+7.quo(2)  #=> 3.5
+```
+
 ### Integer#round
 
 <pre class="fmrb-sig"><code>round(?Integer ndigits) -&gt; Integer</code></pre>
@@ -252,6 +353,30 @@ d = (a - b).abs
 (a.length - 1).downto(0) do |i|
   a.delete_at(i) if drop?(a[i])
 end
+```
+
+### Integer#step
+
+<pre class="fmrb-sig"><code>step(
+  Integer | <a href="../Float/">Float</a> limit,
+  ?Integer | <a href="../Float/">Float</a> step
+) { (Integer | <a href="../Float/">Float</a> i) -&gt; untyped } -&gt; self</code></pre>
+
+上限まで刻みながらブロックを実行する
+
+**ブロックが要る** (ブロック無しは NotImplementedError)。
+```ruby
+1.step(10, 4) { |i| p i }  # 1, 5, 9
+```
+
+### Integer#succ
+
+<pre class="fmrb-sig"><code>succ() -&gt; Integer</code></pre>
+
+1 足した数を返す (next と同じ)
+
+```ruby
+i.succ
 ```
 
 ### Integer#times
@@ -301,6 +426,26 @@ n.to_i
 255.to_s(16)  #=> "ff"
 ```
 
+### Integer#truncate
+
+<pre class="fmrb-sig"><code>truncate(?Integer ndigits) -&gt; Integer</code></pre>
+
+0 の方へ切り捨てる
+
+```ruby
+1234.truncate(-2)  #=> 1200
+```
+
+### Integer#upto
+
+<pre class="fmrb-sig"><code>upto(Integer limit) { (Integer i) -&gt; untyped } -&gt; self</code></pre>
+
+上限まで 1 ずつブロックを実行する
+
+```ruby
+1.upto(3) { |i| p i }
+```
+
 ### Integer#|
 
 <pre class="fmrb-sig"><code>|(Integer other) -&gt; Integer</code></pre>
@@ -325,4 +470,4 @@ flags = flags & ~0x04
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

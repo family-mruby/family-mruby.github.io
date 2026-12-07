@@ -55,13 +55,46 @@ w = img.width
 h = img.height
 ```
 
+### SpriteImage#transparent_color
+
+<pre class="fmrb-sig"><code>transparent_color() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+透ける色 (RGB332)
+
+`use_transparent?` が偽なら使われていない。
+```ruby
+c = img.transparent_color
+```
+
+### SpriteImage#use_transparent?
+
+<pre class="fmrb-sig"><code>use_transparent?() -&gt; bool</code></pre>
+
+透ける色があるか
+
+```ruby
+img.use_transparent?
+```
+
+### SpriteImage#set_transparent
+
+<pre class="fmrb-sig"><code>set_transparent(<a href="../Integer/">Integer</a> color, ?bool use) -&gt; SpriteImage</code></pre>
+
+透ける色を替える
+
+これから置く・押すとき color の画素が抜ける。use に false を渡すと全部の画素を描く。前に頼んだ描画は前の色のまま。
+```ruby
+img.set_transparent(0xE3)
+img.set_transparent(0, false)
+```
+
 ### SpriteImage#set_target
 
 <pre class="fmrb-sig"><code>set_target() -&gt; void</code></pre>
 
 これから描く先をこの絵にする
 
-**戻すのを忘れない**。普通は `draw` を使えば前後の向け替えが要らない。
+**戻すのを忘れない**。普通は `draw` を使えば前後の向け替えが要らない。向け替わるのはこのアプリの描画だけで、ほかのアプリの描画は入らない。
 ```ruby
 img.set_target
 @gfx.fill_rect(0, 0, 8, 8, 0xFF)
@@ -130,4 +163,4 @@ img.destroy
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

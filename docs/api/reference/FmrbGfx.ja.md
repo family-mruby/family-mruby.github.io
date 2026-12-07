@@ -611,7 +611,8 @@ gfx.draw_text_raw(10, 20, "hi",
 字の種類と大きさをえらぶ
 
 family は :default (6x8 の英数)、:ja (日本語)、:ja_bold (:ja の太字)。
-size は画素の高さで、:ja は 8 と 12 と 16、:ja_bold は 12。持っている字は機種で違う (Retro は 12 まで) ので、無い大きさや太字を頼むと近いものが選ばれる。戻り値は実際に選ばれた [family, size] で、太字が無かったこともこれで分かる (自分で太く描くときの判断に使う)。
+size は画素の高さで、:ja は 8 (美咲) と 10・12・16 (efont)、:ja_bold は 12。持っている字は機種で違うことがある (日本語の字を持たないビルドは 8 だけ)
+ので、無い大きさや太字を頼むと近いもの (多くは 12) が選ばれる。戻り値は実際に選ばれた [family, size] で、太字が無かったこともこれで分かる (自分で太く描くときの判断に使う)。
 ```ruby
 got = gfx.set_font(:ja, 12)
 ```
@@ -622,7 +623,7 @@ got = gfx.set_font(:ja, 12)
 
 set_font の省略なしの形
 
-引数を省略できない単純な形。機種が持つ字への置き換えはしないので、無い大きさはエラーになる (:ja は 8・12・16、:ja_bold は 12。:default の
+引数を省略できない単純な形。機種が持つ字への置き換えはしないので、無い大きさはエラーになる (:ja は 8・10・12・16、:ja_bold は 12。:default の
 size は使われない)。current_font は変わらない。包みは set_font。
 ```ruby
 gfx.set_font_raw(:ja, 12)
@@ -654,16 +655,17 @@ gfx.set_text_size_raw(2)
 
 ### FmrbGfx#text_width
 
-<pre class="fmrb-sig"><code>text_width(<a href="../String/">String</a> text) -&gt; <a href="../Integer/">Integer</a></code></pre>
+<pre class="fmrb-sig"><code>text_width(<a href="../String/">String</a> text, ?<a href="../Symbol/">Symbol</a> family, ?<a href="../Integer/">Integer</a> size) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
 字を描いたときの横幅を測る
 
-いま set_font で選んでいる字と set_text_size の倍率で測る。字を変えたら測り直す。UTF-8 を走査して画素の幅を返すので、日本語混じりでも文字数ではなく実際の幅が返る。
+いま set_font で選んでいる字と set_text_size の倍率で測る。字を変えたら測り直す。UTF-8 を走査して画素の幅を返すので、日本語混じりでも文字数ではなく実際の幅が返る。family と size (set_font と同じ指定) を渡すと、選んでいる字でなくその字で測る (選び直しはしない)。
 
 ```ruby
 w = gfx.text_width(text)
 x = (gfx.area_width - w) / 2
 gfx.draw_text(x, 20, text, FmrbGfx::WHITE)
+w12 = gfx.text_width(text, :ja, 12)
 ```
 
 ### FmrbGfx#font_height
@@ -1246,11 +1248,28 @@ gfx.write_sprite_image(img.id, 0, 0,
 描く先をスプライトの絵にする
 
 この後の描画は、その絵の中の座標で絵に描かれる (原点は足さない)。0 で
-canvas に戻す。包みは SpriteImage#set_target・#reset_target・#draw。
+canvas に戻す。向け替わるのはこの canvas の描画だけで、ほかのアプリはその間も自分の canvas に描ける。包みは SpriteImage#set_target・#reset_target・#draw。
 ```ruby
 gfx.set_sprite_image_target(id)
 gfx.fill_rect(0, 0, 16, 16, FmrbGfx::RED)
 gfx.set_sprite_image_target(0)
+```
+
+### FmrbGfx#set_sprite_image_transparent
+
+<pre class="fmrb-sig"><code>set_sprite_image_transparent(
+  <a href="../Integer/">Integer</a> image_id,
+  <a href="../Integer/">Integer</a> transparent_color,
+  bool use_transparent
+) -&gt; FmrbGfx</code></pre>
+
+スプライトの絵の透ける色を替える
+
+これから置く・押す・型抜きで描くとき、transparent_color の画素が抜ける
+(use_transparent が偽なら全部の画素を描く)。描く命令といっしょに送るので、前に頼んだ draw_tile は前の色で描かれる。包みは SpriteImage#set_transparent。
+```ruby
+gfx.set_sprite_image_transparent(
+  img.id, 0xE3, true)
 ```
 
 ### FmrbGfx#create_sprite_instance
@@ -1462,4 +1481,4 @@ st[:size]
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

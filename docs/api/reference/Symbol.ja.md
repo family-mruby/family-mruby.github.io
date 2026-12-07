@@ -50,6 +50,26 @@ end
 p :name  #=> :name
 ```
 
+### Symbol#name
+
+<pre class="fmrb-sig"><code>name() -&gt; <a href="../String/">String</a></code></pre>
+
+名前の文字列を返す
+
+```ruby
+:ok.name  #=> "ok"
+```
+
+### Symbol#to_proc
+
+<pre class="fmrb-sig"><code>to_proc() -&gt; <a href="../Proc/">Proc</a></code></pre>
+
+そのメソッドを呼ぶ Proc にする
+
+```ruby
+[1, 2].map(&:to_s)  #=> ["1", "2"]
+```
+
 ### Symbol#to_sym
 
 <pre class="fmrb-sig"><code>to_sym() -&gt; Symbol</code></pre>
@@ -63,4 +83,4 @@ p :name  #=> :name
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

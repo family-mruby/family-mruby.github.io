@@ -173,6 +173,108 @@ Get absolute value
 d = (a - b).abs
 ```
 
+### Float#between?
+
+<pre class="fmrb-sig"><code>between?(<a href="../Integer/">Integer</a> | Float min, <a href="../Integer/">Integer</a> | Float max) -&gt; bool</code></pre>
+
+Whether it lies between two values
+
+```ruby
+v.between?(0.0, 1.0)
+```
+
+### Float#ceil
+
+<pre class="fmrb-sig"><code>ceil(?<a href="../Integer/">Integer</a> ndigits) -&gt; (<a href="../Integer/">Integer</a> | Float)</code></pre>
+
+Round up (to a number of digits)
+
+An Integer without digits, a Float with them.
+```ruby
+3.11.ceil     #=> 4
+3.11.ceil(1)  #=> 3.2
+```
+
+### Float#div
+
+<pre class="fmrb-sig"><code>div(<a href="../Integer/">Integer</a> | Float other) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Integer quotient, rounding down
+
+```ruby
+7.5.div(2)  #=> 3
+```
+
+### Float#divmod
+
+<pre class="fmrb-sig"><code>divmod(<a href="../Integer/">Integer</a> | Float other) -&gt; <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a> | Float]</code></pre>
+
+Return the quotient and the remainder
+
+```ruby
+7.5.divmod(2)  #=> [3, 1.5]
+```
+
+### Float#fdiv
+
+<pre class="fmrb-sig"><code>fdiv(<a href="../Integer/">Integer</a> | Float other) -&gt; Float</code></pre>
+
+Divide
+
+```ruby
+x.fdiv(2)
+```
+
+### Float#finite?
+
+<pre class="fmrb-sig"><code>finite?() -&gt; bool</code></pre>
+
+Whether it is finite
+
+```ruby
+v.finite?
+```
+
+### Float#floor
+
+<pre class="fmrb-sig"><code>floor(?<a href="../Integer/">Integer</a> ndigits) -&gt; (<a href="../Integer/">Integer</a> | Float)</code></pre>
+
+Round down (to a number of digits)
+
+```ruby
+3.19.floor(1)  #=> 3.1
+```
+
+### Float#infinite?
+
+<pre class="fmrb-sig"><code>infinite?() -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Whether infinite: 1, -1 or nil
+
+```ruby
+(1.0 / 0).infinite?  #=> 1
+```
+
+### Float#nan?
+
+<pre class="fmrb-sig"><code>nan?() -&gt; bool</code></pre>
+
+Whether it is NaN
+
+```ruby
+(0.0 / 0.0).nan?  #=> true
+```
+
+### Float#quo
+
+<pre class="fmrb-sig"><code>quo(<a href="../Integer/">Integer</a> | Float other) -&gt; Float</code></pre>
+
+Divide (same as fdiv)
+
+```ruby
+x.quo(2)
+```
+
 ### Float#round
 
 <pre class="fmrb-sig"><code>round(?<a href="../Integer/">Integer</a> ndigits) -&gt; (<a href="../Integer/">Integer</a> | Float)</code></pre>
@@ -186,6 +288,19 @@ and infinity raise FloatDomainError.
 ```ruby
 3.14159.round(2)   #=> 3.14
 2.5.round          #=> 3
+```
+
+### Float#step
+
+<pre class="fmrb-sig"><code>step(
+  <a href="../Integer/">Integer</a> | Float limit,
+  ?<a href="../Integer/">Integer</a> | Float step
+) { (Float x) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block stepping up to a limit
+
+```ruby
+0.0.step(1.0, 0.5) { |x| p x }
 ```
 
 ### Float#to_f
@@ -221,6 +336,16 @@ Convert to string
 x.to_s
 ```
 
+### Float#truncate
+
+<pre class="fmrb-sig"><code>truncate(?<a href="../Integer/">Integer</a> ndigits) -&gt; (<a href="../Integer/">Integer</a> | Float)</code></pre>
+
+Truncate toward zero
+
+```ruby
+-2.7.truncate  #=> -2
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

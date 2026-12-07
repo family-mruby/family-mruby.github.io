@@ -97,6 +97,16 @@ end
 attr_reader :id
 ```
 
+### Object#attr_writer
+
+<pre class="fmrb-sig"><code>attr_writer(*<a href="../Symbol/">Symbol</a> names) -&gt; nil</code></pre>
+
+書き込み用のメソッドを作る
+
+```ruby
+attr_writer :speed
+```
+
 ### Object#block_given?
 
 <pre class="fmrb-sig"><code>block_given?() -&gt; bool</code></pre>
@@ -116,6 +126,26 @@ yield(v) if block_given?
 
 ```ruby
 obj.class.name
+```
+
+### Object#clone
+
+<pre class="fmrb-sig"><code>clone(?freeze: bool) -&gt; self</code></pre>
+
+凍結の状態ごと写しを作る
+
+```ruby
+b = a.clone
+```
+
+### Object#define_singleton_method
+
+<pre class="fmrb-sig"><code>define_singleton_method(<a href="../Symbol/">Symbol</a> name) { (*untyped arguments) -&gt; untyped } -&gt; <a href="../Symbol/">Symbol</a></code></pre>
+
+その物だけのメソッドを作る
+
+```ruby
+o.define_singleton_method(:hi) { 1 }
 ```
 
 ### Object#dup
@@ -149,6 +179,16 @@ a.equal?(b)
 **アプリを終える**。Window の後始末は入れ物がやる。
 ```ruby
 exit
+```
+
+### Object#frozen?
+
+<pre class="fmrb-sig"><code>frozen?() -&gt; bool</code></pre>
+
+凍結されているか
+
+```ruby
+s.frozen?
 ```
 
 ### Object#include
@@ -198,6 +238,57 @@ NAMES = ["a", "b"].freeze
 p obj
 ```
 
+### Object#instance_of?
+
+<pre class="fmrb-sig"><code>instance_of?(untyped klass) -&gt; bool</code></pre>
+
+ちょうどそのクラスの物か
+
+親クラスは数えない (数えるなら `is_a?`)。
+```ruby
+1.instance_of?(Integer)  #=> true
+```
+
+### Object#instance_variable_defined?
+
+<pre class="fmrb-sig"><code>instance_variable_defined?(<a href="../Symbol/">Symbol</a> name) -&gt; bool</code></pre>
+
+インスタンス変数があるか
+
+```ruby
+instance_variable_defined?(:@x)
+```
+
+### Object#instance_variable_get
+
+<pre class="fmrb-sig"><code>instance_variable_get(<a href="../Symbol/">Symbol</a> name) -&gt; untyped</code></pre>
+
+インスタンス変数の値を名前で読む
+
+```ruby
+o.instance_variable_get(:@x)
+```
+
+### Object#instance_variable_set
+
+<pre class="fmrb-sig"><code>instance_variable_set(<a href="../Symbol/">Symbol</a> name, untyped value) -&gt; untyped</code></pre>
+
+インスタンス変数に名前で入れる
+
+```ruby
+o.instance_variable_set(:@x, 1)
+```
+
+### Object#instance_variables
+
+<pre class="fmrb-sig"><code>instance_variables() -&gt; <a href="../Array/">Array</a>[<a href="../Symbol/">Symbol</a>]</code></pre>
+
+インスタンス変数の名前の一覧
+
+```ruby
+p instance_variables
+```
+
 ### Object#is_a?
 
 <pre class="fmrb-sig"><code>is_a?(untyped class_or_module) -&gt; bool</code></pre>
@@ -207,6 +298,16 @@ p obj
 **`defined?` は無い**ので、有無を調べるときはこれか `const_defined?`、あるいは rescue で書く。
 ```ruby
 if v.is_a?(Integer)
+```
+
+### Object#kind_of?
+
+<pre class="fmrb-sig"><code>kind_of?(untyped class_or_module) -&gt; bool</code></pre>
+
+そのクラスか、その子孫の物か (is_a? と同じ)
+
+```ruby
+x.kind_of?(Numeric)
 ```
 
 ### Object#loop
@@ -222,6 +323,16 @@ loop do
 end
 ```
 
+### Object#methods
+
+<pre class="fmrb-sig"><code>methods() -&gt; <a href="../Array/">Array</a>[<a href="../Symbol/">Symbol</a>]</code></pre>
+
+呼べるメソッドの名前の一覧
+
+```ruby
+p 1.methods.size
+```
+
 ### Object#nil?
 
 <pre class="fmrb-sig"><code>nil?() -&gt; bool</code></pre>
@@ -230,6 +341,16 @@ nil かどうか
 
 ```ruby
 return if v.nil?
+```
+
+### Object#object_id
+
+<pre class="fmrb-sig"><code>object_id() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+物ごとの番号を返す
+
+```ruby
+a.object_id == b.object_id
 ```
 
 ### Object#private
@@ -252,6 +373,16 @@ end
 
 ```ruby
 public
+```
+
+### Object#public_send
+
+<pre class="fmrb-sig"><code>public_send(<a href="../Symbol/">Symbol</a> name, *untyped arguments) -&gt; untyped</code></pre>
+
+公開メソッドを名前で呼ぶ
+
+```ruby
+o.public_send(:draw, gfx)
 ```
 
 ### Object#raise
@@ -277,6 +408,7 @@ end
 他の仕事に順番をゆずる
 
 **他の仕事に順番をゆずる**。長い計算の途中に挟むと画面が固まらない。
+`Task.pass` と同じ (mruby/c の名前)。戻り値は true。
 ```ruby
 i = 0
 while i < 10000
@@ -295,6 +427,26 @@ name は Symbol か String。**private かどうかは見ない** (有れば tru
 `respond_to_missing?` が true を返せば true (`include_all` はその呼び出しに渡るだけ)。機種やビルドで有る無しが分かれる API を確かめるのに使う。
 ```ruby
 GC.respond_to?(:reset_stat)
+```
+
+### Object#send
+
+<pre class="fmrb-sig"><code>send(<a href="../Symbol/">Symbol</a> name, *untyped arguments) -&gt; untyped</code></pre>
+
+メソッドを名前で呼ぶ
+
+```ruby
+1.send(:+, 2)  #=> 3
+```
+
+### Object#singleton_class
+
+<pre class="fmrb-sig"><code>singleton_class() -&gt; <a href="../Class/">Class</a></code></pre>
+
+その物だけのクラスを返す
+
+```ruby
+o.singleton_class
 ```
 
 ### Object#sleep
@@ -342,4 +494,4 @@ obj.to_s
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

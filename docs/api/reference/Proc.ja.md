@@ -20,6 +20,28 @@ f = Proc.new { |v| v * 2 }
 
 ## インスタンスメソッド
 
+### Proc#[]
+
+<pre class="fmrb-sig"><code>[](*untyped arguments) -&gt; untyped</code></pre>
+
+呼び出す (call と同じ)
+
+```ruby
+f = lambda { |x| x * 2 }
+f[3]  #=> 6
+```
+
+### Proc#arity
+
+<pre class="fmrb-sig"><code>arity() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+受け取る引数の数を返す
+
+省略できる引数があると負の数。
+```ruby
+lambda { |a, b| }.arity  #=> 2
+```
+
 ### Proc#call
 
 <pre class="fmrb-sig"><code>call(*untyped arguments) -&gt; untyped</code></pre>
@@ -33,4 +55,4 @@ f.call(3)
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

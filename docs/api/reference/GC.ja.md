@@ -72,9 +72,9 @@ live = GC.stat[:live] || 0
 
 停止時間の統計を 0 に戻す
 
-**計測用のビルド (`FMRB_GC_PROFILE=1`) にだけある**。ふつうのビルドでは NoMethodError になるので、`GC.respond_to?(:reset_stat)` で確かめてから呼ぶ。戻り値は nil。
+0 に戻す統計は**計測用のビルド (`FMRB_GC_PROFILE=1`) にだけある**。ふつうのビルドでも呼べて、何もしない。戻り値は nil。
 ```ruby
-GC.reset_stat if GC.respond_to?(:reset_stat)
+GC.reset_stat
 ```
 
 ### GC.interval_ratio
@@ -252,4 +252,4 @@ GC.step
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

@@ -80,6 +80,103 @@ ready = Kernel.message_queue_exists?(0)
 
 ## インスタンスメソッド
 
+### Kernel#Array
+
+<pre class="fmrb-sig"><code>Array(untyped object) -&gt; <a href="../Array/">Array</a>[untyped]</code></pre>
+
+配列にする (nil は [nil])
+
+配列はそのまま、ほかは 1 要素の配列。**nil も `[nil]`** になる。
+```ruby
+Array([1, 2])  #=> [1, 2]
+```
+
+### Kernel#Float
+
+<pre class="fmrb-sig"><code>Float(untyped object) -&gt; <a href="../Float/">Float</a></code></pre>
+
+小数に変える (読めないと例外)
+
+`to_f` と違い、数として読めない文字列は ArgumentError。
+```ruby
+Float("1.5")  #=> 1.5
+```
+
+### Kernel#Hash
+
+<pre class="fmrb-sig"><code>Hash(untyped object) -&gt; <a href="../Hash/">Hash</a>[untyped, untyped]</code></pre>
+
+ハッシュに変える
+
+```ruby
+Hash(nil)  #=> {}
+```
+
+### Kernel#Integer
+
+<pre class="fmrb-sig"><code>Integer(untyped object, ?<a href="../Integer/">Integer</a> base) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+整数に変える (読めないと例外)
+
+`to_i` と違い、数として読めない文字列は ArgumentError (`to_i` は 0)。`0x`・`0b` を読む。
+```ruby
+Integer("0x1f")  #=> 31
+Integer("12", 8)  #=> 10
+```
+
+### Kernel#String
+
+<pre class="fmrb-sig"><code>String(untyped object) -&gt; <a href="../String/">String</a></code></pre>
+
+文字列に変える
+
+```ruby
+String(12)  #=> "12"
+```
+
+### Kernel#caller
+
+<pre class="fmrb-sig"><code>caller(?<a href="../Integer/">Integer</a> start, ?<a href="../Integer/">Integer</a> length) -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
+
+呼び出し元の一覧を返す
+
+```ruby
+puts caller.first
+```
+
+### Kernel#eval
+
+<pre class="fmrb-sig"><code>eval(<a href="../String/">String</a> code) -&gt; untyped</code></pre>
+
+文字列を Ruby として実行する
+
+その場でコンパイルするので重い。毎フレームは呼ばない。
+```ruby
+eval("1 + 2")  #=> 3
+```
+
+### Kernel#fail
+
+<pre class="fmrb-sig"><code>fail(?untyped exception, ?<a href="../String/">String</a> message) -&gt; bot</code></pre>
+
+例外を起こす (raise と同じ)
+
+```ruby
+fail ArgumentError, "bad"
+```
+
+### Kernel#format
+
+<pre class="fmrb-sig"><code>format(<a href="../String/">String</a> format, *untyped arguments) -&gt; <a href="../String/">String</a></code></pre>
+
+書式に値を入れた文字列を返す
+
+`sprintf` と同じ。d・f・s・x・o・b・e と幅・桁・`0`・`-` が使える。
+```ruby
+format("%05.2f", 3.14159)  #=> "03.14"
+format("%3d|%-4s|%x", 7, "ab", 255)
+```
+
 ### Kernel#p
 
 <pre class="fmrb-sig"><code>p(*untyped objects) -&gt; untyped</code></pre>
@@ -126,6 +223,28 @@ Float ではない)。max があれば、**0 以上 max 未満**の整数 (`RNG.
 ```ruby
 x = rand(10)    #=> 0..9
 t = 2000 + rand(4000)
+```
+
+### Kernel#require
+
+<pre class="fmrb-sig"><code>require(<a href="../String/">String</a> path) -&gt; bool</code></pre>
+
+Ruby のファイルを読み込む
+
+読み込み済みなら false (2 回目は読まない)。パスは絶対パスで書く。
+```ruby
+require "/app/game/x/panels"
+```
+
+### Kernel#usleep
+
+<pre class="fmrb-sig"><code>usleep(<a href="../Integer/">Integer</a> microseconds) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+マイクロ秒だけ待つ
+
+待つ間ほかのタスクは動く。細かい値は OS の刻みに丸まる。
+```ruby
+usleep(500)
 ```
 
 ### Kernel#yield
@@ -175,4 +294,4 @@ f.call(3)
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

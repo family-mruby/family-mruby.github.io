@@ -8,6 +8,15 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.3.0 — 2026-12-07
+
+Apps written for AREA512 (the PicoRuby OS of the M5Stack Cardputer) run unchanged: the AREA512
+Launcher from the App Store lists and starts them, and the AREA512 tour shows what they can call.
+The App Store can install an app another one needs and refuses apps that need newer firmware.
+FmrbUI text fields take Japanese, and the Linux program can run at 320x240 or 640x360.
+
+The display firmware is 3.3.0, so NARYA v3's WROVER needs rewriting (the installer writes both).
+
 ## 3.2.0 — 2026-12-02
 
 The NARYA v3 desktop starts again on a freshly written machine (it is now compiled with Spinel

@@ -19,6 +19,18 @@
 !"a"  #=> false
 ```
 
+### String#%
+
+<pre class="fmrb-sig"><code>%(untyped arguments) -&gt; String</code></pre>
+
+書式に値を入れた文字列を返す
+
+`format` と同じ書式。値が 2 つ以上なら配列で渡す。
+```ruby
+"%03d" % 7        #=> "007"
+"%d-%s" % [1, "a"] #=> "1-a"
+```
+
 ### String#*
 
 <pre class="fmrb-sig"><code>*(<a href="../Integer/">Integer</a> count) -&gt; String</code></pre>
@@ -40,6 +52,27 @@
 **足すたびに新しい文字列ができる**ので、ループで組み立てるなら `<<`。
 ```ruby
 a = "foo" + "bar"
+```
+
+### String#+@
+
+<pre class="fmrb-sig"><code>+@() -&gt; String</code></pre>
+
+書き換えられる文字列を返す
+
+```ruby
+s = +""
+s << "abc"
+```
+
+### String#-@
+
+<pre class="fmrb-sig"><code>-@() -&gt; String</code></pre>
+
+書き換えない文字列 (凍結) を返す
+
+```ruby
+NAME = -"title"
 ```
 
 ### String#<
@@ -154,13 +187,69 @@ s[0] = "X"
 s[0, 2] = "ab"
 ```
 
-### String#__ljust_rjust_argcheck
+### String#append_as_bytes
 
-<pre class="fmrb-sig"><code>__ljust_rjust_argcheck(<a href="../Integer/">Integer</a> | String width_or_padding) -&gt; nil</code></pre>
+<pre class="fmrb-sig"><code>append_as_bytes(String | <a href="../Integer/">Integer</a> bytes) -&gt; String</code></pre>
 
-ljust / rjust の引数検査に使う内部メソッド
+バイトを足す (文字として検査しない)
 
-**内部用**。自分で呼ぶものではない。
+**引数は 1 つだけ** (Integer なら 1 バイト)。UTF-8 として正しいかは見ない。
+```ruby
+s = "".dup
+s.append_as_bytes(0xE3)
+```
+
+### String#ascii_only?
+
+<pre class="fmrb-sig"><code>ascii_only?() -&gt; bool</code></pre>
+
+ASCII だけでできているか
+
+```ruby
+"abc".ascii_only?  #=> true
+```
+
+### String#b
+
+<pre class="fmrb-sig"><code>b() -&gt; String</code></pre>
+
+バイト列として扱う写しを返す
+
+写しは `length` と `[]` がバイトで数える。元の文字列はそのまま。
+```ruby
+"あ".b.length  #=> 3
+```
+
+### String#between?
+
+<pre class="fmrb-sig"><code>between?(String min, String max) -&gt; bool</code></pre>
+
+2 つの値の間にあるか
+
+```ruby
+"b".between?("a", "c")  #=> true
+```
+
+### String#byteindex
+
+<pre class="fmrb-sig"><code>byteindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+部分文字列のバイトの位置を返す
+
+位置は**バイト**で数える (`index` は文字)。無ければ nil。
+```ruby
+"あい".byteindex("い")  #=> 3
+```
+
+### String#byterindex
+
+<pre class="fmrb-sig"><code>byterindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+後ろから探したバイトの位置を返す
+
+```ruby
+"a/b/c".byterindex("/")  #=> 3
+```
 
 ### String#bytes
 
@@ -213,6 +302,69 @@ rest = s.byteslice(3,
   s.bytesize - 3).to_s
 ```
 
+### String#bytesplice
+
+<pre class="fmrb-sig"><code>bytesplice(<a href="../Integer/">Integer</a> start, <a href="../Integer/">Integer</a> length, String replacement) -&gt; String</code></pre>
+
+バイトの範囲を置き換える
+
+**自分を書き換える**。位置と長さはバイトで、文字の途中を指すと例外。
+```ruby
+s.bytesplice(0, 3, "x")
+```
+
+### String#capitalize
+
+<pre class="fmrb-sig"><code>capitalize() -&gt; String</code></pre>
+
+先頭だけ大文字にした文字列を返す
+
+```ruby
+"abc".capitalize  #=> "Abc"
+```
+
+### String#capitalize!
+
+<pre class="fmrb-sig"><code>capitalize!() -&gt; (String | nil)</code></pre>
+
+先頭だけ大文字にする (自分を書き換える)
+
+変わらなかったときは nil。
+```ruby
+s.capitalize!
+```
+
+### String#casecmp
+
+<pre class="fmrb-sig"><code>casecmp(String other) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+大文字小文字を区別せず比べる
+
+```ruby
+"a".casecmp("A")  #=> 0
+```
+
+### String#casecmp?
+
+<pre class="fmrb-sig"><code>casecmp?(String other) -&gt; (bool | nil)</code></pre>
+
+大文字小文字を区別せず等しいか
+
+```ruby
+"AbC".casecmp?("abc")  #=> true
+```
+
+### String#center
+
+<pre class="fmrb-sig"><code>center(<a href="../Integer/">Integer</a> width, ?String padding) -&gt; String</code></pre>
+
+中央に寄せて幅を埋める
+
+幅は**文字数**で数える (画面の幅ではない)。全角の字も 1 と数える。
+```ruby
+"ab".center(6, "*")  #=> "**ab**"
+```
+
 ### String#chars
 
 <pre class="fmrb-sig"><code>chars() -&gt; <a href="../Array/">Array</a>[String]</code></pre>
@@ -246,6 +398,36 @@ line.chomp
 line.chomp!
 ```
 
+### String#chop
+
+<pre class="fmrb-sig"><code>chop() -&gt; String</code></pre>
+
+最後の 1 文字を除いた文字列を返す
+
+```ruby
+"abc".chop  #=> "ab"
+```
+
+### String#chop!
+
+<pre class="fmrb-sig"><code>chop!() -&gt; (String | nil)</code></pre>
+
+最後の 1 文字を除く (自分を書き換える)
+
+```ruby
+s.chop!
+```
+
+### String#chr
+
+<pre class="fmrb-sig"><code>chr() -&gt; String</code></pre>
+
+最初の 1 文字を返す
+
+```ruby
+"abc".chr  #=> "a"
+```
+
 ### String#clear
 
 <pre class="fmrb-sig"><code>clear() -&gt; String</code></pre>
@@ -255,6 +437,100 @@ line.chomp!
 同じ入れ物を使いまわす。
 ```ruby
 buf.clear
+```
+
+### String#codepoints
+
+<pre class="fmrb-sig"><code>codepoints() -&gt; <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>]</code></pre>
+
+文字ごとの符号位置の配列を返す
+
+```ruby
+"あa".codepoints  #=> [12354, 97]
+```
+
+### String#concat
+
+<pre class="fmrb-sig"><code>concat(*String | <a href="../Integer/">Integer</a> others) -&gt; String</code></pre>
+
+後ろにつなげる (自分を書き換える)
+
+Integer は符号位置として 1 文字を足す。
+```ruby
+s.concat("a", "b")
+```
+
+### String#count
+
+<pre class="fmrb-sig"><code>count(String characters) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+指定した文字が何個あるか数える
+
+引数は**文字の集まり** (`tr` と同じ書き方、`a-z` も可)。部分文字列の数ではない。
+```ruby
+"hello".count("l")   #=> 2
+"hello".count("lo")  #=> 3
+```
+
+### String#delete
+
+<pre class="fmrb-sig"><code>delete(String characters) -&gt; String</code></pre>
+
+指定した文字を除いた文字列を返す
+
+引数は文字の集まり (`count` と同じ)。
+```ruby
+"hello".delete("l")  #=> "heo"
+```
+
+### String#delete!
+
+<pre class="fmrb-sig"><code>delete!(String characters) -&gt; (String | nil)</code></pre>
+
+指定した文字を除く (自分を書き換える)
+
+```ruby
+s.delete!(" ")
+```
+
+### String#delete_prefix
+
+<pre class="fmrb-sig"><code>delete_prefix(String prefix) -&gt; String</code></pre>
+
+先頭の決まった文字列を除いて返す
+
+```ruby
+"/home/a".delete_prefix("/home/")
+```
+
+### String#delete_prefix!
+
+<pre class="fmrb-sig"><code>delete_prefix!(String prefix) -&gt; (String | nil)</code></pre>
+
+先頭の決まった文字列を除く (書き換える)
+
+```ruby
+path.delete_prefix!("/")
+```
+
+### String#delete_suffix
+
+<pre class="fmrb-sig"><code>delete_suffix(String suffix) -&gt; String</code></pre>
+
+末尾の決まった文字列を除いて返す
+
+```ruby
+"a.rb".delete_suffix(".rb")  #=> "a"
+```
+
+### String#delete_suffix!
+
+<pre class="fmrb-sig"><code>delete_suffix!(String suffix) -&gt; (String | nil)</code></pre>
+
+末尾の決まった文字列を除く (書き換える)
+
+```ruby
+name.delete_suffix!(".txt")
 ```
 
 ### String#downcase
@@ -277,6 +553,16 @@ buf.clear
 **変わらなければ nil**。
 ```ruby
 s.downcase!
+```
+
+### String#dump
+
+<pre class="fmrb-sig"><code>dump() -&gt; String</code></pre>
+
+エスケープした表記を返す
+
+```ruby
+"a\n".dump  #=> "\"a\\n\""
 ```
 
 ### String#each_byte
@@ -303,6 +589,16 @@ end
 s.each_char do |c|
   draw(c)
 end
+```
+
+### String#each_codepoint
+
+<pre class="fmrb-sig"><code>each_codepoint() { (<a href="../Integer/">Integer</a> codepoint) -&gt; untyped } -&gt; self</code></pre>
+
+符号位置ごとにブロックを実行する
+
+```ruby
+s.each_codepoint { |c| p c }
 ```
 
 ### String#each_line
@@ -351,6 +647,170 @@ if path.end_with?(".rb")
 **バイナリを読む基本**。範囲の外は nil。
 ```ruby
 b = data.getbyte(4)
+```
+
+### String#gsub
+
+<pre class="fmrb-sig"><code>gsub(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
+
+一致した所を全部置き換えた文字列を返す
+
+**探すのは文字列だけ** (Regexp が無い)。置き換えは文字列かブロック。置き換えの文字列の `\0` は一致した所。ハッシュは渡せない (TypeError)。
+```ruby
+"a-b-c".gsub("-", "+")  #=> "a+b+c"
+s.gsub("x") { |m| m.upcase }
+```
+
+### String#gsub!
+
+<pre class="fmrb-sig"><code>gsub!(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
+
+一致した所を全部置き換える (書き換える)
+
+置き換えが無かったときは nil。探すのは文字列だけ。
+```ruby
+s.gsub!("\t", "  ")
+```
+
+### String#hex
+
+<pre class="fmrb-sig"><code>hex() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+16 進数として読んだ整数を返す
+
+```ruby
+"ff".hex  #=> 255
+```
+
+### String#insert
+
+<pre class="fmrb-sig"><code>insert(<a href="../Integer/">Integer</a> index, String other) -&gt; String</code></pre>
+
+指定した位置に文字列を入れる (書き換える)
+
+```ruby
+"ac".insert(1, "b")  #=> "abc"
+```
+
+### String#lines
+
+<pre class="fmrb-sig"><code>lines() -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+
+行ごとに分けた配列を返す
+
+各行は改行を残したまま。除くなら `split("\n")`。
+```ruby
+"a\nb\n".lines  #=> ["a\n", "b\n"]
+```
+
+### String#next
+
+<pre class="fmrb-sig"><code>next() -&gt; String</code></pre>
+
+次の文字列を返す ("az" から "ba")
+
+```ruby
+"a9".next  #=> "b0"
+```
+
+### String#next!
+
+<pre class="fmrb-sig"><code>next!() -&gt; String</code></pre>
+
+次の文字列にする (書き換える)
+
+```ruby
+s.next!
+```
+
+### String#oct
+
+<pre class="fmrb-sig"><code>oct() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+8 進数として読んだ整数を返す
+
+```ruby
+"17".oct  #=> 15
+```
+
+### String#partition
+
+<pre class="fmrb-sig"><code>partition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+
+最初の区切りで 3 つに分ける
+
+区切りが無ければ `[自分, "", ""]`。
+```ruby
+"a=b=c".partition("=")
+#=> ["a", "=", "b=c"]
+```
+
+### String#prepend
+
+<pre class="fmrb-sig"><code>prepend(*String others) -&gt; String</code></pre>
+
+前につなげる (自分を書き換える)
+
+```ruby
+"b".prepend("a")  #=> "ab"
+```
+
+### String#replace
+
+<pre class="fmrb-sig"><code>replace(String other) -&gt; String</code></pre>
+
+中身を入れ替える
+
+```ruby
+s.replace("new")
+```
+
+### String#reverse
+
+<pre class="fmrb-sig"><code>reverse() -&gt; String</code></pre>
+
+文字を逆の順にした文字列を返す
+
+```ruby
+"あいう".reverse  #=> "ういあ"
+```
+
+### String#reverse!
+
+<pre class="fmrb-sig"><code>reverse!() -&gt; String</code></pre>
+
+文字を逆の順にする (書き換える)
+
+```ruby
+s.reverse!
+```
+
+### String#rpartition
+
+<pre class="fmrb-sig"><code>rpartition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+
+最後の区切りで 3 つに分ける
+
+```ruby
+"a=b=c".rpartition("=")
+#=> ["a=b", "=", "c"]
+```
+
+### String#scrub
+
+<pre class="fmrb-sig"><code>scrub(?String replacement) -&gt; String</code></pre>
+
+壊れたバイトを置き換えた文字列を返す
+
+UTF-8 として読めないバイトを置き換える。省略すると U+FFFD。
+```ruby
+"a\xffb".scrub("?")  #=> "a?b"
 ```
 
 ### String#setbyte
@@ -537,6 +997,18 @@ s.rstrip!
 s.slice(0, 3)
 ```
 
+### String#slice!
+
+<pre class="fmrb-sig"><code>slice!(untyped index_or_range, ?<a href="../Integer/">Integer</a> length) -&gt; (String | nil)</code></pre>
+
+切り出して、その分を除く
+
+位置は文字で数える。範囲の外なら nil。
+```ruby
+s = "abc".dup
+s.slice!(1)  #=> "b"  (s は "ac")
+```
+
 ### String#split
 
 <pre class="fmrb-sig"><code>split(?String separator, ?<a href="../Integer/">Integer</a> limit) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
@@ -548,6 +1020,26 @@ s.slice(0, 3)
 ```ruby
 "a,b,c".split(",")
 "k=a=b".split("=", 2)
+```
+
+### String#squeeze
+
+<pre class="fmrb-sig"><code>squeeze(?String characters) -&gt; String</code></pre>
+
+続いた同じ文字を 1 つにまとめる
+
+```ruby
+"aaab  c".squeeze  #=> "ab c"
+```
+
+### String#squeeze!
+
+<pre class="fmrb-sig"><code>squeeze!(?String characters) -&gt; (String | nil)</code></pre>
+
+続いた同じ文字をまとめる (書き換える)
+
+```ruby
+s.squeeze!(" ")
 ```
 
 ### String#start_with?
@@ -580,6 +1072,73 @@ key = parts[0].strip
 **変わらなければ nil**。
 ```ruby
 s.strip!
+```
+
+### String#sub
+
+<pre class="fmrb-sig"><code>sub(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
+
+最初に一致した所を置き換えた文字列を返す
+
+探すのは文字列だけ (Regexp が無い)。置き換えは文字列かブロック。
+```ruby
+"a-b-c".sub("-", "+")  #=> "a+b-c"
+```
+
+### String#sub!
+
+<pre class="fmrb-sig"><code>sub!(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
+
+最初に一致した所を置き換える (書き換える)
+
+```ruby
+s.sub!(" ", "_")
+```
+
+### String#succ
+
+<pre class="fmrb-sig"><code>succ() -&gt; String</code></pre>
+
+次の文字列を返す (next と同じ)
+
+```ruby
+"az".succ  #=> "ba"
+```
+
+### String#succ!
+
+<pre class="fmrb-sig"><code>succ!() -&gt; String</code></pre>
+
+次の文字列にする (next! と同じ)
+
+```ruby
+s.succ!
+```
+
+### String#swapcase
+
+<pre class="fmrb-sig"><code>swapcase() -&gt; String</code></pre>
+
+大文字と小文字を入れ替えた文字列を返す
+
+```ruby
+"aB".swapcase  #=> "Ab"
+```
+
+### String#swapcase!
+
+<pre class="fmrb-sig"><code>swapcase!() -&gt; (String | nil)</code></pre>
+
+大文字と小文字を入れ替える (書き換える)
+
+```ruby
+s.swapcase!
 ```
 
 ### String#to_f
@@ -649,6 +1208,48 @@ s.to_s
 s.tr!("-", "_")
 ```
 
+### String#tr_s
+
+<pre class="fmrb-sig"><code>tr_s(String source, String replacement) -&gt; String</code></pre>
+
+文字を置き換え、続いた結果をまとめる
+
+```ruby
+"aabb".tr_s("ab", "xy")  #=> "xy"
+```
+
+### String#tr_s!
+
+<pre class="fmrb-sig"><code>tr_s!(String source, String replacement) -&gt; (String | nil)</code></pre>
+
+tr_s を自分に施す
+
+```ruby
+s.tr_s!("ab", "xy")
+```
+
+### String#unpack
+
+<pre class="fmrb-sig"><code>unpack(String template) -&gt; <a href="../Array/">Array</a>[untyped]</code></pre>
+
+バイト列を書式で数の配列に戻す
+
+書式は `Array#pack` と同じ (C・n・N・v・V・a・A など)。
+```ruby
+"AB".unpack("C*")  #=> [65, 66]
+w, h = data.unpack("nn")
+```
+
+### String#unpack1
+
+<pre class="fmrb-sig"><code>unpack1(String template) -&gt; untyped</code></pre>
+
+書式で最初の 1 つだけ取り出す
+
+```ruby
+"\x01\x02".unpack1("n")  #=> 258
+```
+
 ### String#upcase
 
 <pre class="fmrb-sig"><code>upcase() -&gt; String</code></pre>
@@ -670,6 +1271,16 @@ s.tr!("-", "_")
 s.upcase!
 ```
 
+### String#upto
+
+<pre class="fmrb-sig"><code>upto(String last, ?bool exclusive) { (String s) -&gt; untyped } -&gt; self</code></pre>
+
+その文字列まで順にブロックを実行する
+
+```ruby
+"a".upto("c") { |s| p s }
+```
+
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

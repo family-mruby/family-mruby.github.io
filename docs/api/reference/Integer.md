@@ -220,6 +220,107 @@ Get absolute value
 d = (a - b).abs
 ```
 
+### Integer#between?
+
+<pre class="fmrb-sig"><code>between?(Integer | <a href="../Float/">Float</a> min, Integer | <a href="../Float/">Float</a> max) -&gt; bool</code></pre>
+
+Whether it lies between two values
+
+Both ends included. There is no `clamp`.
+```ruby
+x.between?(0, 9)
+```
+
+### Integer#ceil
+
+<pre class="fmrb-sig"><code>ceil(?Integer ndigits) -&gt; Integer</code></pre>
+
+Round up (to tens with a negative digit)
+
+```ruby
+15.ceil(-1)  #=> 20
+```
+
+### Integer#div
+
+<pre class="fmrb-sig"><code>div(Integer | <a href="../Float/">Float</a> other) -&gt; Integer</code></pre>
+
+Integer division, rounding down
+
+```ruby
+-7.div(2)  #=> -4
+```
+
+### Integer#divmod
+
+<pre class="fmrb-sig"><code>divmod(Integer | <a href="../Float/">Float</a> other) -&gt; <a href="../Array/">Array</a>[Integer | <a href="../Float/">Float</a>]</code></pre>
+
+Return the quotient and the remainder
+
+```ruby
+q, r = 7.divmod(2)  #=> [3, 1]
+```
+
+### Integer#fdiv
+
+<pre class="fmrb-sig"><code>fdiv(Integer | <a href="../Float/">Float</a> other) -&gt; <a href="../Float/">Float</a></code></pre>
+
+Divide, giving a Float
+
+```ruby
+7.fdiv(2)  #=> 3.5
+```
+
+### Integer#finite?
+
+<pre class="fmrb-sig"><code>finite?() -&gt; bool</code></pre>
+
+Whether it is finite (always true)
+
+```ruby
+n.finite?  #=> true
+```
+
+### Integer#floor
+
+<pre class="fmrb-sig"><code>floor(?Integer ndigits) -&gt; Integer</code></pre>
+
+Round down (to tens with a negative digit)
+
+```ruby
+15.floor(-1)  #=> 10
+```
+
+### Integer#infinite?
+
+<pre class="fmrb-sig"><code>infinite?() -&gt; (Integer | nil)</code></pre>
+
+Whether it is infinite (always nil)
+
+```ruby
+n.infinite?  #=> nil
+```
+
+### Integer#next
+
+<pre class="fmrb-sig"><code>next() -&gt; Integer</code></pre>
+
+Return the next integer
+
+```ruby
+1.next  #=> 2
+```
+
+### Integer#quo
+
+<pre class="fmrb-sig"><code>quo(Integer | <a href="../Float/">Float</a> other) -&gt; <a href="../Float/">Float</a></code></pre>
+
+Divide, giving a Float
+
+```ruby
+7.quo(2)  #=> 3.5
+```
+
 ### Integer#round
 
 <pre class="fmrb-sig"><code>round(?Integer ndigits) -&gt; Integer</code></pre>
@@ -255,6 +356,30 @@ What you want when deleting from the back.
 (a.length - 1).downto(0) do |i|
   a.delete_at(i) if drop?(a[i])
 end
+```
+
+### Integer#step
+
+<pre class="fmrb-sig"><code>step(
+  Integer | <a href="../Float/">Float</a> limit,
+  ?Integer | <a href="../Float/">Float</a> step
+) { (Integer | <a href="../Float/">Float</a> i) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block stepping up to a limit
+
+**Needs a block** (without one: NotImplementedError).
+```ruby
+1.step(10, 4) { |i| p i }  # 1, 5, 9
+```
+
+### Integer#succ
+
+<pre class="fmrb-sig"><code>succ() -&gt; Integer</code></pre>
+
+Return the next integer
+
+```ruby
+i.succ
 ```
 
 ### Integer#times
@@ -304,6 +429,26 @@ Convert to string. Base can be specified with argument
 255.to_s(16)  #=> "ff"
 ```
 
+### Integer#truncate
+
+<pre class="fmrb-sig"><code>truncate(?Integer ndigits) -&gt; Integer</code></pre>
+
+Truncate toward zero
+
+```ruby
+1234.truncate(-2)  #=> 1200
+```
+
+### Integer#upto
+
+<pre class="fmrb-sig"><code>upto(Integer limit) { (Integer i) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block counting up to a limit
+
+```ruby
+1.upto(3) { |i| p i }
+```
+
 ### Integer#|
 
 <pre class="fmrb-sig"><code>|(Integer other) -&gt; Integer</code></pre>
@@ -328,4 +473,4 @@ flags = flags & ~0x04
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

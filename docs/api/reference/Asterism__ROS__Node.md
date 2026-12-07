@@ -313,4 +313,4 @@ node.cancel_timer(t)
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

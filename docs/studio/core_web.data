@@ -36125,140 +36125,140 @@ dir = "retro"
 
 # Remote desktop (browser viewer via WiFi). WiFi credentials live in
 # /etc/wifi.toml (see config/wifi_p4.toml.example).
-Array	0	5988
-Asterism__ROS	5988	2552
-Asterism__ROS__Node	8540	6540
-Asterism__ROS__Publisher	15080	1182
-Asterism__ROS__Subscription	16262	2163
-Asterism__ROS__Service	18425	1266
-Asterism__ROS__Client	19691	2043
-Asterism__ROS__Call	21734	1083
-Asterism__ROS__Timer	22817	509
-Asterism__ROS__Attachment	23326	1320
-Asterism__ROS__Message	24646	1588
-Class	26234	274
-Module	26508	1340
-Object	27848	5007
-Digest	32855	164
-Digest__SHA256	33019	1029
-Dir	34048	6278
-Enumerable	40326	870
-Exception	41196	1048
-StandardError	42244	113
-RuntimeError	42357	55
-TypeError	42412	66
-NoMethodError	42478	56
-IOError	42534	229
-ZeroDivisionError	42763	78
-FrozenError	42841	96
-NotImplementedError	42937	91
-NoMemoryError	43028	83
-SystemStackError	43111	101
-FalseClass	43212	145
-Float	43357	2683
-FmrbApp	46040	40400
-FmrbAssoc	86440	2583
-FmrbAsterism	89023	3652
-FmrbAsterism__Settings	92675	1100
-FmrbAsterism__Link	93775	3905
-Asterism	97680	3307
-Asterism__Connection	100987	14980
-Asterism__Proxy	115967	1922
-Asterism__AsyncProxy	117889	320
-Asterism__Future	118209	1413
-Asterism__Topic	119622	2152
-Asterism__Subscription	121774	1030
-Asterism__SampleInfo	122804	2330
-Asterism__CurrentCall	125134	684
-Asterism__Error	125818	190
-Asterism__RemoteError	126008	966
-Asterism__TimeoutError	126974	60
-Asterism__EncodeError	127034	59
-Asterism__Credentials	127093	2842
-Asterism__Types	129935	686
-Asterism__Pubs	130621	2334
-Asterism__Sequences	132955	1482
-Asterism__Status	134437	748
-Asterism__Profile	135185	915
-Asterism__SharedSession	136100	362
-FmrbAudio	136462	5849
-FmrbMic	142311	295
-NsfHeader	142606	701
-FmrbConst	143307	785
-Fmrb	144092	105
-Fmrb__Fft	144197	4881
-FmrbFile	149078	2991
-File	152069	5600
-FmrbText	157669	1692
-FmrbGfx	159361	34948
-FmrbVideo	194309	1109
-FmrbHw	195418	1484
-FmrbReceiveConf	196902	6689
-Unit8Encoder	203591	2562
-FmrbMidi	206153	4035
-FmrbMidi__SmfPlayer	210188	8682
-FmrbMidi__MmlPlayer	218870	6244
-FmrbMidi__ApuTransport	225114	3404
-MIDI	228518	112
-MIDI__Device	228630	5298
-FmrbI18n	233928	2379
-Log	236307	1515
-FmrbToml	237822	3217
-FmrbToml__Raw	241039	344
-FmrbColors	241383	3395
-FmrbNet	244778	2372
-FmrbNet__Request	247150	1412
-P5	248562	8146
-BMP332	256708	3238
-Fmrb__Raycast	259946	4636
-SpriteImage	264582	2226
-SpriteInstance	266808	1698
-FmrbHitMask	268506	994
-GfxBlock	269500	800
-FmrbSystem	270300	9358
-FmrbAsterism__TableClient	279658	10732
-TileSheet	290390	1758
-TileMap	292148	3258
-TileRing	295406	1155
-FmrbUI	296561	9914
-FmrbUI__Widget	306475	1958
-FmrbUI__Label	308433	83
-FmrbUI__Button	308516	88
-FmrbUI__Toggle	308604	605
-FmrbUI__TextField	309209	505
-FmrbUI__Enum	309714	133
-FmrbUI__Stepper	309847	1198
-FmrbUI__Scrollbar	311045	1567
-FmrbUI__HitAreas	312612	1495
-GC	314107	6058
-GPIO	320165	5152
-GPIO__Error	325317	637
-Hash	325954	3026
-I2C	328980	3552
-Integer	332532	4342
-IO	336874	2799
-JSON	339673	1605
-JSON__JSONError	341278	193
-JSON__ParserError	341471	115
-JSON__GeneratorError	341586	210
-JSON__DiggerError	341796	144
-JSON__Digger	341940	1388
-Kernel	343328	3909
-Machine	347237	8652
-Math	355889	3861
-Math__DomainError	359750	107
-MessagePack	359857	1333
-NilClass	361190	1347
-Proc	362537	432
-Range	362969	1422
-RNG	364391	884
-String	365275	10839
-Symbol	376114	776
-Time	376890	7051
-TrueClass	383941	49
-UART	383990	7873
-FmrbUart	391863	4094
-Untyped	395957	381
+Array	0	13933
+Asterism__ROS	13933	2552
+Asterism__ROS__Node	16485	6540
+Asterism__ROS__Publisher	23025	1182
+Asterism__ROS__Subscription	24207	2163
+Asterism__ROS__Service	26370	1266
+Asterism__ROS__Client	27636	2043
+Asterism__ROS__Call	29679	1083
+Asterism__ROS__Timer	30762	509
+Asterism__ROS__Attachment	31271	1320
+Asterism__ROS__Message	32591	1588
+Class	34179	513
+Module	34692	3101
+Object	37793	7063
+Digest	44856	164
+Digest__SHA256	45020	1029
+Dir	46049	6278
+Enumerable	52327	3808
+Exception	56135	1326
+StandardError	57461	113
+RuntimeError	57574	55
+TypeError	57629	66
+NoMethodError	57695	56
+IOError	57751	229
+ZeroDivisionError	57980	78
+FrozenError	58058	96
+NotImplementedError	58154	91
+NoMemoryError	58245	83
+SystemStackError	58328	101
+FalseClass	58429	439
+Float	58868	4203
+FmrbApp	63071	40400
+FmrbAssoc	103471	2583
+FmrbAsterism	106054	3652
+FmrbAsterism__Settings	109706	1100
+FmrbAsterism__Link	110806	3905
+Asterism	114711	3307
+Asterism__Connection	118018	14980
+Asterism__Proxy	132998	1922
+Asterism__AsyncProxy	134920	320
+Asterism__Future	135240	1413
+Asterism__Topic	136653	2152
+Asterism__Subscription	138805	1030
+Asterism__SampleInfo	139835	2330
+Asterism__CurrentCall	142165	684
+Asterism__Error	142849	190
+Asterism__RemoteError	143039	966
+Asterism__TimeoutError	144005	60
+Asterism__EncodeError	144065	59
+Asterism__Credentials	144124	2842
+Asterism__Types	146966	686
+Asterism__Pubs	147652	2334
+Asterism__Sequences	149986	1482
+Asterism__Status	151468	748
+Asterism__Profile	152216	915
+Asterism__SharedSession	153131	362
+FmrbAudio	153493	5849
+FmrbMic	159342	295
+NsfHeader	159637	701
+FmrbConst	160338	785
+Fmrb	161123	105
+Fmrb__Fft	161228	4881
+FmrbFile	166109	2991
+File	169100	5626
+FmrbText	174726	1692
+FmrbGfx	176418	35837
+FmrbVideo	212255	1109
+FmrbHw	213364	1484
+FmrbReceiveConf	214848	6689
+Unit8Encoder	221537	2562
+FmrbMidi	224099	4035
+FmrbMidi__SmfPlayer	228134	8682
+FmrbMidi__MmlPlayer	236816	6244
+FmrbMidi__ApuTransport	243060	3404
+MIDI	246464	112
+MIDI__Device	246576	5298
+FmrbI18n	251874	2379
+Log	254253	1515
+FmrbToml	255768	3217
+FmrbToml__Raw	258985	344
+FmrbColors	259329	3395
+FmrbNet	262724	2372
+FmrbNet__Request	265096	1412
+P5	266508	8146
+BMP332	274654	3238
+Fmrb__Raycast	277892	4636
+SpriteImage	282528	2884
+SpriteInstance	285412	1698
+FmrbHitMask	287110	994
+GfxBlock	288104	800
+FmrbSystem	288904	9358
+FmrbAsterism__TableClient	298262	10732
+TileSheet	308994	1758
+TileMap	310752	3258
+TileRing	314010	1155
+FmrbUI	315165	10059
+FmrbUI__Widget	325224	1958
+FmrbUI__Label	327182	83
+FmrbUI__Button	327265	88
+FmrbUI__Toggle	327353	605
+FmrbUI__TextField	327958	505
+FmrbUI__Enum	328463	133
+FmrbUI__Stepper	328596	1198
+FmrbUI__Scrollbar	329794	1567
+FmrbUI__HitAreas	331361	1495
+GC	332856	6037
+GPIO	338893	5152
+GPIO__Error	344045	637
+Hash	344682	5913
+I2C	350595	3552
+Integer	354147	6197
+IO	360344	2799
+JSON	363143	1605
+JSON__JSONError	364748	193
+JSON__ParserError	364941	115
+JSON__GeneratorError	365056	210
+JSON__DiggerError	365266	144
+JSON__Digger	365410	1388
+Kernel	366798	5851
+Machine	372649	8652
+Math	381301	3861
+Math__DomainError	385162	107
+MessagePack	385269	1333
+NilClass	386602	1347
+Proc	387949	696
+Range	388645	1904
+RNG	390549	884
+String	391433	19677
+Symbol	411110	990
+Time	412100	7051
+TrueClass	419151	338
+UART	419489	7873
+FmrbUart	427362	4094
+Untyped	431456	381
 # Array
 
 Includes `Enumerable`. Here `a[i], a[j] = a[j], a[i]` does not work (swap
@@ -36276,6 +36276,27 @@ Whether every element passes
 ok = a.all? { |v| v > 0 }
 ```
 
+# Array#append
+
+append(*untyped objects) -> self
+
+Append elements (same as push)
+
+```ruby
+a.append(1, 2)
+```
+
+# Array#assoc
+
+assoc(untyped key) -> (Array[untyped] | nil)
+
+Find the inner array whose first item matches
+
+```ruby
+[[1, :a], [2, :b]].assoc(2)
+#=> [2, :b]
+```
+
 # Array#at
 
 at(Integer index) -> untyped
@@ -36285,6 +36306,27 @@ Get element at specified position
 The same as `[]`.
 ```ruby
 a.at(2)
+```
+
+# Array#bsearch
+
+bsearch() { (untyped element) -> untyped } -> untyped
+
+Binary search a sorted array
+
+**Sorted arrays only.** The first element the block is true for, nil when none.
+```ruby
+[1, 3, 5].bsearch { |x| x >= 3 }  #=> 3
+```
+
+# Array#bsearch_index
+
+bsearch_index() { (untyped element) -> untyped } -> (Integer | nil)
+
+Binary search, returning the position
+
+```ruby
+i = a.bsearch_index { |x| x >= v }
 ```
 
 # Array#clear
@@ -36309,15 +36351,71 @@ Rewrites the array in place instead of making a new one.
 a.collect! { |v| v * 2 }
 ```
 
+# Array#combination
+
+combination(Integer n) { (Array[untyped] combination) -> untyped } -> self
+
+Run the block for each combination of n
+
+**Needs a block** (without one it raises NotImplementedError: there is no Enumerator).
+```ruby
+[1, 2, 3].combination(2) { |c| p c }
+```
+
+# Array#compact
+
+compact() -> Array[untyped]
+
+Return it without the nils
+
+```ruby
+[1, nil, 2].compact  #=> [1, 2]
+```
+
+# Array#compact!
+
+compact!() -> (Array[untyped] | nil)
+
+Remove the nils in place
+
+```ruby
+a.compact!
+```
+
+# Array#concat
+
+concat(Array[untyped] other) -> self
+
+Append the elements of another array
+
+**One array only** (two or more raise ArgumentError).
+```ruby
+a.concat([3, 4])
+```
+
 # Array#count
 
-count() -> Integer
+count(?untyped object) ?{ (untyped element) -> untyped } -> Integer
 
 Return the number of elements
 
-The same as `length`.
+Without an argument, the same as `length`. With a value, the elements
+== to it; with a block, the elements it is true for.
 ```ruby
 n = a.count
+twos = a.count(2)
+big = a.count { |v| v > 10 }
+```
+
+# Array#delete
+
+delete(untyped object) -> untyped
+
+Remove every element equal to a value
+
+Returns the value removed, nil when there was none.
+```ruby
+a.delete(:x)
 ```
 
 # Array#delete_at
@@ -36340,6 +36438,27 @@ Delete elements for which block returns true
 
 ```ruby
 a.delete_if { |v| v.nil? }
+```
+
+# Array#difference
+
+difference(*Array[untyped] others) -> Array[untyped]
+
+Return the elements not in the others
+
+```ruby
+[1, 2, 3].difference([2])  #=> [1, 3]
+```
+
+# Array#dig
+
+dig(*untyped keys) -> untyped
+
+Fetch a value through nested arrays and hashes
+
+nil when a step on the way is nil (no exception).
+```ruby
+data.dig(0, :name)
 ```
 
 # Array#each
@@ -36376,6 +36495,57 @@ Check if array is empty
 return if a.empty?
 ```
 
+# Array#fetch
+
+fetch(Integer index, ?untyped default) -> untyped
+
+Return the element at a position, or a default
+
+Outside the array with no default it raises IndexError.
+```ruby
+a.fetch(5, 0)
+```
+
+# Array#fetch_values
+
+fetch_values(*Integer indexes) -> Array[untyped]
+
+Return the elements at several positions
+
+```ruby
+a.fetch_values(0, 2)
+```
+
+# Array#fill
+
+fill(untyped value, ?Integer start, ?Integer length) -> self
+
+Fill elements with a value
+
+```ruby
+Array.new(4).fill(0)  #=> [0, 0, 0, 0]
+```
+
+# Array#filter!
+
+filter!() { (untyped element) -> untyped } -> (Array[untyped] | nil)
+
+Keep the elements the block accepts
+
+```ruby
+a.filter! { |x| x > 0 }
+```
+
+# Array#find
+
+find() { (untyped element) -> untyped } -> untyped
+
+Return the first element the block accepts
+
+```ruby
+a.find { |e| e.id == id }
+```
+
 # Array#first
 
 first() -> untyped
@@ -36385,6 +36555,26 @@ Get first element
 nil when empty.
 ```ruby
 v = a.first
+```
+
+# Array#flatten
+
+flatten(?Integer depth) -> Array[untyped]
+
+Return it with nested arrays flattened
+
+```ruby
+[1, [2, [3]]].flatten  #=> [1, 2, 3]
+```
+
+# Array#flatten!
+
+flatten!(?Integer depth) -> (Array[untyped] | nil)
+
+Flatten in place
+
+```ruby
+a.flatten!
 ```
 
 # Array#include?
@@ -36399,6 +36589,28 @@ you ask often.
 if a.include?(v)
 ```
 
+# Array#index
+
+index(?untyped object) ?{ (untyped element) -> untyped } -> (Integer | nil)
+
+Return the first position of a value
+
+Search by a value or by a block; nil when not found.
+```ruby
+[3, 4, 5].index(5)              #=> 2
+[3, 4, 5].index { |x| x > 3 }  #=> 1
+```
+
+# Array#insert
+
+insert(Integer index, *untyped objects) -> self
+
+Insert elements at a position
+
+```ruby
+[1, 3].insert(1, 2)  #=> [1, 2, 3]
+```
+
 # Array#inspect
 
 inspect() -> String
@@ -36409,6 +36621,26 @@ Return string representation for debugging
 p a
 ```
 
+# Array#intersect?
+
+intersect?(Array[untyped] other) -> bool
+
+Whether it shares an element with another
+
+```ruby
+[1, 2].intersect?([2, 3])  #=> true
+```
+
+# Array#intersection
+
+intersection(*Array[untyped] others) -> Array[untyped]
+
+Return the elements in all of them
+
+```ruby
+[1, 2].intersection([2, 3])  #=> [2]
+```
+
 # Array#join
 
 join(?String separator) -> String
@@ -36417,6 +36649,16 @@ Join elements and return string
 
 ```ruby
 a.join(", ")
+```
+
+# Array#keep_if
+
+keep_if() { (untyped element) -> untyped } -> self
+
+Keep only the elements the block accepts
+
+```ruby
+a.keep_if { |x| x.alive? }
 ```
 
 # Array#last
@@ -36438,6 +36680,16 @@ Return number of elements in array
 
 ```ruby
 n = a.length
+```
+
+# Array#map!
+
+map!() { (untyped element) -> untyped } -> self
+
+Replace each element with the block's result
+
+```ruby
+a.map! { |v| v * 2 }
 ```
 
 # Array#max
@@ -36523,6 +36775,18 @@ a[0] = 1
 t = a[i]; a[i] = a[j]; a[j] = t
 ```
 
+# Array#*
+
+*(Integer | String count_or_separator) -> (Array[untyped] | String)
+
+Repeat it, or join it with a string
+
+A number repeats the elements; a string does what `join` does.
+```ruby
+[0] * 3         #=> [0, 0, 0]
+[1, 2] * ","    #=> "1,2"
+```
+
 # Array#|
 
 |(Array other) -> Array
@@ -36534,6 +36798,16 @@ Joins the two and drops the duplicates.
 [1, 2] | [2, 3]  #=> [1, 2, 3]
 ```
 
+# Array#<<
+
+<<(untyped object) -> self
+
+Append one element
+
+```ruby
+a << 1
+```
+
 # Array#-
 
 -(Array other) -> self
@@ -36543,6 +36817,29 @@ Return new array excluding specified elements
 Drops everything the other one has.
 ```ruby
 [1, 2, 3] - [2]  #=> [1, 3]
+```
+
+# Array#pack
+
+pack(String template) -> String
+
+Encode the values into bytes by a template
+
+C (a byte), n/N (big-endian 16/32 bits), v/V (little-endian), a/A (strings) and more. `String#unpack` reverses it.
+```ruby
+[65, 66].pack("C*")  #=> "AB"
+[w, h].pack("nn")
+```
+
+# Array#permutation
+
+permutation(?Integer n) { (Array[untyped] permutation) -> untyped } -> self
+
+Run the block for each permutation
+
+**Needs a block** (without one: NotImplementedError).
+```ruby
+[1, 2].permutation { |q| p q }
 ```
 
 # Array#pop
@@ -36557,6 +36854,27 @@ v = a.pop
 vs = a.pop(2)
 ```
 
+# Array#prepend
+
+prepend(*untyped objects) -> self
+
+Prepend elements (same as unshift)
+
+```ruby
+a.prepend(0)
+```
+
+# Array#product
+
+product(*Array[untyped] others) -> Array[untyped]
+
+Return every pairing with the other arrays
+
+```ruby
+[1, 2].product([3])
+#=> [[1, 3], [2, 3]]
+```
+
 # Array#push
 
 push(untyped object) -> Array
@@ -36567,6 +36885,16 @@ The same as `<<`; it returns the array so calls can be chained.
 ```ruby
 a.push(1)
 a << 1
+```
+
+# Array#rassoc
+
+rassoc(untyped value) -> (Array[untyped] | nil)
+
+Find the inner array whose second item matches
+
+```ruby
+pairs.rassoc(:b)
 ```
 
 # Array#reject
@@ -36591,6 +36919,111 @@ Rewrites the array in place.
 a.reject! { |v| v.nil? }
 ```
 
+# Array#repeated_combination
+
+repeated_combination(Integer n) { (Array[untyped] combination) -> untyped } -> self
+
+Run the block per combination with repeats
+
+```ruby
+[1, 2].repeated_combination(2) do |c|
+  p c
+end
+```
+
+# Array#repeated_permutation
+
+repeated_permutation(Integer n) { (Array[untyped] permutation) -> untyped } -> self
+
+Run the block per permutation with repeats
+
+```ruby
+[0, 1].repeated_permutation(3) do |b|
+  p b
+end
+```
+
+# Array#replace
+
+replace(Array[untyped] other) -> self
+
+Replace the contents with another array
+
+```ruby
+a.replace([1, 2])
+```
+
+# Array#reverse
+
+reverse() -> Array[untyped]
+
+Return the elements in reverse order
+
+```ruby
+[1, 2, 3].reverse  #=> [3, 2, 1]
+```
+
+# Array#reverse!
+
+reverse!() -> self
+
+Reverse in place
+
+```ruby
+a.reverse!
+```
+
+# Array#reverse_each
+
+reverse_each() { (untyped element) -> untyped } -> self
+
+Run the block from the last element back
+
+**Needs a block** (without one: NotImplementedError).
+```ruby
+a.reverse_each { |v| p v }
+```
+
+# Array#rfind
+
+rfind() { (untyped element) -> untyped } -> untyped
+
+Return the last element the block accepts
+
+```ruby
+[1, 2, 3].rfind { |x| x < 3 }  #=> 2
+```
+
+# Array#rindex
+
+rindex(?untyped object) ?{ (untyped element) -> untyped } -> (Integer | nil)
+
+Return the last position of a value
+
+```ruby
+[1, 2, 1].rindex(1)  #=> 2
+```
+
+# Array#rotate
+
+rotate(?Integer count) -> Array[untyped]
+
+Return it rotated
+
+```ruby
+[1, 2, 3].rotate  #=> [2, 3, 1]
+```
+
+# Array#rotate!
+
+rotate!(?Integer count) -> self
+
+Rotate in place
+
+```ruby
+queue.rotate!
+```
+
 # Array#select
 
 select() { (untyped element) -> untyped } -> Array[untyped]
@@ -36604,6 +37037,17 @@ this build has no Enumerator).
 ids = ids.select { |i| ok?(i) }
 ```
 
+# Array#select!
+
+select!() { (untyped element) -> untyped } -> (Array[untyped] | nil)
+
+Keep the elements the block accepts
+
+nil when nothing was removed.
+```ruby
+a.select! { |x| x > 0 }
+```
+
 # Array#shift
 
 shift(?Integer count) -> (untyped | self)
@@ -36615,6 +37059,16 @@ Takes from the **front** -- a queue.
 v = a.shift
 ```
 
+# Array#size
+
+size() -> Integer
+
+Return the number of elements
+
+```ruby
+a.size
+```
+
 # Array#slice
 
 slice(untyped index_or_range) -> untyped
@@ -36623,6 +37077,16 @@ Get subarray
 
 ```ruby
 a.slice(1, 2)
+```
+
+# Array#slice!
+
+slice!(untyped index_or_range, ?Integer length) -> untyped
+
+Cut elements out and remove them
+
+```ruby
+a.slice!(0, 2)
 ```
 
 # Array#sort
@@ -36646,6 +37110,37 @@ Sort destructively
 Sorts in place.
 ```ruby
 a.sort!
+```
+
+# Array#to_h
+
+to_h() -> Hash[untyped, untyped]
+
+Make a hash from [key, value] pairs
+
+```ruby
+[[:a, 1]].to_h  #=> {a: 1}
+```
+
+# Array#transpose
+
+transpose() -> Array[untyped]
+
+Swap rows and columns
+
+```ruby
+[[1, 2], [3, 4]].transpose
+#=> [[1, 3], [2, 4]]
+```
+
+# Array#union
+
+union(*Array[untyped] others) -> Array[untyped]
+
+Return the elements of all, without repeats
+
+```ruby
+[1, 2].union([2, 3])  #=> [1, 2, 3]
 ```
 
 # Array#uniq
@@ -36679,6 +37174,16 @@ Prepend element to beginning
 Puts it at the front, which shifts everything else along.
 ```ruby
 a.unshift(0)
+```
+
+# Array#values_at
+
+values_at(*Integer indexes) -> Array[untyped]
+
+Return the elements at several positions
+
+```ruby
+[1, 2, 3].values_at(0, 2)  #=> [1, 3]
 ```
 # Asterism::ROS
 
@@ -37690,11 +38195,62 @@ Return class name as string
 ```ruby
 obj.class.name
 ```
+
+# Class#new
+
+new(*untyped arguments) -> untyped
+
+Make an instance of the class
+
+```ruby
+k = Ball
+b = k.new(1, 2)
+```
+
+# Class#superclass
+
+superclass() -> (Class | nil)
+
+Return the parent class
+
+```ruby
+Integer.superclass  #=> Numeric
+```
 # Module
 
 Operations on classes and modules (Module), with a class as the receiver, as in
 `Object.const_defined?(:X)`. Implemented in mruby's own src/class.c
 (const_defined?) and mruby-metaprog (remove_method).
+
+# Module#alias_method
+
+alias_method(Symbol new_name, Symbol old_name) -> Symbol
+
+Give a method another name
+
+```ruby
+alias_method :size, :length
+```
+
+# Module#ancestors
+
+ancestors() -> Array[untyped]
+
+The classes and modules above it
+
+```ruby
+String.ancestors
+```
+
+# Module#class_eval
+
+class_eval() { () -> untyped } -> untyped
+
+Run the block inside the class
+
+```ruby
+Foo.class_eval { attr_reader :x }
+```
 
 # Module#const_defined?
 
@@ -37714,6 +38270,87 @@ if Object.const_defined?(:Digest)
 end
 ```
 
+# Module#const_get
+
+const_get(Symbol | String name) -> untyped
+
+Read a constant by name
+
+```ruby
+Object.const_get(:MyApp)
+```
+
+# Module#const_set
+
+const_set(Symbol | String name, untyped value) -> untyped
+
+Set a constant by name
+
+```ruby
+Object.const_set(:MAX, 9)
+```
+
+# Module#constants
+
+constants() -> Array[Symbol]
+
+The names of its constants
+
+```ruby
+FmrbGfx.constants
+```
+
+# Module#define_method
+
+define_method(Symbol name) { (*untyped arguments) -> untyped } -> Symbol
+
+Define a method from a name and a block
+
+```ruby
+define_method(:twice) { |x| x * 2 }
+```
+
+# Module#include?
+
+include?(untyped mod) -> bool
+
+Whether it includes a module
+
+```ruby
+Array.include?(Enumerable)  #=> true
+```
+
+# Module#instance_methods
+
+instance_methods(?bool include_inherited) -> Array[Symbol]
+
+The names of its instance methods
+
+```ruby
+Foo.instance_methods(false)
+```
+
+# Module#method_defined?
+
+method_defined?(Symbol | String name) -> bool
+
+Whether an instance method is defined
+
+Handy to check, before using it, whether the device's Ruby has a method.
+```ruby
+Array.method_defined?(:sum)  #=> false
+```
+
+# Module#module_eval
+
+module_eval() { () -> untyped } -> untyped
+
+Run the block inside the module
+
+```ruby
+M.module_eval { def hi = 1 }
+```
+
 # Module#remove_method
 
 remove_method(*Symbol | String names) -> self
@@ -37728,6 +38365,16 @@ Names are Symbols or Strings (anything else is a TypeError); several can be
 given at once. Returns the receiver (self). FrozenError on a frozen class.
 ```ruby
 self.class.remove_method(:draw_title)
+```
+
+# Module#undef_method
+
+undef_method(*Symbol names) -> self
+
+Make a method undefined
+
+```ruby
+undef_method :old
 ```
 # Object
 
@@ -37759,6 +38406,16 @@ Define a reader
 attr_reader :id
 ```
 
+# Object#attr_writer
+
+attr_writer(*Symbol names) -> nil
+
+Define writers for instance variables
+
+```ruby
+attr_writer :speed
+```
+
 # Object#block_given?
 
 block_given?() -> bool
@@ -37780,6 +38437,16 @@ Return object class
 obj.class.name
 ```
 
+# Object#clone
+
+clone(?freeze: bool) -> self
+
+Copy it, frozen state and all
+
+```ruby
+b = a.clone
+```
+
 # Object.const_defined?
 
 const_defined?(Symbol | String name, ?bool inherit) -> bool
@@ -37788,6 +38455,16 @@ Whether a constant is defined
 
 ```ruby
 Object.const_defined?(:Digest)
+```
+
+# Object#define_singleton_method
+
+define_singleton_method(Symbol name) { (*untyped arguments) -> untyped } -> Symbol
+
+Define a method on this object alone
+
+```ruby
+o.define_singleton_method(:hi) { 1 }
 ```
 
 # Object#dup
@@ -37848,6 +38525,16 @@ cannot change anyway). Use it to protect a constant Array or Hash.
 NAMES = ["a", "b"].freeze
 ```
 
+# Object#frozen?
+
+frozen?() -> bool
+
+Whether it is frozen
+
+```ruby
+s.frozen?
+```
+
 # Object#include
 
 include(*untyped modules) -> nil
@@ -37872,6 +38559,57 @@ Return string representation for debugging
 p obj
 ```
 
+# Object#instance_of?
+
+instance_of?(untyped klass) -> bool
+
+Whether it is exactly of that class
+
+Parent classes do not count (`is_a?` counts them).
+```ruby
+1.instance_of?(Integer)  #=> true
+```
+
+# Object#instance_variable_defined?
+
+instance_variable_defined?(Symbol name) -> bool
+
+Whether an instance variable is set
+
+```ruby
+instance_variable_defined?(:@x)
+```
+
+# Object#instance_variable_get
+
+instance_variable_get(Symbol name) -> untyped
+
+Read an instance variable by name
+
+```ruby
+o.instance_variable_get(:@x)
+```
+
+# Object#instance_variable_set
+
+instance_variable_set(Symbol name, untyped value) -> untyped
+
+Set an instance variable by name
+
+```ruby
+o.instance_variable_set(:@x, 1)
+```
+
+# Object#instance_variables
+
+instance_variables() -> Array[Symbol]
+
+The names of the instance variables
+
+```ruby
+p instance_variables
+```
+
 # Object#is_a?
 
 is_a?(untyped class_or_module) -> bool
@@ -37881,6 +38619,16 @@ Check if instance of specified class or module
 **There is no `defined?` here**; use this, `const_defined?`, or a rescue.
 ```ruby
 if v.is_a?(Integer)
+```
+
+# Object#kind_of?
+
+kind_of?(untyped class_or_module) -> bool
+
+Whether it is of a class (same as is_a?)
+
+```ruby
+x.kind_of?(Numeric)
 ```
 
 # Object#loop
@@ -37915,6 +38663,16 @@ Check if nil
 
 ```ruby
 return if v.nil?
+```
+
+# Object#object_id
+
+object_id() -> Integer
+
+Return a number unique to the object
+
+```ruby
+a.object_id == b.object_id
 ```
 
 # Object#===
@@ -37984,6 +38742,16 @@ Make what follows public
 public
 ```
 
+# Object#public_send
+
+public_send(Symbol name, *untyped arguments) -> untyped
+
+Call a public method by name
+
+```ruby
+o.public_send(:draw, gfx)
+```
+
 # Object#raise
 
 raise(?untyped exception, ?String message) -> bot
@@ -38007,7 +38775,7 @@ relinquish() -> bool
 Give other tasks a turn
 
 Hands the turn to other tasks; drop it into a long calculation and the
-screen keeps moving.
+screen keeps moving. The same as `Task.pass` (mruby/c's name); returns true.
 ```ruby
 i = 0
 while i < 10000
@@ -38028,6 +38796,26 @@ exists). Even without the method it is true when `respond_to_missing?` says so
 some platforms or builds only.
 ```ruby
 GC.respond_to?(:reset_stat)
+```
+
+# Object#send
+
+send(Symbol name, *untyped arguments) -> untyped
+
+Call a method by name
+
+```ruby
+1.send(:+, 2)  #=> 3
+```
+
+# Object#singleton_class
+
+singleton_class() -> Class
+
+Return the object's singleton class
+
+```ruby
+o.singleton_class
 ```
 
 # Object#sleep
@@ -38452,6 +39240,46 @@ Included by `Array` and `Hash`, and the parent of `Range`. Listed here are `each
 `each_with_index`, `map` and `to_a`. `map` builds a new array (`collect!`
 changes the receiver).
 
+# Enumerable#all?
+
+all?() { (untyped item) -> untyped } -> bool
+
+Whether the block is true for every item
+
+```ruby
+ok = list.all? { |v| v > 0 }
+```
+
+# Enumerable#any?
+
+any?() { (untyped item) -> untyped } -> bool
+
+Whether the block is true for any item
+
+```ruby
+hit = list.any? { |v| v.zero? }
+```
+
+# Enumerable#collect
+
+collect() { (untyped item) -> untyped } -> Array[untyped]
+
+Collect the block's results (same as map)
+
+```ruby
+b = a.collect { |v| v + 1 }
+```
+
+# Enumerable#detect
+
+detect() { (untyped item) -> untyped } -> untyped
+
+The first item the block accepts
+
+```ruby
+e = list.detect { |v| v > 3 }
+```
+
 # Enumerable#each
 
 each() { (untyped item) -> untyped } -> untyped
@@ -38475,6 +39303,70 @@ a.each_with_index do |v, i|
 end
 ```
 
+# Enumerable#entries
+
+entries() -> Array[untyped]
+
+Turn it into an array (same as to_a)
+
+```ruby
+(1..3).entries  #=> [1, 2, 3]
+```
+
+# Enumerable#find
+
+find() { (untyped item) -> untyped } -> untyped
+
+Return the first item the block accepts
+
+nil when none.
+```ruby
+e = list.find { |v| v > 3 }
+```
+
+# Enumerable#find_all
+
+find_all() { (untyped item) -> untyped } -> Array[untyped]
+
+The items the block accepts
+
+```ruby
+big = list.find_all { |v| v > 3 }
+```
+
+# Enumerable#grep
+
+grep(untyped pattern) -> Array[untyped]
+
+Return the items that match with ===
+
+Select by a class or a range (there is no Regexp).
+```ruby
+[1, "a", 2].grep(Integer)  #=> [1, 2]
+```
+
+# Enumerable#include?
+
+include?(untyped object) -> bool
+
+Whether it contains a value
+
+```ruby
+(1..9).include?(5)
+```
+
+# Enumerable#inject
+
+inject(?untyped initial) ?{ (untyped memo, untyped item) -> untyped } -> untyped
+
+Fold the items into one value
+
+For a total use `inject(:+)` (there is no `sum`).
+```ruby
+[1, 2, 3].inject(:+)            #=> 6
+a.inject(0) { |s, v| s + v }
+```
+
 # Enumerable#map
 
 map() { (untyped item) -> untyped } -> Array
@@ -38484,6 +39376,89 @@ Return an array of what the block gave back
 It makes a new array; `collect!` rewrites in place.
 ```ruby
 b = a.map { |v| v * 2 }
+```
+
+# Enumerable#max
+
+max() ?{ (untyped a, untyped b) -> Integer } -> untyped
+
+Return the largest item
+
+It takes no count (`max(2)` is refused).
+```ruby
+list.max
+```
+
+# Enumerable#member?
+
+member?(untyped object) -> bool
+
+Whether it contains a value
+
+```ruby
+(1..9).member?(5)
+```
+
+# Enumerable#min
+
+min() ?{ (untyped a, untyped b) -> Integer } -> untyped
+
+Return the smallest item
+
+```ruby
+list.min
+```
+
+# Enumerable#partition
+
+partition() { (untyped item) -> untyped } -> Array[Array[untyped]]
+
+Split into the accepted and the rest
+
+```ruby
+yes, no = a.partition { |v| v > 1 }
+```
+
+# Enumerable#reduce
+
+reduce(?untyped initial) ?{ (untyped memo, untyped item) -> untyped } -> untyped
+
+Fold the items (same as inject)
+
+```ruby
+a.reduce(:+)
+```
+
+# Enumerable#reject
+
+reject() { (untyped item) -> untyped } -> Array[untyped]
+
+Return the items the block rejects
+
+```ruby
+odd = (1..9).reject { |v| v % 2 == 0 }
+```
+
+# Enumerable#select
+
+select() { (untyped item) -> untyped } -> Array[untyped]
+
+Return the items the block accepts
+
+```ruby
+big = (1..9).select { |v| v > 5 }
+```
+
+# Enumerable#sort
+
+sort() ?{ (untyped a, untyped b) -> Integer } -> Array[untyped]
+
+Return the items sorted
+
+There is no `sort_by`; return `<=>` from the block.
+```ruby
+list.sort
+h.sort { |a, b| a[1] <=> b[1] }
 ```
 
 # Enumerable#to_a
@@ -38511,6 +39486,16 @@ An Array of "file:line" strings; nil or empty when the place is not known.
 ```ruby
 bt = e.backtrace
 Log.error(bt[0]) if bt && bt[0]
+```
+
+# Exception.exception
+
+exception(?String message) -> Exception
+
+Make an exception (same as new)
+
+```ruby
+RuntimeError.exception("x")
 ```
 
 # Exception#inspect
@@ -38551,6 +39536,16 @@ Without a text, `message` is the name of the class.
 ```ruby
 e = RuntimeError.new("no map")
 e.message   #=> "no map"
+```
+
+# Exception#set_backtrace
+
+set_backtrace(Array[String] backtrace) -> Array[String]
+
+Set the backtrace
+
+```ruby
+e.set_backtrace(caller)
 ```
 
 # Exception#to_s
@@ -38609,6 +39604,36 @@ A recursion that does not end, for instance. Not caught by a bare `rescue => e`.
 
 Only `nil` and `false` are false; every other value, 0 and the empty
 string included, is true. No methods are listed in this file.
+
+# FalseClass#&
+
+&(untyped other) -> bool
+
+Logical AND (always false)
+
+```ruby
+false & x  #=> false
+```
+
+# FalseClass#|
+
+|(untyped other) -> bool
+
+Logical OR
+
+```ruby
+false | true  #=> true
+```
+
+# FalseClass#^
+
+^(untyped other) -> bool
+
+Logical exclusive OR
+
+```ruby
+false ^ true  #=> true
+```
 # Float
 
 Arithmetic and comparison with `Integer` work. **Do not compare floats with `==`**;
@@ -38623,6 +39648,98 @@ Get absolute value
 
 ```ruby
 d = (a - b).abs
+```
+
+# Float#between?
+
+between?(Integer | Float min, Integer | Float max) -> bool
+
+Whether it lies between two values
+
+```ruby
+v.between?(0.0, 1.0)
+```
+
+# Float#ceil
+
+ceil(?Integer ndigits) -> (Integer | Float)
+
+Round up (to a number of digits)
+
+An Integer without digits, a Float with them.
+```ruby
+3.11.ceil     #=> 4
+3.11.ceil(1)  #=> 3.2
+```
+
+# Float#div
+
+div(Integer | Float other) -> Integer
+
+Integer quotient, rounding down
+
+```ruby
+7.5.div(2)  #=> 3
+```
+
+# Float#divmod
+
+divmod(Integer | Float other) -> Array[Integer | Float]
+
+Return the quotient and the remainder
+
+```ruby
+7.5.divmod(2)  #=> [3, 1.5]
+```
+
+# Float#fdiv
+
+fdiv(Integer | Float other) -> Float
+
+Divide
+
+```ruby
+x.fdiv(2)
+```
+
+# Float#finite?
+
+finite?() -> bool
+
+Whether it is finite
+
+```ruby
+v.finite?
+```
+
+# Float#floor
+
+floor(?Integer ndigits) -> (Integer | Float)
+
+Round down (to a number of digits)
+
+```ruby
+3.19.floor(1)  #=> 3.1
+```
+
+# Float#infinite?
+
+infinite?() -> (Integer | nil)
+
+Whether infinite: 1, -1 or nil
+
+```ruby
+(1.0 / 0).infinite?  #=> 1
+```
+
+# Float#nan?
+
+nan?() -> bool
+
+Whether it is NaN
+
+```ruby
+(0.0 / 0.0).nan?  #=> true
 ```
 
 # Float#+
@@ -38780,6 +39897,16 @@ Unary plus operator. Returns self
 +x
 ```
 
+# Float#quo
+
+quo(Integer | Float other) -> Float
+
+Divide (same as fdiv)
+
+```ruby
+x.quo(2)
+```
+
 # Float#round
 
 round(?Integer ndigits) -> (Integer | Float)
@@ -38793,6 +39920,16 @@ and infinity raise FloatDomainError.
 ```ruby
 3.14159.round(2)   #=> 3.14
 2.5.round          #=> 3
+```
+
+# Float#step
+
+step(Integer | Float limit, ?Integer | Float step) { (Float x) -> untyped } -> self
+
+Run the block stepping up to a limit
+
+```ruby
+0.0.step(1.0, 0.5) { |x| p x }
 ```
 
 # Float#to_f
@@ -38826,6 +39963,16 @@ Convert to string
 
 ```ruby
 x.to_s
+```
+
+# Float#truncate
+
+truncate(?Integer ndigits) -> (Integer | Float)
+
+Truncate toward zero
+
+```ruby
+-2.7.truncate  #=> -2
 ```
 # FmrbApp
 
@@ -43835,14 +44982,14 @@ File.open("/home/a.txt", "r") do |f|
 end
 ```
 
-# File#path
+# File.path
 
-path() -> String
+path(String path) -> String
 
-The path the file was opened with
+Return a path as a string
 
 ```ruby
-f.path
+File.path("/a/b")  #=> "/a/b"
 ```
 
 # File#path=
@@ -45043,9 +46190,10 @@ set_font(Symbol family, ?Integer size) -> Array[untyped]
 Choose the font and size
 
 family is :default (6x8 ASCII), :ja (Japanese) or :ja_bold (:ja in bold).
-size is the height in pixels: 8, 12 and 16 for :ja, 12 for :ja_bold.
-Which faces exist differs by machine (Retro stops at 12), so asking for a
-size or a weight it has not got gets you the nearest one. What comes back
+size is the height in pixels: 8 (misaki), 10, 12 and 16 (efont) for :ja,
+12 for :ja_bold. Which faces exist can differ by machine (a build without
+the Japanese fonts has 8 only), so asking for a size or a weight it has
+not got gets you the nearest one (mostly 12). What comes back
 is the [family, size] actually chosen -- which is also how you find out
 that bold was unavailable and you should thicken the text yourself.
 ```ruby
@@ -45059,8 +46207,8 @@ set_font_raw(:default | :ja | :ja_bold family, Integer size) -> FmrbGfx
 set_font with nothing left out
 
 The simple form, with no argument left out. It does not pick the nearest
-face this machine has, so a size it lacks is an error (:ja takes 8, 12
-and 16, :ja_bold 12; :default ignores size). current_font is left as it
+face this machine has, so a size it lacks is an error (:ja takes 8, 10,
+12 and 16, :ja_bold 12; :default ignores size). current_font is left as it
 is. The wrapper is set_font.
 ```ruby
 gfx.set_font_raw(:ja, 12)
@@ -45128,12 +46276,29 @@ set_sprite_image_target(Integer image_id) -> FmrbGfx
 Draw into a sprite image
 
 What is drawn next goes into that image, in its own coordinates (no
-origin added); 0 goes back to the canvas. The wrappers are SpriteImage#set_target, #reset_target and
-#draw.
+origin added); 0 goes back to the canvas. Only this canvas's drawing
+goes there: other apps keep drawing on their own canvases meanwhile.
+The wrappers are SpriteImage#set_target, #reset_target and #draw.
 ```ruby
 gfx.set_sprite_image_target(id)
 gfx.fill_rect(0, 0, 16, 16, FmrbGfx::RED)
 gfx.set_sprite_image_target(0)
+```
+
+# FmrbGfx#set_sprite_image_transparent
+
+set_sprite_image_transparent(Integer image_id, Integer transparent_color, bool use_transparent) -> FmrbGfx
+
+Change a sprite image's see-through colour
+
+From now on the pixels of transparent_color are left out where the
+image is placed, stamped or masked (use_transparent false: every pixel
+is drawn). It travels with the drawing commands, so a draw_tile asked
+for earlier still uses the old colour. The wrapper is
+SpriteImage#set_transparent.
+```ruby
+gfx.set_sprite_image_transparent(
+  img.id, 0xE3, true)
 ```
 
 # FmrbGfx#set_sprite_visible
@@ -45224,19 +46389,21 @@ gfx.sync_file_raw(path, path)
 
 # FmrbGfx#text_width
 
-text_width(String text) -> Integer
+text_width(String text, ?Symbol family, ?Integer size) -> Integer
 
 Measure how wide text would be
 
 Measured with the font set_font selected and the multiplier set_text_size
 set, so measure again after changing either. It walks the UTF-8, so a
 mixed Japanese and ASCII string gives a real pixel width rather than a
-character count.
+character count. Given family and size (as set_font takes them), it
+measures with that font instead, without selecting it.
 
 ```ruby
 w = gfx.text_width(text)
 x = (gfx.area_width - w) / 2
 gfx.draw_text(x, 20, text, FmrbGfx::WHITE)
+w12 = gfx.text_width(text, :ja, 12)
 ```
 
 # FmrbGfx#transfer_file
@@ -48788,6 +49955,41 @@ img.set_target
 img.reset_target
 ```
 
+# SpriteImage#set_transparent
+
+set_transparent(Integer color, ?bool use) -> SpriteImage
+
+Change the see-through colour
+
+From now on the pixels of color are left out where the image is placed
+or stamped; use false draws every pixel. Drawing asked for earlier keeps
+the old colour.
+```ruby
+img.set_transparent(0xE3)
+img.set_transparent(0, false)
+```
+
+# SpriteImage#transparent_color
+
+transparent_color() -> Integer
+
+The see-through colour (RGB332)
+
+Not in use when `use_transparent?` is false.
+```ruby
+c = img.transparent_color
+```
+
+# SpriteImage#use_transparent?
+
+use_transparent?() -> bool
+
+Whether a colour is see-through
+
+```ruby
+img.use_transparent?
+```
+
 # SpriteImage#width
 
 width() -> Integer
@@ -50726,7 +51928,9 @@ Place a one-line text field
 Click to focus; keys go to whichever field has the focus. Enter makes
 handle report the id, Escape drops the focus. The caret does not blink
 (blinking would mean drawing every frame) and there are no arrow keys:
-characters go on the end and backspace takes from the end.
+characters go on the end and backspace takes from the end, one character
+at a time. Japanese (kana, a confirmed kanji conversion) is taken too.
+max counts half-width cells; a full-width character is two.
 
 # FmrbUI#toggle
 
@@ -51399,10 +52603,11 @@ reset_stat() -> nil
 
 Zero the pause statistics
 
-**Only in a measurement build (`FMRB_GC_PROFILE=1`).** An ordinary build raises
-NoMethodError, so check `GC.respond_to?(:reset_stat)` first. Returns nil.
+The statistics it zeroes exist **only in a measurement build
+(`FMRB_GC_PROFILE=1`)**; an ordinary build has the method too, and it does
+nothing there. Returns nil.
 ```ruby
-GC.reset_stat if GC.respond_to?(:reset_stat)
+GC.reset_stat
 ```
 
 # GC.scheduler_driven
@@ -51755,6 +52960,16 @@ Includes `Enumerable`. A missing key gives nil, not an exception, and a
 default value cannot be given. A String key and a Symbol key are
 different. `each_key` needs a block (this build has no Enumerator).
 
+# Hash#assoc
+
+assoc(untyped key) -> (Array[untyped] | nil)
+
+Return [key, value] for a key
+
+```ruby
+{a: 1}.assoc(:a)  #=> [:a, 1]
+```
+
 # Hash#clear
 
 clear() -> Hash
@@ -51763,6 +52978,46 @@ Remove all elements from hash
 
 ```ruby
 h.clear
+```
+
+# Hash#default
+
+default() -> untyped
+
+The value given for a missing key
+
+```ruby
+Hash.new(0).default  #=> 0
+```
+
+# Hash#default_proc
+
+default_proc() -> (Proc | nil)
+
+The block called for a missing key
+
+```ruby
+h.default_proc
+```
+
+# Hash#default_proc=
+
+default_proc=(Proc | nil block) -> (Proc | nil)
+
+Set the block called for a missing key
+
+```ruby
+h.default_proc = proc_obj
+```
+
+# Hash#default=
+
+default=(untyped value) -> untyped
+
+Set the value given for a missing key
+
+```ruby
+h.default = 0
 ```
 
 # Hash#delete
@@ -51801,6 +53056,16 @@ no Enumerator). Returns the hash itself.
 h.each_key { |k| p k }
 ```
 
+# Hash#each_value
+
+each_value() { (untyped value) -> untyped } -> self
+
+Run the block for each value
+
+```ruby
+h.each_value { |v| p v }
+```
+
 # Hash#empty?
 
 empty?() -> bool
@@ -51831,6 +53096,16 @@ Check if specified value exists
 It walks the whole hash.
 ```ruby
 if h.has_value?(v)
+```
+
+# Hash#include?
+
+include?(untyped key) -> bool
+
+Whether it has a key (same as key?)
+
+```ruby
+h.include?(:a)
 ```
 
 # Hash#inspect
@@ -51886,6 +53161,16 @@ Return number of elements in hash
 n = h.length
 ```
 
+# Hash#member?
+
+member?(untyped key) -> bool
+
+Whether it has a key (same as key?)
+
+```ruby
+h.member?(:a)
+```
+
 # Hash#merge
 
 merge(Hash other) -> self
@@ -51911,14 +53196,18 @@ conf.merge!(user)
 
 # Hash.new
 
-new() -> Hash
+new(?untyped default) ?{ (Hash[untyped, untyped] hash, untyped key) -> untyped } -> Hash
 
 Make an empty hash
 
-**No default can be given**; a missing key is always nil.
+With a default, reading a missing key gives it (handy for counting).
+With a block, a missing key gives the block's value `{ |h, k| ... }`.
+**The default is one object shared by every key**, so pass an Array
+or a String through a block instead.
 ```ruby
-h = Hash.new
-h = {}
+count = Hash.new(0)
+count[:a] += 1
+lists = Hash.new { |h, k| h[k] = [] }
 ```
 
 # Hash#[]
@@ -51955,6 +53244,108 @@ Perform equality comparison
 if h == other
 ```
 
+# Hash#rassoc
+
+rassoc(untyped value) -> (Array[untyped] | nil)
+
+Return [key, value] for a value
+
+```ruby
+{a: 1}.rassoc(1)  #=> [:a, 1]
+```
+
+# Hash#rehash
+
+rehash() -> self
+
+Rebuild the index of the keys
+
+Call it after changing an object used as a key.
+```ruby
+h.rehash
+```
+
+# Hash#reject
+
+reject() { (untyped key, untyped value) -> untyped } -> Hash[untyped, untyped]
+
+Return a hash of the pairs the block rejects
+
+```ruby
+h.reject { |k, v| v.nil? }
+```
+
+# Hash#reject!
+
+reject!() { (untyped key, untyped value) -> untyped } -> (Hash[untyped, untyped] | nil)
+
+Remove the pairs the block accepts
+
+```ruby
+h.reject! { |k, v| v == 0 }
+```
+
+# Hash#replace
+
+replace(Hash[untyped, untyped] other) -> self
+
+Replace the contents with another hash
+
+```ruby
+h.replace({a: 1})
+```
+
+# Hash#select
+
+select() { (untyped key, untyped value) -> untyped } -> Hash[untyped, untyped]
+
+Return a hash of the pairs the block accepts
+
+**Returns a Hash** (not an array).
+```ruby
+h.select { |k, v| v > 1 }
+```
+
+# Hash#select!
+
+select!() { (untyped key, untyped value) -> untyped } -> (Hash[untyped, untyped] | nil)
+
+Keep the pairs the block accepts
+
+```ruby
+h.select! { |k, v| v > 1 }
+```
+
+# Hash#shift
+
+shift() -> (Array[untyped] | nil)
+
+Remove and return the first pair
+
+```ruby
+k, v = h.shift
+```
+
+# Hash#size
+
+size() -> Integer
+
+Return the number of pairs
+
+```ruby
+h.size
+```
+
+# Hash#store
+
+store(untyped key, untyped value) -> untyped
+
+Set the value of a key (same as []=)
+
+```ruby
+h.store(:a, 1)
+```
+
 # Hash#to_h
 
 to_h() -> self
@@ -51964,6 +53355,16 @@ Return self as hash
 Returns itself.
 ```ruby
 h.to_h
+```
+
+# Hash#value?
+
+value?(untyped value) -> bool
+
+Whether it has a value
+
+```ruby
+h.value?(1)
 ```
 
 # Hash#values
@@ -52086,6 +53487,27 @@ Get absolute value
 d = (a - b).abs
 ```
 
+# Integer#between?
+
+between?(Integer | Float min, Integer | Float max) -> bool
+
+Whether it lies between two values
+
+Both ends included. There is no `clamp`.
+```ruby
+x.between?(0, 9)
+```
+
+# Integer#ceil
+
+ceil(?Integer ndigits) -> Integer
+
+Round up (to tens with a negative digit)
+
+```ruby
+15.ceil(-1)  #=> 20
+```
+
 # Integer#chr
 
 chr() -> String
@@ -52095,6 +53517,26 @@ Return the character for this code
 **0 to 255**, as a one-byte string.
 ```ruby
 65.chr  #=> "A"
+```
+
+# Integer#div
+
+div(Integer | Float other) -> Integer
+
+Integer division, rounding down
+
+```ruby
+-7.div(2)  #=> -4
+```
+
+# Integer#divmod
+
+divmod(Integer | Float other) -> Array[Integer | Float]
+
+Return the quotient and the remainder
+
+```ruby
+q, r = 7.divmod(2)  #=> [3, 1]
 ```
 
 # Integer#downto
@@ -52108,6 +53550,56 @@ What you want when deleting from the back.
 (a.length - 1).downto(0) do |i|
   a.delete_at(i) if drop?(a[i])
 end
+```
+
+# Integer#fdiv
+
+fdiv(Integer | Float other) -> Float
+
+Divide, giving a Float
+
+```ruby
+7.fdiv(2)  #=> 3.5
+```
+
+# Integer#finite?
+
+finite?() -> bool
+
+Whether it is finite (always true)
+
+```ruby
+n.finite?  #=> true
+```
+
+# Integer#floor
+
+floor(?Integer ndigits) -> Integer
+
+Round down (to tens with a negative digit)
+
+```ruby
+15.floor(-1)  #=> 10
+```
+
+# Integer#infinite?
+
+infinite?() -> (Integer | nil)
+
+Whether it is infinite (always nil)
+
+```ruby
+n.infinite?  #=> nil
+```
+
+# Integer#next
+
+next() -> Integer
+
+Return the next integer
+
+```ruby
+1.next  #=> 2
 ```
 
 # Integer#+
@@ -52333,6 +53825,16 @@ Bitwise xor -- how you invert bits.
 v ^ 0xFF
 ```
 
+# Integer#quo
+
+quo(Integer | Float other) -> Float
+
+Divide, giving a Float
+
+```ruby
+7.quo(2)  #=> 3.5
+```
+
 # Integer#round
 
 round(?Integer ndigits) -> Integer
@@ -52344,6 +53846,27 @@ ndigits rounds at the tens, hundreds and so on (`1234.round(-2)` is 1200). A dig
 too large gives 0.
 ```ruby
 1234.round(-2)   #=> 1200
+```
+
+# Integer#step
+
+step(Integer | Float limit, ?Integer | Float step) { (Integer | Float i) -> untyped } -> self
+
+Run the block stepping up to a limit
+
+**Needs a block** (without one: NotImplementedError).
+```ruby
+1.step(10, 4) { |i| p i }  # 1, 5, 9
+```
+
+# Integer#succ
+
+succ() -> Integer
+
+Return the next integer
+
+```ruby
+i.succ
 ```
 
 # Integer#times
@@ -52391,6 +53914,26 @@ Convert to string. Base can be specified with argument
 ```ruby
 255.to_s      #=> "255"
 255.to_s(16)  #=> "ff"
+```
+
+# Integer#truncate
+
+truncate(?Integer ndigits) -> Integer
+
+Truncate toward zero
+
+```ruby
+1234.truncate(-2)  #=> 1200
+```
+
+# Integer#upto
+
+upto(Integer limit) { (Integer i) -> untyped } -> self
+
+Run the block counting up to a limit
+
+```ruby
+1.upto(3) { |i| p i }
 ```
 # IO
 
@@ -52616,6 +54159,60 @@ The line `puts` writes goes to the log, not the screen. `print` adds no newline.
 (not a Float as in CRuby). `proc`, `lambda` and `->` turn a block into a
 Proc.
 
+# Kernel#Array
+
+Array(untyped object) -> Array[untyped]
+
+Convert to an array
+
+An array stays as it is, anything else becomes one element. **nil gives `[nil]`.**
+```ruby
+Array([1, 2])  #=> [1, 2]
+```
+
+# Kernel#Float
+
+Float(untyped object) -> Float
+
+Convert to a Float, raising if it cannot
+
+Unlike `to_f`, a string that is not a number raises ArgumentError.
+```ruby
+Float("1.5")  #=> 1.5
+```
+
+# Kernel#Hash
+
+Hash(untyped object) -> Hash[untyped, untyped]
+
+Convert to a hash
+
+```ruby
+Hash(nil)  #=> {}
+```
+
+# Kernel#Integer
+
+Integer(untyped object, ?Integer base) -> Integer
+
+Convert to an Integer, raising if it cannot
+
+Unlike `to_i` (which gives 0), a string that is not a number raises ArgumentError. Reads `0x` and `0b`.
+```ruby
+Integer("0x1f")  #=> 31
+Integer("12", 8)  #=> 10
+```
+
+# Kernel#String
+
+String(untyped object) -> String
+
+Convert to a string
+
+```ruby
+String(12)  #=> "12"
+```
+
 # Kernel.broadcast_message
 
 broadcast_message(Integer msg_type, String data, ?Integer timeout_ms) -> Integer
@@ -52627,6 +54224,49 @@ took it. A full queue is waited for up to `timeout_ms` (10 when left
 out) each. data is at most 64 bytes (more raises ArgumentError).
 ```ruby
 n = Kernel.broadcast_message(99, "bye")
+```
+
+# Kernel#caller
+
+caller(?Integer start, ?Integer length) -> Array[String]
+
+Return the calling stack
+
+```ruby
+puts caller.first
+```
+
+# Kernel#eval
+
+eval(String code) -> untyped
+
+Run a string as Ruby
+
+It compiles on the spot, which is slow; do not call it every frame.
+```ruby
+eval("1 + 2")  #=> 3
+```
+
+# Kernel#fail
+
+fail(?untyped exception, ?String message) -> bot
+
+Raise an exception (same as raise)
+
+```ruby
+fail ArgumentError, "bad"
+```
+
+# Kernel#format
+
+format(String format, *untyped arguments) -> String
+
+Format values into a string
+
+The same as `sprintf`: d, f, s, x, o, b, e with width, precision, `0` and `-`.
+```ruby
+format("%05.2f", 3.14159)  #=> "03.14"
+format("%3d|%-4s|%x", 7, "ab", 255)
 ```
 
 # Kernel#lambda
@@ -52745,6 +54385,17 @@ msg = Kernel.receive_message(2, 5000)
 type, data = msg if msg
 ```
 
+# Kernel#require
+
+require(String path) -> bool
+
+Load a Ruby file
+
+false when already loaded (it is read once). Write the path in full.
+```ruby
+require "/app/game/x/panels"
+```
+
 # Kernel.send_message
 
 send_message(Integer task_id, Integer msg_type, String data, ?Integer timeout_ms) -> bool
@@ -52760,6 +54411,17 @@ while the queue is full.
 queue or the queue stays full for timeout_ms; no exception is raised.
 ```ruby
 Kernel.send_message(0, 1, "key_down:13")
+```
+
+# Kernel#usleep
+
+usleep(Integer microseconds) -> Integer
+
+Wait for microseconds
+
+Other tasks run meanwhile; short waits round to the OS tick.
+```ruby
+usleep(500)
 ```
 
 # Kernel#yield
@@ -53598,6 +55260,17 @@ Normally made with `proc` or `->` and run with `call` (or `.()`). Under
 Spinel it **cannot capture an outer local**, so pass what a stored Proc
 needs as arguments.
 
+# Proc#arity
+
+arity() -> Integer
+
+Return the number of parameters
+
+Negative when some are optional.
+```ruby
+lambda { |a, b| }.arity  #=> 2
+```
+
 # Proc#call
 
 call(*untyped arguments) -> untyped
@@ -53619,11 +55292,32 @@ Normally made with `proc` or `->`.
 ```ruby
 f = Proc.new { |v| v * 2 }
 ```
+
+# Proc#[]
+
+[](*untyped arguments) -> untyped
+
+Call it (same as call)
+
+```ruby
+f = lambda { |x| x * 2 }
+f[3]  #=> 6
+```
 # Range
 
 Walk it with `each`. Even for `...`, `last` returns the end as written
 (not the last element). `===` is what `case ... when` uses. A block
 call costs about 0.4ms, so in a hot loop rewrite it as `while`.
+
+# Range#begin
+
+begin() -> untyped
+
+Return the first value
+
+```ruby
+(1...3).begin  #=> 1
+```
 
 # Range#each
 
@@ -53636,6 +55330,17 @@ Execute block for each element in range
 (0..7).each do |i|
   draw(i)
 end
+```
+
+# Range#end
+
+end() -> untyped
+
+Return the end value
+
+For a `...` range it is still the end value, the one left out.
+```ruby
+(1...3).end  #=> 3
 ```
 
 # Range#exclude_end?
@@ -53659,6 +55364,16 @@ Return start value of range
 (1..5).first  #=> 1
 ```
 
+# Range#include?
+
+include?(untyped object) -> bool
+
+Whether a value is in the range
+
+```ruby
+(1..9).include?(5)  #=> true
+```
+
 # Range#inspect
 
 inspect() -> String
@@ -53678,6 +55393,16 @@ Return end value of range
 **The end as written**, even for `...` -- not the last element.
 ```ruby
 (1...5).last  #=> 5
+```
+
+# Range#member?
+
+member?(untyped object) -> bool
+
+Whether a value is in the range
+
+```ruby
+(1..9).member?(5)
 ```
 
 # Range.new
@@ -53773,13 +55498,69 @@ Positions in `length` and `[]` count **characters**, not bytes; use
 string each time, so build in a loop with `<<`.
 **There is no Regexp** here.
 
-# String#__ljust_rjust_argcheck
+# String#append_as_bytes
 
-__ljust_rjust_argcheck(Integer | String width_or_padding) -> nil
+append_as_bytes(String | Integer bytes) -> String
 
-Internal argument check for ljust and rjust
+Append bytes without checking them
 
-**Internal.** Not meant to be called.
+**One argument only** (an Integer is one byte). It does not check the result is valid UTF-8.
+```ruby
+s = "".dup
+s.append_as_bytes(0xE3)
+```
+
+# String#ascii_only?
+
+ascii_only?() -> bool
+
+Whether it has only ASCII characters
+
+```ruby
+"abc".ascii_only?  #=> true
+```
+
+# String#b
+
+b() -> String
+
+Return a copy that counts bytes
+
+In the copy `length` and `[]` count bytes; the original is unchanged.
+```ruby
+"あ".b.length  #=> 3
+```
+
+# String#between?
+
+between?(String min, String max) -> bool
+
+Whether it lies between two values
+
+```ruby
+"b".between?("a", "c")  #=> true
+```
+
+# String#byteindex
+
+byteindex(String substring, ?Integer offset) -> (Integer | nil)
+
+Return the byte position of a substring
+
+The position counts **bytes** (`index` counts characters). nil when it is not there.
+```ruby
+"あい".byteindex("い")  #=> 3
+```
+
+# String#byterindex
+
+byterindex(String substring, ?Integer offset) -> (Integer | nil)
+
+Return the last byte position of a substring
+
+```ruby
+"a/b/c".byterindex("/")  #=> 3
+```
 
 # String#bytes
 
@@ -53836,6 +55617,69 @@ rest = s.byteslice(3,
   s.bytesize - 3).to_s
 ```
 
+# String#bytesplice
+
+bytesplice(Integer start, Integer length, String replacement) -> String
+
+Replace a range of bytes
+
+**Changes the receiver.** Start and length are bytes; one in the middle of a character raises.
+```ruby
+s.bytesplice(0, 3, "x")
+```
+
+# String#capitalize
+
+capitalize() -> String
+
+Return it with the first letter capitalized
+
+```ruby
+"abc".capitalize  #=> "Abc"
+```
+
+# String#capitalize!
+
+capitalize!() -> (String | nil)
+
+Capitalize the first letter in place
+
+nil when nothing changed.
+```ruby
+s.capitalize!
+```
+
+# String#casecmp
+
+casecmp(String other) -> (Integer | nil)
+
+Compare ignoring case
+
+```ruby
+"a".casecmp("A")  #=> 0
+```
+
+# String#casecmp?
+
+casecmp?(String other) -> (bool | nil)
+
+Whether equal ignoring case
+
+```ruby
+"AbC".casecmp?("abc")  #=> true
+```
+
+# String#center
+
+center(Integer width, ?String padding) -> String
+
+Center it in a width, padding both sides
+
+The width counts **characters**, not screen width; a full-width character counts as 1.
+```ruby
+"ab".center(6, "*")  #=> "**ab**"
+```
+
 # String#chars
 
 chars() -> Array[String]
@@ -53869,6 +55713,36 @@ Remove trailing newline destructively
 line.chomp!
 ```
 
+# String#chop
+
+chop() -> String
+
+Return it without the last character
+
+```ruby
+"abc".chop  #=> "ab"
+```
+
+# String#chop!
+
+chop!() -> (String | nil)
+
+Remove the last character in place
+
+```ruby
+s.chop!
+```
+
+# String#chr
+
+chr() -> String
+
+Return the first character
+
+```ruby
+"abc".chr  #=> "a"
+```
+
 # String#clear
 
 clear() -> String
@@ -53878,6 +55752,100 @@ Clear string contents
 Reuses the same object.
 ```ruby
 buf.clear
+```
+
+# String#codepoints
+
+codepoints() -> Array[Integer]
+
+Return the code points as an array
+
+```ruby
+"あa".codepoints  #=> [12354, 97]
+```
+
+# String#concat
+
+concat(*String | Integer others) -> String
+
+Append to the receiver
+
+An Integer appends the character with that code point.
+```ruby
+s.concat("a", "b")
+```
+
+# String#count
+
+count(String characters) -> Integer
+
+Count the characters from a set
+
+The argument is **a set of characters** (written as for `tr`, `a-z` too), not a substring.
+```ruby
+"hello".count("l")   #=> 2
+"hello".count("lo")  #=> 3
+```
+
+# String#delete
+
+delete(String characters) -> String
+
+Return it without the characters from a set
+
+The argument is a set of characters, as for `count`.
+```ruby
+"hello".delete("l")  #=> "heo"
+```
+
+# String#delete!
+
+delete!(String characters) -> (String | nil)
+
+Delete characters from a set in place
+
+```ruby
+s.delete!(" ")
+```
+
+# String#delete_prefix
+
+delete_prefix(String prefix) -> String
+
+Return it without a leading string
+
+```ruby
+"/home/a".delete_prefix("/home/")
+```
+
+# String#delete_prefix!
+
+delete_prefix!(String prefix) -> (String | nil)
+
+Remove a leading string in place
+
+```ruby
+path.delete_prefix!("/")
+```
+
+# String#delete_suffix
+
+delete_suffix(String suffix) -> String
+
+Return it without a trailing string
+
+```ruby
+"a.rb".delete_suffix(".rb")  #=> "a"
+```
+
+# String#delete_suffix!
+
+delete_suffix!(String suffix) -> (String | nil)
+
+Remove a trailing string in place
+
+```ruby
+name.delete_suffix!(".txt")
 ```
 
 # String#downcase
@@ -53900,6 +55868,16 @@ Convert to lowercase destructively
 **nil when nothing changed.**
 ```ruby
 s.downcase!
+```
+
+# String#dump
+
+dump() -> String
+
+Return it with escapes, in quotes
+
+```ruby
+"a\n".dump  #=> "\"a\\n\""
 ```
 
 # String#each_byte
@@ -53926,6 +55904,16 @@ Execute block for each character
 s.each_char do |c|
   draw(c)
 end
+```
+
+# String#each_codepoint
+
+each_codepoint() { (Integer codepoint) -> untyped } -> self
+
+Run the block for each code point
+
+```ruby
+s.each_codepoint { |c| p c }
 ```
 
 # String#each_line
@@ -53973,6 +55961,39 @@ Get byte value at specified position
 b = data.getbyte(4)
 ```
 
+# String#gsub
+
+gsub(String pattern, ?String replacement) ?{ (String match) -> untyped } -> String
+
+Return it with every match replaced
+
+**The pattern is a String** (there is no Regexp). Replace with a string or a block; `\0` in the string is the match. A Hash is refused (TypeError).
+```ruby
+"a-b-c".gsub("-", "+")  #=> "a+b+c"
+s.gsub("x") { |m| m.upcase }
+```
+
+# String#gsub!
+
+gsub!(String pattern, ?String replacement) ?{ (String match) -> untyped } -> (String | nil)
+
+Replace every match in place
+
+nil when nothing was replaced. The pattern is a String.
+```ruby
+s.gsub!("\t", "  ")
+```
+
+# String#hex
+
+hex() -> Integer
+
+Read it as a hexadecimal number
+
+```ruby
+"ff".hex  #=> 255
+```
+
 # String#include?
 
 include?(String other) -> bool
@@ -53994,6 +56015,16 @@ Return first position of specified string
 ```ruby
 i = s.index("=")
 j = s.index(",", i + 1)
+```
+
+# String#insert
+
+insert(Integer index, String other) -> String
+
+Insert a string at a position
+
+```ruby
+"ac".insert(1, "b")  #=> "abc"
 ```
 
 # String#inspect
@@ -54029,6 +56060,17 @@ Return string length
 "あい".length  #=> 2
 ```
 
+# String#lines
+
+lines() -> Array[String]
+
+Return the lines as an array
+
+Each line keeps its newline; `split("\n")` drops them.
+```ruby
+"a\nb\n".lines  #=> ["a\n", "b\n"]
+```
+
 # String#ljust
 
 ljust(Integer width, ?String padding) -> String
@@ -54061,6 +56103,36 @@ Remove leading whitespace destructively
 **nil when nothing changed.**
 ```ruby
 s.lstrip!
+```
+
+# String#next
+
+next() -> String
+
+Return the successor ("az" to "ba")
+
+```ruby
+"a9".next  #=> "b0"
+```
+
+# String#next!
+
+next!() -> String
+
+Replace it with its successor
+
+```ruby
+s.next!
+```
+
+# String#oct
+
+oct() -> Integer
+
+Read it as an octal number
+
+```ruby
+"17".oct  #=> 15
 ```
 
 # String#+
@@ -54174,6 +56246,18 @@ Check if lexicographically smaller
 "abc" < "abd"  #=> true
 ```
 
+# String#%
+
+%(untyped arguments) -> String
+
+Format values into the string
+
+The same directives as `format`; pass two or more values as an array.
+```ruby
+"%03d" % 7        #=> "007"
+"%d-%s" % [1, "a"] #=> "1-a"
+```
+
 # String#*
 
 *(Integer count) -> String
@@ -54211,6 +56295,27 @@ buf << "a"
 buf << 65  # "A"
 ```
 
+# String#-@
+
+-@() -> String
+
+Return a frozen string
+
+```ruby
+NAME = -"title"
+```
+
+# String#+@
+
++@() -> String
+
+Return a string that may be changed
+
+```ruby
+s = +""
+s << "abc"
+```
+
 # String#ord
 
 ord() -> Integer
@@ -54220,6 +56325,58 @@ Return character code of first character
 **The first character only.**
 ```ruby
 "A".ord  #=> 65
+```
+
+# String#partition
+
+partition(String separator) -> Array[String]
+
+Split in three at the first separator
+
+Without the separator: `[self, "", ""]`.
+```ruby
+"a=b=c".partition("=")
+#=> ["a", "=", "b=c"]
+```
+
+# String#prepend
+
+prepend(*String others) -> String
+
+Prepend to the receiver
+
+```ruby
+"b".prepend("a")  #=> "ab"
+```
+
+# String#replace
+
+replace(String other) -> String
+
+Replace the contents
+
+```ruby
+s.replace("new")
+```
+
+# String#reverse
+
+reverse() -> String
+
+Return the characters in reverse order
+
+```ruby
+"あいう".reverse  #=> "ういあ"
+```
+
+# String#reverse!
+
+reverse!() -> String
+
+Reverse the characters in place
+
+```ruby
+s.reverse!
 ```
 
 # String#rindex
@@ -54249,6 +56406,17 @@ n.to_s.rjust(4)
 "7".rjust(3, "0")  #=> "007"
 ```
 
+# String#rpartition
+
+rpartition(String separator) -> Array[String]
+
+Split in three at the last separator
+
+```ruby
+"a=b=c".rpartition("=")
+#=> ["a=b", "=", "c"]
+```
+
 # String#rstrip
 
 rstrip() -> String
@@ -54268,6 +56436,17 @@ Remove trailing whitespace destructively
 **nil when nothing changed.**
 ```ruby
 s.rstrip!
+```
+
+# String#scrub
+
+scrub(?String replacement) -> String
+
+Return it with invalid bytes replaced
+
+Replaces bytes that are not valid UTF-8; U+FFFD when no replacement is given.
+```ruby
+"a\xffb".scrub("?")  #=> "a?b"
 ```
 
 # String#setbyte
@@ -54305,6 +56484,18 @@ The same as `[]`.
 s.slice(0, 3)
 ```
 
+# String#slice!
+
+slice!(untyped index_or_range, ?Integer length) -> (String | nil)
+
+Cut a part out and remove it
+
+Positions count characters; nil outside the string.
+```ruby
+s = "abc".dup
+s.slice!(1)  #=> "b"
+```
+
 # String#split
 
 split(?String separator, ?Integer limit) -> Array[String]
@@ -54316,6 +56507,26 @@ together -- what you want for a `key=value` line.
 ```ruby
 "a,b,c".split(",")
 "k=a=b".split("=", 2)
+```
+
+# String#squeeze
+
+squeeze(?String characters) -> String
+
+Collapse runs of the same character
+
+```ruby
+"aaab  c".squeeze  #=> "ab c"
+```
+
+# String#squeeze!
+
+squeeze!(?String characters) -> (String | nil)
+
+Collapse runs in place
+
+```ruby
+s.squeeze!(" ")
 ```
 
 # String#start_with?
@@ -54348,6 +56559,67 @@ Remove leading and trailing whitespace destructively
 **nil when nothing changed.**
 ```ruby
 s.strip!
+```
+
+# String#sub
+
+sub(String pattern, ?String replacement) ?{ (String match) -> untyped } -> String
+
+Return it with the first match replaced
+
+The pattern is a String (there is no Regexp). Replace with a string or a block.
+```ruby
+"a-b-c".sub("-", "+")  #=> "a+b-c"
+```
+
+# String#sub!
+
+sub!(String pattern, ?String replacement) ?{ (String match) -> untyped } -> (String | nil)
+
+Replace the first match in place
+
+```ruby
+s.sub!(" ", "_")
+```
+
+# String#succ
+
+succ() -> String
+
+Return the successor (same as next)
+
+```ruby
+"az".succ  #=> "ba"
+```
+
+# String#succ!
+
+succ!() -> String
+
+Replace it with its successor
+
+```ruby
+s.succ!
+```
+
+# String#swapcase
+
+swapcase() -> String
+
+Return it with the case swapped
+
+```ruby
+"aB".swapcase  #=> "Ab"
+```
+
+# String#swapcase!
+
+swapcase!() -> (String | nil)
+
+Swap the case in place
+
+```ruby
+s.swapcase!
 ```
 
 # String#to_f
@@ -54417,6 +56689,48 @@ Replace characters destructively
 s.tr!("-", "_")
 ```
 
+# String#tr_s
+
+tr_s(String source, String replacement) -> String
+
+Translate characters, squeezing the runs
+
+```ruby
+"aabb".tr_s("ab", "xy")  #=> "xy"
+```
+
+# String#tr_s!
+
+tr_s!(String source, String replacement) -> (String | nil)
+
+tr_s in place
+
+```ruby
+s.tr_s!("ab", "xy")
+```
+
+# String#unpack
+
+unpack(String template) -> Array[untyped]
+
+Decode the bytes into values by a template
+
+The template is `Array#pack`'s (C, n, N, v, V, a, A and so on).
+```ruby
+"AB".unpack("C*")  #=> [65, 66]
+w, h = data.unpack("nn")
+```
+
+# String#unpack1
+
+unpack1(String template) -> untyped
+
+Decode just the first value
+
+```ruby
+"\x01\x02".unpack1("n")  #=> 258
+```
+
 # String#upcase
 
 upcase() -> String
@@ -54437,6 +56751,16 @@ Convert to uppercase destructively
 ```ruby
 s.upcase!
 ```
+
+# String#upto
+
+upto(String last, ?bool exclusive) { (String s) -> untyped } -> self
+
+Run the block for each string up to a last one
+
+```ruby
+"a".upto("c") { |s| p s }
+```
 # Symbol
 
 The same name is the same object, so comparing is fast. Listed here are
@@ -54451,6 +56775,16 @@ Return string representation for debugging
 
 ```ruby
 p :name  #=> :name
+```
+
+# Symbol#name
+
+name() -> String
+
+Return its name as a string
+
+```ruby
+:ok.name  #=> "ok"
 ```
 
 # Symbol#===
@@ -54484,6 +56818,16 @@ Perform equality comparison
 Two equal symbols are the same object, so this is cheap.
 ```ruby
 if k == :name
+```
+
+# Symbol#to_proc
+
+to_proc() -> Proc
+
+Make a Proc that calls the method
+
+```ruby
+[1, 2].map(&:to_s)  #=> ["1", "2"]
 ```
 
 # Symbol#to_sym
@@ -55052,6 +57396,36 @@ t.zone   #=> "+0900"
 # TrueClass
 
 No methods are listed in this file.
+
+# TrueClass#&
+
+&(untyped other) -> bool
+
+Logical AND
+
+```ruby
+true & false  #=> false
+```
+
+# TrueClass#|
+
+|(untyped other) -> bool
+
+Logical OR (always true)
+
+```ruby
+true | x  #=> true
+```
+
+# TrueClass#^
+
+^(untyped other) -> bool
+
+Logical exclusive OR
+
+```ruby
+true ^ true  #=> false
+```
 # UART
 
 Written the way upstream PicoRuby's class is. Open with `UART.new`, send with
@@ -55583,11 +57957,41 @@ Convert to a string
 v.to_s
 ```
 Array	Array
+*	Array
+<<	Array
 []=	Array
 []	Array
 &	Array
 +	Array
 -	Array
+append	Array
+assoc	Array
+bsearch	Array
+bsearch_index	Array
+combination	Array
+compact	Array
+compact!	Array
+concat	Array
+delete	Array
+difference	Array
+dig	Array
+fetch	Array
+fetch_values	Array
+fill	Array
+filter!	Array
+find	Array
+flatten	Array
+flatten!	Array
+index	Array
+insert	Array
+intersect?	Array
+intersection	Array
+keep_if	Array
+map!	Array
+pack	Array
+permutation	Array
+prepend	Array
+product	Array
 push	Array
 all?	Array
 at	Array
@@ -55608,16 +58012,34 @@ length	Array
 max	Array
 min	Array
 pop	Array
+rassoc	Array
 reject	Array
 reject!	Array
+repeated_combination	Array
+repeated_permutation	Array
+replace	Array
+reverse	Array
+reverse!	Array
+reverse_each	Array
+rfind	Array
+rindex	Array
+rotate	Array
+rotate!	Array
 select	Array
+select!	Array
 shift	Array
+size	Array
+slice!	Array
 sort	Array
 sort!	Array
 slice	Array
+to_h	Array
+transpose	Array
+union	Array
 uniq	Array
 uniq!	Array
 unshift	Array
+values_at	Array
 |	Array
 new	Array
 Asterism::ROS	Asterism__ROS
@@ -55712,9 +58134,23 @@ deconstruct_keys	Asterism__ROS__Message
 ==	Asterism__ROS__Message
 Class	Class
 name	Class
+new	Class
+superclass	Class
 Module	Module
+alias_method	Module
+ancestors	Module
+class_eval	Module
 const_defined?	Module
+const_get	Module
+const_set	Module
+constants	Module
+define_method	Module
+include?	Module
+instance_methods	Module
+method_defined?	Module
+module_eval	Module
 remove_method	Module
+undef_method	Module
 Object	Object
 const_defined?	Object
 Digest	Digest
@@ -55751,13 +58187,34 @@ seek	Dir
 pos	Dir
 pos=	Dir
 Enumerable	Enumerable
+all?	Enumerable
+any?	Enumerable
+collect	Enumerable
+detect	Enumerable
 each	Enumerable
 each_with_index	Enumerable
+entries	Enumerable
+find	Enumerable
+find_all	Enumerable
+grep	Enumerable
+include?	Enumerable
+inject	Enumerable
 map	Enumerable
+max	Enumerable
+member?	Enumerable
+min	Enumerable
+partition	Enumerable
+reduce	Enumerable
+reject	Enumerable
+select	Enumerable
+sort	Enumerable
 to_a	Enumerable
 Exception	Exception
+exception	Exception
+exception	Exception
 new	Exception
 message	Exception
+set_backtrace	Exception
 to_s	Exception
 inspect	Exception
 backtrace	Exception
@@ -55772,6 +58229,9 @@ NotImplementedError	NotImplementedError
 NoMemoryError	NoMemoryError
 SystemStackError	SystemStackError
 FalseClass	FalseClass
+&	FalseClass
+^	FalseClass
+|	FalseClass
 Float	Float
 %	Float
 *	Float
@@ -55789,10 +58249,22 @@ Float	Float
 >	Float
 >=	Float
 abs	Float
+between?	Float
+ceil	Float
+div	Float
+divmod	Float
+fdiv	Float
+finite?	Float
+floor	Float
+infinite?	Float
+nan?	Float
+quo	Float
 round	Float
+step	Float
 to_f	Float
 to_i	Float
 to_s	Float
+truncate	Float
 FmrbApp	FmrbApp
 gfx	FmrbApp
 window_gfx	FmrbApp
@@ -56286,6 +58758,7 @@ delete_sprite_image	FmrbGfx
 load_sprite_image	FmrbGfx
 write_sprite_image	FmrbGfx
 set_sprite_image_target	FmrbGfx
+set_sprite_image_transparent	FmrbGfx
 create_sprite_instance	FmrbGfx
 delete_sprite_instance	FmrbGfx
 move_sprite	FmrbGfx
@@ -56488,6 +58961,7 @@ error_raw	Log
 File	File
 open	File
 exist?	File
+path	File
 read	File
 write	File
 close	File
@@ -56601,6 +59075,9 @@ id	SpriteImage
 width	SpriteImage
 height	SpriteImage
 new	SpriteImage
+transparent_color	SpriteImage
+use_transparent?	SpriteImage
+set_transparent	SpriteImage
 set_target	SpriteImage
 reset_target	SpriteImage
 draw	SpriteImage
@@ -56863,21 +59340,40 @@ Hash	Hash
 ==	Hash
 []	Hash
 []=	Hash
+assoc	Hash
 clear	Hash
+default	Hash
+default=	Hash
+default_proc	Hash
+default_proc=	Hash
 delete	Hash
 each	Hash
 each_key	Hash
+each_value	Hash
 empty?	Hash
 has_key?	Hash
+include?	Hash
 key?	Hash
 has_value?	Hash
 inspect	Hash
 key	Hash
 keys	Hash
 length	Hash
+member?	Hash
 merge	Hash
 merge!	Hash
+rassoc	Hash
+rehash	Hash
+reject	Hash
+reject!	Hash
+replace	Hash
+select	Hash
+select!	Hash
+shift	Hash
+size	Hash
+store	Hash
 to_h	Hash
+value?	Hash
 values	Hash
 new	Hash
 I2C	I2C
@@ -56907,13 +59403,27 @@ Integer	Integer
 ^	Integer
 []	Integer
 abs	Integer
+between?	Integer
+ceil	Integer
+div	Integer
+divmod	Integer
+fdiv	Integer
+finite?	Integer
+floor	Integer
+infinite?	Integer
+next	Integer
+quo	Integer
 round	Integer
 chr	Integer
 downto	Integer
+step	Integer
+succ	Integer
 times	Integer
 to_f	Integer
 to_i	Integer
 to_s	Integer
+truncate	Integer
+upto	Integer
 |	Integer
 ~	Integer
 IO	IO
@@ -56936,10 +59446,21 @@ new	JSON__Digger
 dig	JSON__Digger
 parse	JSON__Digger
 Kernel	Kernel
+Array	Kernel
+Float	Kernel
+Hash	Kernel
+Integer	Kernel
+String	Kernel
+caller	Kernel
+eval	Kernel
+fail	Kernel
+format	Kernel
 p	Kernel
 print	Kernel
 puts	Kernel
 rand	Kernel
+require	Kernel
+usleep	Kernel
 yield	Kernel
 proc	Kernel
 lambda	Kernel
@@ -57024,38 +59545,59 @@ to_s	NilClass
 ===	Object
 attr_accessor	Object
 attr_reader	Object
+attr_writer	Object
 block_given?	Object
 class	Object
+clone	Object
+define_singleton_method	Object
 dup	Object
 equal?	Object
 exit	Object
+frozen?	Object
 include	Object
 extend	Object
 freeze	Object
 inspect	Object
+instance_of?	Object
+instance_variable_defined?	Object
+instance_variable_get	Object
+instance_variable_set	Object
+instance_variables	Object
 is_a?	Object
+kind_of?	Object
 loop	Object
+methods	Object
 nil?	Object
+object_id	Object
 private	Object
 public	Object
+public_send	Object
 raise	Object
 relinquish	Object
 respond_to?	Object
+send	Object
+singleton_class	Object
 sleep	Object
 sleep_ms	Object
 sprintf	Object
 to_s	Object
 methods	Object
 Proc	Proc
+[]	Proc
+arity	Proc
 call	Proc
 new	Proc
 Range	Range
 ==	Range
 ===	Range
+begin	Range
+end	Range
 exclude_end?	Range
 first	Range
+include?	Range
 inspect	Range
 last	Range
+member?	Range
 to_s	Range
 each	Range
 new	Range
@@ -57065,8 +59607,11 @@ random_string	RNG
 uuid	RNG
 String	String
 !	String
+%	String
 *	String
 +	String
++@	String
+-@	String
 <	String
 <<	String
 <=	String
@@ -57077,22 +59622,62 @@ String	String
 >=	String
 []	String
 []=	String
-__ljust_rjust_argcheck	String
+append_as_bytes	String
+ascii_only?	String
+b	String
+between?	String
+byteindex	String
+byterindex	String
 bytes	String
 bytesize	String
 byteslice	String
+bytesplice	String
+capitalize	String
+capitalize!	String
+casecmp	String
+casecmp?	String
+center	String
 chars	String
 chomp	String
 chomp!	String
+chop	String
+chop!	String
+chr	String
 clear	String
+codepoints	String
+concat	String
+count	String
+delete	String
+delete!	String
+delete_prefix	String
+delete_prefix!	String
+delete_suffix	String
+delete_suffix!	String
 downcase	String
 downcase!	String
+dump	String
 each_byte	String
 each_char	String
+each_codepoint	String
 each_line	String
 empty?	String
 end_with?	String
 getbyte	String
+gsub	String
+gsub!	String
+hex	String
+insert	String
+lines	String
+next	String
+next!	String
+oct	String
+partition	String
+prepend	String
+replace	String
+reverse	String
+reverse!	String
+rpartition	String
+scrub	String
 setbyte	String
 include?	String
 index	String
@@ -57109,23 +59694,39 @@ rjust	String
 rstrip	String
 rstrip!	String
 slice	String
+slice!	String
 split	String
+squeeze	String
+squeeze!	String
 start_with?	String
 strip	String
 strip!	String
+sub	String
+sub!	String
+succ	String
+succ!	String
+swapcase	String
+swapcase!	String
 to_f	String
 to_i	String
 to_s	String
 to_sym	String
 tr	String
 tr!	String
+tr_s	String
+tr_s!	String
+unpack	String
+unpack1	String
 upcase	String
 upcase!	String
+upto	String
 Symbol	Symbol
 <=>	Symbol
 ==	Symbol
 ===	Symbol
 inspect	Symbol
+name	Symbol
+to_proc	Symbol
 to_sym	Symbol
 Time	Time
 now	Time
@@ -57181,6 +59782,9 @@ inspect	Time
 asctime	Time
 ctime	Time
 TrueClass	TrueClass
+&	TrueClass
+^	TrueClass
+|	TrueClass
 UART	UART
 new	UART
 baudrate	UART
@@ -57224,140 +59828,140 @@ to_i	Untyped
 to_int	Untyped
 to_f	Untyped
 to_s	Untyped
-Array	0	6422
-Asterism__ROS	6422	2720
-Asterism__ROS__Node	9142	7080
-Asterism__ROS__Publisher	16222	1144
-Asterism__ROS__Subscription	17366	2312
-Asterism__ROS__Service	19678	1261
-Asterism__ROS__Client	20939	2075
-Asterism__ROS__Call	23014	976
-Asterism__ROS__Timer	23990	490
-Asterism__ROS__Attachment	24480	1259
-Asterism__ROS__Message	25739	1540
-Class	27279	319
-Module	27598	1384
-Object	28982	5541
-Digest	34523	178
-Digest__SHA256	34701	1122
-Dir	35823	6742
-Enumerable	42565	964
-Exception	43529	1124
-StandardError	44653	126
-RuntimeError	44779	52
-TypeError	44831	67
-NoMethodError	44898	78
-IOError	44976	252
-ZeroDivisionError	45228	93
-FrozenError	45321	128
-NotImplementedError	45449	97
-NoMemoryError	45546	108
-SystemStackError	45654	89
-FalseClass	45743	157
-Float	45900	2750
-FmrbApp	48650	45770
-FmrbAssoc	94420	2972
-FmrbAsterism	97392	3871
-FmrbAsterism__Settings	101263	1031
-FmrbAsterism__Link	102294	4681
-Asterism	106975	3483
-Asterism__Connection	110458	16915
-Asterism__Proxy	127373	2008
-Asterism__AsyncProxy	129381	329
-Asterism__Future	129710	1310
-Asterism__Topic	131020	2099
-Asterism__Subscription	133119	919
-Asterism__SampleInfo	134038	2263
-Asterism__CurrentCall	136301	745
-Asterism__Error	137046	192
-Asterism__RemoteError	137238	913
-Asterism__TimeoutError	138151	57
-Asterism__EncodeError	138208	50
-Asterism__Credentials	138258	2908
-Asterism__Types	141166	642
-Asterism__Pubs	141808	2411
-Asterism__Sequences	144219	1572
-Asterism__Status	145791	784
-Asterism__Profile	146575	1004
-Asterism__SharedSession	147579	381
-FmrbAudio	147960	6331
-FmrbMic	154291	295
-NsfHeader	154586	726
-FmrbConst	155312	941
-Fmrb	156253	119
-Fmrb__Fft	156372	5297
-FmrbFile	161669	3261
-File	164930	6237
-FmrbText	171167	1686
-FmrbGfx	172853	37066
-FmrbVideo	209919	1149
-FmrbHw	211068	1661
-FmrbReceiveConf	212729	7239
-Unit8Encoder	219968	2772
-FmrbMidi	222740	4365
-FmrbMidi__SmfPlayer	227105	9626
-FmrbMidi__MmlPlayer	236731	6852
-FmrbMidi__ApuTransport	243583	3728
-MIDI	247311	118
-MIDI__Device	247429	5682
-FmrbI18n	253111	2526
-Log	255637	1534
-FmrbToml	257171	3371
-FmrbToml__Raw	260542	360
-FmrbColors	260902	3562
-FmrbNet	264464	2554
-FmrbNet__Request	267018	1516
-P5	268534	8762
-BMP332	277296	3409
-Fmrb__Raycast	280705	4925
-SpriteImage	285630	2307
-SpriteInstance	287937	1772
-FmrbHitMask	289709	1050
-GfxBlock	290759	849
-FmrbSystem	291608	10103
-FmrbAsterism__TableClient	301711	11669
-TileSheet	313380	1938
-TileMap	315318	3446
-TileRing	318764	1230
-FmrbUI	319994	11835
-FmrbUI__Widget	331829	2050
-FmrbUI__Label	333879	87
-FmrbUI__Button	333966	89
-FmrbUI__Toggle	334055	658
-FmrbUI__TextField	334713	533
-FmrbUI__Enum	335246	153
-FmrbUI__Stepper	335399	1239
-FmrbUI__Scrollbar	336638	1704
-FmrbUI__HitAreas	338342	1575
-GC	339917	6695
-GPIO	346612	5601
-GPIO__Error	352213	611
-Hash	352824	3158
-I2C	355982	3899
-Integer	359881	4689
-IO	364570	3030
-JSON	367600	1818
-JSON__JSONError	369418	218
-JSON__ParserError	369636	123
-JSON__GeneratorError	369759	236
-JSON__DiggerError	369995	158
-JSON__Digger	370153	1496
-Kernel	371649	4185
-Machine	375834	9550
-Math	385384	3916
-Math__DomainError	389300	121
-MessagePack	389421	1431
-NilClass	390852	1445
-Proc	392297	484
-Range	392781	1573
-RNG	394354	1015
-String	395369	11635
-Symbol	407004	827
-Time	407831	7046
-TrueClass	414877	74
-UART	414951	8338
-FmrbUart	423289	4349
-Untyped	427638	385
+Array	0	14824
+Asterism__ROS	14824	2720
+Asterism__ROS__Node	17544	7080
+Asterism__ROS__Publisher	24624	1144
+Asterism__ROS__Subscription	25768	2312
+Asterism__ROS__Service	28080	1261
+Asterism__ROS__Client	29341	2075
+Asterism__ROS__Call	31416	976
+Asterism__ROS__Timer	32392	490
+Asterism__ROS__Attachment	32882	1259
+Asterism__ROS__Message	34141	1540
+Class	35681	557
+Module	36238	3281
+Object	39519	7694
+Digest	47213	178
+Digest__SHA256	47391	1122
+Dir	48513	6742
+Enumerable	55255	4082
+Exception	59337	1418
+StandardError	60755	126
+RuntimeError	60881	52
+TypeError	60933	67
+NoMethodError	61000	78
+IOError	61078	252
+ZeroDivisionError	61330	93
+FrozenError	61423	128
+NotImplementedError	61551	97
+NoMemoryError	61648	108
+SystemStackError	61756	89
+FalseClass	61845	449
+Float	62294	4348
+FmrbApp	66642	45770
+FmrbAssoc	112412	2972
+FmrbAsterism	115384	3871
+FmrbAsterism__Settings	119255	1031
+FmrbAsterism__Link	120286	4681
+Asterism	124967	3483
+Asterism__Connection	128450	16915
+Asterism__Proxy	145365	2008
+Asterism__AsyncProxy	147373	329
+Asterism__Future	147702	1310
+Asterism__Topic	149012	2099
+Asterism__Subscription	151111	919
+Asterism__SampleInfo	152030	2263
+Asterism__CurrentCall	154293	745
+Asterism__Error	155038	192
+Asterism__RemoteError	155230	913
+Asterism__TimeoutError	156143	57
+Asterism__EncodeError	156200	50
+Asterism__Credentials	156250	2908
+Asterism__Types	159158	642
+Asterism__Pubs	159800	2411
+Asterism__Sequences	162211	1572
+Asterism__Status	163783	784
+Asterism__Profile	164567	1004
+Asterism__SharedSession	165571	381
+FmrbAudio	165952	6331
+FmrbMic	172283	295
+NsfHeader	172578	726
+FmrbConst	173304	941
+Fmrb	174245	119
+Fmrb__Fft	174364	5297
+FmrbFile	179661	3261
+File	182922	6268
+FmrbText	189190	1686
+FmrbGfx	190876	38041
+FmrbVideo	228917	1149
+FmrbHw	230066	1661
+FmrbReceiveConf	231727	7239
+Unit8Encoder	238966	2772
+FmrbMidi	241738	4365
+FmrbMidi__SmfPlayer	246103	9626
+FmrbMidi__MmlPlayer	255729	6852
+FmrbMidi__ApuTransport	262581	3728
+MIDI	266309	118
+MIDI__Device	266427	5682
+FmrbI18n	272109	2526
+Log	274635	1534
+FmrbToml	276169	3371
+FmrbToml__Raw	279540	360
+FmrbColors	279900	3562
+FmrbNet	283462	2554
+FmrbNet__Request	286016	1516
+P5	287532	8762
+BMP332	296294	3409
+Fmrb__Raycast	299703	4925
+SpriteImage	304628	3061
+SpriteInstance	307689	1772
+FmrbHitMask	309461	1050
+GfxBlock	310511	849
+FmrbSystem	311360	10103
+FmrbAsterism__TableClient	321463	11669
+TileSheet	333132	1938
+TileMap	335070	3446
+TileRing	338516	1230
+FmrbUI	339746	11941
+FmrbUI__Widget	351687	2050
+FmrbUI__Label	353737	87
+FmrbUI__Button	353824	89
+FmrbUI__Toggle	353913	658
+FmrbUI__TextField	354571	533
+FmrbUI__Enum	355104	153
+FmrbUI__Stepper	355257	1239
+FmrbUI__Scrollbar	356496	1704
+FmrbUI__HitAreas	358200	1575
+GC	359775	6621
+GPIO	366396	5601
+GPIO__Error	371997	611
+Hash	372608	6302
+I2C	378910	3899
+Integer	382809	6651
+IO	389460	3030
+JSON	392490	1818
+JSON__JSONError	394308	218
+JSON__ParserError	394526	123
+JSON__GeneratorError	394649	236
+JSON__DiggerError	394885	158
+JSON__Digger	395043	1496
+Kernel	396539	6307
+Machine	402846	9550
+Math	412396	3916
+Math__DomainError	416312	121
+MessagePack	416433	1431
+NilClass	417864	1445
+Proc	419309	770
+Range	420079	2085
+RNG	422164	1015
+String	423179	21404
+Symbol	444583	1050
+Time	445633	7046
+TrueClass	452679	361
+UART	453040	8338
+FmrbUart	461378	4349
+Untyped	465727	385
 # Array
 
 `Enumerable` を取り込む。この端末で `a[i], a[j] = a[j], a[i]` は動かない (入れかえは
@@ -57374,6 +59978,27 @@ all?(*untyped patterns) -> bool
 ok = a.all? { |v| v > 0 }
 ```
 
+# Array#append
+
+append(*untyped objects) -> self
+
+末尾に足す (push と同じ)
+
+```ruby
+a.append(1, 2)
+```
+
+# Array#assoc
+
+assoc(untyped key) -> (Array[untyped] | nil)
+
+先頭がその値の要素 (配列) を探す
+
+```ruby
+[[1, :a], [2, :b]].assoc(2)
+#=> [2, :b]
+```
+
 # Array#at
 
 at(Integer index) -> untyped
@@ -57383,6 +60008,27 @@ at(Integer index) -> untyped
 `[]` と同じ。
 ```ruby
 a.at(2)
+```
+
+# Array#bsearch
+
+bsearch() { (untyped element) -> untyped } -> untyped
+
+並んだ配列を二分探索する
+
+**並べてある配列だけ**。ブロックが true になる最初の要素、無ければ nil。
+```ruby
+[1, 3, 5].bsearch { |x| x >= 3 }  #=> 3
+```
+
+# Array#bsearch_index
+
+bsearch_index() { (untyped element) -> untyped } -> (Integer | nil)
+
+二分探索して位置を返す
+
+```ruby
+i = a.bsearch_index { |x| x >= v }
 ```
 
 # Array#clear
@@ -57407,15 +60053,71 @@ collect!() { (untyped element) -> untyped } -> Array[untyped]
 a.collect! { |v| v * 2 }
 ```
 
+# Array#combination
+
+combination(Integer n) { (Array[untyped] combination) -> untyped } -> self
+
+n 個の組み合わせごとにブロックを実行する
+
+**ブロックが要る** (ブロック無しは NotImplementedError: Enumerator が無い)。
+```ruby
+[1, 2, 3].combination(2) { |c| p c }
+```
+
+# Array#compact
+
+compact() -> Array[untyped]
+
+nil を除いた配列を返す
+
+```ruby
+[1, nil, 2].compact  #=> [1, 2]
+```
+
+# Array#compact!
+
+compact!() -> (Array[untyped] | nil)
+
+nil を除く (自分を書き換える)
+
+```ruby
+a.compact!
+```
+
+# Array#concat
+
+concat(Array[untyped] other) -> self
+
+別の配列の要素を末尾に足す
+
+**配列は 1 つだけ**渡せる (2 つ以上は ArgumentError)。
+```ruby
+a.concat([3, 4])
+```
+
 # Array#count
 
-count() -> Integer
+count(?untyped object) ?{ (untyped element) -> untyped } -> Integer
 
 要素の数を返す
 
-`length` と同じ。
+引数なしは `length` と同じ。値を渡すとそれと == の要素の数、ブロックを
+渡すとブロックが真になった要素の数。
 ```ruby
 n = a.count
+twos = a.count(2)
+big = a.count { |v| v > 10 }
+```
+
+# Array#delete
+
+delete(untyped object) -> untyped
+
+その値の要素を全部除く
+
+除いた値を返す。無ければ nil。
+```ruby
+a.delete(:x)
 ```
 
 # Array#delete_at
@@ -57437,6 +60139,27 @@ delete_if() { (untyped element) -> untyped } -> self
 
 ```ruby
 a.delete_if { |v| v.nil? }
+```
+
+# Array#difference
+
+difference(*Array[untyped] others) -> Array[untyped]
+
+他の配列に無い要素の配列を返す
+
+```ruby
+[1, 2, 3].difference([2])  #=> [1, 3]
+```
+
+# Array#dig
+
+dig(*untyped keys) -> untyped
+
+入れ子をたどって値を取る
+
+途中が nil なら nil を返す (例外にならない)。
+```ruby
+data.dig(0, :name)
 ```
 
 # Array#each
@@ -57473,6 +60196,57 @@ empty?() -> bool
 return if a.empty?
 ```
 
+# Array#fetch
+
+fetch(Integer index, ?untyped default) -> untyped
+
+位置の要素を取る。無ければ既定の値
+
+範囲の外で既定の値も無いと IndexError。
+```ruby
+a.fetch(5, 0)
+```
+
+# Array#fetch_values
+
+fetch_values(*Integer indexes) -> Array[untyped]
+
+いくつかの位置の要素を取る
+
+```ruby
+a.fetch_values(0, 2)
+```
+
+# Array#fill
+
+fill(untyped value, ?Integer start, ?Integer length) -> self
+
+要素を同じ値で埋める
+
+```ruby
+Array.new(4).fill(0)  #=> [0, 0, 0, 0]
+```
+
+# Array#filter!
+
+filter!() { (untyped element) -> untyped } -> (Array[untyped] | nil)
+
+ブロックが真の要素だけ残す (select! と同じ)
+
+```ruby
+a.filter! { |x| x > 0 }
+```
+
+# Array#find
+
+find() { (untyped element) -> untyped } -> untyped
+
+ブロックが真になる最初の要素を返す
+
+```ruby
+a.find { |e| e.id == id }
+```
+
 # Array#first
 
 first() -> untyped
@@ -57482,6 +60256,26 @@ first() -> untyped
 空なら nil。
 ```ruby
 v = a.first
+```
+
+# Array#flatten
+
+flatten(?Integer depth) -> Array[untyped]
+
+入れ子をならした配列を返す
+
+```ruby
+[1, [2, [3]]].flatten  #=> [1, 2, 3]
+```
+
+# Array#flatten!
+
+flatten!(?Integer depth) -> (Array[untyped] | nil)
+
+入れ子をならす (自分を書き換える)
+
+```ruby
+a.flatten!
 ```
 
 # Array#include?
@@ -57495,6 +60289,28 @@ include?(untyped object) -> bool
 if a.include?(v)
 ```
 
+# Array#index
+
+index(?untyped object) ?{ (untyped element) -> untyped } -> (Integer | nil)
+
+値が最初にある位置を返す
+
+値かブロックのどちらかで探す。無ければ nil。
+```ruby
+[3, 4, 5].index(5)              #=> 2
+[3, 4, 5].index { |x| x > 3 }  #=> 1
+```
+
+# Array#insert
+
+insert(Integer index, *untyped objects) -> self
+
+指定した位置に要素を入れる
+
+```ruby
+[1, 3].insert(1, 2)  #=> [1, 2, 3]
+```
+
 # Array#inspect
 
 inspect() -> String
@@ -57505,6 +60321,26 @@ inspect() -> String
 p a
 ```
 
+# Array#intersect?
+
+intersect?(Array[untyped] other) -> bool
+
+共通の要素があるか
+
+```ruby
+[1, 2].intersect?([2, 3])  #=> true
+```
+
+# Array#intersection
+
+intersection(*Array[untyped] others) -> Array[untyped]
+
+共通の要素の配列を返す
+
+```ruby
+[1, 2].intersection([2, 3])  #=> [2]
+```
+
 # Array#join
 
 join(?String separator) -> String
@@ -57513,6 +60349,16 @@ join(?String separator) -> String
 
 ```ruby
 a.join(", ")
+```
+
+# Array#keep_if
+
+keep_if() { (untyped element) -> untyped } -> self
+
+ブロックが真の要素だけ残す
+
+```ruby
+a.keep_if { |x| x.alive? }
 ```
 
 # Array#last
@@ -57534,6 +60380,16 @@ length() -> Integer
 
 ```ruby
 n = a.length
+```
+
+# Array#map!
+
+map!() { (untyped element) -> untyped } -> self
+
+要素をブロックの結果に置き換える
+
+```ruby
+a.map! { |v| v * 2 }
 ```
 
 # Array#max
@@ -57618,6 +60474,18 @@ a[0] = 1
 t = a[i]; a[i] = a[j]; a[j] = t
 ```
 
+# Array#*
+
+*(Integer | String count_or_separator) -> (Array[untyped] | String)
+
+くり返すか、区切りでつなぐ
+
+数なら要素をくり返した配列、文字列なら `join` と同じ。
+```ruby
+[0] * 3         #=> [0, 0, 0]
+[1, 2] * ","    #=> "1,2"
+```
+
 # Array#|
 
 |(Array other) -> Array
@@ -57629,6 +60497,16 @@ t = a[i]; a[i] = a[j]; a[j] = t
 [1, 2] | [2, 3]  #=> [1, 2, 3]
 ```
 
+# Array#<<
+
+<<(untyped object) -> self
+
+末尾に 1 つ足す
+
+```ruby
+a << 1
+```
+
 # Array#-
 
 -(Array other) -> self
@@ -57638,6 +60516,29 @@ t = a[i]; a[i] = a[j]; a[j] = t
 相手にあるものを取り除く。
 ```ruby
 [1, 2, 3] - [2]  #=> [1, 3]
+```
+
+# Array#pack
+
+pack(String template) -> String
+
+数の配列を書式でバイト列にする
+
+C (1 バイト)・n/N (ビッグエンディアン 16/32 ビット)・v/V (リトル)・a/A (文字列) など。戻すのは `String#unpack`。
+```ruby
+[65, 66].pack("C*")  #=> "AB"
+[w, h].pack("nn")
+```
+
+# Array#permutation
+
+permutation(?Integer n) { (Array[untyped] permutation) -> untyped } -> self
+
+順列ごとにブロックを実行する
+
+**ブロックが要る** (ブロック無しは NotImplementedError)。
+```ruby
+[1, 2].permutation { |q| p q }
 ```
 
 # Array#pop
@@ -57652,6 +60553,27 @@ v = a.pop
 vs = a.pop(2)
 ```
 
+# Array#prepend
+
+prepend(*untyped objects) -> self
+
+先頭に足す (unshift と同じ)
+
+```ruby
+a.prepend(0)
+```
+
+# Array#product
+
+product(*Array[untyped] others) -> Array[untyped]
+
+全部の組の配列を返す
+
+```ruby
+[1, 2].product([3])
+#=> [[1, 3], [2, 3]]
+```
+
 # Array#push
 
 push(untyped object) -> Array
@@ -57662,6 +60584,16 @@ push(untyped object) -> Array
 ```ruby
 a.push(1)
 a << 1
+```
+
+# Array#rassoc
+
+rassoc(untyped value) -> (Array[untyped] | nil)
+
+2 番目がその値の要素 (配列) を探す
+
+```ruby
+pairs.rassoc(:b)
 ```
 
 # Array#reject
@@ -57687,6 +60619,111 @@ reject!() { (untyped element) -> untyped } -> self
 a.reject! { |v| v.nil? }
 ```
 
+# Array#repeated_combination
+
+repeated_combination(Integer n) { (Array[untyped] combination) -> untyped } -> self
+
+重複ありの組み合わせごとに実行する
+
+```ruby
+[1, 2].repeated_combination(2) do |c|
+  p c
+end
+```
+
+# Array#repeated_permutation
+
+repeated_permutation(Integer n) { (Array[untyped] permutation) -> untyped } -> self
+
+重複ありの順列ごとに実行する
+
+```ruby
+[0, 1].repeated_permutation(3) do |b|
+  p b
+end
+```
+
+# Array#replace
+
+replace(Array[untyped] other) -> self
+
+中身を別の配列と入れ替える
+
+```ruby
+a.replace([1, 2])
+```
+
+# Array#reverse
+
+reverse() -> Array[untyped]
+
+逆の順にした配列を返す
+
+```ruby
+[1, 2, 3].reverse  #=> [3, 2, 1]
+```
+
+# Array#reverse!
+
+reverse!() -> self
+
+逆の順にする (自分を書き換える)
+
+```ruby
+a.reverse!
+```
+
+# Array#reverse_each
+
+reverse_each() { (untyped element) -> untyped } -> self
+
+後ろから順にブロックを実行する
+
+**ブロックが要る** (ブロック無しは NotImplementedError)。
+```ruby
+a.reverse_each { |v| p v }
+```
+
+# Array#rfind
+
+rfind() { (untyped element) -> untyped } -> untyped
+
+後ろから探してブロックが真の要素を返す
+
+```ruby
+[1, 2, 3].rfind { |x| x < 3 }  #=> 2
+```
+
+# Array#rindex
+
+rindex(?untyped object) ?{ (untyped element) -> untyped } -> (Integer | nil)
+
+値が最後にある位置を返す
+
+```ruby
+[1, 2, 1].rindex(1)  #=> 2
+```
+
+# Array#rotate
+
+rotate(?Integer count) -> Array[untyped]
+
+要素を回した配列を返す
+
+```ruby
+[1, 2, 3].rotate  #=> [2, 3, 1]
+```
+
+# Array#rotate!
+
+rotate!(?Integer count) -> self
+
+要素を回す (自分を書き換える)
+
+```ruby
+queue.rotate!
+```
+
 # Array#select
 
 select() { (untyped element) -> untyped } -> Array[untyped]
@@ -57697,6 +60734,17 @@ select() { (untyped element) -> untyped } -> Array[untyped]
 **ブロックが要る** (無いと NotImplementedError。この版は Enumerator を持たない)。
 ```ruby
 ids = ids.select { |i| ok?(i) }
+```
+
+# Array#select!
+
+select!() { (untyped element) -> untyped } -> (Array[untyped] | nil)
+
+ブロックが真の要素だけ残す
+
+何も除かなかったときは nil。
+```ruby
+a.select! { |x| x > 0 }
 ```
 
 # Array#shift
@@ -57710,6 +60758,16 @@ shift(?Integer count) -> (untyped | self)
 v = a.shift
 ```
 
+# Array#size
+
+size() -> Integer
+
+要素の数を返す (length と同じ)
+
+```ruby
+a.size
+```
+
 # Array#slice
 
 slice(untyped index_or_range) -> untyped
@@ -57718,6 +60776,16 @@ slice(untyped index_or_range) -> untyped
 
 ```ruby
 a.slice(1, 2)
+```
+
+# Array#slice!
+
+slice!(untyped index_or_range, ?Integer length) -> untyped
+
+切り出して、その分を除く
+
+```ruby
+a.slice!(0, 2)
 ```
 
 # Array#sort
@@ -57740,6 +60808,37 @@ sort!() -> self
 **自分を並べ替える**。
 ```ruby
 a.sort!
+```
+
+# Array#to_h
+
+to_h() -> Hash[untyped, untyped]
+
+[キー, 値] の配列からハッシュを作る
+
+```ruby
+[[:a, 1]].to_h  #=> {a: 1}
+```
+
+# Array#transpose
+
+transpose() -> Array[untyped]
+
+行と列を入れ替える
+
+```ruby
+[[1, 2], [3, 4]].transpose
+#=> [[1, 3], [2, 4]]
+```
+
+# Array#union
+
+union(*Array[untyped] others) -> Array[untyped]
+
+重ならないようにまとめた配列を返す
+
+```ruby
+[1, 2].union([2, 3])  #=> [1, 2, 3]
 ```
 
 # Array#uniq
@@ -57773,6 +60872,16 @@ unshift(untyped object) -> Array
 **先頭に足す**ので、後ろがぜんぶずれる。
 ```ruby
 a.unshift(0)
+```
+
+# Array#values_at
+
+values_at(*Integer indexes) -> Array[untyped]
+
+いくつかの位置の要素を返す
+
+```ruby
+[1, 2, 3].values_at(0, 2)  #=> [1, 3]
 ```
 # Asterism::ROS
 
@@ -58767,10 +61876,61 @@ name() -> String
 ```ruby
 obj.class.name
 ```
+
+# Class#new
+
+new(*untyped arguments) -> untyped
+
+そのクラスの物を作る
+
+```ruby
+k = Ball
+b = k.new(1, 2)
+```
+
+# Class#superclass
+
+superclass() -> (Class | nil)
+
+親クラスを返す
+
+```ruby
+Integer.superclass  #=> Numeric
+```
 # Module
 
 クラスとモジュール (Module) の操作。`Object.const_defined?(:X)` のようにクラスが受け手になる。
 実装は mruby 本体の src/class.c (const_defined?) と mruby-metaprog (remove_method)。
+
+# Module#alias_method
+
+alias_method(Symbol new_name, Symbol old_name) -> Symbol
+
+メソッドに別の名前を付ける
+
+```ruby
+alias_method :size, :length
+```
+
+# Module#ancestors
+
+ancestors() -> Array[untyped]
+
+先祖のクラスとモジュールの一覧
+
+```ruby
+String.ancestors
+```
+
+# Module#class_eval
+
+class_eval() { () -> untyped } -> untyped
+
+クラスの中としてブロックを実行する
+
+```ruby
+Foo.class_eval { attr_reader :x }
+```
 
 # Module#const_defined?
 
@@ -58789,6 +61949,87 @@ if Object.const_defined?(:Digest)
 end
 ```
 
+# Module#const_get
+
+const_get(Symbol | String name) -> untyped
+
+定数を名前で読む
+
+```ruby
+Object.const_get(:MyApp)
+```
+
+# Module#const_set
+
+const_set(Symbol | String name, untyped value) -> untyped
+
+定数を名前で決める
+
+```ruby
+Object.const_set(:MAX, 9)
+```
+
+# Module#constants
+
+constants() -> Array[Symbol]
+
+定数の名前の一覧
+
+```ruby
+FmrbGfx.constants
+```
+
+# Module#define_method
+
+define_method(Symbol name) { (*untyped arguments) -> untyped } -> Symbol
+
+名前とブロックでメソッドを作る
+
+```ruby
+define_method(:twice) { |x| x * 2 }
+```
+
+# Module#include?
+
+include?(untyped mod) -> bool
+
+そのモジュールを取り込んでいるか
+
+```ruby
+Array.include?(Enumerable)  #=> true
+```
+
+# Module#instance_methods
+
+instance_methods(?bool include_inherited) -> Array[Symbol]
+
+インスタンスのメソッドの名前の一覧
+
+```ruby
+Foo.instance_methods(false)
+```
+
+# Module#method_defined?
+
+method_defined?(Symbol | String name) -> bool
+
+そのメソッドがあるか
+
+端末の Ruby に無いメソッドを、使う前に確かめるのに使える。
+```ruby
+Array.method_defined?(:sum)  #=> false
+```
+
+# Module#module_eval
+
+module_eval() { () -> untyped } -> untyped
+
+モジュールの中としてブロックを実行する
+
+```ruby
+M.module_eval { def hi = 1 }
+```
+
 # Module#remove_method
 
 remove_method(*Symbol | String names) -> self
@@ -58803,6 +62044,16 @@ remove_method(*Symbol | String names) -> self
 凍結したクラスには FrozenError。
 ```ruby
 self.class.remove_method(:draw_title)
+```
+
+# Module#undef_method
+
+undef_method(*Symbol names) -> self
+
+メソッドを呼べなくする
+
+```ruby
+undef_method :old
 ```
 # Object
 
@@ -58833,6 +62084,16 @@ attr_reader(*Symbol names) -> nil
 attr_reader :id
 ```
 
+# Object#attr_writer
+
+attr_writer(*Symbol names) -> nil
+
+書き込み用のメソッドを作る
+
+```ruby
+attr_writer :speed
+```
+
 # Object#block_given?
 
 block_given?() -> bool
@@ -58854,6 +62115,16 @@ class() -> Class
 obj.class.name
 ```
 
+# Object#clone
+
+clone(?freeze: bool) -> self
+
+凍結の状態ごと写しを作る
+
+```ruby
+b = a.clone
+```
+
 # Object.const_defined?
 
 const_defined?(Symbol | String name, ?bool inherit) -> bool
@@ -58862,6 +62133,16 @@ const_defined?(Symbol | String name, ?bool inherit) -> bool
 
 ```ruby
 Object.const_defined?(:Digest)
+```
+
+# Object#define_singleton_method
+
+define_singleton_method(Symbol name) { (*untyped arguments) -> untyped } -> Symbol
+
+その物だけのメソッドを作る
+
+```ruby
+o.define_singleton_method(:hi) { 1 }
 ```
 
 # Object#dup
@@ -58922,6 +62203,16 @@ Integer・Symbol・nil・true・false は何も起きない (もとから変え�
 NAMES = ["a", "b"].freeze
 ```
 
+# Object#frozen?
+
+frozen?() -> bool
+
+凍結されているか
+
+```ruby
+s.frozen?
+```
+
 # Object#include
 
 include(*untyped modules) -> nil
@@ -58946,6 +62237,57 @@ inspect() -> String
 p obj
 ```
 
+# Object#instance_of?
+
+instance_of?(untyped klass) -> bool
+
+ちょうどそのクラスの物か
+
+親クラスは数えない (数えるなら `is_a?`)。
+```ruby
+1.instance_of?(Integer)  #=> true
+```
+
+# Object#instance_variable_defined?
+
+instance_variable_defined?(Symbol name) -> bool
+
+インスタンス変数があるか
+
+```ruby
+instance_variable_defined?(:@x)
+```
+
+# Object#instance_variable_get
+
+instance_variable_get(Symbol name) -> untyped
+
+インスタンス変数の値を名前で読む
+
+```ruby
+o.instance_variable_get(:@x)
+```
+
+# Object#instance_variable_set
+
+instance_variable_set(Symbol name, untyped value) -> untyped
+
+インスタンス変数に名前で入れる
+
+```ruby
+o.instance_variable_set(:@x, 1)
+```
+
+# Object#instance_variables
+
+instance_variables() -> Array[Symbol]
+
+インスタンス変数の名前の一覧
+
+```ruby
+p instance_variables
+```
+
 # Object#is_a?
 
 is_a?(untyped class_or_module) -> bool
@@ -58956,6 +62298,16 @@ is_a?(untyped class_or_module) -> bool
 あるいは rescue で書く。
 ```ruby
 if v.is_a?(Integer)
+```
+
+# Object#kind_of?
+
+kind_of?(untyped class_or_module) -> bool
+
+そのクラスか、その子孫の物か (is_a? と同じ)
+
+```ruby
+x.kind_of?(Numeric)
 ```
 
 # Object#loop
@@ -58990,6 +62342,16 @@ nil かどうか
 
 ```ruby
 return if v.nil?
+```
+
+# Object#object_id
+
+object_id() -> Integer
+
+物ごとの番号を返す
+
+```ruby
+a.object_id == b.object_id
 ```
 
 # Object#===
@@ -59058,6 +62420,16 @@ public(*Symbol names) -> nil
 public
 ```
 
+# Object#public_send
+
+public_send(Symbol name, *untyped arguments) -> untyped
+
+公開メソッドを名前で呼ぶ
+
+```ruby
+o.public_send(:draw, gfx)
+```
+
 # Object#raise
 
 raise(?untyped exception, ?String message) -> bot
@@ -59081,6 +62453,7 @@ relinquish() -> bool
 他の仕事に順番をゆずる
 
 **他の仕事に順番をゆずる**。長い計算の途中に挟むと画面が固まらない。
+`Task.pass` と同じ (mruby/c の名前)。戻り値は true。
 ```ruby
 i = 0
 while i < 10000
@@ -59100,6 +62473,26 @@ name は Symbol か String。**private かどうかは見ない** (有れば tru
 機種やビルドで有る無しが分かれる API を確かめるのに使う。
 ```ruby
 GC.respond_to?(:reset_stat)
+```
+
+# Object#send
+
+send(Symbol name, *untyped arguments) -> untyped
+
+メソッドを名前で呼ぶ
+
+```ruby
+1.send(:+, 2)  #=> 3
+```
+
+# Object#singleton_class
+
+singleton_class() -> Class
+
+その物だけのクラスを返す
+
+```ruby
+o.singleton_class
 ```
 
 # Object#sleep
@@ -59508,6 +62901,46 @@ Dir.unlink("/home/old")
 `Array`・`Hash` が取り込み、`Range` が継承している。ここに載せているのは `each`・
 `each_with_index`・`map`・`to_a`。`map` は新しい配列を作る (自分を書き換えるのは `collect!`)。
 
+# Enumerable#all?
+
+all?() { (untyped item) -> untyped } -> bool
+
+全部がブロックで真か
+
+```ruby
+ok = list.all? { |v| v > 0 }
+```
+
+# Enumerable#any?
+
+any?() { (untyped item) -> untyped } -> bool
+
+どれかがブロックで真か
+
+```ruby
+hit = list.any? { |v| v.zero? }
+```
+
+# Enumerable#collect
+
+collect() { (untyped item) -> untyped } -> Array[untyped]
+
+要素ごとの結果を集める (map と同じ)
+
+```ruby
+b = a.collect { |v| v + 1 }
+```
+
+# Enumerable#detect
+
+detect() { (untyped item) -> untyped } -> untyped
+
+ブロックが真の最初の要素 (find と同じ)
+
+```ruby
+e = list.detect { |v| v > 3 }
+```
+
 # Enumerable#each
 
 each() { (untyped item) -> untyped } -> untyped
@@ -59531,6 +62964,70 @@ a.each_with_index do |v, i|
 end
 ```
 
+# Enumerable#entries
+
+entries() -> Array[untyped]
+
+配列にする (to_a と同じ)
+
+```ruby
+(1..3).entries  #=> [1, 2, 3]
+```
+
+# Enumerable#find
+
+find() { (untyped item) -> untyped } -> untyped
+
+ブロックが真になる最初の要素を返す
+
+無ければ nil。
+```ruby
+e = list.find { |v| v > 3 }
+```
+
+# Enumerable#find_all
+
+find_all() { (untyped item) -> untyped } -> Array[untyped]
+
+ブロックが真の要素の配列 (select と同じ)
+
+```ruby
+big = list.find_all { |v| v > 3 }
+```
+
+# Enumerable#grep
+
+grep(untyped pattern) -> Array[untyped]
+
+=== で一致する要素の配列を返す
+
+クラスや範囲で選ぶのに使う (Regexp は無い)。
+```ruby
+[1, "a", 2].grep(Integer)  #=> [1, 2]
+```
+
+# Enumerable#include?
+
+include?(untyped object) -> bool
+
+その値を含むか
+
+```ruby
+(1..9).include?(5)
+```
+
+# Enumerable#inject
+
+inject(?untyped initial) ?{ (untyped memo, untyped item) -> untyped } -> untyped
+
+要素を順にまとめた 1 つの値を返す
+
+合計は `inject(:+)` (`sum` は無い)。
+```ruby
+[1, 2, 3].inject(:+)            #=> 6
+a.inject(0) { |s, v| s + v }
+```
+
 # Enumerable#map
 
 map() { (untyped item) -> untyped } -> Array
@@ -59540,6 +63037,89 @@ map() { (untyped item) -> untyped } -> Array
 **新しい配列ができる**。自分を書き換えるなら `collect!`。
 ```ruby
 b = a.map { |v| v * 2 }
+```
+
+# Enumerable#max
+
+max() ?{ (untyped a, untyped b) -> Integer } -> untyped
+
+一番大きい要素を返す
+
+個数の引数 (`max(2)`) は取らない。
+```ruby
+list.max
+```
+
+# Enumerable#member?
+
+member?(untyped object) -> bool
+
+その値を含むか (include? と同じ)
+
+```ruby
+(1..9).member?(5)
+```
+
+# Enumerable#min
+
+min() ?{ (untyped a, untyped b) -> Integer } -> untyped
+
+一番小さい要素を返す
+
+```ruby
+list.min
+```
+
+# Enumerable#partition
+
+partition() { (untyped item) -> untyped } -> Array[Array[untyped]]
+
+ブロックの真と偽で 2 つの配列に分ける
+
+```ruby
+yes, no = a.partition { |v| v > 1 }
+```
+
+# Enumerable#reduce
+
+reduce(?untyped initial) ?{ (untyped memo, untyped item) -> untyped } -> untyped
+
+要素を順にまとめる (inject と同じ)
+
+```ruby
+a.reduce(:+)
+```
+
+# Enumerable#reject
+
+reject() { (untyped item) -> untyped } -> Array[untyped]
+
+ブロックが偽の要素の配列を返す
+
+```ruby
+odd = (1..9).reject { |v| v % 2 == 0 }
+```
+
+# Enumerable#select
+
+select() { (untyped item) -> untyped } -> Array[untyped]
+
+ブロックが真の要素の配列を返す
+
+```ruby
+big = (1..9).select { |v| v > 5 }
+```
+
+# Enumerable#sort
+
+sort() ?{ (untyped a, untyped b) -> Integer } -> Array[untyped]
+
+並べた配列を返す
+
+`sort_by` は無いので、ブロックで `<=>` を返す。
+```ruby
+list.sort
+h.sort { |a, b| a[1] <=> b[1] }
 ```
 
 # Enumerable#to_a
@@ -59567,6 +63147,16 @@ backtrace() -> Array[String]?
 ```ruby
 bt = e.backtrace
 Log.error(bt[0]) if bt && bt[0]
+```
+
+# Exception.exception
+
+exception(?String message) -> Exception
+
+例外を作る (new と同じ)
+
+```ruby
+RuntimeError.exception("x")
 ```
 
 # Exception#inspect
@@ -59607,6 +63197,16 @@ new(?String message) -> Exception
 ```ruby
 e = RuntimeError.new("no map")
 e.message   #=> "no map"
+```
+
+# Exception#set_backtrace
+
+set_backtrace(Array[String] backtrace) -> Array[String]
+
+呼び出しの履歴を入れる
+
+```ruby
+e.set_backtrace(caller)
 ```
 
 # Exception#to_s
@@ -59665,6 +63265,36 @@ Float の割り算は例外にならず、Infinity か NaN になる。
 
 `nil` と `false` だけが偽で、ほかの値 (0 や空文字列も) は真。このファイルには
 メソッドを載せていない。
+
+# FalseClass#&
+
+&(untyped other) -> bool
+
+論理積 (いつも false)
+
+```ruby
+false & x  #=> false
+```
+
+# FalseClass#|
+
+|(untyped other) -> bool
+
+論理和
+
+```ruby
+false | true  #=> true
+```
+
+# FalseClass#^
+
+^(untyped other) -> bool
+
+排他的論理和
+
+```ruby
+false ^ true  #=> true
+```
 # Float
 
 `Integer` との四則・比較ができる。**小数どうしを `==` で比べない** (差の大きさで比べる)。
@@ -59678,6 +63308,98 @@ abs() -> Float
 
 ```ruby
 d = (a - b).abs
+```
+
+# Float#between?
+
+between?(Integer | Float min, Integer | Float max) -> bool
+
+2 つの値の間にあるか
+
+```ruby
+v.between?(0.0, 1.0)
+```
+
+# Float#ceil
+
+ceil(?Integer ndigits) -> (Integer | Float)
+
+切り上げる (桁を指せる)
+
+桁を省くと Integer、桁を渡すと Float。
+```ruby
+3.11.ceil     #=> 4
+3.11.ceil(1)  #=> 3.2
+```
+
+# Float#div
+
+div(Integer | Float other) -> Integer
+
+割り算の商 (小さい方へ丸めた整数)
+
+```ruby
+7.5.div(2)  #=> 3
+```
+
+# Float#divmod
+
+divmod(Integer | Float other) -> Array[Integer | Float]
+
+商と余りの組を返す
+
+```ruby
+7.5.divmod(2)  #=> [3, 1.5]
+```
+
+# Float#fdiv
+
+fdiv(Integer | Float other) -> Float
+
+割り算を返す
+
+```ruby
+x.fdiv(2)
+```
+
+# Float#finite?
+
+finite?() -> bool
+
+有限か
+
+```ruby
+v.finite?
+```
+
+# Float#floor
+
+floor(?Integer ndigits) -> (Integer | Float)
+
+切り捨てる (桁を指せる)
+
+```ruby
+3.19.floor(1)  #=> 3.1
+```
+
+# Float#infinite?
+
+infinite?() -> (Integer | nil)
+
+無限か (正は 1、負は -1、でなければ nil)
+
+```ruby
+(1.0 / 0).infinite?  #=> 1
+```
+
+# Float#nan?
+
+nan?() -> bool
+
+数でない値 (NaN) か
+
+```ruby
+(0.0 / 0.0).nan?  #=> true
 ```
 
 # Float#+
@@ -59835,6 +63557,16 @@ x - 1.0
 +x
 ```
 
+# Float#quo
+
+quo(Integer | Float other) -> Float
+
+割り算を返す (fdiv と同じ)
+
+```ruby
+x.quo(2)
+```
+
 # Float#round
 
 round(?Integer ndigits) -> (Integer | Float)
@@ -59847,6 +63579,16 @@ round(?Integer ndigits) -> (Integer | Float)
 ```ruby
 3.14159.round(2)   #=> 3.14
 2.5.round          #=> 3
+```
+
+# Float#step
+
+step(Integer | Float limit, ?Integer | Float step) { (Float x) -> untyped } -> self
+
+上限まで刻みながらブロックを実行する
+
+```ruby
+0.0.step(1.0, 0.5) { |x| p x }
 ```
 
 # Float#to_f
@@ -59880,6 +63622,16 @@ to_s() -> String
 
 ```ruby
 x.to_s
+```
+
+# Float#truncate
+
+truncate(?Integer ndigits) -> (Integer | Float)
+
+0 の方へ切り捨てる
+
+```ruby
+-2.7.truncate  #=> -2
 ```
 # FmrbApp
 
@@ -64821,14 +68573,14 @@ File.open("/home/a.txt", "r") do |f|
 end
 ```
 
-# File#path
+# File.path
 
-path() -> String
+path(String path) -> String
 
-開いたファイルのパス
+パスの文字列を返す
 
 ```ruby
-f.path
+File.path("/a/b")  #=> "/a/b"
 ```
 
 # File#path=
@@ -65986,9 +69738,9 @@ set_font(Symbol family, ?Integer size) -> Array[untyped]
 字の種類と大きさをえらぶ
 
 family は :default (6x8 の英数)、:ja (日本語)、:ja_bold (:ja の太字)。
-size は画素の高さで、:ja は 8 と 12 と 16、:ja_bold は 12。持っている字は
-機種で違う (Retro は 12 まで) ので、無い大きさや太字を頼むと近いものが
-選ばれる。戻り値は実際に選ばれた [family, size] で、太字が無かったことも
+size は画素の高さで、:ja は 8 (美咲) と 10・12・16 (efont)、:ja_bold は 12。
+持っている字は機種で違うことがある (日本語の字を持たないビルドは 8 だけ)
+ので、無い大きさや太字を頼むと近いもの (多くは 12) が選ばれる。戻り値は実際に選ばれた [family, size] で、太字が無かったことも
 これで分かる (自分で太く描くときの判断に使う)。
 ```ruby
 got = gfx.set_font(:ja, 12)
@@ -66001,7 +69753,7 @@ set_font_raw(:default | :ja | :ja_bold family, Integer size) -> FmrbGfx
 set_font の省略なしの形
 
 引数を省略できない単純な形。機種が持つ字への置き換えはしないので、
-無い大きさはエラーになる (:ja は 8・12・16、:ja_bold は 12。:default の
+無い大きさはエラーになる (:ja は 8・10・12・16、:ja_bold は 12。:default の
 size は使われない)。current_font は変わらない。包みは set_font。
 ```ruby
 gfx.set_font_raw(:ja, 12)
@@ -66068,12 +69820,28 @@ set_sprite_image_target(Integer image_id) -> FmrbGfx
 描く先をスプライトの絵にする
 
 この後の描画は、その絵の中の座標で絵に描かれる (原点は足さない)。0 で
-canvas に戻す。
+canvas に戻す。向け替わるのはこの canvas の描画だけで、ほかのアプリは
+その間も自分の canvas に描ける。
 包みは SpriteImage#set_target・#reset_target・#draw。
 ```ruby
 gfx.set_sprite_image_target(id)
 gfx.fill_rect(0, 0, 16, 16, FmrbGfx::RED)
 gfx.set_sprite_image_target(0)
+```
+
+# FmrbGfx#set_sprite_image_transparent
+
+set_sprite_image_transparent(Integer image_id, Integer transparent_color, bool use_transparent) -> FmrbGfx
+
+スプライトの絵の透ける色を替える
+
+これから置く・押す・型抜きで描くとき、transparent_color の画素が抜ける
+(use_transparent が偽なら全部の画素を描く)。描く命令といっしょに送る
+ので、前に頼んだ draw_tile は前の色で描かれる。
+包みは SpriteImage#set_transparent。
+```ruby
+gfx.set_sprite_image_transparent(
+  img.id, 0xE3, true)
 ```
 
 # FmrbGfx#set_sprite_visible
@@ -66160,18 +69928,20 @@ gfx.sync_file_raw(path, path)
 
 # FmrbGfx#text_width
 
-text_width(String text) -> Integer
+text_width(String text, ?Symbol family, ?Integer size) -> Integer
 
 字を描いたときの横幅を測る
 
 いま set_font で選んでいる字と set_text_size の倍率で測る。字を変えたら
 測り直す。UTF-8 を走査して画素の幅を返すので、日本語混じりでも文字数では
-なく実際の幅が返る。
+なく実際の幅が返る。family と size (set_font と同じ指定) を渡すと、
+選んでいる字でなくその字で測る (選び直しはしない)。
 
 ```ruby
 w = gfx.text_width(text)
 x = (gfx.area_width - w) / 2
 gfx.draw_text(x, 20, text, FmrbGfx::WHITE)
+w12 = gfx.text_width(text, :ja, 12)
 ```
 
 # FmrbGfx#transfer_file
@@ -69659,10 +73429,45 @@ set_target() -> void
 これから描く先をこの絵にする
 
 **戻すのを忘れない**。普通は `draw` を使えば前後の向け替えが要らない。
+向け替わるのはこのアプリの描画だけで、ほかのアプリの描画は入らない。
 ```ruby
 img.set_target
 @gfx.fill_rect(0, 0, 8, 8, 0xFF)
 img.reset_target
+```
+
+# SpriteImage#set_transparent
+
+set_transparent(Integer color, ?bool use) -> SpriteImage
+
+透ける色を替える
+
+これから置く・押すとき color の画素が抜ける。use に false を渡すと
+全部の画素を描く。前に頼んだ描画は前の色のまま。
+```ruby
+img.set_transparent(0xE3)
+img.set_transparent(0, false)
+```
+
+# SpriteImage#transparent_color
+
+transparent_color() -> Integer
+
+透ける色 (RGB332)
+
+`use_transparent?` が偽なら使われていない。
+```ruby
+c = img.transparent_color
+```
+
+# SpriteImage#use_transparent?
+
+use_transparent?() -> bool
+
+透ける色があるか
+
+```ruby
+img.use_transparent?
 ```
 
 # SpriteImage#width
@@ -71586,9 +75391,10 @@ text_field(Symbol id, Integer x, Integer y, Integer w, Integer h, ?String text, 
 1 行の文字入力欄を置く
 
 クリックで焦点が移り、焦点のある欄にキーが入ります。Enter で handle が
-id を返し (確定)、Esc で焦点が外れます。文字数は max まで。
+id を返し (確定)、Esc で焦点が外れます。日本語 (かな・漢字の確定) も
+入ります。max は半角の桁で数えます (全角の字は 2 桁)。
 カーソルは点滅しません (点滅は毎フレーム描くことになるため)。
-矢印キーによる欄内の移動はありません。追加と後退だけです。
+矢印キーによる欄内の移動はありません。追加と後退 (1 字ずつ) だけです。
 
 ```ruby
 @ui.text_field(:name, 40, 100, 120, 10, "song", max: 24)
@@ -72266,10 +76072,10 @@ reset_stat() -> nil
 
 停止時間の統計を 0 に戻す
 
-**計測用のビルド (`FMRB_GC_PROFILE=1`) にだけある**。ふつうのビルドでは NoMethodError に
-なるので、`GC.respond_to?(:reset_stat)` で確かめてから呼ぶ。戻り値は nil。
+0 に戻す統計は**計測用のビルド (`FMRB_GC_PROFILE=1`) にだけある**。ふつうのビルドでも
+呼べて、何もしない。戻り値は nil。
 ```ruby
-GC.reset_stat if GC.respond_to?(:reset_stat)
+GC.reset_stat
 ```
 
 # GC.scheduler_driven
@@ -72610,6 +76416,16 @@ GPIO::Error.peripheral_error(-1, "uart")
 `Enumerable` を取り込む。無い印は nil で、例外にならず、既定値は渡せない。
 String の印と Symbol の印は別物。`each_key` はブロックが要る (この版は Enumerator を持たない)。
 
+# Hash#assoc
+
+assoc(untyped key) -> (Array[untyped] | nil)
+
+キーがあれば [キー, 値] を返す
+
+```ruby
+{a: 1}.assoc(:a)  #=> [:a, 1]
+```
+
 # Hash#clear
 
 clear() -> Hash
@@ -72618,6 +76434,46 @@ clear() -> Hash
 
 ```ruby
 h.clear
+```
+
+# Hash#default
+
+default() -> untyped
+
+無いキーで返す既定の値
+
+```ruby
+Hash.new(0).default  #=> 0
+```
+
+# Hash#default_proc
+
+default_proc() -> (Proc | nil)
+
+無いキーで呼ぶブロックを返す
+
+```ruby
+h.default_proc
+```
+
+# Hash#default_proc=
+
+default_proc=(Proc | nil block) -> (Proc | nil)
+
+無いキーで呼ぶブロックを決める
+
+```ruby
+h.default_proc = proc_obj
+```
+
+# Hash#default=
+
+default=(untyped value) -> untyped
+
+無いキーで返す値を決める
+
+```ruby
+h.default = 0
 ```
 
 # Hash#delete
@@ -72656,6 +76512,16 @@ each_key() { (untyped key) -> untyped } -> self
 h.each_key { |k| p k }
 ```
 
+# Hash#each_value
+
+each_value() { (untyped value) -> untyped } -> self
+
+値ごとにブロックを実行する
+
+```ruby
+h.each_value { |v| p v }
+```
+
 # Hash#empty?
 
 empty?() -> bool
@@ -72686,6 +76552,16 @@ has_value?(untyped value) -> bool
 全部見るので重い。
 ```ruby
 if h.has_value?(v)
+```
+
+# Hash#include?
+
+include?(untyped key) -> bool
+
+キーがあるか (key? と同じ)
+
+```ruby
+h.include?(:a)
 ```
 
 # Hash#inspect
@@ -72741,6 +76617,16 @@ length() -> Integer
 n = h.length
 ```
 
+# Hash#member?
+
+member?(untyped key) -> bool
+
+キーがあるか (key? と同じ)
+
+```ruby
+h.member?(:a)
+```
+
 # Hash#merge
 
 merge(Hash other) -> self
@@ -72765,14 +76651,18 @@ conf.merge!(user)
 
 # Hash.new
 
-new() -> Hash
+new(?untyped default) ?{ (Hash[untyped, untyped] hash, untyped key) -> untyped } -> Hash
 
 空の Hash を作る
 
-**既定値は渡せない** (無い印はいつも nil)。
+既定値を渡すと、無い印を読んだときにそれが返る (数え上げに便利)。
+ブロックを渡すと、無い印のたびに `{ |h, k| ... }` の値が返る。
+**既定値は 1 つを使い回す**ので、配列や文字列を渡すと全部の印で
+同じ物になる。そのときはブロックで作る。
 ```ruby
-h = Hash.new
-h = {}
+count = Hash.new(0)
+count[:a] += 1
+lists = Hash.new { |h, k| h[k] = [] }
 ```
 
 # Hash#[]
@@ -72808,6 +76698,108 @@ h[:name] = "a"
 if h == other
 ```
 
+# Hash#rassoc
+
+rassoc(untyped value) -> (Array[untyped] | nil)
+
+値がそれの [キー, 値] を返す
+
+```ruby
+{a: 1}.rassoc(1)  #=> [:a, 1]
+```
+
+# Hash#rehash
+
+rehash() -> self
+
+キーの並びを作り直す
+
+キーにした配列などを後から書き換えたときに呼ぶ。
+```ruby
+h.rehash
+```
+
+# Hash#reject
+
+reject() { (untyped key, untyped value) -> untyped } -> Hash[untyped, untyped]
+
+ブロックが偽の組だけのハッシュを返す
+
+```ruby
+h.reject { |k, v| v.nil? }
+```
+
+# Hash#reject!
+
+reject!() { (untyped key, untyped value) -> untyped } -> (Hash[untyped, untyped] | nil)
+
+ブロックが真の組を除く (書き換える)
+
+```ruby
+h.reject! { |k, v| v == 0 }
+```
+
+# Hash#replace
+
+replace(Hash[untyped, untyped] other) -> self
+
+中身を別のハッシュと入れ替える
+
+```ruby
+h.replace({a: 1})
+```
+
+# Hash#select
+
+select() { (untyped key, untyped value) -> untyped } -> Hash[untyped, untyped]
+
+ブロックが真の組だけのハッシュを返す
+
+**ハッシュが返る** (配列でなく)。
+```ruby
+h.select { |k, v| v > 1 }
+```
+
+# Hash#select!
+
+select!() { (untyped key, untyped value) -> untyped } -> (Hash[untyped, untyped] | nil)
+
+ブロックが真の組だけ残す (書き換える)
+
+```ruby
+h.select! { |k, v| v > 1 }
+```
+
+# Hash#shift
+
+shift() -> (Array[untyped] | nil)
+
+最初の組を取り出して除く
+
+```ruby
+k, v = h.shift
+```
+
+# Hash#size
+
+size() -> Integer
+
+組の数を返す (length と同じ)
+
+```ruby
+h.size
+```
+
+# Hash#store
+
+store(untyped key, untyped value) -> untyped
+
+キーに値を入れる ([]= と同じ)
+
+```ruby
+h.store(:a, 1)
+```
+
 # Hash#to_h
 
 to_h() -> self
@@ -72817,6 +76809,16 @@ to_h() -> self
 そのまま返る。
 ```ruby
 h.to_h
+```
+
+# Hash#value?
+
+value?(untyped value) -> bool
+
+その値があるか
+
+```ruby
+h.value?(1)
 ```
 
 # Hash#values
@@ -72937,6 +76939,27 @@ abs() -> Integer
 d = (a - b).abs
 ```
 
+# Integer#between?
+
+between?(Integer | Float min, Integer | Float max) -> bool
+
+2 つの値の間にあるか
+
+両端を含む。`clamp` は無い。
+```ruby
+x.between?(0, 9)
+```
+
+# Integer#ceil
+
+ceil(?Integer ndigits) -> Integer
+
+切り上げる (負の桁で十の位などに)
+
+```ruby
+15.ceil(-1)  #=> 20
+```
+
 # Integer#chr
 
 chr() -> String
@@ -72946,6 +76969,26 @@ chr() -> String
 **0 から 255** の 1 バイト文字。
 ```ruby
 65.chr  #=> "A"
+```
+
+# Integer#div
+
+div(Integer | Float other) -> Integer
+
+割り算の商 (小さい方へ丸める)
+
+```ruby
+-7.div(2)  #=> -4
+```
+
+# Integer#divmod
+
+divmod(Integer | Float other) -> Array[Integer | Float]
+
+商と余りの組を返す
+
+```ruby
+q, r = 7.divmod(2)  #=> [3, 1]
 ```
 
 # Integer#downto
@@ -72959,6 +77002,56 @@ downto(Integer limit) { (Integer block_limit) -> untyped } -> Integer
 (a.length - 1).downto(0) do |i|
   a.delete_at(i) if drop?(a[i])
 end
+```
+
+# Integer#fdiv
+
+fdiv(Integer | Float other) -> Float
+
+割り算を小数で返す
+
+```ruby
+7.fdiv(2)  #=> 3.5
+```
+
+# Integer#finite?
+
+finite?() -> bool
+
+有限か (整数はいつも true)
+
+```ruby
+n.finite?  #=> true
+```
+
+# Integer#floor
+
+floor(?Integer ndigits) -> Integer
+
+切り捨てる (負の桁で十の位などに)
+
+```ruby
+15.floor(-1)  #=> 10
+```
+
+# Integer#infinite?
+
+infinite?() -> (Integer | nil)
+
+無限か (整数はいつも nil)
+
+```ruby
+n.infinite?  #=> nil
+```
+
+# Integer#next
+
+next() -> Integer
+
+1 足した数を返す
+
+```ruby
+1.next  #=> 2
 ```
 
 # Integer#+
@@ -73184,6 +77277,16 @@ n - 1
 v ^ 0xFF
 ```
 
+# Integer#quo
+
+quo(Integer | Float other) -> Float
+
+割り算を小数で返す (fdiv と同じ)
+
+```ruby
+7.quo(2)  #=> 3.5
+```
+
 # Integer#round
 
 round(?Integer ndigits) -> Integer
@@ -73194,6 +77297,27 @@ round(?Integer ndigits) -> Integer
 (`1234.round(-2)` は 1200)。丸めたい桁が大きすぎると 0。
 ```ruby
 1234.round(-2)   #=> 1200
+```
+
+# Integer#step
+
+step(Integer | Float limit, ?Integer | Float step) { (Integer | Float i) -> untyped } -> self
+
+上限まで刻みながらブロックを実行する
+
+**ブロックが要る** (ブロック無しは NotImplementedError)。
+```ruby
+1.step(10, 4) { |i| p i }  # 1, 5, 9
+```
+
+# Integer#succ
+
+succ() -> Integer
+
+1 足した数を返す (next と同じ)
+
+```ruby
+i.succ
 ```
 
 # Integer#times
@@ -73242,6 +77366,26 @@ to_s(?Integer base) -> String
 ```ruby
 255.to_s      #=> "255"
 255.to_s(16)  #=> "ff"
+```
+
+# Integer#truncate
+
+truncate(?Integer ndigits) -> Integer
+
+0 の方へ切り捨てる
+
+```ruby
+1234.truncate(-2)  #=> 1200
+```
+
+# Integer#upto
+
+upto(Integer limit) { (Integer i) -> untyped } -> self
+
+上限まで 1 ずつブロックを実行する
+
+```ruby
+1.upto(3) { |i| p i }
 ```
 # IO
 
@@ -73461,6 +77605,60 @@ JSON::Digger.new('[1, 2]').dig(1).parse
 0 以上 4294967295 以下の整数を返す (CRuby のような小数ではない)。`proc`・`lambda`・
 `->` でブロックを Proc にする。
 
+# Kernel#Array
+
+Array(untyped object) -> Array[untyped]
+
+配列にする (nil は [nil])
+
+配列はそのまま、ほかは 1 要素の配列。**nil も `[nil]`** になる。
+```ruby
+Array([1, 2])  #=> [1, 2]
+```
+
+# Kernel#Float
+
+Float(untyped object) -> Float
+
+小数に変える (読めないと例外)
+
+`to_f` と違い、数として読めない文字列は ArgumentError。
+```ruby
+Float("1.5")  #=> 1.5
+```
+
+# Kernel#Hash
+
+Hash(untyped object) -> Hash[untyped, untyped]
+
+ハッシュに変える
+
+```ruby
+Hash(nil)  #=> {}
+```
+
+# Kernel#Integer
+
+Integer(untyped object, ?Integer base) -> Integer
+
+整数に変える (読めないと例外)
+
+`to_i` と違い、数として読めない文字列は ArgumentError (`to_i` は 0)。`0x`・`0b` を読む。
+```ruby
+Integer("0x1f")  #=> 31
+Integer("12", 8)  #=> 10
+```
+
+# Kernel#String
+
+String(untyped object) -> String
+
+文字列に変える
+
+```ruby
+String(12)  #=> "12"
+```
+
 # Kernel.broadcast_message
 
 broadcast_message(Integer msg_type, String data, ?Integer timeout_ms) -> Integer
@@ -73472,6 +77670,49 @@ broadcast_message(Integer msg_type, String data, ?Integer timeout_ms) -> Integer
 64 バイトまで (超えると ArgumentError)。
 ```ruby
 n = Kernel.broadcast_message(99, "bye")
+```
+
+# Kernel#caller
+
+caller(?Integer start, ?Integer length) -> Array[String]
+
+呼び出し元の一覧を返す
+
+```ruby
+puts caller.first
+```
+
+# Kernel#eval
+
+eval(String code) -> untyped
+
+文字列を Ruby として実行する
+
+その場でコンパイルするので重い。毎フレームは呼ばない。
+```ruby
+eval("1 + 2")  #=> 3
+```
+
+# Kernel#fail
+
+fail(?untyped exception, ?String message) -> bot
+
+例外を起こす (raise と同じ)
+
+```ruby
+fail ArgumentError, "bad"
+```
+
+# Kernel#format
+
+format(String format, *untyped arguments) -> String
+
+書式に値を入れた文字列を返す
+
+`sprintf` と同じ。d・f・s・x・o・b・e と幅・桁・`0`・`-` が使える。
+```ruby
+format("%05.2f", 3.14159)  #=> "03.14"
+format("%3d|%-4s|%x", 7, "ab", 255)
 ```
 
 # Kernel#lambda
@@ -73586,6 +77827,17 @@ msg = Kernel.receive_message(2, 5000)
 type, data = msg if msg
 ```
 
+# Kernel#require
+
+require(String path) -> bool
+
+Ruby のファイルを読み込む
+
+読み込み済みなら false (2 回目は読まない)。パスは絶対パスで書く。
+```ruby
+require "/app/game/x/panels"
+```
+
 # Kernel.send_message
 
 send_message(Integer task_id, Integer msg_type, String data, ?Integer timeout_ms) -> bool
@@ -73600,6 +77852,17 @@ data は 64 バイトまで (**超えると ArgumentError**)。`timeout_ms`
 **false** (例外は出ない)。
 ```ruby
 Kernel.send_message(0, 1, "key_down:13")
+```
+
+# Kernel#usleep
+
+usleep(Integer microseconds) -> Integer
+
+マイクロ秒だけ待つ
+
+待つ間ほかのタスクは動く。細かい値は OS の刻みに丸まる。
+```ruby
+usleep(500)
 ```
 
 # Kernel#yield
@@ -74410,6 +78673,17 @@ nil.to_s  #=> ""
 ふつうは `proc` か `->` で作り、`call` (または `.()`) で呼ぶ。Spinel では
 **外のローカル変数を掴めない**ので、後で呼ぶ Proc に渡す値は引数で渡す。
 
+# Proc#arity
+
+arity() -> Integer
+
+受け取る引数の数を返す
+
+省略できる引数があると負の数。
+```ruby
+lambda { |a, b| }.arity  #=> 2
+```
+
 # Proc#call
 
 call(*untyped arguments) -> untyped
@@ -74431,11 +78705,32 @@ new() { (untyped argument) -> untyped } -> Proc
 ```ruby
 f = Proc.new { |v| v * 2 }
 ```
+
+# Proc#[]
+
+[](*untyped arguments) -> untyped
+
+呼び出す (call と同じ)
+
+```ruby
+f = lambda { |x| x * 2 }
+f[3]  #=> 6
+```
 # Range
 
 `each` でたどれる。`...` でも `last` は書いた方の端を返す (最後の要素ではない)。
 `===` は `case` の `when` で使われる。ブロックを取るメソッドは 1 回約 0.4ms なので、
 重い所では `while` に書きかえる。
+
+# Range#begin
+
+begin() -> untyped
+
+始まりの値を返す
+
+```ruby
+(1...3).begin  #=> 1
+```
 
 # Range#each
 
@@ -74448,6 +78743,17 @@ each() { (untyped element) -> untyped } -> self
 (0..7).each do |i|
   draw(i)
 end
+```
+
+# Range#end
+
+end() -> untyped
+
+終わりの値を返す
+
+`...` の範囲でも終わりの値そのもの (含まない値) を返す。
+```ruby
+(1...3).end  #=> 3
 ```
 
 # Range#exclude_end?
@@ -74471,6 +78777,16 @@ first() -> untyped
 (1..5).first  #=> 1
 ```
 
+# Range#include?
+
+include?(untyped object) -> bool
+
+範囲に含まれるか
+
+```ruby
+(1..9).include?(5)  #=> true
+```
+
 # Range#inspect
 
 inspect() -> String
@@ -74490,6 +78806,16 @@ last() -> untyped
 **`...` でも書いた方の端**が返る (最後の要素ではない)。
 ```ruby
 (1...5).last  #=> 5
+```
+
+# Range#member?
+
+member?(untyped object) -> bool
+
+範囲に含まれるか (include? と同じ)
+
+```ruby
+(1..9).member?(5)
 ```
 
 # Range.new
@@ -74582,13 +78908,69 @@ id = RNG.uuid
 `byteslice` で扱う。足すたびに新しい文字列ができるので、ループで組み立てるなら `<<`。
 **Regexp が無い**。
 
-# String#__ljust_rjust_argcheck
+# String#append_as_bytes
 
-__ljust_rjust_argcheck(Integer | String width_or_padding) -> nil
+append_as_bytes(String | Integer bytes) -> String
 
-ljust / rjust の引数検査に使う内部メソッド
+バイトを足す (文字として検査しない)
 
-**内部用**。自分で呼ぶものではない。
+**引数は 1 つだけ** (Integer なら 1 バイト)。UTF-8 として正しいかは見ない。
+```ruby
+s = "".dup
+s.append_as_bytes(0xE3)
+```
+
+# String#ascii_only?
+
+ascii_only?() -> bool
+
+ASCII だけでできているか
+
+```ruby
+"abc".ascii_only?  #=> true
+```
+
+# String#b
+
+b() -> String
+
+バイト列として扱う写しを返す
+
+写しは `length` と `[]` がバイトで数える。元の文字列はそのまま。
+```ruby
+"あ".b.length  #=> 3
+```
+
+# String#between?
+
+between?(String min, String max) -> bool
+
+2 つの値の間にあるか
+
+```ruby
+"b".between?("a", "c")  #=> true
+```
+
+# String#byteindex
+
+byteindex(String substring, ?Integer offset) -> (Integer | nil)
+
+部分文字列のバイトの位置を返す
+
+位置は**バイト**で数える (`index` は文字)。無ければ nil。
+```ruby
+"あい".byteindex("い")  #=> 3
+```
+
+# String#byterindex
+
+byterindex(String substring, ?Integer offset) -> (Integer | nil)
+
+後ろから探したバイトの位置を返す
+
+```ruby
+"a/b/c".byterindex("/")  #=> 3
+```
 
 # String#bytes
 
@@ -74644,6 +79026,69 @@ rest = s.byteslice(3,
   s.bytesize - 3).to_s
 ```
 
+# String#bytesplice
+
+bytesplice(Integer start, Integer length, String replacement) -> String
+
+バイトの範囲を置き換える
+
+**自分を書き換える**。位置と長さはバイトで、文字の途中を指すと例外。
+```ruby
+s.bytesplice(0, 3, "x")
+```
+
+# String#capitalize
+
+capitalize() -> String
+
+先頭だけ大文字にした文字列を返す
+
+```ruby
+"abc".capitalize  #=> "Abc"
+```
+
+# String#capitalize!
+
+capitalize!() -> (String | nil)
+
+先頭だけ大文字にする (自分を書き換える)
+
+変わらなかったときは nil。
+```ruby
+s.capitalize!
+```
+
+# String#casecmp
+
+casecmp(String other) -> (Integer | nil)
+
+大文字小文字を区別せず比べる
+
+```ruby
+"a".casecmp("A")  #=> 0
+```
+
+# String#casecmp?
+
+casecmp?(String other) -> (bool | nil)
+
+大文字小文字を区別せず等しいか
+
+```ruby
+"AbC".casecmp?("abc")  #=> true
+```
+
+# String#center
+
+center(Integer width, ?String padding) -> String
+
+中央に寄せて幅を埋める
+
+幅は**文字数**で数える (画面の幅ではない)。全角の字も 1 と数える。
+```ruby
+"ab".center(6, "*")  #=> "**ab**"
+```
+
 # String#chars
 
 chars() -> Array[String]
@@ -74677,6 +79122,36 @@ chomp!() -> (String | nil)
 line.chomp!
 ```
 
+# String#chop
+
+chop() -> String
+
+最後の 1 文字を除いた文字列を返す
+
+```ruby
+"abc".chop  #=> "ab"
+```
+
+# String#chop!
+
+chop!() -> (String | nil)
+
+最後の 1 文字を除く (自分を書き換える)
+
+```ruby
+s.chop!
+```
+
+# String#chr
+
+chr() -> String
+
+最初の 1 文字を返す
+
+```ruby
+"abc".chr  #=> "a"
+```
+
 # String#clear
 
 clear() -> String
@@ -74686,6 +79161,100 @@ clear() -> String
 同じ入れ物を使いまわす。
 ```ruby
 buf.clear
+```
+
+# String#codepoints
+
+codepoints() -> Array[Integer]
+
+文字ごとの符号位置の配列を返す
+
+```ruby
+"あa".codepoints  #=> [12354, 97]
+```
+
+# String#concat
+
+concat(*String | Integer others) -> String
+
+後ろにつなげる (自分を書き換える)
+
+Integer は符号位置として 1 文字を足す。
+```ruby
+s.concat("a", "b")
+```
+
+# String#count
+
+count(String characters) -> Integer
+
+指定した文字が何個あるか数える
+
+引数は**文字の集まり** (`tr` と同じ書き方、`a-z` も可)。部分文字列の数ではない。
+```ruby
+"hello".count("l")   #=> 2
+"hello".count("lo")  #=> 3
+```
+
+# String#delete
+
+delete(String characters) -> String
+
+指定した文字を除いた文字列を返す
+
+引数は文字の集まり (`count` と同じ)。
+```ruby
+"hello".delete("l")  #=> "heo"
+```
+
+# String#delete!
+
+delete!(String characters) -> (String | nil)
+
+指定した文字を除く (自分を書き換える)
+
+```ruby
+s.delete!(" ")
+```
+
+# String#delete_prefix
+
+delete_prefix(String prefix) -> String
+
+先頭の決まった文字列を除いて返す
+
+```ruby
+"/home/a".delete_prefix("/home/")
+```
+
+# String#delete_prefix!
+
+delete_prefix!(String prefix) -> (String | nil)
+
+先頭の決まった文字列を除く (書き換える)
+
+```ruby
+path.delete_prefix!("/")
+```
+
+# String#delete_suffix
+
+delete_suffix(String suffix) -> String
+
+末尾の決まった文字列を除いて返す
+
+```ruby
+"a.rb".delete_suffix(".rb")  #=> "a"
+```
+
+# String#delete_suffix!
+
+delete_suffix!(String suffix) -> (String | nil)
+
+末尾の決まった文字列を除く (書き換える)
+
+```ruby
+name.delete_suffix!(".txt")
 ```
 
 # String#downcase
@@ -74708,6 +79277,16 @@ downcase!() -> (String | nil)
 **変わらなければ nil**。
 ```ruby
 s.downcase!
+```
+
+# String#dump
+
+dump() -> String
+
+エスケープした表記を返す
+
+```ruby
+"a\n".dump  #=> "\"a\\n\""
 ```
 
 # String#each_byte
@@ -74734,6 +79313,16 @@ each_char() { (String character) -> untyped } -> self
 s.each_char do |c|
   draw(c)
 end
+```
+
+# String#each_codepoint
+
+each_codepoint() { (Integer codepoint) -> untyped } -> self
+
+符号位置ごとにブロックを実行する
+
+```ruby
+s.each_codepoint { |c| p c }
 ```
 
 # String#each_line
@@ -74781,6 +79370,39 @@ getbyte(Integer index) -> (Integer | nil)
 b = data.getbyte(4)
 ```
 
+# String#gsub
+
+gsub(String pattern, ?String replacement) ?{ (String match) -> untyped } -> String
+
+一致した所を全部置き換えた文字列を返す
+
+**探すのは文字列だけ** (Regexp が無い)。置き換えは文字列かブロック。置き換えの文字列の `\0` は一致した所。ハッシュは渡せない (TypeError)。
+```ruby
+"a-b-c".gsub("-", "+")  #=> "a+b+c"
+s.gsub("x") { |m| m.upcase }
+```
+
+# String#gsub!
+
+gsub!(String pattern, ?String replacement) ?{ (String match) -> untyped } -> (String | nil)
+
+一致した所を全部置き換える (書き換える)
+
+置き換えが無かったときは nil。探すのは文字列だけ。
+```ruby
+s.gsub!("\t", "  ")
+```
+
+# String#hex
+
+hex() -> Integer
+
+16 進数として読んだ整数を返す
+
+```ruby
+"ff".hex  #=> 255
+```
+
 # String#include?
 
 include?(String other) -> bool
@@ -74802,6 +79424,16 @@ index(String | Integer substring_or_codepoint, ?Integer offset) -> (Integer | ni
 ```ruby
 i = s.index("=")
 j = s.index(",", i + 1)
+```
+
+# String#insert
+
+insert(Integer index, String other) -> String
+
+指定した位置に文字列を入れる (書き換える)
+
+```ruby
+"ac".insert(1, "b")  #=> "abc"
 ```
 
 # String#inspect
@@ -74837,6 +79469,17 @@ length() -> Integer
 "あい".length  #=> 2
 ```
 
+# String#lines
+
+lines() -> Array[String]
+
+行ごとに分けた配列を返す
+
+各行は改行を残したまま。除くなら `split("\n")`。
+```ruby
+"a\nb\n".lines  #=> ["a\n", "b\n"]
+```
+
 # String#ljust
 
 ljust(Integer width, ?String padding) -> String
@@ -74869,6 +79512,36 @@ lstrip!() -> (String | nil)
 **変わらなければ nil**。
 ```ruby
 s.lstrip!
+```
+
+# String#next
+
+next() -> String
+
+次の文字列を返す ("az" から "ba")
+
+```ruby
+"a9".next  #=> "b0"
+```
+
+# String#next!
+
+next!() -> String
+
+次の文字列にする (書き換える)
+
+```ruby
+s.next!
+```
+
+# String#oct
+
+oct() -> Integer
+
+8 進数として読んだ整数を返す
+
+```ruby
+"17".oct  #=> 15
 ```
 
 # String#+
@@ -74981,6 +79654,18 @@ end
 "abc" < "abd"  #=> true
 ```
 
+# String#%
+
+%(untyped arguments) -> String
+
+書式に値を入れた文字列を返す
+
+`format` と同じ書式。値が 2 つ以上なら配列で渡す。
+```ruby
+"%03d" % 7        #=> "007"
+"%d-%s" % [1, "a"] #=> "1-a"
+```
+
 # String#*
 
 *(Integer count) -> String
@@ -75017,6 +79702,27 @@ buf << "a"
 buf << 65  # "A"
 ```
 
+# String#-@
+
+-@() -> String
+
+書き換えない文字列 (凍結) を返す
+
+```ruby
+NAME = -"title"
+```
+
+# String#+@
+
++@() -> String
+
+書き換えられる文字列を返す
+
+```ruby
+s = +""
+s << "abc"
+```
+
 # String#ord
 
 ord() -> Integer
@@ -75026,6 +79732,58 @@ ord() -> Integer
 **先頭の 1 文字だけ**。
 ```ruby
 "A".ord  #=> 65
+```
+
+# String#partition
+
+partition(String separator) -> Array[String]
+
+最初の区切りで 3 つに分ける
+
+区切りが無ければ `[自分, "", ""]`。
+```ruby
+"a=b=c".partition("=")
+#=> ["a", "=", "b=c"]
+```
+
+# String#prepend
+
+prepend(*String others) -> String
+
+前につなげる (自分を書き換える)
+
+```ruby
+"b".prepend("a")  #=> "ab"
+```
+
+# String#replace
+
+replace(String other) -> String
+
+中身を入れ替える
+
+```ruby
+s.replace("new")
+```
+
+# String#reverse
+
+reverse() -> String
+
+文字を逆の順にした文字列を返す
+
+```ruby
+"あいう".reverse  #=> "ういあ"
+```
+
+# String#reverse!
+
+reverse!() -> String
+
+文字を逆の順にする (書き換える)
+
+```ruby
+s.reverse!
 ```
 
 # String#rindex
@@ -75054,6 +79812,17 @@ n.to_s.rjust(4)
 "7".rjust(3, "0")  #=> "007"
 ```
 
+# String#rpartition
+
+rpartition(String separator) -> Array[String]
+
+最後の区切りで 3 つに分ける
+
+```ruby
+"a=b=c".rpartition("=")
+#=> ["a=b", "=", "c"]
+```
+
 # String#rstrip
 
 rstrip() -> String
@@ -75073,6 +79842,17 @@ rstrip!() -> (String | nil)
 **変わらなければ nil**。
 ```ruby
 s.rstrip!
+```
+
+# String#scrub
+
+scrub(?String replacement) -> String
+
+壊れたバイトを置き換えた文字列を返す
+
+UTF-8 として読めないバイトを置き換える。省略すると U+FFFD。
+```ruby
+"a\xffb".scrub("?")  #=> "a?b"
 ```
 
 # String#setbyte
@@ -75110,6 +79890,18 @@ slice(untyped index_or_range) -> (String | nil)
 s.slice(0, 3)
 ```
 
+# String#slice!
+
+slice!(untyped index_or_range, ?Integer length) -> (String | nil)
+
+切り出して、その分を除く
+
+位置は文字で数える。範囲の外なら nil。
+```ruby
+s = "abc".dup
+s.slice!(1)  #=> "b"  (s は "ac")
+```
+
 # String#split
 
 split(?String separator, ?Integer limit) -> Array[String]
@@ -75121,6 +79913,26 @@ split(?String separator, ?Integer limit) -> Array[String]
 ```ruby
 "a,b,c".split(",")
 "k=a=b".split("=", 2)
+```
+
+# String#squeeze
+
+squeeze(?String characters) -> String
+
+続いた同じ文字を 1 つにまとめる
+
+```ruby
+"aaab  c".squeeze  #=> "ab c"
+```
+
+# String#squeeze!
+
+squeeze!(?String characters) -> (String | nil)
+
+続いた同じ文字をまとめる (書き換える)
+
+```ruby
+s.squeeze!(" ")
 ```
 
 # String#start_with?
@@ -75153,6 +79965,67 @@ strip!() -> (String | nil)
 **変わらなければ nil**。
 ```ruby
 s.strip!
+```
+
+# String#sub
+
+sub(String pattern, ?String replacement) ?{ (String match) -> untyped } -> String
+
+最初に一致した所を置き換えた文字列を返す
+
+探すのは文字列だけ (Regexp が無い)。置き換えは文字列かブロック。
+```ruby
+"a-b-c".sub("-", "+")  #=> "a+b-c"
+```
+
+# String#sub!
+
+sub!(String pattern, ?String replacement) ?{ (String match) -> untyped } -> (String | nil)
+
+最初に一致した所を置き換える (書き換える)
+
+```ruby
+s.sub!(" ", "_")
+```
+
+# String#succ
+
+succ() -> String
+
+次の文字列を返す (next と同じ)
+
+```ruby
+"az".succ  #=> "ba"
+```
+
+# String#succ!
+
+succ!() -> String
+
+次の文字列にする (next! と同じ)
+
+```ruby
+s.succ!
+```
+
+# String#swapcase
+
+swapcase() -> String
+
+大文字と小文字を入れ替えた文字列を返す
+
+```ruby
+"aB".swapcase  #=> "Ab"
+```
+
+# String#swapcase!
+
+swapcase!() -> (String | nil)
+
+大文字と小文字を入れ替える (書き換える)
+
+```ruby
+s.swapcase!
 ```
 
 # String#to_f
@@ -75222,6 +80095,48 @@ tr!(String source, String replacement) -> (String | nil)
 s.tr!("-", "_")
 ```
 
+# String#tr_s
+
+tr_s(String source, String replacement) -> String
+
+文字を置き換え、続いた結果をまとめる
+
+```ruby
+"aabb".tr_s("ab", "xy")  #=> "xy"
+```
+
+# String#tr_s!
+
+tr_s!(String source, String replacement) -> (String | nil)
+
+tr_s を自分に施す
+
+```ruby
+s.tr_s!("ab", "xy")
+```
+
+# String#unpack
+
+unpack(String template) -> Array[untyped]
+
+バイト列を書式で数の配列に戻す
+
+書式は `Array#pack` と同じ (C・n・N・v・V・a・A など)。
+```ruby
+"AB".unpack("C*")  #=> [65, 66]
+w, h = data.unpack("nn")
+```
+
+# String#unpack1
+
+unpack1(String template) -> untyped
+
+書式で最初の 1 つだけ取り出す
+
+```ruby
+"\x01\x02".unpack1("n")  #=> 258
+```
+
 # String#upcase
 
 upcase() -> String
@@ -75242,6 +80157,16 @@ upcase!() -> (String | nil)
 ```ruby
 s.upcase!
 ```
+
+# String#upto
+
+upto(String last, ?bool exclusive) { (String s) -> untyped } -> self
+
+その文字列まで順にブロックを実行する
+
+```ruby
+"a".upto("c") { |s| p s }
+```
 # Symbol
 
 同じ名前は同じ物なので、比べるのは速い。ここに載せているのは `<=>`・`==`・
@@ -75255,6 +80180,16 @@ inspect() -> String
 
 ```ruby
 p :name  #=> :name
+```
+
+# Symbol#name
+
+name() -> String
+
+名前の文字列を返す
+
+```ruby
+:ok.name  #=> "ok"
 ```
 
 # Symbol#===
@@ -75288,6 +80223,16 @@ a <=> b
 **同じ印は同じ物**なので、比べるのは速い。
 ```ruby
 if k == :name
+```
+
+# Symbol#to_proc
+
+to_proc() -> Proc
+
+そのメソッドを呼ぶ Proc にする
+
+```ruby
+[1, 2].map(&:to_s)  #=> ["1", "2"]
 ```
 
 # Symbol#to_sym
@@ -75851,6 +80796,36 @@ t.zone   #=> "+0900"
 # TrueClass
 
 このファイルにはメソッドを載せていない。
+
+# TrueClass#&
+
+&(untyped other) -> bool
+
+論理積
+
+```ruby
+true & false  #=> false
+```
+
+# TrueClass#|
+
+|(untyped other) -> bool
+
+論理和 (いつも true)
+
+```ruby
+true | x  #=> true
+```
+
+# TrueClass#^
+
+^(untyped other) -> bool
+
+排他的論理和
+
+```ruby
+true ^ true  #=> false
+```
 # UART
 
 上流の PicoRuby と同じ書き方のクラス。`UART.new` で開き、`puts`・`write` で送り、

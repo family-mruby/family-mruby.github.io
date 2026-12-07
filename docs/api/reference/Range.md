@@ -46,6 +46,27 @@ when 0..9 then digit
 end
 ```
 
+### Range#begin
+
+<pre class="fmrb-sig"><code>begin() -&gt; untyped</code></pre>
+
+Return the first value
+
+```ruby
+(1...3).begin  #=> 1
+```
+
+### Range#end
+
+<pre class="fmrb-sig"><code>end() -&gt; untyped</code></pre>
+
+Return the end value
+
+For a `...` range it is still the end value, the one left out.
+```ruby
+(1...3).end  #=> 3
+```
+
 ### Range#exclude_end?
 
 <pre class="fmrb-sig"><code>exclude_end?() -&gt; bool</code></pre>
@@ -67,6 +88,16 @@ Return start value of range
 (1..5).first  #=> 1
 ```
 
+### Range#include?
+
+<pre class="fmrb-sig"><code>include?(untyped object) -&gt; bool</code></pre>
+
+Whether a value is in the range
+
+```ruby
+(1..9).include?(5)  #=> true
+```
+
 ### Range#inspect
 
 <pre class="fmrb-sig"><code>inspect() -&gt; <a href="../String/">String</a></code></pre>
@@ -86,6 +117,16 @@ Return end value of range
 **The end as written**, even for `...` -- not the last element.
 ```ruby
 (1...5).last  #=> 5
+```
+
+### Range#member?
+
+<pre class="fmrb-sig"><code>member?(untyped object) -&gt; bool</code></pre>
+
+Whether a value is in the range
+
+```ruby
+(1..9).member?(5)
 ```
 
 ### Range#to_s
@@ -113,4 +154,4 @@ end
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

@@ -6,6 +6,16 @@
 
 ## クラスメソッド
 
+### Exception.exception
+
+<pre class="fmrb-sig"><code>exception(?<a href="../String/">String</a> message) -&gt; Exception</code></pre>
+
+例外を作る (new と同じ)
+
+```ruby
+RuntimeError.exception("x")
+```
+
 ### Exception.new
 
 <pre class="fmrb-sig"><code>new(?<a href="../String/">String</a> message) -&gt; Exception</code></pre>
@@ -21,6 +31,16 @@ e.message   #=> "no map"
 
 ## インスタンスメソッド
 
+### Exception#exception
+
+<pre class="fmrb-sig"><code>exception(?<a href="../String/">String</a> message) -&gt; Exception</code></pre>
+
+例外そのものか、伝言を変えた写しを返す
+
+```ruby
+e2 = e.exception("again")
+```
+
 ### Exception#message
 
 <pre class="fmrb-sig"><code>message() -&gt; <a href="../String/">String</a></code></pre>
@@ -33,6 +53,16 @@ begin
 rescue => e
   show(e.message)
 end
+```
+
+### Exception#set_backtrace
+
+<pre class="fmrb-sig"><code>set_backtrace(<a href="../Array/">Array</a>[<a href="../String/">String</a>] backtrace) -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
+
+呼び出しの履歴を入れる
+
+```ruby
+e.set_backtrace(caller)
 ```
 
 ### Exception#to_s
@@ -72,4 +102,4 @@ Log.error(bt[0]) if bt && bt[0]
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

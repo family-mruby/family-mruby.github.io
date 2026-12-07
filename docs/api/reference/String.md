@@ -20,6 +20,18 @@ A string is always true, so this is always false.
 !"a"  #=> false
 ```
 
+### String#%
+
+<pre class="fmrb-sig"><code>%(untyped arguments) -&gt; String</code></pre>
+
+Format values into the string
+
+The same directives as `format`; pass two or more values as an array.
+```ruby
+"%03d" % 7        #=> "007"
+"%d-%s" % [1, "a"] #=> "1-a"
+```
+
 ### String#*
 
 <pre class="fmrb-sig"><code>*(<a href="../Integer/">Integer</a> count) -&gt; String</code></pre>
@@ -41,6 +53,27 @@ Concatenate strings
 Every `+` makes a new string; build up with `<<` inside a loop instead.
 ```ruby
 a = "foo" + "bar"
+```
+
+### String#+@
+
+<pre class="fmrb-sig"><code>+@() -&gt; String</code></pre>
+
+Return a string that may be changed
+
+```ruby
+s = +""
+s << "abc"
+```
+
+### String#-@
+
+<pre class="fmrb-sig"><code>-@() -&gt; String</code></pre>
+
+Return a frozen string
+
+```ruby
+NAME = -"title"
 ```
 
 ### String#<
@@ -157,13 +190,69 @@ s[0] = "X"
 s[0, 2] = "ab"
 ```
 
-### String#__ljust_rjust_argcheck
+### String#append_as_bytes
 
-<pre class="fmrb-sig"><code>__ljust_rjust_argcheck(<a href="../Integer/">Integer</a> | String width_or_padding) -&gt; nil</code></pre>
+<pre class="fmrb-sig"><code>append_as_bytes(String | <a href="../Integer/">Integer</a> bytes) -&gt; String</code></pre>
 
-Internal argument check for ljust and rjust
+Append bytes without checking them
 
-**Internal.** Not meant to be called.
+**One argument only** (an Integer is one byte). It does not check the result is valid UTF-8.
+```ruby
+s = "".dup
+s.append_as_bytes(0xE3)
+```
+
+### String#ascii_only?
+
+<pre class="fmrb-sig"><code>ascii_only?() -&gt; bool</code></pre>
+
+Whether it has only ASCII characters
+
+```ruby
+"abc".ascii_only?  #=> true
+```
+
+### String#b
+
+<pre class="fmrb-sig"><code>b() -&gt; String</code></pre>
+
+Return a copy that counts bytes
+
+In the copy `length` and `[]` count bytes; the original is unchanged.
+```ruby
+"あ".b.length  #=> 3
+```
+
+### String#between?
+
+<pre class="fmrb-sig"><code>between?(String min, String max) -&gt; bool</code></pre>
+
+Whether it lies between two values
+
+```ruby
+"b".between?("a", "c")  #=> true
+```
+
+### String#byteindex
+
+<pre class="fmrb-sig"><code>byteindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Return the byte position of a substring
+
+The position counts **bytes** (`index` counts characters). nil when it is not there.
+```ruby
+"あい".byteindex("い")  #=> 3
+```
+
+### String#byterindex
+
+<pre class="fmrb-sig"><code>byterindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Return the last byte position of a substring
+
+```ruby
+"a/b/c".byterindex("/")  #=> 3
+```
 
 ### String#bytes
 
@@ -221,6 +310,69 @@ rest = s.byteslice(3,
   s.bytesize - 3).to_s
 ```
 
+### String#bytesplice
+
+<pre class="fmrb-sig"><code>bytesplice(<a href="../Integer/">Integer</a> start, <a href="../Integer/">Integer</a> length, String replacement) -&gt; String</code></pre>
+
+Replace a range of bytes
+
+**Changes the receiver.** Start and length are bytes; one in the middle of a character raises.
+```ruby
+s.bytesplice(0, 3, "x")
+```
+
+### String#capitalize
+
+<pre class="fmrb-sig"><code>capitalize() -&gt; String</code></pre>
+
+Return it with the first letter capitalized
+
+```ruby
+"abc".capitalize  #=> "Abc"
+```
+
+### String#capitalize!
+
+<pre class="fmrb-sig"><code>capitalize!() -&gt; (String | nil)</code></pre>
+
+Capitalize the first letter in place
+
+nil when nothing changed.
+```ruby
+s.capitalize!
+```
+
+### String#casecmp
+
+<pre class="fmrb-sig"><code>casecmp(String other) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Compare ignoring case
+
+```ruby
+"a".casecmp("A")  #=> 0
+```
+
+### String#casecmp?
+
+<pre class="fmrb-sig"><code>casecmp?(String other) -&gt; (bool | nil)</code></pre>
+
+Whether equal ignoring case
+
+```ruby
+"AbC".casecmp?("abc")  #=> true
+```
+
+### String#center
+
+<pre class="fmrb-sig"><code>center(<a href="../Integer/">Integer</a> width, ?String padding) -&gt; String</code></pre>
+
+Center it in a width, padding both sides
+
+The width counts **characters**, not screen width; a full-width character counts as 1.
+```ruby
+"ab".center(6, "*")  #=> "**ab**"
+```
+
 ### String#chars
 
 <pre class="fmrb-sig"><code>chars() -&gt; <a href="../Array/">Array</a>[String]</code></pre>
@@ -254,6 +406,36 @@ Remove trailing newline destructively
 line.chomp!
 ```
 
+### String#chop
+
+<pre class="fmrb-sig"><code>chop() -&gt; String</code></pre>
+
+Return it without the last character
+
+```ruby
+"abc".chop  #=> "ab"
+```
+
+### String#chop!
+
+<pre class="fmrb-sig"><code>chop!() -&gt; (String | nil)</code></pre>
+
+Remove the last character in place
+
+```ruby
+s.chop!
+```
+
+### String#chr
+
+<pre class="fmrb-sig"><code>chr() -&gt; String</code></pre>
+
+Return the first character
+
+```ruby
+"abc".chr  #=> "a"
+```
+
 ### String#clear
 
 <pre class="fmrb-sig"><code>clear() -&gt; String</code></pre>
@@ -263,6 +445,100 @@ Clear string contents
 Reuses the same object.
 ```ruby
 buf.clear
+```
+
+### String#codepoints
+
+<pre class="fmrb-sig"><code>codepoints() -&gt; <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>]</code></pre>
+
+Return the code points as an array
+
+```ruby
+"あa".codepoints  #=> [12354, 97]
+```
+
+### String#concat
+
+<pre class="fmrb-sig"><code>concat(*String | <a href="../Integer/">Integer</a> others) -&gt; String</code></pre>
+
+Append to the receiver
+
+An Integer appends the character with that code point.
+```ruby
+s.concat("a", "b")
+```
+
+### String#count
+
+<pre class="fmrb-sig"><code>count(String characters) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Count the characters from a set
+
+The argument is **a set of characters** (written as for `tr`, `a-z` too), not a substring.
+```ruby
+"hello".count("l")   #=> 2
+"hello".count("lo")  #=> 3
+```
+
+### String#delete
+
+<pre class="fmrb-sig"><code>delete(String characters) -&gt; String</code></pre>
+
+Return it without the characters from a set
+
+The argument is a set of characters, as for `count`.
+```ruby
+"hello".delete("l")  #=> "heo"
+```
+
+### String#delete!
+
+<pre class="fmrb-sig"><code>delete!(String characters) -&gt; (String | nil)</code></pre>
+
+Delete characters from a set in place
+
+```ruby
+s.delete!(" ")
+```
+
+### String#delete_prefix
+
+<pre class="fmrb-sig"><code>delete_prefix(String prefix) -&gt; String</code></pre>
+
+Return it without a leading string
+
+```ruby
+"/home/a".delete_prefix("/home/")
+```
+
+### String#delete_prefix!
+
+<pre class="fmrb-sig"><code>delete_prefix!(String prefix) -&gt; (String | nil)</code></pre>
+
+Remove a leading string in place
+
+```ruby
+path.delete_prefix!("/")
+```
+
+### String#delete_suffix
+
+<pre class="fmrb-sig"><code>delete_suffix(String suffix) -&gt; String</code></pre>
+
+Return it without a trailing string
+
+```ruby
+"a.rb".delete_suffix(".rb")  #=> "a"
+```
+
+### String#delete_suffix!
+
+<pre class="fmrb-sig"><code>delete_suffix!(String suffix) -&gt; (String | nil)</code></pre>
+
+Remove a trailing string in place
+
+```ruby
+name.delete_suffix!(".txt")
 ```
 
 ### String#downcase
@@ -285,6 +561,16 @@ Convert to lowercase destructively
 **nil when nothing changed.**
 ```ruby
 s.downcase!
+```
+
+### String#dump
+
+<pre class="fmrb-sig"><code>dump() -&gt; String</code></pre>
+
+Return it with escapes, in quotes
+
+```ruby
+"a\n".dump  #=> "\"a\\n\""
 ```
 
 ### String#each_byte
@@ -311,6 +597,16 @@ Execute block for each character
 s.each_char do |c|
   draw(c)
 end
+```
+
+### String#each_codepoint
+
+<pre class="fmrb-sig"><code>each_codepoint() { (<a href="../Integer/">Integer</a> codepoint) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block for each code point
+
+```ruby
+s.each_codepoint { |c| p c }
 ```
 
 ### String#each_line
@@ -359,6 +655,170 @@ Get byte value at specified position
 **The way to read binary data.** nil outside the string.
 ```ruby
 b = data.getbyte(4)
+```
+
+### String#gsub
+
+<pre class="fmrb-sig"><code>gsub(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
+
+Return it with every match replaced
+
+**The pattern is a String** (there is no Regexp). Replace with a string or a block; `\0` in the string is the match. A Hash is refused (TypeError).
+```ruby
+"a-b-c".gsub("-", "+")  #=> "a+b+c"
+s.gsub("x") { |m| m.upcase }
+```
+
+### String#gsub!
+
+<pre class="fmrb-sig"><code>gsub!(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
+
+Replace every match in place
+
+nil when nothing was replaced. The pattern is a String.
+```ruby
+s.gsub!("\t", "  ")
+```
+
+### String#hex
+
+<pre class="fmrb-sig"><code>hex() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Read it as a hexadecimal number
+
+```ruby
+"ff".hex  #=> 255
+```
+
+### String#insert
+
+<pre class="fmrb-sig"><code>insert(<a href="../Integer/">Integer</a> index, String other) -&gt; String</code></pre>
+
+Insert a string at a position
+
+```ruby
+"ac".insert(1, "b")  #=> "abc"
+```
+
+### String#lines
+
+<pre class="fmrb-sig"><code>lines() -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+
+Return the lines as an array
+
+Each line keeps its newline; `split("\n")` drops them.
+```ruby
+"a\nb\n".lines  #=> ["a\n", "b\n"]
+```
+
+### String#next
+
+<pre class="fmrb-sig"><code>next() -&gt; String</code></pre>
+
+Return the successor ("az" to "ba")
+
+```ruby
+"a9".next  #=> "b0"
+```
+
+### String#next!
+
+<pre class="fmrb-sig"><code>next!() -&gt; String</code></pre>
+
+Replace it with its successor
+
+```ruby
+s.next!
+```
+
+### String#oct
+
+<pre class="fmrb-sig"><code>oct() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Read it as an octal number
+
+```ruby
+"17".oct  #=> 15
+```
+
+### String#partition
+
+<pre class="fmrb-sig"><code>partition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+
+Split in three at the first separator
+
+Without the separator: `[self, "", ""]`.
+```ruby
+"a=b=c".partition("=")
+#=> ["a", "=", "b=c"]
+```
+
+### String#prepend
+
+<pre class="fmrb-sig"><code>prepend(*String others) -&gt; String</code></pre>
+
+Prepend to the receiver
+
+```ruby
+"b".prepend("a")  #=> "ab"
+```
+
+### String#replace
+
+<pre class="fmrb-sig"><code>replace(String other) -&gt; String</code></pre>
+
+Replace the contents
+
+```ruby
+s.replace("new")
+```
+
+### String#reverse
+
+<pre class="fmrb-sig"><code>reverse() -&gt; String</code></pre>
+
+Return the characters in reverse order
+
+```ruby
+"あいう".reverse  #=> "ういあ"
+```
+
+### String#reverse!
+
+<pre class="fmrb-sig"><code>reverse!() -&gt; String</code></pre>
+
+Reverse the characters in place
+
+```ruby
+s.reverse!
+```
+
+### String#rpartition
+
+<pre class="fmrb-sig"><code>rpartition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+
+Split in three at the last separator
+
+```ruby
+"a=b=c".rpartition("=")
+#=> ["a=b", "=", "c"]
+```
+
+### String#scrub
+
+<pre class="fmrb-sig"><code>scrub(?String replacement) -&gt; String</code></pre>
+
+Return it with invalid bytes replaced
+
+Replaces bytes that are not valid UTF-8; U+FFFD when no replacement is given.
+```ruby
+"a\xffb".scrub("?")  #=> "a?b"
 ```
 
 ### String#setbyte
@@ -548,6 +1008,18 @@ The same as `[]`.
 s.slice(0, 3)
 ```
 
+### String#slice!
+
+<pre class="fmrb-sig"><code>slice!(untyped index_or_range, ?<a href="../Integer/">Integer</a> length) -&gt; (String | nil)</code></pre>
+
+Cut a part out and remove it
+
+Positions count characters; nil outside the string.
+```ruby
+s = "abc".dup
+s.slice!(1)  #=> "b"
+```
+
 ### String#split
 
 <pre class="fmrb-sig"><code>split(?String separator, ?<a href="../Integer/">Integer</a> limit) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
@@ -559,6 +1031,26 @@ together -- what you want for a `key=value` line.
 ```ruby
 "a,b,c".split(",")
 "k=a=b".split("=", 2)
+```
+
+### String#squeeze
+
+<pre class="fmrb-sig"><code>squeeze(?String characters) -&gt; String</code></pre>
+
+Collapse runs of the same character
+
+```ruby
+"aaab  c".squeeze  #=> "ab c"
+```
+
+### String#squeeze!
+
+<pre class="fmrb-sig"><code>squeeze!(?String characters) -&gt; (String | nil)</code></pre>
+
+Collapse runs in place
+
+```ruby
+s.squeeze!(" ")
 ```
 
 ### String#start_with?
@@ -591,6 +1083,73 @@ Remove leading and trailing whitespace destructively
 **nil when nothing changed.**
 ```ruby
 s.strip!
+```
+
+### String#sub
+
+<pre class="fmrb-sig"><code>sub(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
+
+Return it with the first match replaced
+
+The pattern is a String (there is no Regexp). Replace with a string or a block.
+```ruby
+"a-b-c".sub("-", "+")  #=> "a+b-c"
+```
+
+### String#sub!
+
+<pre class="fmrb-sig"><code>sub!(
+  String pattern,
+  ?String replacement
+) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
+
+Replace the first match in place
+
+```ruby
+s.sub!(" ", "_")
+```
+
+### String#succ
+
+<pre class="fmrb-sig"><code>succ() -&gt; String</code></pre>
+
+Return the successor (same as next)
+
+```ruby
+"az".succ  #=> "ba"
+```
+
+### String#succ!
+
+<pre class="fmrb-sig"><code>succ!() -&gt; String</code></pre>
+
+Replace it with its successor
+
+```ruby
+s.succ!
+```
+
+### String#swapcase
+
+<pre class="fmrb-sig"><code>swapcase() -&gt; String</code></pre>
+
+Return it with the case swapped
+
+```ruby
+"aB".swapcase  #=> "Ab"
+```
+
+### String#swapcase!
+
+<pre class="fmrb-sig"><code>swapcase!() -&gt; (String | nil)</code></pre>
+
+Swap the case in place
+
+```ruby
+s.swapcase!
 ```
 
 ### String#to_f
@@ -660,6 +1219,48 @@ Replace characters destructively
 s.tr!("-", "_")
 ```
 
+### String#tr_s
+
+<pre class="fmrb-sig"><code>tr_s(String source, String replacement) -&gt; String</code></pre>
+
+Translate characters, squeezing the runs
+
+```ruby
+"aabb".tr_s("ab", "xy")  #=> "xy"
+```
+
+### String#tr_s!
+
+<pre class="fmrb-sig"><code>tr_s!(String source, String replacement) -&gt; (String | nil)</code></pre>
+
+tr_s in place
+
+```ruby
+s.tr_s!("ab", "xy")
+```
+
+### String#unpack
+
+<pre class="fmrb-sig"><code>unpack(String template) -&gt; <a href="../Array/">Array</a>[untyped]</code></pre>
+
+Decode the bytes into values by a template
+
+The template is `Array#pack`'s (C, n, N, v, V, a, A and so on).
+```ruby
+"AB".unpack("C*")  #=> [65, 66]
+w, h = data.unpack("nn")
+```
+
+### String#unpack1
+
+<pre class="fmrb-sig"><code>unpack1(String template) -&gt; untyped</code></pre>
+
+Decode just the first value
+
+```ruby
+"\x01\x02".unpack1("n")  #=> 258
+```
+
 ### String#upcase
 
 <pre class="fmrb-sig"><code>upcase() -&gt; String</code></pre>
@@ -681,6 +1282,16 @@ Convert to uppercase destructively
 s.upcase!
 ```
 
+### String#upto
+
+<pre class="fmrb-sig"><code>upto(String last, ?bool exclusive) { (String s) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block for each string up to a last one
+
+```ruby
+"a".upto("c") { |s| p s }
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

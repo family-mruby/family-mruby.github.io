@@ -7,6 +7,16 @@ also catches running out of memory (`NoMemoryError`) and of stack (`SystemStackE
 
 ## Class methods
 
+### Exception.exception
+
+<pre class="fmrb-sig"><code>exception(?<a href="../String/">String</a> message) -&gt; Exception</code></pre>
+
+Make an exception (same as new)
+
+```ruby
+RuntimeError.exception("x")
+```
+
 ### Exception.new
 
 <pre class="fmrb-sig"><code>new(?<a href="../String/">String</a> message) -&gt; Exception</code></pre>
@@ -23,6 +33,16 @@ e.message   #=> "no map"
 
 ## Instance methods
 
+### Exception#exception
+
+<pre class="fmrb-sig"><code>exception(?<a href="../String/">String</a> message) -&gt; Exception</code></pre>
+
+Return it, or a copy with another message
+
+```ruby
+e2 = e.exception("again")
+```
+
 ### Exception#message
 
 <pre class="fmrb-sig"><code>message() -&gt; <a href="../String/">String</a></code></pre>
@@ -35,6 +55,16 @@ begin
 rescue => e
   show(e.message)
 end
+```
+
+### Exception#set_backtrace
+
+<pre class="fmrb-sig"><code>set_backtrace(<a href="../Array/">Array</a>[<a href="../String/">String</a>] backtrace) -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
+
+Set the backtrace
+
+```ruby
+e.set_backtrace(caller)
 ```
 
 ### Exception#to_s
@@ -74,4 +104,4 @@ Log.error(bt[0]) if bt && bt[0]
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

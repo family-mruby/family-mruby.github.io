@@ -10,14 +10,18 @@ different. `each_key` needs a block (this build has no Enumerator).
 
 ### Hash.new
 
-<pre class="fmrb-sig"><code>new() -&gt; Hash</code></pre>
+<pre class="fmrb-sig"><code>new(?untyped default) ?{ (Hash[untyped, untyped] hash, untyped key) -&gt; untyped } -&gt; Hash</code></pre>
 
 Make an empty hash
 
-**No default can be given**; a missing key is always nil.
+With a default, reading a missing key gives it (handy for counting).
+With a block, a missing key gives the block's value `{ |h, k| ... }`.
+**The default is one object shared by every key**, so pass an Array
+or a String through a block instead.
 ```ruby
-h = Hash.new
-h = {}
+count = Hash.new(0)
+count[:a] += 1
+lists = Hash.new { |h, k| h[k] = [] }
 ```
 
 ## Instance methods
@@ -56,6 +60,16 @@ value.
 h[:name] = "a"
 ```
 
+### Hash#assoc
+
+<pre class="fmrb-sig"><code>assoc(untyped key) -&gt; (<a href="../Array/">Array</a>[untyped] | nil)</code></pre>
+
+Return [key, value] for a key
+
+```ruby
+{a: 1}.assoc(:a)  #=> [:a, 1]
+```
+
 ### Hash#clear
 
 <pre class="fmrb-sig"><code>clear() -&gt; Hash</code></pre>
@@ -64,6 +78,46 @@ Remove all elements from hash
 
 ```ruby
 h.clear
+```
+
+### Hash#default
+
+<pre class="fmrb-sig"><code>default() -&gt; untyped</code></pre>
+
+The value given for a missing key
+
+```ruby
+Hash.new(0).default  #=> 0
+```
+
+### Hash#default=
+
+<pre class="fmrb-sig"><code>default=(untyped value) -&gt; untyped</code></pre>
+
+Set the value given for a missing key
+
+```ruby
+h.default = 0
+```
+
+### Hash#default_proc
+
+<pre class="fmrb-sig"><code>default_proc() -&gt; (<a href="../Proc/">Proc</a> | nil)</code></pre>
+
+The block called for a missing key
+
+```ruby
+h.default_proc
+```
+
+### Hash#default_proc=
+
+<pre class="fmrb-sig"><code>default_proc=(<a href="../Proc/">Proc</a> | nil block) -&gt; (<a href="../Proc/">Proc</a> | nil)</code></pre>
+
+Set the block called for a missing key
+
+```ruby
+h.default_proc = proc_obj
 ```
 
 ### Hash#delete
@@ -102,6 +156,16 @@ no Enumerator). Returns the hash itself.
 h.each_key { |k| p k }
 ```
 
+### Hash#each_value
+
+<pre class="fmrb-sig"><code>each_value() { (untyped value) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block for each value
+
+```ruby
+h.each_value { |v| p v }
+```
+
 ### Hash#empty?
 
 <pre class="fmrb-sig"><code>empty?() -&gt; bool</code></pre>
@@ -121,6 +185,16 @@ Check if specified key exists
 How you tell a key holding nil from a key that is not there.
 ```ruby
 if h.has_key?(:name)
+```
+
+### Hash#include?
+
+<pre class="fmrb-sig"><code>include?(untyped key) -&gt; bool</code></pre>
+
+Whether it has a key (same as key?)
+
+```ruby
+h.include?(:a)
 ```
 
 ### Hash#key?
@@ -187,6 +261,16 @@ Return number of elements in hash
 n = h.length
 ```
 
+### Hash#member?
+
+<pre class="fmrb-sig"><code>member?(untyped key) -&gt; bool</code></pre>
+
+Whether it has a key (same as key?)
+
+```ruby
+h.member?(:a)
+```
+
 ### Hash#merge
 
 <pre class="fmrb-sig"><code>merge(Hash other) -&gt; self</code></pre>
@@ -210,6 +294,108 @@ Merges into this hash.
 conf.merge!(user)
 ```
 
+### Hash#rassoc
+
+<pre class="fmrb-sig"><code>rassoc(untyped value) -&gt; (<a href="../Array/">Array</a>[untyped] | nil)</code></pre>
+
+Return [key, value] for a value
+
+```ruby
+{a: 1}.rassoc(1)  #=> [:a, 1]
+```
+
+### Hash#rehash
+
+<pre class="fmrb-sig"><code>rehash() -&gt; self</code></pre>
+
+Rebuild the index of the keys
+
+Call it after changing an object used as a key.
+```ruby
+h.rehash
+```
+
+### Hash#reject
+
+<pre class="fmrb-sig"><code>reject() { (untyped key, untyped value) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+Return a hash of the pairs the block rejects
+
+```ruby
+h.reject { |k, v| v.nil? }
+```
+
+### Hash#reject!
+
+<pre class="fmrb-sig"><code>reject!() { (untyped key, untyped value) -&gt; untyped } -&gt; (Hash[untyped, untyped] | nil)</code></pre>
+
+Remove the pairs the block accepts
+
+```ruby
+h.reject! { |k, v| v == 0 }
+```
+
+### Hash#replace
+
+<pre class="fmrb-sig"><code>replace(Hash[untyped, untyped] other) -&gt; self</code></pre>
+
+Replace the contents with another hash
+
+```ruby
+h.replace({a: 1})
+```
+
+### Hash#select
+
+<pre class="fmrb-sig"><code>select() { (untyped key, untyped value) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+Return a hash of the pairs the block accepts
+
+**Returns a Hash** (not an array).
+```ruby
+h.select { |k, v| v > 1 }
+```
+
+### Hash#select!
+
+<pre class="fmrb-sig"><code>select!() { (untyped key, untyped value) -&gt; untyped } -&gt; (Hash[untyped, untyped] | nil)</code></pre>
+
+Keep the pairs the block accepts
+
+```ruby
+h.select! { |k, v| v > 1 }
+```
+
+### Hash#shift
+
+<pre class="fmrb-sig"><code>shift() -&gt; (<a href="../Array/">Array</a>[untyped] | nil)</code></pre>
+
+Remove and return the first pair
+
+```ruby
+k, v = h.shift
+```
+
+### Hash#size
+
+<pre class="fmrb-sig"><code>size() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Return the number of pairs
+
+```ruby
+h.size
+```
+
+### Hash#store
+
+<pre class="fmrb-sig"><code>store(untyped key, untyped value) -&gt; untyped</code></pre>
+
+Set the value of a key (same as []=)
+
+```ruby
+h.store(:a, 1)
+```
+
 ### Hash#to_h
 
 <pre class="fmrb-sig"><code>to_h() -&gt; self</code></pre>
@@ -219,6 +405,16 @@ Return self as hash
 Returns itself.
 ```ruby
 h.to_h
+```
+
+### Hash#value?
+
+<pre class="fmrb-sig"><code>value?(untyped value) -&gt; bool</code></pre>
+
+Whether it has a value
+
+```ruby
+h.value?(1)
 ```
 
 ### Hash#values
@@ -233,4 +429,4 @@ h.values.each { |v| p v }
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

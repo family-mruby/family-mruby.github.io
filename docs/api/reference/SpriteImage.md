@@ -56,6 +56,41 @@ Image height in pixels
 h = img.height
 ```
 
+### SpriteImage#transparent_color
+
+<pre class="fmrb-sig"><code>transparent_color() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+The see-through colour (RGB332)
+
+Not in use when `use_transparent?` is false.
+```ruby
+c = img.transparent_color
+```
+
+### SpriteImage#use_transparent?
+
+<pre class="fmrb-sig"><code>use_transparent?() -&gt; bool</code></pre>
+
+Whether a colour is see-through
+
+```ruby
+img.use_transparent?
+```
+
+### SpriteImage#set_transparent
+
+<pre class="fmrb-sig"><code>set_transparent(<a href="../Integer/">Integer</a> color, ?bool use) -&gt; SpriteImage</code></pre>
+
+Change the see-through colour
+
+From now on the pixels of color are left out where the image is placed
+or stamped; use false draws every pixel. Drawing asked for earlier keeps
+the old colour.
+```ruby
+img.set_transparent(0xE3)
+img.set_transparent(0, false)
+```
+
 ### SpriteImage#set_target
 
 <pre class="fmrb-sig"><code>set_target() -&gt; void</code></pre>
@@ -136,4 +171,4 @@ img.destroy
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

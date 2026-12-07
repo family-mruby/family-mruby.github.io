@@ -24,6 +24,28 @@ b = Array.new(16, 0)
 
 ## Instance methods
 
+### Array#*
+
+<pre class="fmrb-sig"><code>*(<a href="../Integer/">Integer</a> | <a href="../String/">String</a> count_or_separator) -&gt; (Array[untyped] | <a href="../String/">String</a>)</code></pre>
+
+Repeat it, or join it with a string
+
+A number repeats the elements; a string does what `join` does.
+```ruby
+[0] * 3         #=> [0, 0, 0]
+[1, 2] * ","    #=> "1,2"
+```
+
+### Array#<<
+
+<pre class="fmrb-sig"><code>&lt;&lt;(untyped object) -&gt; self</code></pre>
+
+Append one element
+
+```ruby
+a << 1
+```
+
 ### Array#[]=
 
 <pre class="fmrb-sig"><code>[]=(<a href="../Integer/">Integer</a> index, untyped value) -&gt; untyped
@@ -84,6 +106,299 @@ Drops everything the other one has.
 [1, 2, 3] - [2]  #=> [1, 3]
 ```
 
+### Array#append
+
+<pre class="fmrb-sig"><code>append(*untyped objects) -&gt; self</code></pre>
+
+Append elements (same as push)
+
+```ruby
+a.append(1, 2)
+```
+
+### Array#assoc
+
+<pre class="fmrb-sig"><code>assoc(untyped key) -&gt; (Array[untyped] | nil)</code></pre>
+
+Find the inner array whose first item matches
+
+```ruby
+[[1, :a], [2, :b]].assoc(2)
+#=> [2, :b]
+```
+
+### Array#bsearch
+
+<pre class="fmrb-sig"><code>bsearch() { (untyped element) -&gt; untyped } -&gt; untyped</code></pre>
+
+Binary search a sorted array
+
+**Sorted arrays only.** The first element the block is true for, nil when none.
+```ruby
+[1, 3, 5].bsearch { |x| x >= 3 }  #=> 3
+```
+
+### Array#bsearch_index
+
+<pre class="fmrb-sig"><code>bsearch_index() { (untyped element) -&gt; untyped } -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Binary search, returning the position
+
+```ruby
+i = a.bsearch_index { |x| x >= v }
+```
+
+### Array#combination
+
+<pre class="fmrb-sig"><code>combination(<a href="../Integer/">Integer</a> n) { (Array[untyped] combination) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block for each combination of n
+
+**Needs a block** (without one it raises NotImplementedError: there is no Enumerator).
+```ruby
+[1, 2, 3].combination(2) { |c| p c }
+```
+
+### Array#compact
+
+<pre class="fmrb-sig"><code>compact() -&gt; Array[untyped]</code></pre>
+
+Return it without the nils
+
+```ruby
+[1, nil, 2].compact  #=> [1, 2]
+```
+
+### Array#compact!
+
+<pre class="fmrb-sig"><code>compact!() -&gt; (Array[untyped] | nil)</code></pre>
+
+Remove the nils in place
+
+```ruby
+a.compact!
+```
+
+### Array#concat
+
+<pre class="fmrb-sig"><code>concat(Array[untyped] other) -&gt; self</code></pre>
+
+Append the elements of another array
+
+**One array only** (two or more raise ArgumentError).
+```ruby
+a.concat([3, 4])
+```
+
+### Array#delete
+
+<pre class="fmrb-sig"><code>delete(untyped object) -&gt; untyped</code></pre>
+
+Remove every element equal to a value
+
+Returns the value removed, nil when there was none.
+```ruby
+a.delete(:x)
+```
+
+### Array#difference
+
+<pre class="fmrb-sig"><code>difference(*Array[untyped] others) -&gt; Array[untyped]</code></pre>
+
+Return the elements not in the others
+
+```ruby
+[1, 2, 3].difference([2])  #=> [1, 3]
+```
+
+### Array#dig
+
+<pre class="fmrb-sig"><code>dig(*untyped keys) -&gt; untyped</code></pre>
+
+Fetch a value through nested arrays and hashes
+
+nil when a step on the way is nil (no exception).
+```ruby
+data.dig(0, :name)
+```
+
+### Array#fetch
+
+<pre class="fmrb-sig"><code>fetch(<a href="../Integer/">Integer</a> index, ?untyped default) -&gt; untyped</code></pre>
+
+Return the element at a position, or a default
+
+Outside the array with no default it raises IndexError.
+```ruby
+a.fetch(5, 0)
+```
+
+### Array#fetch_values
+
+<pre class="fmrb-sig"><code>fetch_values(*<a href="../Integer/">Integer</a> indexes) -&gt; Array[untyped]</code></pre>
+
+Return the elements at several positions
+
+```ruby
+a.fetch_values(0, 2)
+```
+
+### Array#fill
+
+<pre class="fmrb-sig"><code>fill(untyped value, ?<a href="../Integer/">Integer</a> start, ?<a href="../Integer/">Integer</a> length) -&gt; self</code></pre>
+
+Fill elements with a value
+
+```ruby
+Array.new(4).fill(0)  #=> [0, 0, 0, 0]
+```
+
+### Array#filter!
+
+<pre class="fmrb-sig"><code>filter!() { (untyped element) -&gt; untyped } -&gt; (Array[untyped] | nil)</code></pre>
+
+Keep the elements the block accepts
+
+```ruby
+a.filter! { |x| x > 0 }
+```
+
+### Array#find
+
+<pre class="fmrb-sig"><code>find() { (untyped element) -&gt; untyped } -&gt; untyped</code></pre>
+
+Return the first element the block accepts
+
+```ruby
+a.find { |e| e.id == id }
+```
+
+### Array#flatten
+
+<pre class="fmrb-sig"><code>flatten(?<a href="../Integer/">Integer</a> depth) -&gt; Array[untyped]</code></pre>
+
+Return it with nested arrays flattened
+
+```ruby
+[1, [2, [3]]].flatten  #=> [1, 2, 3]
+```
+
+### Array#flatten!
+
+<pre class="fmrb-sig"><code>flatten!(?<a href="../Integer/">Integer</a> depth) -&gt; (Array[untyped] | nil)</code></pre>
+
+Flatten in place
+
+```ruby
+a.flatten!
+```
+
+### Array#index
+
+<pre class="fmrb-sig"><code>index(?untyped object) ?{ (untyped element) -&gt; untyped } -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Return the first position of a value
+
+Search by a value or by a block; nil when not found.
+```ruby
+[3, 4, 5].index(5)              #=> 2
+[3, 4, 5].index { |x| x > 3 }  #=> 1
+```
+
+### Array#insert
+
+<pre class="fmrb-sig"><code>insert(<a href="../Integer/">Integer</a> index, *untyped objects) -&gt; self</code></pre>
+
+Insert elements at a position
+
+```ruby
+[1, 3].insert(1, 2)  #=> [1, 2, 3]
+```
+
+### Array#intersect?
+
+<pre class="fmrb-sig"><code>intersect?(Array[untyped] other) -&gt; bool</code></pre>
+
+Whether it shares an element with another
+
+```ruby
+[1, 2].intersect?([2, 3])  #=> true
+```
+
+### Array#intersection
+
+<pre class="fmrb-sig"><code>intersection(*Array[untyped] others) -&gt; Array[untyped]</code></pre>
+
+Return the elements in all of them
+
+```ruby
+[1, 2].intersection([2, 3])  #=> [2]
+```
+
+### Array#keep_if
+
+<pre class="fmrb-sig"><code>keep_if() { (untyped element) -&gt; untyped } -&gt; self</code></pre>
+
+Keep only the elements the block accepts
+
+```ruby
+a.keep_if { |x| x.alive? }
+```
+
+### Array#map!
+
+<pre class="fmrb-sig"><code>map!() { (untyped element) -&gt; untyped } -&gt; self</code></pre>
+
+Replace each element with the block's result
+
+```ruby
+a.map! { |v| v * 2 }
+```
+
+### Array#pack
+
+<pre class="fmrb-sig"><code>pack(<a href="../String/">String</a> template) -&gt; <a href="../String/">String</a></code></pre>
+
+Encode the values into bytes by a template
+
+C (a byte), n/N (big-endian 16/32 bits), v/V (little-endian), a/A (strings) and more. `String#unpack` reverses it.
+```ruby
+[65, 66].pack("C*")  #=> "AB"
+[w, h].pack("nn")
+```
+
+### Array#permutation
+
+<pre class="fmrb-sig"><code>permutation(?<a href="../Integer/">Integer</a> n) { (Array[untyped] permutation) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block for each permutation
+
+**Needs a block** (without one: NotImplementedError).
+```ruby
+[1, 2].permutation { |q| p q }
+```
+
+### Array#prepend
+
+<pre class="fmrb-sig"><code>prepend(*untyped objects) -&gt; self</code></pre>
+
+Prepend elements (same as unshift)
+
+```ruby
+a.prepend(0)
+```
+
+### Array#product
+
+<pre class="fmrb-sig"><code>product(*Array[untyped] others) -&gt; Array[untyped]</code></pre>
+
+Return every pairing with the other arrays
+
+```ruby
+[1, 2].product([3])
+#=> [[1, 3], [2, 3]]
+```
+
 ### Array#push
 
 <pre class="fmrb-sig"><code>push(untyped object) -&gt; Array</code></pre>
@@ -142,13 +457,16 @@ a.collect! { |v| v * 2 }
 
 ### Array#count
 
-<pre class="fmrb-sig"><code>count() -&gt; <a href="../Integer/">Integer</a></code></pre>
+<pre class="fmrb-sig"><code>count(?untyped object) ?{ (untyped element) -&gt; untyped } -&gt; <a href="../Integer/">Integer</a></code></pre>
 
 Return the number of elements
 
-The same as `length`.
+Without an argument, the same as `length`. With a value, the elements
+== to it; with a block, the elements it is true for.
 ```ruby
 n = a.count
+twos = a.count(2)
+big = a.count { |v| v > 10 }
 ```
 
 ### Array#delete_at
@@ -307,6 +625,16 @@ v = a.pop
 vs = a.pop(2)
 ```
 
+### Array#rassoc
+
+<pre class="fmrb-sig"><code>rassoc(untyped value) -&gt; (Array[untyped] | nil)</code></pre>
+
+Find the inner array whose second item matches
+
+```ruby
+pairs.rassoc(:b)
+```
+
 ### Array#reject
 
 <pre class="fmrb-sig"><code>reject() { (untyped element) -&gt; untyped } -&gt; self</code></pre>
@@ -329,6 +657,111 @@ Rewrites the array in place.
 a.reject! { |v| v.nil? }
 ```
 
+### Array#repeated_combination
+
+<pre class="fmrb-sig"><code>repeated_combination(<a href="../Integer/">Integer</a> n) { (Array[untyped] combination) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block per combination with repeats
+
+```ruby
+[1, 2].repeated_combination(2) do |c|
+  p c
+end
+```
+
+### Array#repeated_permutation
+
+<pre class="fmrb-sig"><code>repeated_permutation(<a href="../Integer/">Integer</a> n) { (Array[untyped] permutation) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block per permutation with repeats
+
+```ruby
+[0, 1].repeated_permutation(3) do |b|
+  p b
+end
+```
+
+### Array#replace
+
+<pre class="fmrb-sig"><code>replace(Array[untyped] other) -&gt; self</code></pre>
+
+Replace the contents with another array
+
+```ruby
+a.replace([1, 2])
+```
+
+### Array#reverse
+
+<pre class="fmrb-sig"><code>reverse() -&gt; Array[untyped]</code></pre>
+
+Return the elements in reverse order
+
+```ruby
+[1, 2, 3].reverse  #=> [3, 2, 1]
+```
+
+### Array#reverse!
+
+<pre class="fmrb-sig"><code>reverse!() -&gt; self</code></pre>
+
+Reverse in place
+
+```ruby
+a.reverse!
+```
+
+### Array#reverse_each
+
+<pre class="fmrb-sig"><code>reverse_each() { (untyped element) -&gt; untyped } -&gt; self</code></pre>
+
+Run the block from the last element back
+
+**Needs a block** (without one: NotImplementedError).
+```ruby
+a.reverse_each { |v| p v }
+```
+
+### Array#rfind
+
+<pre class="fmrb-sig"><code>rfind() { (untyped element) -&gt; untyped } -&gt; untyped</code></pre>
+
+Return the last element the block accepts
+
+```ruby
+[1, 2, 3].rfind { |x| x < 3 }  #=> 2
+```
+
+### Array#rindex
+
+<pre class="fmrb-sig"><code>rindex(?untyped object) ?{ (untyped element) -&gt; untyped } -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Return the last position of a value
+
+```ruby
+[1, 2, 1].rindex(1)  #=> 2
+```
+
+### Array#rotate
+
+<pre class="fmrb-sig"><code>rotate(?<a href="../Integer/">Integer</a> count) -&gt; Array[untyped]</code></pre>
+
+Return it rotated
+
+```ruby
+[1, 2, 3].rotate  #=> [2, 3, 1]
+```
+
+### Array#rotate!
+
+<pre class="fmrb-sig"><code>rotate!(?<a href="../Integer/">Integer</a> count) -&gt; self</code></pre>
+
+Rotate in place
+
+```ruby
+queue.rotate!
+```
+
 ### Array#select
 
 <pre class="fmrb-sig"><code>select() { (untyped element) -&gt; untyped } -&gt; Array[untyped]</code></pre>
@@ -342,6 +775,17 @@ this build has no Enumerator).
 ids = ids.select { |i| ok?(i) }
 ```
 
+### Array#select!
+
+<pre class="fmrb-sig"><code>select!() { (untyped element) -&gt; untyped } -&gt; (Array[untyped] | nil)</code></pre>
+
+Keep the elements the block accepts
+
+nil when nothing was removed.
+```ruby
+a.select! { |x| x > 0 }
+```
+
 ### Array#shift
 
 <pre class="fmrb-sig"><code>shift(?<a href="../Integer/">Integer</a> count) -&gt; (untyped | self)</code></pre>
@@ -351,6 +795,26 @@ Remove and return first element
 Takes from the **front** -- a queue.
 ```ruby
 v = a.shift
+```
+
+### Array#size
+
+<pre class="fmrb-sig"><code>size() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Return the number of elements
+
+```ruby
+a.size
+```
+
+### Array#slice!
+
+<pre class="fmrb-sig"><code>slice!(untyped index_or_range, ?<a href="../Integer/">Integer</a> length) -&gt; untyped</code></pre>
+
+Cut elements out and remove them
+
+```ruby
+a.slice!(0, 2)
 ```
 
 ### Array#sort
@@ -388,6 +852,37 @@ Get subarray
 a.slice(1, 2)
 ```
 
+### Array#to_h
+
+<pre class="fmrb-sig"><code>to_h() -&gt; <a href="../Hash/">Hash</a>[untyped, untyped]</code></pre>
+
+Make a hash from [key, value] pairs
+
+```ruby
+[[:a, 1]].to_h  #=> {a: 1}
+```
+
+### Array#transpose
+
+<pre class="fmrb-sig"><code>transpose() -&gt; Array[untyped]</code></pre>
+
+Swap rows and columns
+
+```ruby
+[[1, 2], [3, 4]].transpose
+#=> [[1, 3], [2, 4]]
+```
+
+### Array#union
+
+<pre class="fmrb-sig"><code>union(*Array[untyped] others) -&gt; Array[untyped]</code></pre>
+
+Return the elements of all, without repeats
+
+```ruby
+[1, 2].union([2, 3])  #=> [1, 2, 3]
+```
+
 ### Array#uniq
 
 <pre class="fmrb-sig"><code>uniq() -&gt; self</code></pre>
@@ -421,6 +916,16 @@ Puts it at the front, which shifts everything else along.
 a.unshift(0)
 ```
 
+### Array#values_at
+
+<pre class="fmrb-sig"><code>values_at(*<a href="../Integer/">Integer</a> indexes) -&gt; Array[untyped]</code></pre>
+
+Return the elements at several positions
+
+```ruby
+[1, 2, 3].values_at(0, 2)  #=> [1, 3]
+```
+
 ### Array#|
 
 <pre class="fmrb-sig"><code>|(Array other) -&gt; Array</code></pre>
@@ -434,4 +939,4 @@ Joins the two and drops the duplicates.
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

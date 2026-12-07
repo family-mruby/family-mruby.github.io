@@ -220,7 +220,9 @@ Place a one-line text field
 Click to focus; keys go to whichever field has the focus. Enter makes
 handle report the id, Escape drops the focus. The caret does not blink
 (blinking would mean drawing every frame) and there are no arrow keys:
-characters go on the end and backspace takes from the end.
+characters go on the end and backspace takes from the end, one character
+at a time. Japanese (kana, a confirmed kanji conversion) is taken too.
+max counts half-width cells; a full-width character is two.
 
 ### FmrbUI#field_text
 
@@ -475,4 +477,4 @@ The widgets placed so far
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

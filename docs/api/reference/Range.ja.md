@@ -45,6 +45,27 @@ when 0..9 then digit
 end
 ```
 
+### Range#begin
+
+<pre class="fmrb-sig"><code>begin() -&gt; untyped</code></pre>
+
+始まりの値を返す
+
+```ruby
+(1...3).begin  #=> 1
+```
+
+### Range#end
+
+<pre class="fmrb-sig"><code>end() -&gt; untyped</code></pre>
+
+終わりの値を返す
+
+`...` の範囲でも終わりの値そのもの (含まない値) を返す。
+```ruby
+(1...3).end  #=> 3
+```
+
 ### Range#exclude_end?
 
 <pre class="fmrb-sig"><code>exclude_end?() -&gt; bool</code></pre>
@@ -66,6 +87,16 @@ end
 (1..5).first  #=> 1
 ```
 
+### Range#include?
+
+<pre class="fmrb-sig"><code>include?(untyped object) -&gt; bool</code></pre>
+
+範囲に含まれるか
+
+```ruby
+(1..9).include?(5)  #=> true
+```
+
 ### Range#inspect
 
 <pre class="fmrb-sig"><code>inspect() -&gt; <a href="../String/">String</a></code></pre>
@@ -85,6 +116,16 @@ p (1..5)
 **`...` でも書いた方の端**が返る (最後の要素ではない)。
 ```ruby
 (1...5).last  #=> 5
+```
+
+### Range#member?
+
+<pre class="fmrb-sig"><code>member?(untyped object) -&gt; bool</code></pre>
+
+範囲に含まれるか (include? と同じ)
+
+```ruby
+(1..9).member?(5)
 ```
 
 ### Range#to_s
@@ -112,4 +153,4 @@ end
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

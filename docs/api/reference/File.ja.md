@@ -201,6 +201,16 @@ end
 return unless File.exist?(path)
 ```
 
+### File.path
+
+<pre class="fmrb-sig"><code>path(<a href="../String/">String</a> path) -&gt; <a href="../String/">String</a></code></pre>
+
+パスの文字列を返す
+
+```ruby
+File.path("/a/b")  #=> "/a/b"
+```
+
 ## インスタンスメソッド
 
 ### File#path
@@ -266,4 +276,4 @@ f.close
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

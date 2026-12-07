@@ -17,6 +17,27 @@
 obj.class.name
 ```
 
+### Class#new
+
+<pre class="fmrb-sig"><code>new(*untyped arguments) -&gt; untyped</code></pre>
+
+そのクラスの物を作る
+
+```ruby
+k = Ball
+b = k.new(1, 2)
+```
+
+### Class#superclass
+
+<pre class="fmrb-sig"><code>superclass() -&gt; (Class | nil)</code></pre>
+
+親クラスを返す
+
+```ruby
+Integer.superclass  #=> Numeric
+```
+
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

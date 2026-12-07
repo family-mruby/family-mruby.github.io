@@ -24,7 +24,7 @@
 |---|---|---|
 | <span class="fmrb-name">[`BMP332`](BMP332.md)</span> | RGB332 の絵 (8 ビット BMP・パレット PNG) | 7 |
 | <span class="fmrb-name">[`Fmrb::Raycast`](Fmrb__Raycast.md)</span> | 格子の地図を壁までの距離で見る | 14 |
-| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | 絵を描く画面。 | 93 |
+| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | 絵を描く画面。 | 94 |
 | <span class="fmrb-name">[`FmrbHitMask`](FmrbHitMask.md)</span> | 枠なし Window の当たりの形 (画素単位) | 7 |
 | <span class="fmrb-name">[`FmrbText`](FmrbText.md)</span> | 文字を px で測って詰める・折る道具 | 3 |
 | <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | 部品の入れ物 | 30 |
@@ -40,7 +40,7 @@
 | <span class="fmrb-name">[`FmrbVideo`](FmrbVideo.md)</span> | 流している動画の取っ手 | 9 |
 | <span class="fmrb-name">[`GfxBlock`](GfxBlock.md)</span> | 同じ形をくり返し描くときの下書き | 4 |
 | <span class="fmrb-name">[`P5`](P5.md)</span> | p5.js 風の書き方で絵を描く | 43 |
-| <span class="fmrb-name">[`SpriteImage`](SpriteImage.md)</span> | うごく絵の中身 | 10 |
+| <span class="fmrb-name">[`SpriteImage`](SpriteImage.md)</span> | うごく絵の中身 | 13 |
 | <span class="fmrb-name">[`SpriteInstance`](SpriteInstance.md)</span> | 画面に置いた一つのうごく絵 | 11 |
 | <span class="fmrb-name">[`TileMap`](TileMap.md)</span> | 地図そのもの | 17 |
 | <span class="fmrb-name">[`TileRing`](TileRing.md)</span> | 見えている周りだけを描き直す仕組み | 4 |
@@ -67,7 +67,7 @@
 | クラス / モジュール | 中身 | メソッド数 |
 |---|---|---|
 | <span class="fmrb-name">[`Dir`](Dir.md)</span> | ディレクトリの一覧と操作 | 24 |
-| <span class="fmrb-name">[`File`](File.md)</span> | ファイルの読み書き (File) | 20 |
+| <span class="fmrb-name">[`File`](File.md)</span> | ファイルの読み書き (File) | 21 |
 | <span class="fmrb-name">[`FmrbFile`](FmrbFile.md)</span> | ファイルを丸ごと読み書きする | 12 |
 | <span class="fmrb-name">[`IO`](IO.md)</span> | 入出力のストリーム | 7 |
 | <span class="fmrb-name">[`Time`](Time.md)</span> | 日付と時刻 | 52 |
@@ -152,40 +152,40 @@
 | クラス / モジュール | 中身 | メソッド数 |
 |---|---|---|
 | <span class="fmrb-name">[`ArgumentError`](ArgumentError.md)</span> | 引数の数か値が合わない | 0 |
-| <span class="fmrb-name">[`Array`](Array.md)</span> | 要素を並べた配列 | 37 |
-| <span class="fmrb-name">[`Class`](Class.md)</span> | クラス自身を表す。 | 1 |
-| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | each を持つものに混ぜる繰り返しの道具 | 4 |
-| <span class="fmrb-name">[`Exception`](Exception.md)</span> | 例外のもとになるクラス | 5 |
-| <span class="fmrb-name">[`FalseClass`](FalseClass.md)</span> | 偽を表す false の型 | 0 |
-| <span class="fmrb-name">[`Float`](Float.md)</span> | 小数 (浮動小数点数) | 20 |
+| <span class="fmrb-name">[`Array`](Array.md)</span> | 要素を並べた配列 | 85 |
+| <span class="fmrb-name">[`Class`](Class.md)</span> | クラス自身を表す。 | 3 |
+| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | each を持つものに混ぜる繰り返しの道具 | 22 |
+| <span class="fmrb-name">[`Exception`](Exception.md)</span> | 例外のもとになるクラス | 8 |
+| <span class="fmrb-name">[`FalseClass`](FalseClass.md)</span> | 偽を表す false の型 | 3 |
+| <span class="fmrb-name">[`Float`](Float.md)</span> | 小数 (浮動小数点数) | 32 |
 | <span class="fmrb-name">[`FrozenError`](FrozenError.md)</span> | 凍結したオブジェクトの変更 | 0 |
-| <span class="fmrb-name">[`Hash`](Hash.md)</span> | 印 (キー) で値を引く表 | 20 |
+| <span class="fmrb-name">[`Hash`](Hash.md)</span> | 印 (キー) で値を引く表 | 39 |
 | <span class="fmrb-name">[`IOError`](IOError.md)</span> | 入出力や機器の口が使えない | 0 |
 | <span class="fmrb-name">[`IndexError`](IndexError.md)</span> | 範囲の外の位置 | 0 |
-| <span class="fmrb-name">[`Integer`](Integer.md)</span> | 整数 | 29 |
-| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | どこからでも呼べる出力・乱数・Proc の道具 | 12 |
+| <span class="fmrb-name">[`Integer`](Integer.md)</span> | 整数 | 43 |
+| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | どこからでも呼べる出力・乱数・Proc の道具 | 23 |
 | <span class="fmrb-name">[`KeyError`](KeyError.md)</span> | 無いキー (Hash#fetch) | 0 |
-| <span class="fmrb-name">[`Module`](Module.md)</span> | クラスとモジュールの操作 | 2 |
+| <span class="fmrb-name">[`Module`](Module.md)</span> | クラスとモジュールの操作 | 14 |
 | <span class="fmrb-name">[`NameError`](NameError.md)</span> | 無い名前の定数・変数 | 0 |
 | <span class="fmrb-name">[`NilClass`](NilClass.md)</span> | nil の型。 | 11 |
 | <span class="fmrb-name">[`NoMemoryError`](NoMemoryError.md)</span> | メモリが足りない | 0 |
 | <span class="fmrb-name">[`NoMethodError`](NoMethodError.md)</span> | 無いメソッドの呼び出し | 0 |
 | <span class="fmrb-name">[`NotImplementedError`](NotImplementedError.md)</span> | この端末・ビルドには無い機能 | 0 |
-| <span class="fmrb-name">[`Object`](Object.md)</span> | Object を受け手にする呼び方の写し | 29 |
-| <span class="fmrb-name">[`Proc`](Proc.md)</span> | ブロックを値にしたもの | 2 |
-| <span class="fmrb-name">[`Range`](Range.md)</span> | 範囲 (1..3 や 1...3) | 9 |
+| <span class="fmrb-name">[`Object`](Object.md)</span> | Object を受け手にする呼び方の写し | 44 |
+| <span class="fmrb-name">[`Proc`](Proc.md)</span> | ブロックを値にしたもの | 4 |
+| <span class="fmrb-name">[`Range`](Range.md)</span> | 範囲 (1..3 や 1...3) | 13 |
 | <span class="fmrb-name">[`RangeError`](RangeError.md)</span> | 範囲の外の数 | 0 |
 | <span class="fmrb-name">[`RuntimeError`](RuntimeError.md)</span> | クラスを指定しない raise の例外 | 0 |
 | <span class="fmrb-name">[`ScriptError`](ScriptError.md)</span> | プログラムそのものの誤り (rescue の既定では受からない) | 0 |
 | <span class="fmrb-name">[`StandardError`](StandardError.md)</span> | ふつうの例外のもと (rescue が既定で受ける) | 0 |
 | <span class="fmrb-name">[`StopIteration`](StopIteration.md)</span> | 繰り返しの終わり | 0 |
-| <span class="fmrb-name">[`String`](String.md)</span> | 文字列 (UTF-8) | 57 |
-| <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | 名前を表す Symbol (:name) | 5 |
+| <span class="fmrb-name">[`String`](String.md)</span> | 文字列 (UTF-8) | 114 |
+| <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | 名前を表す Symbol (:name) | 7 |
 | <span class="fmrb-name">[`SystemStackError`](SystemStackError.md)</span> | 呼び出しが深すぎる | 0 |
-| <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | 真を表す true の型 | 0 |
+| <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | 真を表す true の型 | 3 |
 | <span class="fmrb-name">[`TypeError`](TypeError.md)</span> | 型が合わない | 0 |
 | <span class="fmrb-name">[`ZeroDivisionError`](ZeroDivisionError.md)</span> | 整数の 0 での割り算 | 0 |
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*

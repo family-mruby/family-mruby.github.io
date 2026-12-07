@@ -24,7 +24,7 @@ Every class an app can use, with every method, constant and example the API sign
 |---|---|---|
 | <span class="fmrb-name">[`BMP332`](BMP332.md)</span> | RGB332 pictures (8-bit BMP and palette PNG) | 7 |
 | <span class="fmrb-name">[`Fmrb::Raycast`](Fmrb__Raycast.md)</span> | Ray casting over a grid map | 14 |
-| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 93 |
+| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 94 |
 | <span class="fmrb-name">[`FmrbHitMask`](FmrbHitMask.md)</span> | The hit shape of a frameless window, per pixel | 7 |
 | <span class="fmrb-name">[`FmrbText`](FmrbText.md)</span> | Fit and wrap a text in pixels | 3 |
 | <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | Widget container | 30 |
@@ -40,7 +40,7 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`FmrbVideo`](FmrbVideo.md)</span> | A handle on the video being played | 9 |
 | <span class="fmrb-name">[`GfxBlock`](GfxBlock.md)</span> | A draft for drawing the same shape over and over | 4 |
 | <span class="fmrb-name">[`P5`](P5.md)</span> | Draw in the style of p5.js | 43 |
-| <span class="fmrb-name">[`SpriteImage`](SpriteImage.md)</span> | The picture data of a sprite | 10 |
+| <span class="fmrb-name">[`SpriteImage`](SpriteImage.md)</span> | The picture data of a sprite | 13 |
 | <span class="fmrb-name">[`SpriteInstance`](SpriteInstance.md)</span> | One sprite placed on the screen | 11 |
 | <span class="fmrb-name">[`TileMap`](TileMap.md)</span> | The map itself | 17 |
 | <span class="fmrb-name">[`TileRing`](TileRing.md)</span> | Redraws only what is in view | 4 |
@@ -67,7 +67,7 @@ Every class an app can use, with every method, constant and example the API sign
 | Class / module | What it is | Methods |
 |---|---|---|
 | <span class="fmrb-name">[`Dir`](Dir.md)</span> | List and operate on directories | 24 |
-| <span class="fmrb-name">[`File`](File.md)</span> | Reading and writing files (File) | 20 |
+| <span class="fmrb-name">[`File`](File.md)</span> | Reading and writing files (File) | 21 |
 | <span class="fmrb-name">[`FmrbFile`](FmrbFile.md)</span> | Read and write whole files by path | 12 |
 | <span class="fmrb-name">[`IO`](IO.md)</span> | An input/output stream | 7 |
 | <span class="fmrb-name">[`Time`](Time.md)</span> | Date and time | 52 |
@@ -152,40 +152,40 @@ Every class an app can use, with every method, constant and example the API sign
 | Class / module | What it is | Methods |
 |---|---|---|
 | <span class="fmrb-name">[`ArgumentError`](ArgumentError.md)</span> | Wrong number or value of arguments | 0 |
-| <span class="fmrb-name">[`Array`](Array.md)</span> | An ordered list of elements | 37 |
-| <span class="fmrb-name">[`Class`](Class.md)</span> | A class itself; read its name | 1 |
-| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | Iteration helpers for anything with each | 4 |
-| <span class="fmrb-name">[`Exception`](Exception.md)</span> | The base class of every exception | 5 |
-| <span class="fmrb-name">[`FalseClass`](FalseClass.md)</span> | The type of false | 0 |
-| <span class="fmrb-name">[`Float`](Float.md)</span> | A floating-point number | 20 |
+| <span class="fmrb-name">[`Array`](Array.md)</span> | An ordered list of elements | 85 |
+| <span class="fmrb-name">[`Class`](Class.md)</span> | A class itself; read its name | 3 |
+| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | Iteration helpers for anything with each | 22 |
+| <span class="fmrb-name">[`Exception`](Exception.md)</span> | The base class of every exception | 8 |
+| <span class="fmrb-name">[`FalseClass`](FalseClass.md)</span> | The type of false | 3 |
+| <span class="fmrb-name">[`Float`](Float.md)</span> | A floating-point number | 32 |
 | <span class="fmrb-name">[`FrozenError`](FrozenError.md)</span> | Changing a frozen object | 0 |
-| <span class="fmrb-name">[`Hash`](Hash.md)</span> | A table that maps keys to values | 20 |
+| <span class="fmrb-name">[`Hash`](Hash.md)</span> | A table that maps keys to values | 39 |
 | <span class="fmrb-name">[`IOError`](IOError.md)</span> | An I/O stream or a device port cannot be used | 0 |
 | <span class="fmrb-name">[`IndexError`](IndexError.md)</span> | An index out of range | 0 |
-| <span class="fmrb-name">[`Integer`](Integer.md)</span> | An integer | 29 |
-| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | Output, random numbers, Proc helpers | 12 |
+| <span class="fmrb-name">[`Integer`](Integer.md)</span> | An integer | 43 |
+| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | Output, random numbers, Proc helpers | 23 |
 | <span class="fmrb-name">[`KeyError`](KeyError.md)</span> | A missing key (Hash#fetch) | 0 |
-| <span class="fmrb-name">[`Module`](Module.md)</span> | Operations on classes and modules | 2 |
+| <span class="fmrb-name">[`Module`](Module.md)</span> | Operations on classes and modules | 14 |
 | <span class="fmrb-name">[`NameError`](NameError.md)</span> | An unknown constant or variable | 0 |
 | <span class="fmrb-name">[`NilClass`](NilClass.md)</span> | The type of nil, meaning no value | 11 |
 | <span class="fmrb-name">[`NoMemoryError`](NoMemoryError.md)</span> | Out of memory | 0 |
 | <span class="fmrb-name">[`NoMethodError`](NoMethodError.md)</span> | A call of a method that does not exist | 0 |
 | <span class="fmrb-name">[`NotImplementedError`](NotImplementedError.md)</span> | Not available on this device or build | 0 |
-| <span class="fmrb-name">[`Object`](Object.md)</span> | A copy for calls with Object as the receiver | 29 |
-| <span class="fmrb-name">[`Proc`](Proc.md)</span> | A block held as a value | 2 |
-| <span class="fmrb-name">[`Range`](Range.md)</span> | A range such as 1..3 or 1...3 | 9 |
+| <span class="fmrb-name">[`Object`](Object.md)</span> | A copy for calls with Object as the receiver | 44 |
+| <span class="fmrb-name">[`Proc`](Proc.md)</span> | A block held as a value | 4 |
+| <span class="fmrb-name">[`Range`](Range.md)</span> | A range such as 1..3 or 1...3 | 13 |
 | <span class="fmrb-name">[`RangeError`](RangeError.md)</span> | A number out of range | 0 |
 | <span class="fmrb-name">[`RuntimeError`](RuntimeError.md)</span> | What raise makes when no class is given | 0 |
 | <span class="fmrb-name">[`ScriptError`](ScriptError.md)</span> | Program errors | 0 |
 | <span class="fmrb-name">[`StandardError`](StandardError.md)</span> | Ordinary errors (what a bare rescue catches) | 0 |
 | <span class="fmrb-name">[`StopIteration`](StopIteration.md)</span> | The end of an iteration | 0 |
-| <span class="fmrb-name">[`String`](String.md)</span> | A string (UTF-8) | 57 |
-| <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | A Symbol such as :name | 5 |
+| <span class="fmrb-name">[`String`](String.md)</span> | A string (UTF-8) | 114 |
+| <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | A Symbol such as :name | 7 |
 | <span class="fmrb-name">[`SystemStackError`](SystemStackError.md)</span> | Calls nested too deep | 0 |
-| <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | The type of true | 0 |
+| <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | The type of true | 3 |
 | <span class="fmrb-name">[`TypeError`](TypeError.md)</span> | A value of the wrong type | 0 |
 | <span class="fmrb-name">[`ZeroDivisionError`](ZeroDivisionError.md)</span> | Integer division by zero | 0 |
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

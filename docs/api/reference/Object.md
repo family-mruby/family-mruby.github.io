@@ -100,6 +100,16 @@ Define a reader
 attr_reader :id
 ```
 
+### Object#attr_writer
+
+<pre class="fmrb-sig"><code>attr_writer(*<a href="../Symbol/">Symbol</a> names) -&gt; nil</code></pre>
+
+Define writers for instance variables
+
+```ruby
+attr_writer :speed
+```
+
 ### Object#block_given?
 
 <pre class="fmrb-sig"><code>block_given?() -&gt; bool</code></pre>
@@ -119,6 +129,26 @@ Return object class
 
 ```ruby
 obj.class.name
+```
+
+### Object#clone
+
+<pre class="fmrb-sig"><code>clone(?freeze: bool) -&gt; self</code></pre>
+
+Copy it, frozen state and all
+
+```ruby
+b = a.clone
+```
+
+### Object#define_singleton_method
+
+<pre class="fmrb-sig"><code>define_singleton_method(<a href="../Symbol/">Symbol</a> name) { (*untyped arguments) -&gt; untyped } -&gt; <a href="../Symbol/">Symbol</a></code></pre>
+
+Define a method on this object alone
+
+```ruby
+o.define_singleton_method(:hi) { 1 }
 ```
 
 ### Object#dup
@@ -153,6 +183,16 @@ End the app
 Ends the app; the window is tidied up for you.
 ```ruby
 exit
+```
+
+### Object#frozen?
+
+<pre class="fmrb-sig"><code>frozen?() -&gt; bool</code></pre>
+
+Whether it is frozen
+
+```ruby
+s.frozen?
 ```
 
 ### Object#include
@@ -203,6 +243,57 @@ Return string representation for debugging
 p obj
 ```
 
+### Object#instance_of?
+
+<pre class="fmrb-sig"><code>instance_of?(untyped klass) -&gt; bool</code></pre>
+
+Whether it is exactly of that class
+
+Parent classes do not count (`is_a?` counts them).
+```ruby
+1.instance_of?(Integer)  #=> true
+```
+
+### Object#instance_variable_defined?
+
+<pre class="fmrb-sig"><code>instance_variable_defined?(<a href="../Symbol/">Symbol</a> name) -&gt; bool</code></pre>
+
+Whether an instance variable is set
+
+```ruby
+instance_variable_defined?(:@x)
+```
+
+### Object#instance_variable_get
+
+<pre class="fmrb-sig"><code>instance_variable_get(<a href="../Symbol/">Symbol</a> name) -&gt; untyped</code></pre>
+
+Read an instance variable by name
+
+```ruby
+o.instance_variable_get(:@x)
+```
+
+### Object#instance_variable_set
+
+<pre class="fmrb-sig"><code>instance_variable_set(<a href="../Symbol/">Symbol</a> name, untyped value) -&gt; untyped</code></pre>
+
+Set an instance variable by name
+
+```ruby
+o.instance_variable_set(:@x, 1)
+```
+
+### Object#instance_variables
+
+<pre class="fmrb-sig"><code>instance_variables() -&gt; <a href="../Array/">Array</a>[<a href="../Symbol/">Symbol</a>]</code></pre>
+
+The names of the instance variables
+
+```ruby
+p instance_variables
+```
+
 ### Object#is_a?
 
 <pre class="fmrb-sig"><code>is_a?(untyped class_or_module) -&gt; bool</code></pre>
@@ -212,6 +303,16 @@ Check if instance of specified class or module
 **There is no `defined?` here**; use this, `const_defined?`, or a rescue.
 ```ruby
 if v.is_a?(Integer)
+```
+
+### Object#kind_of?
+
+<pre class="fmrb-sig"><code>kind_of?(untyped class_or_module) -&gt; bool</code></pre>
+
+Whether it is of a class (same as is_a?)
+
+```ruby
+x.kind_of?(Numeric)
 ```
 
 ### Object#loop
@@ -227,6 +328,16 @@ loop do
 end
 ```
 
+### Object#methods
+
+<pre class="fmrb-sig"><code>methods() -&gt; <a href="../Array/">Array</a>[<a href="../Symbol/">Symbol</a>]</code></pre>
+
+The names of the methods it answers
+
+```ruby
+p 1.methods.size
+```
+
 ### Object#nil?
 
 <pre class="fmrb-sig"><code>nil?() -&gt; bool</code></pre>
@@ -235,6 +346,16 @@ Check if nil
 
 ```ruby
 return if v.nil?
+```
+
+### Object#object_id
+
+<pre class="fmrb-sig"><code>object_id() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Return a number unique to the object
+
+```ruby
+a.object_id == b.object_id
 ```
 
 ### Object#private
@@ -257,6 +378,16 @@ Make what follows public
 
 ```ruby
 public
+```
+
+### Object#public_send
+
+<pre class="fmrb-sig"><code>public_send(<a href="../Symbol/">Symbol</a> name, *untyped arguments) -&gt; untyped</code></pre>
+
+Call a public method by name
+
+```ruby
+o.public_send(:draw, gfx)
 ```
 
 ### Object#raise
@@ -282,7 +413,7 @@ end
 Give other tasks a turn
 
 Hands the turn to other tasks; drop it into a long calculation and the
-screen keeps moving.
+screen keeps moving. The same as `Task.pass` (mruby/c's name); returns true.
 ```ruby
 i = 0
 while i < 10000
@@ -303,6 +434,26 @@ exists). Even without the method it is true when `respond_to_missing?` says so
 some platforms or builds only.
 ```ruby
 GC.respond_to?(:reset_stat)
+```
+
+### Object#send
+
+<pre class="fmrb-sig"><code>send(<a href="../Symbol/">Symbol</a> name, *untyped arguments) -&gt; untyped</code></pre>
+
+Call a method by name
+
+```ruby
+1.send(:+, 2)  #=> 3
+```
+
+### Object#singleton_class
+
+<pre class="fmrb-sig"><code>singleton_class() -&gt; <a href="../Class/">Class</a></code></pre>
+
+Return the object's singleton class
+
+```ruby
+o.singleton_class
 ```
 
 ### Object#sleep
@@ -351,4 +502,4 @@ obj.to_s
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

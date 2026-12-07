@@ -223,6 +223,16 @@ Whether the file is there
 return unless File.exist?(path)
 ```
 
+### File.path
+
+<pre class="fmrb-sig"><code>path(<a href="../String/">String</a> path) -&gt; <a href="../String/">String</a></code></pre>
+
+Return a path as a string
+
+```ruby
+File.path("/a/b")  #=> "/a/b"
+```
+
 ## Instance methods
 
 ### File#path
@@ -290,4 +300,4 @@ f.close
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core main@579eba38.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*

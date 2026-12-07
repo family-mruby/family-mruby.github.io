@@ -9,14 +9,16 @@ String の印と Symbol の印は別物。`each_key` はブロックが要る (�
 
 ### Hash.new
 
-<pre class="fmrb-sig"><code>new() -&gt; Hash</code></pre>
+<pre class="fmrb-sig"><code>new(?untyped default) ?{ (Hash[untyped, untyped] hash, untyped key) -&gt; untyped } -&gt; Hash</code></pre>
 
 空の Hash を作る
 
-**既定値は渡せない** (無い印はいつも nil)。
+既定値を渡すと、無い印を読んだときにそれが返る (数え上げに便利)。ブロックを渡すと、無い印のたびに `{ |h, k| ... }` の値が返る。
+**既定値は 1 つを使い回す**ので、配列や文字列を渡すと全部の印で同じ物になる。そのときはブロックで作る。
 ```ruby
-h = Hash.new
-h = {}
+count = Hash.new(0)
+count[:a] += 1
+lists = Hash.new { |h, k| h[k] = [] }
 ```
 
 ## インスタンスメソッド
@@ -54,6 +56,16 @@ h["name"]
 h[:name] = "a"
 ```
 
+### Hash#assoc
+
+<pre class="fmrb-sig"><code>assoc(untyped key) -&gt; (<a href="../Array/">Array</a>[untyped] | nil)</code></pre>
+
+キーがあれば [キー, 値] を返す
+
+```ruby
+{a: 1}.assoc(:a)  #=> [:a, 1]
+```
+
 ### Hash#clear
 
 <pre class="fmrb-sig"><code>clear() -&gt; Hash</code></pre>
@@ -62,6 +74,46 @@ h[:name] = "a"
 
 ```ruby
 h.clear
+```
+
+### Hash#default
+
+<pre class="fmrb-sig"><code>default() -&gt; untyped</code></pre>
+
+無いキーで返す既定の値
+
+```ruby
+Hash.new(0).default  #=> 0
+```
+
+### Hash#default=
+
+<pre class="fmrb-sig"><code>default=(untyped value) -&gt; untyped</code></pre>
+
+無いキーで返す値を決める
+
+```ruby
+h.default = 0
+```
+
+### Hash#default_proc
+
+<pre class="fmrb-sig"><code>default_proc() -&gt; (<a href="../Proc/">Proc</a> | nil)</code></pre>
+
+無いキーで呼ぶブロックを返す
+
+```ruby
+h.default_proc
+```
+
+### Hash#default_proc=
+
+<pre class="fmrb-sig"><code>default_proc=(<a href="../Proc/">Proc</a> | nil block) -&gt; (<a href="../Proc/">Proc</a> | nil)</code></pre>
+
+無いキーで呼ぶブロックを決める
+
+```ruby
+h.default_proc = proc_obj
 ```
 
 ### Hash#delete
@@ -99,6 +151,16 @@ end
 h.each_key { |k| p k }
 ```
 
+### Hash#each_value
+
+<pre class="fmrb-sig"><code>each_value() { (untyped value) -&gt; untyped } -&gt; self</code></pre>
+
+値ごとにブロックを実行する
+
+```ruby
+h.each_value { |v| p v }
+```
+
 ### Hash#empty?
 
 <pre class="fmrb-sig"><code>empty?() -&gt; bool</code></pre>
@@ -118,6 +180,16 @@ return if h.empty?
 **値が nil の印**と、印が無いのを見分けるときに使う。
 ```ruby
 if h.has_key?(:name)
+```
+
+### Hash#include?
+
+<pre class="fmrb-sig"><code>include?(untyped key) -&gt; bool</code></pre>
+
+キーがあるか (key? と同じ)
+
+```ruby
+h.include?(:a)
 ```
 
 ### Hash#key?
@@ -184,6 +256,16 @@ h.keys.each { |k| p k }
 n = h.length
 ```
 
+### Hash#member?
+
+<pre class="fmrb-sig"><code>member?(untyped key) -&gt; bool</code></pre>
+
+キーがあるか (key? と同じ)
+
+```ruby
+h.member?(:a)
+```
+
 ### Hash#merge
 
 <pre class="fmrb-sig"><code>merge(Hash other) -&gt; self</code></pre>
@@ -206,6 +288,108 @@ conf = defaults.merge(user)
 conf.merge!(user)
 ```
 
+### Hash#rassoc
+
+<pre class="fmrb-sig"><code>rassoc(untyped value) -&gt; (<a href="../Array/">Array</a>[untyped] | nil)</code></pre>
+
+値がそれの [キー, 値] を返す
+
+```ruby
+{a: 1}.rassoc(1)  #=> [:a, 1]
+```
+
+### Hash#rehash
+
+<pre class="fmrb-sig"><code>rehash() -&gt; self</code></pre>
+
+キーの並びを作り直す
+
+キーにした配列などを後から書き換えたときに呼ぶ。
+```ruby
+h.rehash
+```
+
+### Hash#reject
+
+<pre class="fmrb-sig"><code>reject() { (untyped key, untyped value) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+ブロックが偽の組だけのハッシュを返す
+
+```ruby
+h.reject { |k, v| v.nil? }
+```
+
+### Hash#reject!
+
+<pre class="fmrb-sig"><code>reject!() { (untyped key, untyped value) -&gt; untyped } -&gt; (Hash[untyped, untyped] | nil)</code></pre>
+
+ブロックが真の組を除く (書き換える)
+
+```ruby
+h.reject! { |k, v| v == 0 }
+```
+
+### Hash#replace
+
+<pre class="fmrb-sig"><code>replace(Hash[untyped, untyped] other) -&gt; self</code></pre>
+
+中身を別のハッシュと入れ替える
+
+```ruby
+h.replace({a: 1})
+```
+
+### Hash#select
+
+<pre class="fmrb-sig"><code>select() { (untyped key, untyped value) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+ブロックが真の組だけのハッシュを返す
+
+**ハッシュが返る** (配列でなく)。
+```ruby
+h.select { |k, v| v > 1 }
+```
+
+### Hash#select!
+
+<pre class="fmrb-sig"><code>select!() { (untyped key, untyped value) -&gt; untyped } -&gt; (Hash[untyped, untyped] | nil)</code></pre>
+
+ブロックが真の組だけ残す (書き換える)
+
+```ruby
+h.select! { |k, v| v > 1 }
+```
+
+### Hash#shift
+
+<pre class="fmrb-sig"><code>shift() -&gt; (<a href="../Array/">Array</a>[untyped] | nil)</code></pre>
+
+最初の組を取り出して除く
+
+```ruby
+k, v = h.shift
+```
+
+### Hash#size
+
+<pre class="fmrb-sig"><code>size() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+組の数を返す (length と同じ)
+
+```ruby
+h.size
+```
+
+### Hash#store
+
+<pre class="fmrb-sig"><code>store(untyped key, untyped value) -&gt; untyped</code></pre>
+
+キーに値を入れる ([]= と同じ)
+
+```ruby
+h.store(:a, 1)
+```
+
 ### Hash#to_h
 
 <pre class="fmrb-sig"><code>to_h() -&gt; self</code></pre>
@@ -215,6 +399,16 @@ conf.merge!(user)
 そのまま返る。
 ```ruby
 h.to_h
+```
+
+### Hash#value?
+
+<pre class="fmrb-sig"><code>value?(untyped value) -&gt; bool</code></pre>
+
+その値があるか
+
+```ruby
+h.value?(1)
 ```
 
 ### Hash#values
@@ -229,4 +423,4 @@ h.values.each { |v| p v }
 
 ---
 
-*このページは fmruby-core の main@579eba38 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
