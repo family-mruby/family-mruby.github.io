@@ -8,6 +8,15 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.4.0 — 2026-12-07
+
+App Store apps can keep their files in directories, and the store installs larger apps by
+writing them to a staging place first, so a failed install leaves the old version as it was.
+Code an app reads with `eval` is now freed once nothing uses it, so an app can load parts of
+itself again and again.
+
+The display firmware stays 3.3.0, so NARYA v3's WROVER does not need rewriting.
+
 ## 3.3.0 — 2026-12-07
 
 Apps written for AREA512 (the PicoRuby OS of the M5Stack Cardputer) run unchanged: the AREA512
