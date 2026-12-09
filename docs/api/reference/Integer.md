@@ -367,7 +367,7 @@ end
 
 Run the block stepping up to a limit
 
-**Needs a block** (without one: NotImplementedError).
+Without a block, an `Enumerator`.
 ```ruby
 1.step(10, 4) { |i| p i }  # 1, 5, 9
 ```
@@ -471,6 +471,123 @@ Inverts every bit -- how you clear a flag.
 flags = flags & ~0x04
 ```
 
+### Integer#even?
+
+<pre class="fmrb-sig"><code>even?() -&gt; bool</code></pre>
+
+Whether it is even
+
+```ruby
+4.even?  #=> true
+```
+
+### Integer#odd?
+
+<pre class="fmrb-sig"><code>odd?() -&gt; bool</code></pre>
+
+Whether it is odd
+
+```ruby
+3.odd?  #=> true
+```
+
+### Integer#zero?
+
+<pre class="fmrb-sig"><code>zero?() -&gt; bool</code></pre>
+
+Whether it is zero
+
+```ruby
+n.zero?
+```
+
+### Integer#positive?
+
+<pre class="fmrb-sig"><code>positive?() -&gt; bool</code></pre>
+
+Whether it is greater than zero
+
+```ruby
+dx.positive?
+```
+
+### Integer#negative?
+
+<pre class="fmrb-sig"><code>negative?() -&gt; bool</code></pre>
+
+Whether it is less than zero
+
+```ruby
+dx.negative?
+```
+
+### Integer#digits
+
+<pre class="fmrb-sig"><code>digits(?Integer base) -&gt; <a href="../Array/">Array</a>[Integer]</code></pre>
+
+The digits, lowest first
+
+```ruby
+123.digits      #=> [3, 2, 1]
+255.digits(16)  #=> [15, 15]
+```
+
+### Integer#pow
+
+<pre class="fmrb-sig"><code>pow(Integer exponent, ?Integer modulo) -&gt; Integer</code></pre>
+
+Power, or power modulo m
+
+```ruby
+2.pow(10)     #=> 1024
+2.pow(10, 5)  #=> 4
+```
+
+### Integer#gcd
+
+<pre class="fmrb-sig"><code>gcd(Integer other) -&gt; Integer</code></pre>
+
+Greatest common divisor
+
+```ruby
+12.gcd(18)  #=> 6
+```
+
+### Integer#lcm
+
+<pre class="fmrb-sig"><code>lcm(Integer other) -&gt; Integer</code></pre>
+
+Least common multiple
+
+```ruby
+4.lcm(6)  #=> 12
+```
+
+### Integer#bit_length
+
+<pre class="fmrb-sig"><code>bit_length() -&gt; Integer</code></pre>
+
+The number of bits it needs
+
+```ruby
+255.bit_length  #=> 8
+```
+
+### Integer#clamp
+
+<pre class="fmrb-sig"><code>clamp(
+  Integer | <a href="../Float/">Float</a> | <a href="../Range/">Range</a> min,
+  ?Integer | <a href="../Float/">Float</a> max
+) -&gt; (Integer | <a href="../Float/">Float</a>)</code></pre>
+
+Keep it inside a range
+
+Takes the two ends, or a range.
+```ruby
+x = x.clamp(0, 319)
+v = v.clamp(0..100)
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

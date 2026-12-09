@@ -1294,4 +1294,4 @@ Run the block for each string up to a last one
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

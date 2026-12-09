@@ -161,8 +161,7 @@ Dir.empty?("/home/tmp")
 
 Yield each name
 
-**A block is required** (NotImplementedError without one; Enumerator is not built
-in).
+Without a block, an `Enumerator`.
 ```ruby
 Dir.foreach("/home") { |n| p n }
 ```
@@ -254,7 +253,7 @@ d.rewind
 Yield every name
 
 Loops `read` to the end (it does not rewind first, so after reading part of it, it
-goes on from there). A block is required (NotImplementedError without one).
+goes on from there). Without a block, an `Enumerator`.
 ```ruby
 d.each { |n| p n }
 ```
@@ -265,7 +264,7 @@ d.each { |n| p n }
 
 Yield every name except "." and ".."
 
-A block is required (NotImplementedError without one).
+Without a block, an `Enumerator`.
 ```ruby
 d.each_child { |n| p n }
 ```
@@ -317,4 +316,4 @@ d.pos = saved
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

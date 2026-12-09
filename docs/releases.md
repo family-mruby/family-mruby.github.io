@@ -8,6 +8,15 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.5.0 — 2026-12-09
+
+Family mruby now runs on PicoRuby and mruby as of December 2026: code runs faster, JSON.parse is about a hundred times
+faster, and apps get much more of Ruby, including `sort_by`, `shuffle`, `Struct`, `Data`, `Fiber` and `Enumerator`.
+`rand` with no argument now returns a Float, as in CRuby.
+
+AtomS3R and StickS3 have a new flash layout and need one full write (it erases /home). The display firmware stays 3.3.0,
+so NARYA v3's WROVER does not need rewriting.
+
 ## 3.4.0 — 2026-12-07
 
 App Store apps can keep their files in directories, and the store installs larger apps by

@@ -36125,140 +36125,147 @@ dir = "retro"
 
 # Remote desktop (browser viewer via WiFi). WiFi credentials live in
 # /etc/wifi.toml (see config/wifi_p4.toml.example).
-Array	0	13933
-Asterism__ROS	13933	2552
-Asterism__ROS__Node	16485	6540
-Asterism__ROS__Publisher	23025	1182
-Asterism__ROS__Subscription	24207	2163
-Asterism__ROS__Service	26370	1266
-Asterism__ROS__Client	27636	2043
-Asterism__ROS__Call	29679	1083
-Asterism__ROS__Timer	30762	509
-Asterism__ROS__Attachment	31271	1320
-Asterism__ROS__Message	32591	1588
-Class	34179	513
-Module	34692	3101
-Object	37793	7063
-Digest	44856	164
-Digest__SHA256	45020	1029
-Dir	46049	6278
-Enumerable	52327	3808
-Exception	56135	1326
-StandardError	57461	113
-RuntimeError	57574	55
-TypeError	57629	66
-NoMethodError	57695	56
-IOError	57751	229
-ZeroDivisionError	57980	78
-FrozenError	58058	96
-NotImplementedError	58154	91
-NoMemoryError	58245	83
-SystemStackError	58328	101
-FalseClass	58429	439
-Float	58868	4203
-FmrbApp	63071	40400
-FmrbAssoc	103471	2583
-FmrbAsterism	106054	3652
-FmrbAsterism__Settings	109706	1100
-FmrbAsterism__Link	110806	3905
-Asterism	114711	3307
-Asterism__Connection	118018	14980
-Asterism__Proxy	132998	1922
-Asterism__AsyncProxy	134920	320
-Asterism__Future	135240	1413
-Asterism__Topic	136653	2152
-Asterism__Subscription	138805	1030
-Asterism__SampleInfo	139835	2330
-Asterism__CurrentCall	142165	684
-Asterism__Error	142849	190
-Asterism__RemoteError	143039	966
-Asterism__TimeoutError	144005	60
-Asterism__EncodeError	144065	59
-Asterism__Credentials	144124	2842
-Asterism__Types	146966	686
-Asterism__Pubs	147652	2334
-Asterism__Sequences	149986	1482
-Asterism__Status	151468	748
-Asterism__Profile	152216	915
-Asterism__SharedSession	153131	362
-FmrbAudio	153493	5849
-FmrbMic	159342	295
-NsfHeader	159637	701
-FmrbConst	160338	785
-Fmrb	161123	105
-Fmrb__Fft	161228	4881
-FmrbFile	166109	2991
-File	169100	5626
-FmrbText	174726	1692
-FmrbGfx	176418	35837
-FmrbVideo	212255	1109
-FmrbHw	213364	1484
-FmrbReceiveConf	214848	6689
-Unit8Encoder	221537	2562
-FmrbMidi	224099	4035
-FmrbMidi__SmfPlayer	228134	8682
-FmrbMidi__MmlPlayer	236816	6244
-FmrbMidi__ApuTransport	243060	3404
-MIDI	246464	112
-MIDI__Device	246576	5298
-FmrbI18n	251874	2379
-Log	254253	1515
-FmrbToml	255768	3217
-FmrbToml__Raw	258985	344
-FmrbColors	259329	3395
-FmrbNet	262724	2372
-FmrbNet__Request	265096	1412
-P5	266508	8146
-BMP332	274654	3238
-Fmrb__Raycast	277892	4636
-SpriteImage	282528	2884
-SpriteInstance	285412	1698
-FmrbHitMask	287110	994
-GfxBlock	288104	800
-FmrbSystem	288904	9358
-FmrbAsterism__TableClient	298262	10732
-TileSheet	308994	1758
-TileMap	310752	3258
-TileRing	314010	1155
-FmrbUI	315165	10059
-FmrbUI__Widget	325224	1958
-FmrbUI__Label	327182	83
-FmrbUI__Button	327265	88
-FmrbUI__Toggle	327353	605
-FmrbUI__TextField	327958	505
-FmrbUI__Enum	328463	133
-FmrbUI__Stepper	328596	1198
-FmrbUI__Scrollbar	329794	1567
-FmrbUI__HitAreas	331361	1495
-GC	332856	6037
-GPIO	338893	5152
-GPIO__Error	344045	637
-Hash	344682	5913
-I2C	350595	3552
-Integer	354147	6197
-IO	360344	2799
-JSON	363143	1605
-JSON__JSONError	364748	193
-JSON__ParserError	364941	115
-JSON__GeneratorError	365056	210
-JSON__DiggerError	365266	144
-JSON__Digger	365410	1388
-Kernel	366798	5851
-Machine	372649	8652
-Math	381301	3861
-Math__DomainError	385162	107
-MessagePack	385269	1333
-NilClass	386602	1347
-Proc	387949	696
-Range	388645	1904
-RNG	390549	884
-String	391433	19677
-Symbol	411110	990
-Time	412100	7051
-TrueClass	419151	338
-UART	419489	7873
-FmrbUart	427362	4094
-Untyped	431456	381
+Array	0	14504
+Asterism__ROS	14504	2552
+Asterism__ROS__Node	17056	6540
+Asterism__ROS__Publisher	23596	1182
+Asterism__ROS__Subscription	24778	2163
+Asterism__ROS__Service	26941	1266
+Asterism__ROS__Client	28207	2043
+Asterism__ROS__Call	30250	1083
+Asterism__ROS__Timer	31333	509
+Asterism__ROS__Attachment	31842	1320
+Asterism__ROS__Message	33162	1588
+Binding	34750	777
+Class	35527	513
+Module	36040	3101
+Object	39141	8073
+Comparable	47214	497
+Data	47711	875
+Digest	48586	164
+Digest__SHA256	48750	1029
+Dir	49779	6183
+Enumerable	55962	8213
+Enumerator	64175	1511
+Exception	65686	1326
+StandardError	67012	113
+RuntimeError	67125	55
+TypeError	67180	66
+NoMethodError	67246	56
+IOError	67302	229
+ZeroDivisionError	67531	78
+FrozenError	67609	96
+NotImplementedError	67705	91
+NoMemoryError	67796	83
+SystemStackError	67879	101
+FalseClass	67980	439
+Fiber	68419	1498
+Float	69917	4583
+FmrbApp	74500	40400
+FmrbAssoc	114900	2583
+FmrbAsterism	117483	3652
+FmrbAsterism__Settings	121135	1100
+FmrbAsterism__Link	122235	3905
+Asterism	126140	3307
+Asterism__Connection	129447	14980
+Asterism__Proxy	144427	1922
+Asterism__AsyncProxy	146349	320
+Asterism__Future	146669	1413
+Asterism__Topic	148082	2152
+Asterism__Subscription	150234	1030
+Asterism__SampleInfo	151264	2330
+Asterism__CurrentCall	153594	684
+Asterism__Error	154278	190
+Asterism__RemoteError	154468	966
+Asterism__TimeoutError	155434	60
+Asterism__EncodeError	155494	59
+Asterism__Credentials	155553	2842
+Asterism__Types	158395	686
+Asterism__Pubs	159081	2334
+Asterism__Sequences	161415	1482
+Asterism__Status	162897	748
+Asterism__Profile	163645	915
+Asterism__SharedSession	164560	362
+FmrbAudio	164922	5849
+FmrbMic	170771	295
+NsfHeader	171066	701
+FmrbConst	171767	785
+Fmrb	172552	105
+Fmrb__Fft	172657	4881
+FmrbFile	177538	2991
+File	180529	5626
+FmrbText	186155	1692
+FmrbGfx	187847	35837
+FmrbVideo	223684	1109
+FmrbHw	224793	1484
+FmrbReceiveConf	226277	6689
+Unit8Encoder	232966	2562
+FmrbMidi	235528	4035
+FmrbMidi__SmfPlayer	239563	8682
+FmrbMidi__MmlPlayer	248245	6244
+FmrbMidi__ApuTransport	254489	3404
+MIDI	257893	112
+MIDI__Device	258005	5298
+FmrbI18n	263303	2379
+Log	265682	1515
+FmrbToml	267197	3217
+FmrbToml__Raw	270414	344
+FmrbColors	270758	3395
+FmrbNet	274153	2372
+FmrbNet__Request	276525	1412
+P5	277937	8146
+BMP332	286083	3238
+Fmrb__Raycast	289321	4636
+SpriteImage	293957	2884
+SpriteInstance	296841	1698
+FmrbHitMask	298539	994
+GfxBlock	299533	800
+FmrbSystem	300333	9358
+FmrbAsterism__TableClient	309691	10732
+TileSheet	320423	1758
+TileMap	322181	3258
+TileRing	325439	1155
+FmrbUI	326594	10059
+FmrbUI__Widget	336653	1958
+FmrbUI__Label	338611	83
+FmrbUI__Button	338694	88
+FmrbUI__Toggle	338782	605
+FmrbUI__TextField	339387	505
+FmrbUI__Enum	339892	133
+FmrbUI__Stepper	340025	1198
+FmrbUI__Scrollbar	341223	1567
+FmrbUI__HitAreas	342790	1495
+GC	344285	6037
+GPIO	350322	5152
+GPIO__Error	355474	637
+Hash	356111	7744
+I2C	363855	3552
+Integer	367407	7439
+IO	374846	2799
+JSON	377645	1605
+JSON__JSONError	379250	193
+JSON__ParserError	379443	115
+JSON__GeneratorError	379558	210
+JSON__DiggerError	379768	144
+JSON__Digger	379912	1388
+Kernel	381300	7445
+Machine	388745	8652
+Math	397397	3861
+Math__DomainError	401258	107
+MessagePack	401365	1333
+NilClass	402698	1347
+Proc	404045	696
+Random	404741	1276
+Range	406017	1904
+RNG	407921	908
+String	408829	19677
+Struct	428506	1530
+Symbol	430036	990
+Time	431026	7051
+TrueClass	438077	338
+UART	438415	7873
+FmrbUart	446288	4094
+Untyped	450382	381
 # Array
 
 Includes `Enumerable`. Here `a[i], a[j] = a[j], a[i]` does not work (swap
@@ -36357,7 +36364,7 @@ combination(Integer n) { (Array[untyped] combination) -> untyped } -> self
 
 Run the block for each combination of n
 
-**Needs a block** (without one it raises NotImplementedError: there is no Enumerator).
+Without a block, an `Enumerator`.
 ```ruby
 [1, 2, 3].combination(2) { |c| p c }
 ```
@@ -36837,7 +36844,7 @@ permutation(?Integer n) { (Array[untyped] permutation) -> untyped } -> self
 
 Run the block for each permutation
 
-**Needs a block** (without one: NotImplementedError).
+Without a block, an `Enumerator`.
 ```ruby
 [1, 2].permutation { |q| p q }
 ```
@@ -36979,7 +36986,7 @@ reverse_each() { (untyped element) -> untyped } -> self
 
 Run the block from the last element back
 
-**Needs a block** (without one: NotImplementedError).
+Without a block, an `Enumerator`.
 ```ruby
 a.reverse_each { |v| p v }
 ```
@@ -37024,6 +37031,19 @@ Rotate in place
 queue.rotate!
 ```
 
+# Array#sample
+
+sample(?Integer n, ?random: Random) -> untyped
+
+Pick elements at random
+
+Without n, one element (nil when empty). With n, an array of n elements from
+different positions (at most the size). `random:` as for `shuffle`.
+```ruby
+c = colors.sample
+two = colors.sample(2)
+```
+
 # Array#select
 
 select() { (untyped element) -> untyped } -> Array[untyped]
@@ -37031,8 +37051,7 @@ select() { (untyped element) -> untyped } -> Array[untyped]
 Return the elements the block accepts
 
 Returns a **new array** of the elements for which the block is true (the original is
-not changed). **A block is required** (without one it raises NotImplementedError;
-this build has no Enumerator).
+not changed). Without a block, an `Enumerator`.
 ```ruby
 ids = ids.select { |i| ok?(i) }
 ```
@@ -37057,6 +37076,30 @@ Remove and return first element
 Takes from the **front** -- a queue.
 ```ruby
 v = a.shift
+```
+
+# Array#shuffle
+
+shuffle(?random: Random) -> Array[untyped]
+
+Return a shuffled copy
+
+A new array with the elements in a random order. Pass a `Random` as `random:`
+to shuffle with its sequence (a fixed seed gives the same order); without it the
+default sequence `rand` uses.
+```ruby
+deck = cards.shuffle
+```
+
+# Array#shuffle!
+
+shuffle!(?random: Random) -> self
+
+Shuffle in place
+
+Shuffles like `shuffle`, in place.
+```ruby
+deck.shuffle!
 ```
 
 # Array#size
@@ -38180,6 +38223,64 @@ The fields as a Hash (nested messages as Hashes)
 ```ruby
 h = m.to_h
 ```
+# Binding
+
+Made by `binding`; pass it to `eval` to see the variables of that place.
+```ruby
+x = 5
+b = binding
+b.eval("x + 1")  #=> 6
+```
+
+# Binding#eval
+
+eval(String code, ?String file, ?Integer line) -> untyped
+
+Run a string in that place
+
+```ruby
+b.eval("x + 1")
+```
+
+# Binding#local_variable_get
+
+local_variable_get(Symbol name) -> untyped
+
+Read a local variable
+
+```ruby
+b.local_variable_get(:x)
+```
+
+# Binding#local_variable_set
+
+local_variable_set(Symbol name, untyped value) -> untyped
+
+Write a local variable
+
+```ruby
+b.local_variable_set(:x, 1)
+```
+
+# Binding#local_variables
+
+local_variables() -> Array[Symbol]
+
+The names of the local variables
+
+```ruby
+b.local_variables
+```
+
+# Binding#receiver
+
+receiver() -> untyped
+
+The self of that place
+
+```ruby
+b.receiver
+```
 # Class
 
 Only `name` is listed here (`obj.class.name`). `const_defined?` and
@@ -38559,6 +38660,28 @@ Return string representation for debugging
 p obj
 ```
 
+# Object#instance_eval
+
+instance_eval(?String code, ?String file, ?Integer line) ?{ (self value) -> untyped } -> untyped
+
+Run code with self as itself
+
+Takes a block or a string (compiled on the spot, so slow).
+```ruby
+"abcd".instance_eval { size }
+"abcd".instance_eval("size")
+```
+
+# Object#instance_exec
+
+instance_exec(*untyped arguments) { (*untyped arguments) -> untyped } -> untyped
+
+Run the block with itself as self, with arguments
+
+```ruby
+obj.instance_exec(2) { |x| @a + x }
+```
+
 # Object#instance_of?
 
 instance_of?(untyped klass) -> bool
@@ -38619,6 +38742,16 @@ Check if instance of specified class or module
 **There is no `defined?` here**; use this, `const_defined?`, or a rescue.
 ```ruby
 if v.is_a?(Integer)
+```
+
+# Object#itself
+
+itself() -> self
+
+Return itself
+
+```ruby
+list.group_by(&:itself)
 ```
 
 # Object#kind_of?
@@ -38852,6 +38985,26 @@ For lining figures up.
 s = sprintf("%3d%%", n)
 ```
 
+# Object#tap
+
+tap() { (self value) -> untyped } -> self
+
+Pass itself to the block, return itself
+
+```ruby
+list = [].tap { |a| a << 1 }
+```
+
+# Object#then
+
+then() { (self value) -> untyped } -> untyped
+
+Pass itself to the block, return the block's value
+
+```ruby
+w = conf[:w].then { |v| v || 320 }
+```
+
 # Object#to_s
 
 to_s() -> String
@@ -38860,6 +39013,102 @@ Return string representation
 
 ```ruby
 obj.to_s
+```
+
+# Object#yield_self
+
+yield_self() { (self value) -> untyped } -> untyped
+
+Same as then
+
+```ruby
+n = 3.yield_self { |v| v * 2 }
+```
+# Comparable
+
+`include Comparable` in a class that defines `<=>` gives it `<`, `between?`,
+`clamp` and the rest. Numbers (`Integer`, `Float`) and `String` have them already.
+
+# Comparable#between?
+
+between?(untyped min, untyped max) -> bool
+
+Whether it is between min and max (inclusive)
+
+```ruby
+ok = v.between?(1, 9)
+```
+
+# Comparable#clamp
+
+clamp(untyped min, ?untyped max) -> untyped
+
+Keep it inside a range
+
+Takes the two ends, or a range.
+```ruby
+x = x.clamp(0, 319)
+v = v.clamp(0..100)
+```
+# Data
+
+`Data.define(:x, :y)` returns a new class. The fields cannot be changed;
+`with` makes a new value instead. `new` takes positions or keywords.
+```ruby
+Pt = Data.define(:x, :y)
+a = Pt.new(x: 1, y: 2)
+b = a.with(y: 3)
+a == Pt.new(1, 2)  #=> true
+```
+
+# Data.define
+
+define(*Symbol fields) ?{ () -> untyped } -> Class
+
+Build a class from field names
+
+```ruby
+Pt = Data.define(:x, :y)
+```
+
+# Data#members
+
+members() -> Array[Symbol]
+
+The field names
+
+```ruby
+a.members  #=> [:x, :y]
+```
+
+# Data#==
+
+==(untyped other) -> bool
+
+Whether every field is ==
+
+```ruby
+a == Pt.new(x: 1, y: 2)
+```
+
+# Data#to_h
+
+to_h() ?{ (Symbol name, untyped value) -> Array[untyped] } -> Hash[Symbol, untyped]
+
+A hash of field names and values
+
+```ruby
+a.to_h  #=> {x: 1, y: 2}
+```
+
+# Data#with
+
+with(**untyped fields) -> self
+
+A new value with some fields changed
+
+```ruby
+b = a.with(y: 3)
 ```
 # Digest
 
@@ -39001,7 +39250,7 @@ each() { (String name) -> untyped } -> self
 Yield every name
 
 Loops `read` to the end (it does not rewind first, so after reading part of it, it
-goes on from there). A block is required (NotImplementedError without one).
+goes on from there). Without a block, an `Enumerator`.
 ```ruby
 d.each { |n| p n }
 ```
@@ -39012,7 +39261,7 @@ each_child() { (String name) -> untyped } -> self
 
 Yield every name except "." and ".."
 
-A block is required (NotImplementedError without one).
+Without a block, an `Enumerator`.
 ```ruby
 d.each_child { |n| p n }
 ```
@@ -39070,8 +39319,7 @@ foreach(String path) { (String name) -> untyped } -> untyped
 
 Yield each name
 
-**A block is required** (NotImplementedError without one; Enumerator is not built
-in).
+Without a block, an `Enumerator`.
 ```ruby
 Dir.foreach("/home") { |n| p n }
 ```
@@ -39236,9 +39484,9 @@ Dir.unlink("/home/old")
 ```
 # Enumerable
 
-Included by `Array` and `Hash`, and the parent of `Range`. Listed here are `each`,
-`each_with_index`, `map` and `to_a`. `map` builds a new array (`collect!`
-changes the receiver).
+Included by `Array` and `Hash`, and the parent of `Range`. `map` builds a new
+array (`collect!` changes the receiver). Most methods that take a block return
+an `Enumerator` without one (`each_slice(2).to_a`, `each.with_index(1)`).
 
 # Enumerable#all?
 
@@ -39270,6 +39518,17 @@ Collect the block's results (same as map)
 b = a.collect { |v| v + 1 }
 ```
 
+# Enumerable#count
+
+count(?untyped value) ?{ (untyped item) -> untyped } -> Integer
+
+Count the items
+
+With an argument, the items == it; with a block, the ones it is true for.
+```ruby
+n = list.count { |v| v > 0 }
+```
+
 # Enumerable#detect
 
 detect() { (untyped item) -> untyped } -> untyped
@@ -39280,6 +39539,26 @@ The first item the block accepts
 e = list.detect { |v| v > 3 }
 ```
 
+# Enumerable#drop
+
+drop(Integer n) -> Array[untyped]
+
+All but the first n items
+
+```ruby
+rest = list.drop(1)
+```
+
+# Enumerable#drop_while
+
+drop_while() { (untyped item) -> untyped } -> Array[untyped]
+
+The rest after the block turns false
+
+```ruby
+[1, 2, 5, 1].drop_while { |v| v < 3 }
+```
+
 # Enumerable#each
 
 each() { (untyped item) -> untyped } -> untyped
@@ -39288,6 +39567,28 @@ Run the block for each item
 
 ```ruby
 obj.each { |v| p v }
+```
+
+# Enumerable#each_cons
+
+each_cons(Integer n) ?{ (Array[untyped] run) -> untyped } -> (nil | Enumerator)
+
+Yield each run of n consecutive items
+
+```ruby
+[1, 2, 3].each_cons(2) { |a, b| p b - a }
+```
+
+# Enumerable#each_slice
+
+each_slice(Integer n) ?{ (Array[untyped] slice) -> untyped } -> (nil | Enumerator)
+
+Yield the items n at a time
+
+The last slice may be shorter than n. Without a block, an `Enumerator`.
+```ruby
+[1, 2, 3].each_slice(2) { |s| p s }
+rows = list.each_slice(4).to_a
 ```
 
 # Enumerable#each_with_index
@@ -39303,6 +39604,18 @@ a.each_with_index do |v, i|
 end
 ```
 
+# Enumerable#each_with_object
+
+each_with_object(untyped object) { (untyped item, untyped object) -> untyped } -> untyped
+
+Carry one object through and return it
+
+```ruby
+[1, 2].each_with_object([]) do |v, a|
+  a << v * 2
+end
+```
+
 # Enumerable#entries
 
 entries() -> Array[untyped]
@@ -39311,6 +39624,16 @@ Turn it into an array (same as to_a)
 
 ```ruby
 (1..3).entries  #=> [1, 2, 3]
+```
+
+# Enumerable#filter_map
+
+filter_map() { (untyped item) -> untyped } -> Array[untyped]
+
+Map, dropping nil and false results
+
+```ruby
+ids = items.filter_map { |e| e.id if e.ok }
 ```
 
 # Enumerable#find
@@ -39334,6 +39657,36 @@ The items the block accepts
 big = list.find_all { |v| v > 3 }
 ```
 
+# Enumerable#find_index
+
+find_index(?untyped value) ?{ (untyped item) -> untyped } -> (Integer | nil)
+
+The position of the first match
+
+```ruby
+i = list.find_index { |e| e.done }
+```
+
+# Enumerable#first
+
+first(?Integer n) -> untyped
+
+The first item, or the first n
+
+```ruby
+(1..9).first(3)  #=> [1, 2, 3]
+```
+
+# Enumerable#flat_map
+
+flat_map() { (untyped item) -> untyped } -> Array[untyped]
+
+Map, then flatten one level
+
+```ruby
+[[1], [2, 3]].flat_map { |a| a }
+```
+
 # Enumerable#grep
 
 grep(untyped pattern) -> Array[untyped]
@@ -39343,6 +39696,17 @@ Return the items that match with ===
 Select by a class or a range (there is no Regexp).
 ```ruby
 [1, "a", 2].grep(Integer)  #=> [1, 2]
+```
+
+# Enumerable#group_by
+
+group_by() { (untyped item) -> untyped } -> Hash[untyped, Array[untyped]]
+
+Group the items by the block's value
+
+```ruby
+[1, 2, 3].group_by { |v| v % 2 }
+#=> {1=>[1, 3], 0=>[2]}
 ```
 
 # Enumerable#include?
@@ -39361,10 +39725,25 @@ inject(?untyped initial) ?{ (untyped memo, untyped item) -> untyped } -> untyped
 
 Fold the items into one value
 
-For a total use `inject(:+)` (there is no `sum`).
+For a plain total, `sum` is shorter.
 ```ruby
 [1, 2, 3].inject(:+)            #=> 6
 a.inject(0) { |s, v| s + v }
+```
+
+# Enumerable#lazy
+
+lazy() -> Enumerator
+
+Return an Enumerator::Lazy
+
+Chained `map`, `select` and so on compute nothing until `first` or the like
+takes items out, so it works on endless ranges too.
+```ruby
+(1..Float::INFINITY).lazy
+  .map { |v| v * v }
+  .select { |v| v.even? }
+  .first(2)  #=> [4, 16]
 ```
 
 # Enumerable#map
@@ -39389,6 +39768,16 @@ It takes no count (`max(2)` is refused).
 list.max
 ```
 
+# Enumerable#max_by
+
+max_by() { (untyped item) -> untyped } -> untyped
+
+The item with the largest block value
+
+```ruby
+best = scores.max_by { |s| s.points }
+```
+
 # Enumerable#member?
 
 member?(untyped object) -> bool
@@ -39407,6 +39796,46 @@ Return the smallest item
 
 ```ruby
 list.min
+```
+
+# Enumerable#min_by
+
+min_by() { (untyped item) -> untyped } -> untyped
+
+The item with the smallest block value
+
+```ruby
+near = enemies.min_by { |e| e.dist }
+```
+
+# Enumerable#minmax
+
+minmax() ?{ (untyped a, untyped b) -> Integer } -> Array[untyped]
+
+Return [min, max]
+
+```ruby
+lo, hi = [3, 1, 2].minmax
+```
+
+# Enumerable#none?
+
+none?(?untyped pattern) ?{ (untyped item) -> untyped } -> bool
+
+Whether the block is true for none
+
+```ruby
+ok = list.none? { |v| v < 0 }
+```
+
+# Enumerable#one?
+
+one?(?untyped pattern) ?{ (untyped item) -> untyped } -> bool
+
+Whether the block is true for exactly one
+
+```ruby
+list.one? { |v| v.zero? }
 ```
 
 # Enumerable#partition
@@ -39455,10 +39884,62 @@ sort() ?{ (untyped a, untyped b) -> Integer } -> Array[untyped]
 
 Return the items sorted
 
-There is no `sort_by`; return `<=>` from the block.
+The block returns `<=>`. To sort by one value, `sort_by` is shorter.
 ```ruby
 list.sort
 h.sort { |a, b| a[1] <=> b[1] }
+```
+
+# Enumerable#sort_by
+
+sort_by() { (untyped item) -> untyped } -> Array[untyped]
+
+Return the items sorted by the block's value
+
+```ruby
+list.sort_by { |e| e.score }
+```
+
+# Enumerable#sum
+
+sum(?untyped init) ?{ (untyped item) -> untyped } -> untyped
+
+Return the total
+
+Empty gives init (0 when left out). With a block, the block's values are added.
+```ruby
+[1, 2, 3].sum                 #=> 6
+items.sum { |e| e.price }
+```
+
+# Enumerable#take
+
+take(Integer n) -> Array[untyped]
+
+The first n items as an array
+
+```ruby
+top = list.take(3)
+```
+
+# Enumerable#take_while
+
+take_while() { (untyped item) -> untyped } -> Array[untyped]
+
+The leading items while the block is true
+
+```ruby
+[1, 2, 5, 1].take_while { |v| v < 3 }
+```
+
+# Enumerable#tally
+
+tally() -> Hash[untyped, Integer]
+
+Count each distinct item
+
+```ruby
+%w[a b a].tally  #=> {"a"=>2, "b"=>1}
 ```
 
 # Enumerable#to_a
@@ -39469,6 +39950,116 @@ Turn it into an array
 
 ```ruby
 a = obj.to_a
+```
+
+# Enumerable#uniq
+
+uniq() ?{ (untyped item) -> untyped } -> Array[untyped]
+
+The items without duplicates
+
+```ruby
+names = list.uniq { |e| e.name }
+```
+
+# Enumerable#zip
+
+zip(*untyped others) -> Array[Array[untyped]]
+
+Pair up items at the same position
+
+```ruby
+[1, 2].zip([:a, :b])  #=> [[1, :a], [2, :b]]
+```
+# Enumerator
+
+Returned by a method that takes a block when called without one
+(`each_slice(2)`, `each`, `map`). Chain `with_index`, or take items one by one
+with `next` (which runs on a Fiber).
+```ruby
+list.each.with_index(1) do |v, i|
+  puts "#{i}: #{v}"
+end
+e = [10, 20].each
+e.next  #=> 10
+```
+
+# Enumerator.new
+
+new() { (untyped yielder) -> untyped } -> Enumerator
+
+An Enumerator whose block makes the items
+
+The block hands items to its y with `y << value`.
+```ruby
+fib = Enumerator.new do |y|
+  a, b = 0, 1
+  loop { y << a; a, b = b, a + b }
+end
+fib.take(5)  #=> [0, 1, 1, 2, 3]
+```
+
+# Enumerator#next
+
+next() -> untyped
+
+Take the next item
+
+**After the end, StopIteration** (inside `loop`, the loop ends).
+```ruby
+e = [1, 2].each
+loop { p e.next }
+```
+
+# Enumerator#peek
+
+peek() -> untyped
+
+Look at the next item without moving on
+
+```ruby
+e.peek
+```
+
+# Enumerator#rewind
+
+rewind() -> self
+
+Go back to the start
+
+```ruby
+e.rewind
+```
+
+# Enumerator#size
+
+size() -> (Integer | nil)
+
+The number of items, or nil if unknown
+
+```ruby
+[1, 2].each.size  #=> 2
+```
+
+# Enumerator#with_index
+
+with_index(?Integer offset) ?{ (untyped item, Integer index) -> untyped } -> untyped
+
+Iterate with a running number
+
+The number starts at offset (0 when left out).
+```ruby
+names.map.with_index(1) { |n, i| "#{i}.#{n}" }
+```
+
+# Enumerator#with_object
+
+with_object(untyped object) { (untyped item, untyped object) -> untyped } -> untyped
+
+Iterate carrying one object
+
+```ruby
+list.each.with_object([]) { |v, a| a << v }
 ```
 # Exception
 
@@ -39634,6 +40225,88 @@ Logical exclusive OR
 ```ruby
 false ^ true  #=> true
 ```
+# Fiber
+
+`resume` runs it, and a `Fiber.yield` inside stops it, handing a value out.
+The next `resume` goes on from there. An app's body is a Task, so this is a
+**Fiber inside a Task**. `Enumerator#next` uses a Fiber too.
+```ruby
+f = Fiber.new do
+  Fiber.yield 1
+  2
+end
+f.resume  #=> 1
+f.resume  #=> 2
+f.alive?  #=> false
+```
+
+# Fiber#alive?
+
+alive?() -> bool
+
+Whether it has not finished
+
+```ruby
+f.resume while f.alive?
+```
+
+# Fiber.current
+
+current() -> Fiber
+
+The Fiber running now
+
+```ruby
+me = Fiber.current
+```
+
+# Fiber.new
+
+new() { (*untyped arguments) -> untyped } -> Fiber
+
+Make the block a Fiber (it does not run yet)
+
+```ruby
+f = Fiber.new { |x| Fiber.yield x * 2 }
+```
+
+# Fiber#resume
+
+resume(*untyped arguments) -> untyped
+
+Run it, going on from where it stopped
+
+The first resume's arguments go to the block; later ones become the value of
+`Fiber.yield`. Resuming a finished Fiber raises FiberError.
+```ruby
+v = f.resume(3)
+```
+
+# Fiber#transfer
+
+transfer(*untyped arguments) -> untyped
+
+Switch to this Fiber, with no way back
+
+Unlike `resume`, finishing does not return to the caller; switch back with
+`transfer` from the other side. Inside a Fiber entered by transfer,
+`Task.pass` and `sleep` do not work (RuntimeError, or the whole VM waits).
+Use `resume` normally.
+```ruby
+main = Fiber.current
+f = Fiber.new { main.transfer(:back) }
+f.transfer  #=> :back
+```
+
+# Fiber.yield
+
+yield(*untyped values) -> untyped
+
+Stop and hand a value to the resumer
+
+```ruby
+Fiber.yield frame
+```
 # Float
 
 Arithmetic and comparison with `Integer` work. **Do not compare floats with `==`**;
@@ -39670,6 +40343,17 @@ An Integer without digits, a Float with them.
 ```ruby
 3.11.ceil     #=> 4
 3.11.ceil(1)  #=> 3.2
+```
+
+# Float#clamp
+
+clamp(Integer | Float | Range min, ?Integer | Float max) -> (Integer | Float)
+
+Keep it inside a range
+
+Takes the two ends, or a range.
+```ruby
+a = a.clamp(0.0, 1.0)
 ```
 
 # Float#div
@@ -39740,6 +40424,16 @@ Whether it is NaN
 
 ```ruby
 (0.0 / 0.0).nan?  #=> true
+```
+
+# Float#negative?
+
+negative?() -> bool
+
+Whether it is less than zero
+
+```ruby
+vx.negative?
 ```
 
 # Float#+
@@ -39895,6 +40589,16 @@ Unary plus operator. Returns self
 
 ```ruby
 +x
+```
+
+# Float#positive?
+
+positive?() -> bool
+
+Whether it is greater than zero
+
+```ruby
+vx.positive?
 ```
 
 # Float#quo
@@ -52956,9 +53660,9 @@ GPIO::Error.peripheral_error(-1, "uart")
 ```
 # Hash
 
-Includes `Enumerable`. A missing key gives nil, not an exception, and a
-default value cannot be given. A String key and a Symbol key are
-different. `each_key` needs a block (this build has no Enumerator).
+Includes `Enumerable`. Reading a missing key with `[]` gives nil, not an
+exception. For a fallback, use `fetch(key, default)` or `Hash.new(default)`.
+A String key and a Symbol key are different.
 
 # Hash#assoc
 
@@ -52978,6 +53682,16 @@ Remove all elements from hash
 
 ```ruby
 h.clear
+```
+
+# Hash#compact
+
+compact() -> Hash[untyped, untyped]
+
+A hash without the nil values
+
+```ruby
+h.compact
 ```
 
 # Hash#default
@@ -53031,6 +53745,17 @@ Returns what was there, or nil.
 v = h.delete(:name)
 ```
 
+# Hash#dig
+
+dig(untyped key, *untyped keys) -> untyped
+
+Dig through nested hashes and arrays
+
+Gives nil when a step on the way is nil.
+```ruby
+conf.dig(:screen, :width)
+```
+
 # Hash#each
 
 each() { (untyped key, untyped value) -> untyped } -> self
@@ -53050,8 +53775,7 @@ each_key() { (untyped key) -> untyped } -> self
 
 Call the block with each key
 
-**A block is required** (without one it raises NotImplementedError; this build has
-no Enumerator). Returns the hash itself.
+Without a block, an `Enumerator`. Returns the hash itself.
 ```ruby
 h.each_key { |k| p k }
 ```
@@ -53074,6 +53798,28 @@ Check if hash is empty
 
 ```ruby
 return if h.empty?
+```
+
+# Hash#except
+
+except(*untyped keys) -> Hash[untyped, untyped]
+
+A hash without the given keys
+
+```ruby
+h.except(:secret)
+```
+
+# Hash#fetch
+
+fetch(untyped key, ?untyped default) ?{ (untyped key) -> untyped } -> untyped
+
+The value of a key, with a fallback
+
+**A missing key raises KeyError**; with a default or a block, that is
+returned instead.
+```ruby
+w = conf.fetch(:width, 320)
 ```
 
 # Hash#has_key?
@@ -53116,6 +53862,16 @@ Return string representation for debugging
 
 ```ruby
 p h
+```
+
+# Hash#invert
+
+invert() -> Hash[untyped, untyped]
+
+A hash with keys and values swapped
+
+```ruby
+{a: 1}.invert  #=> {1=>:a}
 ```
 
 # Hash#key
@@ -53185,13 +53941,16 @@ conf = defaults.merge(user)
 
 # Hash#merge!
 
-merge!(Hash other) -> self
+merge!(Hash other, *Hash others) ?{ (untyped key, untyped old, untyped new) -> untyped } -> self
 
 Merge hash destructively
 
-Merges into this hash.
+Merges into this hash; any number of hashes. With a block, a shared key gets
+the value of `{ |key, old, new| ... }`. **No argument raises ArgumentError**
+(CRuby returns the hash).
 ```ruby
 conf.merge!(user)
+sum.merge!(add) { |k, a, b| a + b }
 ```
 
 # Hash.new
@@ -53336,6 +54095,16 @@ Return the number of pairs
 h.size
 ```
 
+# Hash#slice
+
+slice(*untyped keys) -> Hash[untyped, untyped]
+
+A hash of only the given keys
+
+```ruby
+h.slice(:a, :b)
+```
+
 # Hash#store
 
 store(untyped key, untyped value) -> untyped
@@ -53348,13 +54117,45 @@ h.store(:a, 1)
 
 # Hash#to_h
 
-to_h() -> self
+to_h() ?{ (untyped key, untyped value) -> Array[untyped] } -> Hash[untyped, untyped]
 
-Return self as hash
+Return it as a hash
 
-Returns itself.
+Without a block, the hash itself. The block returns a [key, value] pair, and a
+new hash is built from them.
 ```ruby
 h.to_h
+inv = h.to_h { |k, v| [v, k] }
+```
+
+# Hash#transform_keys
+
+transform_keys() { (untyped key) -> untyped } -> Hash[untyped, untyped]
+
+A new hash with each key mapped
+
+```ruby
+h.transform_keys { |k| k.to_s }
+```
+
+# Hash#transform_values
+
+transform_values() { (untyped value) -> untyped } -> Hash[untyped, untyped]
+
+A new hash with each value mapped
+
+```ruby
+h.transform_values { |v| v * 2 }
+```
+
+# Hash#update
+
+update(Hash other, *Hash others) ?{ (untyped key, untyped old, untyped new) -> untyped } -> self
+
+Merge in place (same as merge!)
+
+```ruby
+conf.update(user)
 ```
 
 # Hash#value?
@@ -53498,6 +54299,16 @@ Both ends included. There is no `clamp`.
 x.between?(0, 9)
 ```
 
+# Integer#bit_length
+
+bit_length() -> Integer
+
+The number of bits it needs
+
+```ruby
+255.bit_length  #=> 8
+```
+
 # Integer#ceil
 
 ceil(?Integer ndigits) -> Integer
@@ -53517,6 +54328,29 @@ Return the character for this code
 **0 to 255**, as a one-byte string.
 ```ruby
 65.chr  #=> "A"
+```
+
+# Integer#clamp
+
+clamp(Integer | Float | Range min, ?Integer | Float max) -> (Integer | Float)
+
+Keep it inside a range
+
+Takes the two ends, or a range.
+```ruby
+x = x.clamp(0, 319)
+v = v.clamp(0..100)
+```
+
+# Integer#digits
+
+digits(?Integer base) -> Array[Integer]
+
+The digits, lowest first
+
+```ruby
+123.digits      #=> [3, 2, 1]
+255.digits(16)  #=> [15, 15]
 ```
 
 # Integer#div
@@ -53552,6 +54386,16 @@ What you want when deleting from the back.
 end
 ```
 
+# Integer#even?
+
+even?() -> bool
+
+Whether it is even
+
+```ruby
+4.even?  #=> true
+```
+
 # Integer#fdiv
 
 fdiv(Integer | Float other) -> Float
@@ -53582,6 +54426,16 @@ Round down (to tens with a negative digit)
 15.floor(-1)  #=> 10
 ```
 
+# Integer#gcd
+
+gcd(Integer other) -> Integer
+
+Greatest common divisor
+
+```ruby
+12.gcd(18)  #=> 6
+```
+
 # Integer#infinite?
 
 infinite?() -> (Integer | nil)
@@ -53592,6 +54446,26 @@ Whether it is infinite (always nil)
 n.infinite?  #=> nil
 ```
 
+# Integer#lcm
+
+lcm(Integer other) -> Integer
+
+Least common multiple
+
+```ruby
+4.lcm(6)  #=> 12
+```
+
+# Integer#negative?
+
+negative?() -> bool
+
+Whether it is less than zero
+
+```ruby
+dx.negative?
+```
+
 # Integer#next
 
 next() -> Integer
@@ -53600,6 +54474,16 @@ Return the next integer
 
 ```ruby
 1.next  #=> 2
+```
+
+# Integer#odd?
+
+odd?() -> bool
+
+Whether it is odd
+
+```ruby
+3.odd?  #=> true
 ```
 
 # Integer#+
@@ -53825,6 +54709,27 @@ Bitwise xor -- how you invert bits.
 v ^ 0xFF
 ```
 
+# Integer#positive?
+
+positive?() -> bool
+
+Whether it is greater than zero
+
+```ruby
+dx.positive?
+```
+
+# Integer#pow
+
+pow(Integer exponent, ?Integer modulo) -> Integer
+
+Power, or power modulo m
+
+```ruby
+2.pow(10)     #=> 1024
+2.pow(10, 5)  #=> 4
+```
+
 # Integer#quo
 
 quo(Integer | Float other) -> Float
@@ -53854,7 +54759,7 @@ step(Integer | Float limit, ?Integer | Float step) { (Integer | Float i) -> unty
 
 Run the block stepping up to a limit
 
-**Needs a block** (without one: NotImplementedError).
+Without a block, an `Enumerator`.
 ```ruby
 1.step(10, 4) { |i| p i }  # 1, 5, 9
 ```
@@ -53934,6 +54839,16 @@ Run the block counting up to a limit
 
 ```ruby
 1.upto(3) { |i| p i }
+```
+
+# Integer#zero?
+
+zero?() -> bool
+
+Whether it is zero
+
+```ruby
+n.zero?
 ```
 # IO
 
@@ -54155,9 +55070,8 @@ JSON::Digger.new('[1, 2]').dig(1).parse
 # Kernel
 
 The line `puts` writes goes to the log, not the screen. `print` adds no newline.
-`rand` with max left out or 0 returns an integer from 0 to 4294967295
-(not a Float as in CRuby). `proc`, `lambda` and `->` turn a block into a
-Proc.
+`rand` is CRuby's: with max left out it returns a Float from 0 up to, but not
+including, 1. `proc`, `lambda` and `->` turn a block into a Proc.
 
 # Kernel#Array
 
@@ -54213,6 +55127,16 @@ Convert to a string
 String(12)  #=> "12"
 ```
 
+# Kernel#binding
+
+binding() -> Binding
+
+A Binding with the local variables here
+
+```ruby
+eval("x + 1", binding)
+```
+
 # Kernel.broadcast_message
 
 broadcast_message(Integer msg_type, String data, ?Integer timeout_ms) -> Integer
@@ -54236,15 +55160,38 @@ Return the calling stack
 puts caller.first
 ```
 
+# Kernel#catch
+
+catch(?untyped tag) { (untyped tag) -> untyped } -> untyped
+
+Run the block until a matching throw
+
+A `throw` with the same tag leaves the block, and its value is returned (the
+block's value when nothing is thrown). For leaving nested loops at once.
+Without tag, a new object is passed to the block.
+```ruby
+hit = catch(:found) do
+  rows.each do |r|
+    r.each { |c| throw :found, c if c.ok }
+  end
+  nil
+end
+```
+
 # Kernel#eval
 
-eval(String code) -> untyped
+eval(String code, ?Binding? binding, ?String file, ?Integer line) -> untyped
 
 Run a string as Ruby
 
-It compiles on the spot, which is slow; do not call it every frame.
+It compiles on the spot, which is slow; do not call it every frame. With a
+`binding`, the local variables there are visible. file and line are what
+errors show as the place.
 ```ruby
 eval("1 + 2")  #=> 3
+x = 5
+eval("x + 1", binding)  #=> 6
+eval(src, nil, "level1.rb", 1)
 ```
 
 # Kernel#fail
@@ -54356,17 +55303,21 @@ puts "started"
 
 # Kernel#rand
 
-rand(?Integer max) -> Integer
+rand(?Integer | Float | Range max) -> (Integer | Float)
 
-Return a random integer
+Return a random number
 
-**With max left out or 0 it returns an integer from 0 to 4294967295** (not a Float in
-0...1 as in CRuby). With max it returns an integer **from 0 up to, but not
-including, max** (`RNG.random_int % max`). Integers only (no Range or Float). **There
-is no way to seed it** (no `srand`).
+As in CRuby (it draws from the same sequence as `Random.rand`). **With max left
+out or 0 it returns a Float from 0 up to, but not including, 1.** With an Integer
+max it returns an integer **from 0 up to, but not including, max** (a negative
+max counts as its absolute value; a Float max is truncated to an Integer). With
+a Range, a number in it (`rand(1..6)`). Seeding with `srand` makes the sequence
+repeatable. The sequence differs with the word size (32 bits on an ESP32 and in
+the browser build, 64 in the simulation and the native program).
 ```ruby
 x = rand(10)    #=> 0..9
-t = 2000 + rand(4000)
+d = rand(1..6)
+f = rand        #=> 0.0...1.0
 ```
 
 # Kernel.receive_message
@@ -54411,6 +55362,31 @@ while the queue is full.
 queue or the queue stays full for timeout_ms; no exception is raised.
 ```ruby
 Kernel.send_message(0, 1, "key_down:13")
+```
+
+# Kernel#srand
+
+srand(?Integer seed) -> Integer
+
+Seed the random numbers
+
+Seeds the sequence `rand`, `Random.rand`, `shuffle` and `sample` draw from, and
+returns the previous seed. The same seed gives the same sequence (replaying a
+level, tests). Without seed it picks a new one from the time and the state.
+```ruby
+srand(42)
+a = rand(100)
+```
+
+# Kernel#throw
+
+throw(untyped tag, ?untyped value) -> bot
+
+Leave to the catch with the same tag
+
+Without a matching `catch`, UncaughtThrowError.
+```ruby
+throw :found, cell
 ```
 
 # Kernel#usleep
@@ -55303,6 +56279,72 @@ Call it (same as call)
 f = lambda { |x| x * 2 }
 f[3]  #=> 6
 ```
+# Random
+
+Fixing the seed with `Random.new(seed)` makes the sequence repeatable (replaying
+a level, tests). The sequence differs with the word size (32 bits on an ESP32 and
+in the browser build, 64 in the simulation and the native program). There is no
+`Random.new_seed` and no `Random::DEFAULT`.
+```ruby
+r = Random.new(42)
+x = r.rand(10)
+```
+
+# Random#bytes
+
+bytes(Integer size) -> String
+
+Random bytes from this sequence
+
+```ruby
+b = r.bytes(8)
+```
+
+# Random.new
+
+new(?Integer seed) -> Random
+
+Create a random number generator
+
+Without seed it starts from a seed picked from the time and the state.
+```ruby
+r = Random.new(7)
+```
+
+# Random#rand
+
+rand(?Integer | Float | Range max) -> (Integer | Float)
+
+A random number from this sequence
+
+The argument means what it does for `Random.rand`.
+```ruby
+r = Random.new(1)
+d = r.rand(1..6)
+```
+
+# Random#srand
+
+srand(?Integer seed) -> Integer
+
+Seed this sequence again
+
+Returns the previous seed. Without seed it picks one from the time and the state.
+```ruby
+r.srand(3)
+```
+
+# Random.urandom
+
+urandom(Integer size) -> String
+
+Random bytes from the platform
+
+esp_random() (the hardware RNG) on an ESP32, /dev/urandom elsewhere (in the
+browser, crypto.getRandomValues). Not affected by any seed.
+```ruby
+key = Random.urandom(16)
+```
 # Range
 
 Walk it with `each`. Even for `...`, `last` returns the end as written
@@ -55464,7 +56506,8 @@ random_int() -> Integer
 A random 32-bit integer
 
 An integer from **0 to 4294967295** (never negative). Narrow it with `% n` to get 0
-to n-1 (what `Kernel#rand(n)` does). **There is no way to seed it.**
+to n-1. **There is no way to seed it** (`rand(n)` is another sequence, which can
+be seeded).
 ```ruby
 RNG.random_int % 10   #=> 0..9
 ```
@@ -56761,6 +57804,120 @@ Run the block for each string up to a last one
 ```ruby
 "a".upto("c") { |s| p s }
 ```
+# Struct
+
+`Struct.new(:x, :y)` returns a new class. The fields can be read and written
+(`Data` for read-only ones). A block adds methods.
+```ruby
+Point = Struct.new(:x, :y)
+pt = Point.new(1, 2)
+pt.x += 1
+pt.to_a  #=> [2, 2]
+```
+
+# Struct#each
+
+each() { (untyped value) -> untyped } -> self
+
+Yield each field value
+
+```ruby
+pt.each { |v| p v }
+```
+
+# Struct#members
+
+members() -> Array[Symbol]
+
+The field names
+
+```ruby
+pt.members  #=> [:x, :y]
+```
+
+# Struct.new
+
+new(*Symbol fields, ?keyword_init: bool) ?{ () -> untyped } -> Class
+
+Build a class from field names
+
+`keyword_init: true` makes it `new(x: 1, y: 2)`.
+```ruby
+Point = Struct.new(:x, :y)
+Cfg = Struct.new(:w, :h,
+  keyword_init: true)
+```
+
+# Struct#[]
+
+[](Symbol | String | Integer field) -> untyped
+
+Read a field by name or position
+
+```ruby
+pt[:x]
+pt[0]
+```
+
+# Struct#[]=
+
+[]=(Symbol | String | Integer field, untyped value) -> untyped
+
+Write a field by name or position
+
+```ruby
+pt[:x] = 5
+```
+
+# Struct#==
+
+==(untyped other) -> bool
+
+Whether every field is ==
+
+```ruby
+Point.new(1, 2) == Point.new(1, 2)
+```
+
+# Struct#size
+
+size() -> Integer
+
+The number of fields
+
+```ruby
+pt.size  #=> 2
+```
+
+# Struct#to_a
+
+to_a() -> Array[untyped]
+
+The field values as an array
+
+```ruby
+x, y = pt.to_a
+```
+
+# Struct#to_h
+
+to_h() ?{ (Symbol name, untyped value) -> Array[untyped] } -> Hash[Symbol, untyped]
+
+A hash of field names and values
+
+```ruby
+pt.to_h  #=> {x: 1, y: 2}
+```
+
+# Struct#values
+
+values() -> Array[untyped]
+
+The field values (same as to_a)
+
+```ruby
+pt.values
+```
 # Symbol
 
 The same name is the same object, so comparing is fast. Listed here are
@@ -58030,6 +59187,9 @@ select!	Array
 shift	Array
 size	Array
 slice!	Array
+shuffle	Array
+shuffle!	Array
+sample	Array
 sort	Array
 sort!	Array
 slice	Array
@@ -58132,6 +59292,12 @@ decode	Asterism__ROS__Message
 to_h	Asterism__ROS__Message
 deconstruct_keys	Asterism__ROS__Message
 ==	Asterism__ROS__Message
+Binding	Binding
+eval	Binding
+local_variable_get	Binding
+local_variable_set	Binding
+local_variables	Binding
+receiver	Binding
 Class	Class
 name	Class
 new	Class
@@ -58153,6 +59319,15 @@ remove_method	Module
 undef_method	Module
 Object	Object
 const_defined?	Object
+Comparable	Comparable
+clamp	Comparable
+between?	Comparable
+Data	Data
+define	Data
+with	Data
+members	Data
+to_h	Data
+==	Data
 Digest	Digest
 Digest::SHA256	Digest__SHA256
 new	Digest__SHA256
@@ -58209,6 +59384,38 @@ reject	Enumerable
 select	Enumerable
 sort	Enumerable
 to_a	Enumerable
+sort_by	Enumerable
+sum	Enumerable
+group_by	Enumerable
+each_slice	Enumerable
+each_cons	Enumerable
+tally	Enumerable
+min_by	Enumerable
+max_by	Enumerable
+minmax	Enumerable
+each_with_object	Enumerable
+flat_map	Enumerable
+filter_map	Enumerable
+first	Enumerable
+take	Enumerable
+drop	Enumerable
+take_while	Enumerable
+drop_while	Enumerable
+zip	Enumerable
+find_index	Enumerable
+none?	Enumerable
+one?	Enumerable
+count	Enumerable
+uniq	Enumerable
+lazy	Enumerable
+Enumerator	Enumerator
+with_index	Enumerator
+with_object	Enumerator
+next	Enumerator
+peek	Enumerator
+rewind	Enumerator
+size	Enumerator
+new	Enumerator
 Exception	Exception
 exception	Exception
 exception	Exception
@@ -58232,6 +59439,13 @@ FalseClass	FalseClass
 &	FalseClass
 ^	FalseClass
 |	FalseClass
+Fiber	Fiber
+new	Fiber
+resume	Fiber
+yield	Fiber
+alive?	Fiber
+current	Fiber
+transfer	Fiber
 Float	Float
 %	Float
 *	Float
@@ -58265,6 +59479,9 @@ to_f	Float
 to_i	Float
 to_s	Float
 truncate	Float
+clamp	Float
+positive?	Float
+negative?	Float
 FmrbApp	FmrbApp
 gfx	FmrbApp
 window_gfx	FmrbApp
@@ -59376,6 +60593,15 @@ to_h	Hash
 value?	Hash
 values	Hash
 new	Hash
+dig	Hash
+fetch	Hash
+slice	Hash
+except	Hash
+transform_values	Hash
+transform_keys	Hash
+compact	Hash
+invert	Hash
+update	Hash
 I2C	I2C
 new	I2C
 write	I2C
@@ -59426,6 +60652,17 @@ truncate	Integer
 upto	Integer
 |	Integer
 ~	Integer
+even?	Integer
+odd?	Integer
+zero?	Integer
+positive?	Integer
+negative?	Integer
+digits	Integer
+pow	Integer
+gcd	Integer
+lcm	Integer
+bit_length	Integer
+clamp	Integer
 IO	IO
 read	IO
 write	IO
@@ -59459,6 +60696,7 @@ p	Kernel
 print	Kernel
 puts	Kernel
 rand	Kernel
+srand	Kernel
 require	Kernel
 usleep	Kernel
 yield	Kernel
@@ -59469,6 +60707,9 @@ send_message	Kernel
 receive_message	Kernel
 broadcast_message	Kernel
 message_queue_exists?	Kernel
+catch	Kernel
+throw	Kernel
+binding	Kernel
 Machine	Machine
 board_millis	Machine
 uptime_us	Machine
@@ -59582,11 +60823,26 @@ sleep_ms	Object
 sprintf	Object
 to_s	Object
 methods	Object
+then	Object
+yield_self	Object
+tap	Object
+itself	Object
+instance_exec	Object
+instance_eval	Object
 Proc	Proc
 []	Proc
 arity	Proc
 call	Proc
 new	Proc
+Random	Random
+new	Random
+rand	Random
+srand	Random
+bytes	Random
+urandom	Random
+rand	Random
+srand	Random
+bytes	Random
 Range	Range
 ==	Range
 ===	Range
@@ -59720,6 +60976,17 @@ unpack1	String
 upcase	String
 upcase!	String
 upto	String
+Struct	Struct
+new	Struct
+members	Struct
+to_a	Struct
+values	Struct
+to_h	Struct
+[]	Struct
+[]=	Struct
+each	Struct
+size	Struct
+==	Struct
 Symbol	Symbol
 <=>	Symbol
 ==	Symbol
@@ -59828,140 +61095,147 @@ to_i	Untyped
 to_int	Untyped
 to_f	Untyped
 to_s	Untyped
-Array	0	14824
-Asterism__ROS	14824	2720
-Asterism__ROS__Node	17544	7080
-Asterism__ROS__Publisher	24624	1144
-Asterism__ROS__Subscription	25768	2312
-Asterism__ROS__Service	28080	1261
-Asterism__ROS__Client	29341	2075
-Asterism__ROS__Call	31416	976
-Asterism__ROS__Timer	32392	490
-Asterism__ROS__Attachment	32882	1259
-Asterism__ROS__Message	34141	1540
-Class	35681	557
-Module	36238	3281
-Object	39519	7694
-Digest	47213	178
-Digest__SHA256	47391	1122
-Dir	48513	6742
-Enumerable	55255	4082
-Exception	59337	1418
-StandardError	60755	126
-RuntimeError	60881	52
-TypeError	60933	67
-NoMethodError	61000	78
-IOError	61078	252
-ZeroDivisionError	61330	93
-FrozenError	61423	128
-NotImplementedError	61551	97
-NoMemoryError	61648	108
-SystemStackError	61756	89
-FalseClass	61845	449
-Float	62294	4348
-FmrbApp	66642	45770
-FmrbAssoc	112412	2972
-FmrbAsterism	115384	3871
-FmrbAsterism__Settings	119255	1031
-FmrbAsterism__Link	120286	4681
-Asterism	124967	3483
-Asterism__Connection	128450	16915
-Asterism__Proxy	145365	2008
-Asterism__AsyncProxy	147373	329
-Asterism__Future	147702	1310
-Asterism__Topic	149012	2099
-Asterism__Subscription	151111	919
-Asterism__SampleInfo	152030	2263
-Asterism__CurrentCall	154293	745
-Asterism__Error	155038	192
-Asterism__RemoteError	155230	913
-Asterism__TimeoutError	156143	57
-Asterism__EncodeError	156200	50
-Asterism__Credentials	156250	2908
-Asterism__Types	159158	642
-Asterism__Pubs	159800	2411
-Asterism__Sequences	162211	1572
-Asterism__Status	163783	784
-Asterism__Profile	164567	1004
-Asterism__SharedSession	165571	381
-FmrbAudio	165952	6331
-FmrbMic	172283	295
-NsfHeader	172578	726
-FmrbConst	173304	941
-Fmrb	174245	119
-Fmrb__Fft	174364	5297
-FmrbFile	179661	3261
-File	182922	6268
-FmrbText	189190	1686
-FmrbGfx	190876	38041
-FmrbVideo	228917	1149
-FmrbHw	230066	1661
-FmrbReceiveConf	231727	7239
-Unit8Encoder	238966	2772
-FmrbMidi	241738	4365
-FmrbMidi__SmfPlayer	246103	9626
-FmrbMidi__MmlPlayer	255729	6852
-FmrbMidi__ApuTransport	262581	3728
-MIDI	266309	118
-MIDI__Device	266427	5682
-FmrbI18n	272109	2526
-Log	274635	1534
-FmrbToml	276169	3371
-FmrbToml__Raw	279540	360
-FmrbColors	279900	3562
-FmrbNet	283462	2554
-FmrbNet__Request	286016	1516
-P5	287532	8762
-BMP332	296294	3409
-Fmrb__Raycast	299703	4925
-SpriteImage	304628	3061
-SpriteInstance	307689	1772
-FmrbHitMask	309461	1050
-GfxBlock	310511	849
-FmrbSystem	311360	10103
-FmrbAsterism__TableClient	321463	11669
-TileSheet	333132	1938
-TileMap	335070	3446
-TileRing	338516	1230
-FmrbUI	339746	11941
-FmrbUI__Widget	351687	2050
-FmrbUI__Label	353737	87
-FmrbUI__Button	353824	89
-FmrbUI__Toggle	353913	658
-FmrbUI__TextField	354571	533
-FmrbUI__Enum	355104	153
-FmrbUI__Stepper	355257	1239
-FmrbUI__Scrollbar	356496	1704
-FmrbUI__HitAreas	358200	1575
-GC	359775	6621
-GPIO	366396	5601
-GPIO__Error	371997	611
-Hash	372608	6302
-I2C	378910	3899
-Integer	382809	6651
-IO	389460	3030
-JSON	392490	1818
-JSON__JSONError	394308	218
-JSON__ParserError	394526	123
-JSON__GeneratorError	394649	236
-JSON__DiggerError	394885	158
-JSON__Digger	395043	1496
-Kernel	396539	6307
-Machine	402846	9550
-Math	412396	3916
-Math__DomainError	416312	121
-MessagePack	416433	1431
-NilClass	417864	1445
-Proc	419309	770
-Range	420079	2085
-RNG	422164	1015
-String	423179	21404
-Symbol	444583	1050
-Time	445633	7046
-TrueClass	452679	361
-UART	453040	8338
-FmrbUart	461378	4349
-Untyped	465727	385
+Array	0	15465
+Asterism__ROS	15465	2720
+Asterism__ROS__Node	18185	7080
+Asterism__ROS__Publisher	25265	1144
+Asterism__ROS__Subscription	26409	2312
+Asterism__ROS__Service	28721	1261
+Asterism__ROS__Client	29982	2075
+Asterism__ROS__Call	32057	976
+Asterism__ROS__Timer	33033	490
+Asterism__ROS__Attachment	33523	1259
+Asterism__ROS__Message	34782	1540
+Binding	36322	781
+Class	37103	557
+Module	37660	3281
+Object	40941	8755
+Comparable	49696	511
+Data	50207	945
+Digest	51152	178
+Digest__SHA256	51330	1122
+Dir	52452	6676
+Enumerable	59128	8670
+Enumerator	67798	1605
+Exception	69403	1418
+StandardError	70821	126
+RuntimeError	70947	52
+TypeError	70999	67
+NoMethodError	71066	78
+IOError	71144	252
+ZeroDivisionError	71396	93
+FrozenError	71489	128
+NotImplementedError	71617	97
+NoMemoryError	71714	108
+SystemStackError	71822	89
+FalseClass	71911	449
+Fiber	72360	1693
+Float	74053	4715
+FmrbApp	78768	45770
+FmrbAssoc	124538	2972
+FmrbAsterism	127510	3871
+FmrbAsterism__Settings	131381	1031
+FmrbAsterism__Link	132412	4681
+Asterism	137093	3483
+Asterism__Connection	140576	16915
+Asterism__Proxy	157491	2008
+Asterism__AsyncProxy	159499	329
+Asterism__Future	159828	1310
+Asterism__Topic	161138	2099
+Asterism__Subscription	163237	919
+Asterism__SampleInfo	164156	2263
+Asterism__CurrentCall	166419	745
+Asterism__Error	167164	192
+Asterism__RemoteError	167356	913
+Asterism__TimeoutError	168269	57
+Asterism__EncodeError	168326	50
+Asterism__Credentials	168376	2908
+Asterism__Types	171284	642
+Asterism__Pubs	171926	2411
+Asterism__Sequences	174337	1572
+Asterism__Status	175909	784
+Asterism__Profile	176693	1004
+Asterism__SharedSession	177697	381
+FmrbAudio	178078	6331
+FmrbMic	184409	295
+NsfHeader	184704	726
+FmrbConst	185430	941
+Fmrb	186371	119
+Fmrb__Fft	186490	5297
+FmrbFile	191787	3261
+File	195048	6268
+FmrbText	201316	1686
+FmrbGfx	203002	38041
+FmrbVideo	241043	1149
+FmrbHw	242192	1661
+FmrbReceiveConf	243853	7239
+Unit8Encoder	251092	2772
+FmrbMidi	253864	4365
+FmrbMidi__SmfPlayer	258229	9626
+FmrbMidi__MmlPlayer	267855	6852
+FmrbMidi__ApuTransport	274707	3728
+MIDI	278435	118
+MIDI__Device	278553	5682
+FmrbI18n	284235	2526
+Log	286761	1534
+FmrbToml	288295	3371
+FmrbToml__Raw	291666	360
+FmrbColors	292026	3562
+FmrbNet	295588	2554
+FmrbNet__Request	298142	1516
+P5	299658	8762
+BMP332	308420	3409
+Fmrb__Raycast	311829	4925
+SpriteImage	316754	3061
+SpriteInstance	319815	1772
+FmrbHitMask	321587	1050
+GfxBlock	322637	849
+FmrbSystem	323486	10103
+FmrbAsterism__TableClient	333589	11669
+TileSheet	345258	1938
+TileMap	347196	3446
+TileRing	350642	1230
+FmrbUI	351872	11941
+FmrbUI__Widget	363813	2050
+FmrbUI__Label	365863	87
+FmrbUI__Button	365950	89
+FmrbUI__Toggle	366039	658
+FmrbUI__TextField	366697	533
+FmrbUI__Enum	367230	153
+FmrbUI__Stepper	367383	1239
+FmrbUI__Scrollbar	368622	1704
+FmrbUI__HitAreas	370326	1575
+GC	371901	6621
+GPIO	378522	5601
+GPIO__Error	384123	611
+Hash	384734	8338
+I2C	393072	3899
+Integer	396971	7854
+IO	404825	3030
+JSON	407855	1818
+JSON__JSONError	409673	218
+JSON__ParserError	409891	123
+JSON__GeneratorError	410014	236
+JSON__DiggerError	410250	158
+JSON__Digger	410408	1496
+Kernel	411904	7852
+Machine	419756	9550
+Math	429306	3916
+Math__DomainError	433222	121
+MessagePack	433343	1431
+NilClass	434774	1445
+Proc	436219	770
+Random	436989	1282
+Range	438271	2085
+RNG	440356	1036
+String	441392	21404
+Struct	462796	1570
+Symbol	464366	1050
+Time	465416	7046
+TrueClass	472462	361
+UART	472823	8338
+FmrbUart	481161	4349
+Untyped	485510	385
 # Array
 
 `Enumerable` を取り込む。この端末で `a[i], a[j] = a[j], a[i]` は動かない (入れかえは
@@ -60059,7 +61333,7 @@ combination(Integer n) { (Array[untyped] combination) -> untyped } -> self
 
 n 個の組み合わせごとにブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError: Enumerator が無い)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 [1, 2, 3].combination(2) { |c| p c }
 ```
@@ -60536,7 +61810,7 @@ permutation(?Integer n) { (Array[untyped] permutation) -> untyped } -> self
 
 順列ごとにブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 [1, 2].permutation { |q| p q }
 ```
@@ -60679,7 +61953,7 @@ reverse_each() { (untyped element) -> untyped } -> self
 
 後ろから順にブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 a.reverse_each { |v| p v }
 ```
@@ -60724,6 +61998,19 @@ rotate!(?Integer count) -> self
 queue.rotate!
 ```
 
+# Array#sample
+
+sample(?Integer n, ?random: Random) -> untyped
+
+乱数で要素を選ぶ
+
+n を省くと 1 つ (空なら nil)。n を渡すと、違う位置から n 個を選んだ配列 (要素の数まで)。
+`random:` は `shuffle` と同じ。
+```ruby
+c = colors.sample
+two = colors.sample(2)
+```
+
 # Array#select
 
 select() { (untyped element) -> untyped } -> Array[untyped]
@@ -60731,7 +62018,7 @@ select() { (untyped element) -> untyped } -> Array[untyped]
 当てはまる要素だけを新しい配列で返す
 
 ブロックが真を返した要素を集めた**新しい配列**を返す (もとの配列は変わらない)。
-**ブロックが要る** (無いと NotImplementedError。この版は Enumerator を持たない)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 ids = ids.select { |i| ok?(i) }
 ```
@@ -60756,6 +62043,29 @@ shift(?Integer count) -> (untyped | self)
 **先頭から**取り出す。待ち行列に使う。
 ```ruby
 v = a.shift
+```
+
+# Array#shuffle
+
+shuffle(?random: Random) -> Array[untyped]
+
+混ぜた配列を返す
+
+要素の順を乱数で混ぜた新しい配列。`random:` に `Random` を渡すとその並びで混ぜる
+(種を固定すれば同じ混ぜ方になる)。省くと `rand` と同じ既定の並び。
+```ruby
+deck = cards.shuffle
+```
+
+# Array#shuffle!
+
+shuffle!(?random: Random) -> self
+
+自分を混ぜる
+
+`shuffle` と同じ混ぜ方で、自分の順を変える。
+```ruby
+deck.shuffle!
 ```
 
 # Array#size
@@ -61862,6 +63172,64 @@ to_h() -> Hash
 ```ruby
 h = m.to_h
 ```
+# Binding
+
+`binding` で作り、`eval` に渡すとその場の変数が見える。
+```ruby
+x = 5
+b = binding
+b.eval("x + 1")  #=> 6
+```
+
+# Binding#eval
+
+eval(String code, ?String file, ?Integer line) -> untyped
+
+その場で文字列を実行する
+
+```ruby
+b.eval("x + 1")
+```
+
+# Binding#local_variable_get
+
+local_variable_get(Symbol name) -> untyped
+
+局所変数を読む
+
+```ruby
+b.local_variable_get(:x)
+```
+
+# Binding#local_variable_set
+
+local_variable_set(Symbol name, untyped value) -> untyped
+
+局所変数に書く
+
+```ruby
+b.local_variable_set(:x, 1)
+```
+
+# Binding#local_variables
+
+local_variables() -> Array[Symbol]
+
+局所変数の名前の配列
+
+```ruby
+b.local_variables
+```
+
+# Binding#receiver
+
+receiver() -> untyped
+
+その場の self
+
+```ruby
+b.receiver
+```
 # Class
 
 このファイルでは `name` だけを載せている (`obj.class.name`)。クラスを受け手にする
@@ -62237,6 +63605,28 @@ inspect() -> String
 p obj
 ```
 
+# Object#instance_eval
+
+instance_eval(?String code, ?String file, ?Integer line) ?{ (self value) -> untyped } -> untyped
+
+自分を self にして実行する
+
+ブロックか文字列 (その場でコンパイルするので重い) を取る。
+```ruby
+"abcd".instance_eval { size }
+"abcd".instance_eval("size")
+```
+
+# Object#instance_exec
+
+instance_exec(*untyped arguments) { (*untyped arguments) -> untyped } -> untyped
+
+自分を self にしてブロックを実行する
+
+```ruby
+obj.instance_exec(2) { |x| @a + x }
+```
+
 # Object#instance_of?
 
 instance_of?(untyped klass) -> bool
@@ -62298,6 +63688,16 @@ is_a?(untyped class_or_module) -> bool
 あるいは rescue で書く。
 ```ruby
 if v.is_a?(Integer)
+```
+
+# Object#itself
+
+itself() -> self
+
+自分を返す
+
+```ruby
+list.group_by(&:itself)
 ```
 
 # Object#kind_of?
@@ -62529,6 +63929,26 @@ sprintf(String format, *untyped arguments) -> String
 s = sprintf("%3d%%", n)
 ```
 
+# Object#tap
+
+tap() { (self value) -> untyped } -> self
+
+自分をブロックに渡し、自分を返す
+
+```ruby
+list = [].tap { |a| a << 1 }
+```
+
+# Object#then
+
+then() { (self value) -> untyped } -> untyped
+
+自分をブロックに渡し、その値を返す
+
+```ruby
+w = conf[:w].then { |v| v || 320 }
+```
+
 # Object#to_s
 
 to_s() -> String
@@ -62537,6 +63957,102 @@ to_s() -> String
 
 ```ruby
 obj.to_s
+```
+
+# Object#yield_self
+
+yield_self() { (self value) -> untyped } -> untyped
+
+then と同じ
+
+```ruby
+n = 3.yield_self { |v| v * 2 }
+```
+# Comparable
+
+`<=>` を定義したクラスに `include Comparable` すると、`<`・`between?`・`clamp` などが使える。
+数 (`Integer`・`Float`) と `String` は最初から持っている。
+
+# Comparable#between?
+
+between?(untyped min, untyped max) -> bool
+
+min 以上 max 以下か
+
+```ruby
+ok = v.between?(1, 9)
+```
+
+# Comparable#clamp
+
+clamp(untyped min, ?untyped max) -> untyped
+
+範囲の中に収める
+
+2 つの端か、範囲を渡す。
+```ruby
+x = x.clamp(0, 319)
+v = v.clamp(0..100)
+```
+# Data
+
+`Data.define(:x, :y)` が新しいクラスを返す。欄は書きかえられないので、変えるときは
+`with` で新しい値を作る。`new` は位置でもキーワードでも渡せる。
+```ruby
+Pt = Data.define(:x, :y)
+a = Pt.new(x: 1, y: 2)
+b = a.with(y: 3)
+a == Pt.new(1, 2)  #=> true
+```
+
+# Data.define
+
+define(*Symbol fields) ?{ () -> untyped } -> Class
+
+欄の名前からクラスを作る
+
+```ruby
+Pt = Data.define(:x, :y)
+```
+
+# Data#members
+
+members() -> Array[Symbol]
+
+欄の名前の配列
+
+```ruby
+a.members  #=> [:x, :y]
+```
+
+# Data#==
+
+==(untyped other) -> bool
+
+全部の欄が == か
+
+```ruby
+a == Pt.new(x: 1, y: 2)
+```
+
+# Data#to_h
+
+to_h() ?{ (Symbol name, untyped value) -> Array[untyped] } -> Hash[Symbol, untyped]
+
+欄の名前と値のハッシュ
+
+```ruby
+a.to_h  #=> {x: 1, y: 2}
+```
+
+# Data#with
+
+with(**untyped fields) -> self
+
+一部の欄を変えた新しい値
+
+```ruby
+b = a.with(y: 3)
 ```
 # Digest
 
@@ -62670,8 +64186,8 @@ each() { (String name) -> untyped } -> self
 
 全部の名前を 1 つずつ渡す
 
-`read` を終わりまで回す (先頭に戻さないので、途中まで読んだ後はそこから)。ブロックが要る
-(無いと NotImplementedError)。
+`read` を終わりまで回す (先頭に戻さないので、途中まで読んだ後はそこから)。ブロックなしは
+`Enumerator` を返す。
 ```ruby
 d.each { |n| p n }
 ```
@@ -62682,7 +64198,7 @@ each_child() { (String name) -> untyped } -> self
 
 "." と ".." 以外を 1 つずつ渡す
 
-ブロックが要る (無いと NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 d.each_child { |n| p n }
 ```
@@ -62739,7 +64255,7 @@ foreach(String path) { (String name) -> untyped } -> untyped
 
 名前を 1 つずつ渡す
 
-**ブロックが要る** (無いと NotImplementedError。Enumerator は入っていない)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 Dir.foreach("/home") { |n| p n }
 ```
@@ -62898,8 +64414,9 @@ Dir.unlink("/home/old")
 ```
 # Enumerable
 
-`Array`・`Hash` が取り込み、`Range` が継承している。ここに載せているのは `each`・
-`each_with_index`・`map`・`to_a`。`map` は新しい配列を作る (自分を書き換えるのは `collect!`)。
+`Array`・`Hash` が取り込み、`Range` が継承している。`map` は新しい配列を作る (自分を
+書き換えるのは `collect!`)。ブロックを取るメソッドの多くは、ブロックなしで `Enumerator` を
+返す (`each_slice(2).to_a`、`each.with_index(1)`)。
 
 # Enumerable#all?
 
@@ -62931,6 +64448,17 @@ collect() { (untyped item) -> untyped } -> Array[untyped]
 b = a.collect { |v| v + 1 }
 ```
 
+# Enumerable#count
+
+count(?untyped value) ?{ (untyped item) -> untyped } -> Integer
+
+数える
+
+引数があればそれと == のもの、ブロックがあれば真のもの。
+```ruby
+n = list.count { |v| v > 0 }
+```
+
 # Enumerable#detect
 
 detect() { (untyped item) -> untyped } -> untyped
@@ -62941,6 +64469,26 @@ detect() { (untyped item) -> untyped } -> untyped
 e = list.detect { |v| v > 3 }
 ```
 
+# Enumerable#drop
+
+drop(Integer n) -> Array[untyped]
+
+先頭の n 個を除いた配列
+
+```ruby
+rest = list.drop(1)
+```
+
+# Enumerable#drop_while
+
+drop_while() { (untyped item) -> untyped } -> Array[untyped]
+
+ブロックが真の間を除いた残り
+
+```ruby
+[1, 2, 5, 1].drop_while { |v| v < 3 }
+```
+
 # Enumerable#each
 
 each() { (untyped item) -> untyped } -> untyped
@@ -62949,6 +64497,28 @@ each() { (untyped item) -> untyped } -> untyped
 
 ```ruby
 obj.each { |v| p v }
+```
+
+# Enumerable#each_cons
+
+each_cons(Integer n) ?{ (Array[untyped] run) -> untyped } -> (nil | Enumerator)
+
+1 つずつずらして n 個ずつ渡す
+
+```ruby
+[1, 2, 3].each_cons(2) { |a, b| p b - a }
+```
+
+# Enumerable#each_slice
+
+each_slice(Integer n) ?{ (Array[untyped] slice) -> untyped } -> (nil | Enumerator)
+
+n 個ずつに区切って渡す
+
+最後は n 個に満たないことがある。ブロックなしは `Enumerator`。
+```ruby
+[1, 2, 3].each_slice(2) { |s| p s }
+rows = list.each_slice(4).to_a
 ```
 
 # Enumerable#each_with_index
@@ -62964,6 +64534,18 @@ a.each_with_index do |v, i|
 end
 ```
 
+# Enumerable#each_with_object
+
+each_with_object(untyped object) { (untyped item, untyped object) -> untyped } -> untyped
+
+1 つのオブジェクトを持ち回って最後に返す
+
+```ruby
+[1, 2].each_with_object([]) do |v, a|
+  a << v * 2
+end
+```
+
 # Enumerable#entries
 
 entries() -> Array[untyped]
@@ -62972,6 +64554,16 @@ entries() -> Array[untyped]
 
 ```ruby
 (1..3).entries  #=> [1, 2, 3]
+```
+
+# Enumerable#filter_map
+
+filter_map() { (untyped item) -> untyped } -> Array[untyped]
+
+偽でない結果だけを集める
+
+```ruby
+ids = items.filter_map { |e| e.id if e.ok }
 ```
 
 # Enumerable#find
@@ -62995,6 +64587,36 @@ find_all() { (untyped item) -> untyped } -> Array[untyped]
 big = list.find_all { |v| v > 3 }
 ```
 
+# Enumerable#find_index
+
+find_index(?untyped value) ?{ (untyped item) -> untyped } -> (Integer | nil)
+
+ブロックが真の最初の位置
+
+```ruby
+i = list.find_index { |e| e.done }
+```
+
+# Enumerable#first
+
+first(?Integer n) -> untyped
+
+最初の要素、または先頭 n 個
+
+```ruby
+(1..9).first(3)  #=> [1, 2, 3]
+```
+
+# Enumerable#flat_map
+
+flat_map() { (untyped item) -> untyped } -> Array[untyped]
+
+結果の配列をつなげて返す
+
+```ruby
+[[1], [2, 3]].flat_map { |a| a }
+```
+
 # Enumerable#grep
 
 grep(untyped pattern) -> Array[untyped]
@@ -63004,6 +64626,17 @@ grep(untyped pattern) -> Array[untyped]
 クラスや範囲で選ぶのに使う (Regexp は無い)。
 ```ruby
 [1, "a", 2].grep(Integer)  #=> [1, 2]
+```
+
+# Enumerable#group_by
+
+group_by() { (untyped item) -> untyped } -> Hash[untyped, Array[untyped]]
+
+ブロックの値ごとに分けたハッシュを返す
+
+```ruby
+[1, 2, 3].group_by { |v| v % 2 }
+#=> {1=>[1, 3], 0=>[2]}
 ```
 
 # Enumerable#include?
@@ -63022,10 +64655,25 @@ inject(?untyped initial) ?{ (untyped memo, untyped item) -> untyped } -> untyped
 
 要素を順にまとめた 1 つの値を返す
 
-合計は `inject(:+)` (`sum` は無い)。
+合計だけなら `sum` が短い。
 ```ruby
 [1, 2, 3].inject(:+)            #=> 6
 a.inject(0) { |s, v| s + v }
+```
+
+# Enumerable#lazy
+
+lazy() -> Enumerator
+
+遅延で処理する Enumerator::Lazy を返す
+
+`map`・`select` などをつないでも、`first` などで取り出すまで計算しない。
+終わりの無い範囲にも使える。
+```ruby
+(1..Float::INFINITY).lazy
+  .map { |v| v * v }
+  .select { |v| v.even? }
+  .first(2)  #=> [4, 16]
 ```
 
 # Enumerable#map
@@ -63050,6 +64698,16 @@ max() ?{ (untyped a, untyped b) -> Integer } -> untyped
 list.max
 ```
 
+# Enumerable#max_by
+
+max_by() { (untyped item) -> untyped } -> untyped
+
+ブロックの値が最大の要素
+
+```ruby
+best = scores.max_by { |s| s.points }
+```
+
 # Enumerable#member?
 
 member?(untyped object) -> bool
@@ -63068,6 +64726,46 @@ min() ?{ (untyped a, untyped b) -> Integer } -> untyped
 
 ```ruby
 list.min
+```
+
+# Enumerable#min_by
+
+min_by() { (untyped item) -> untyped } -> untyped
+
+ブロックの値が最小の要素
+
+```ruby
+near = enemies.min_by { |e| e.dist }
+```
+
+# Enumerable#minmax
+
+minmax() ?{ (untyped a, untyped b) -> Integer } -> Array[untyped]
+
+最小と最大を [min, max] で返す
+
+```ruby
+lo, hi = [3, 1, 2].minmax
+```
+
+# Enumerable#none?
+
+none?(?untyped pattern) ?{ (untyped item) -> untyped } -> bool
+
+どれもブロックで真でないか
+
+```ruby
+ok = list.none? { |v| v < 0 }
+```
+
+# Enumerable#one?
+
+one?(?untyped pattern) ?{ (untyped item) -> untyped } -> bool
+
+ちょうど 1 つだけ真か
+
+```ruby
+list.one? { |v| v.zero? }
 ```
 
 # Enumerable#partition
@@ -63116,10 +64814,62 @@ sort() ?{ (untyped a, untyped b) -> Integer } -> Array[untyped]
 
 並べた配列を返す
 
-`sort_by` は無いので、ブロックで `<=>` を返す。
+ブロックは `<=>` を返す。値 1 つで並べるなら `sort_by` が短い。
 ```ruby
 list.sort
 h.sort { |a, b| a[1] <=> b[1] }
+```
+
+# Enumerable#sort_by
+
+sort_by() { (untyped item) -> untyped } -> Array[untyped]
+
+値で並べかえた配列を返す
+
+```ruby
+list.sort_by { |e| e.score }
+```
+
+# Enumerable#sum
+
+sum(?untyped init) ?{ (untyped item) -> untyped } -> untyped
+
+合計を返す
+
+空なら init (省くと 0)。ブロックがあればその値を足す。
+```ruby
+[1, 2, 3].sum                 #=> 6
+items.sum { |e| e.price }
+```
+
+# Enumerable#take
+
+take(Integer n) -> Array[untyped]
+
+先頭の n 個の配列
+
+```ruby
+top = list.take(3)
+```
+
+# Enumerable#take_while
+
+take_while() { (untyped item) -> untyped } -> Array[untyped]
+
+ブロックが真の間の先頭を返す
+
+```ruby
+[1, 2, 5, 1].take_while { |v| v < 3 }
+```
+
+# Enumerable#tally
+
+tally() -> Hash[untyped, Integer]
+
+値ごとの個数のハッシュを返す
+
+```ruby
+%w[a b a].tally  #=> {"a"=>2, "b"=>1}
 ```
 
 # Enumerable#to_a
@@ -63130,6 +64880,115 @@ to_a() -> Array
 
 ```ruby
 a = obj.to_a
+```
+
+# Enumerable#uniq
+
+uniq() ?{ (untyped item) -> untyped } -> Array[untyped]
+
+重なりを除いた配列
+
+```ruby
+names = list.uniq { |e| e.name }
+```
+
+# Enumerable#zip
+
+zip(*untyped others) -> Array[Array[untyped]]
+
+同じ位置の要素を組にする
+
+```ruby
+[1, 2].zip([:a, :b])  #=> [[1, :a], [2, :b]]
+```
+# Enumerator
+
+ブロックを取るメソッドをブロックなしで呼ぶと返る (`each_slice(2)`・`each`・`map`)。
+`with_index` でつなぐか、`next` で 1 つずつ取り出す (`next` は中で Fiber を使う)。
+```ruby
+list.each.with_index(1) do |v, i|
+  puts "#{i}: #{v}"
+end
+e = [10, 20].each
+e.next  #=> 10
+```
+
+# Enumerator.new
+
+new() { (untyped yielder) -> untyped } -> Enumerator
+
+ブロックで要素を作る Enumerator
+
+ブロックは受け取った y に `y << 値` で要素を渡す。
+```ruby
+fib = Enumerator.new do |y|
+  a, b = 0, 1
+  loop { y << a; a, b = b, a + b }
+end
+fib.take(5)  #=> [0, 1, 1, 2, 3]
+```
+
+# Enumerator#next
+
+next() -> untyped
+
+次の要素を取り出す
+
+**終わりの後は StopIteration** (`loop` の中なら loop が終わる)。
+```ruby
+e = [1, 2].each
+loop { p e.next }
+```
+
+# Enumerator#peek
+
+peek() -> untyped
+
+次の要素を見る (進めない)
+
+```ruby
+e.peek
+```
+
+# Enumerator#rewind
+
+rewind() -> self
+
+最初に戻す
+
+```ruby
+e.rewind
+```
+
+# Enumerator#size
+
+size() -> (Integer | nil)
+
+要素の数 (分からなければ nil)
+
+```ruby
+[1, 2].each.size  #=> 2
+```
+
+# Enumerator#with_index
+
+with_index(?Integer offset) ?{ (untyped item, Integer index) -> untyped } -> untyped
+
+番号つきでくり返す
+
+番号は offset (省くと 0) から。
+```ruby
+names.map.with_index(1) { |n, i| "#{i}.#{n}" }
+```
+
+# Enumerator#with_object
+
+with_object(untyped object) { (untyped item, untyped object) -> untyped } -> untyped
+
+1 つのオブジェクトを持ち回ってくり返す
+
+```ruby
+list.each.with_object([]) { |v, a| a << v }
 ```
 # Exception
 
@@ -63295,6 +65154,87 @@ false | true  #=> true
 ```ruby
 false ^ true  #=> true
 ```
+# Fiber
+
+`resume` で動かし、中の `Fiber.yield` で止まる (値を外へ返す)。次の `resume` は止まった所から
+続く。アプリの本体は Task なので、これは **Task の中の Fiber** として動く。`Enumerator#next` も
+中で Fiber を使う (doc/reference/mruby_task_fiber.md)。
+```ruby
+f = Fiber.new do
+  Fiber.yield 1
+  2
+end
+f.resume  #=> 1
+f.resume  #=> 2
+f.alive?  #=> false
+```
+
+# Fiber#alive?
+
+alive?() -> bool
+
+まだ終わっていないか
+
+```ruby
+f.resume while f.alive?
+```
+
+# Fiber.current
+
+current() -> Fiber
+
+今動いている Fiber
+
+```ruby
+me = Fiber.current
+```
+
+# Fiber.new
+
+new() { (*untyped arguments) -> untyped } -> Fiber
+
+ブロックを Fiber にする (まだ動かない)
+
+```ruby
+f = Fiber.new { |x| Fiber.yield x * 2 }
+```
+
+# Fiber#resume
+
+resume(*untyped arguments) -> untyped
+
+動かす (止まった所から続ける)
+
+最初の resume の引数はブロックの引数、2 回目からは `Fiber.yield` の値になる。
+終わった Fiber を resume すると FiberError。
+```ruby
+v = f.resume(3)
+```
+
+# Fiber#transfer
+
+transfer(*untyped arguments) -> untyped
+
+この Fiber へ制御を移す (戻る先なし)
+
+`resume` と違い、終わっても呼んだ側へは戻らない。戻るなら相手から `transfer` し直す。
+transfer で入った Fiber の中では `Task.pass`・`sleep` が使えない (RuntimeError、
+または VM 全体が止まる)。ふつうは `resume` を使う。
+```ruby
+main = Fiber.current
+f = Fiber.new { main.transfer(:back) }
+f.transfer  #=> :back
+```
+
+# Fiber.yield
+
+yield(*untyped values) -> untyped
+
+止まって resume した側へ値を返す
+
+```ruby
+Fiber.yield frame
+```
 # Float
 
 `Integer` との四則・比較ができる。**小数どうしを `==` で比べない** (差の大きさで比べる)。
@@ -63330,6 +65270,17 @@ ceil(?Integer ndigits) -> (Integer | Float)
 ```ruby
 3.11.ceil     #=> 4
 3.11.ceil(1)  #=> 3.2
+```
+
+# Float#clamp
+
+clamp(Integer | Float | Range min, ?Integer | Float max) -> (Integer | Float)
+
+範囲の中に収める
+
+2 つの端か、範囲を渡す。
+```ruby
+a = a.clamp(0.0, 1.0)
 ```
 
 # Float#div
@@ -63400,6 +65351,16 @@ nan?() -> bool
 
 ```ruby
 (0.0 / 0.0).nan?  #=> true
+```
+
+# Float#negative?
+
+negative?() -> bool
+
+0 より小さいか
+
+```ruby
+vx.negative?
 ```
 
 # Float#+
@@ -63555,6 +65516,16 @@ x - 1.0
 
 ```ruby
 +x
+```
+
+# Float#positive?
+
+positive?() -> bool
+
+0 より大きいか
+
+```ruby
+vx.positive?
 ```
 
 # Float#quo
@@ -76413,8 +78384,8 @@ GPIO::Error.peripheral_error(-1, "uart")
 ```
 # Hash
 
-`Enumerable` を取り込む。無い印は nil で、例外にならず、既定値は渡せない。
-String の印と Symbol の印は別物。`each_key` はブロックが要る (この版は Enumerator を持たない)。
+`Enumerable` を取り込む。`[]` で無い印を読むと nil (例外にならない)。無いときの値を
+決めるなら `fetch(key, 既定値)` か `Hash.new(既定値)`。String の印と Symbol の印は別物。
 
 # Hash#assoc
 
@@ -76434,6 +78405,16 @@ clear() -> Hash
 
 ```ruby
 h.clear
+```
+
+# Hash#compact
+
+compact() -> Hash[untyped, untyped]
+
+値が nil の組を除いたハッシュ
+
+```ruby
+h.compact
 ```
 
 # Hash#default
@@ -76487,6 +78468,17 @@ delete(untyped key) -> (untyped | nil)
 v = h.delete(:name)
 ```
 
+# Hash#dig
+
+dig(untyped key, *untyped keys) -> untyped
+
+入れ子のハッシュや配列をたどる
+
+途中が nil なら nil を返す。
+```ruby
+conf.dig(:screen, :width)
+```
+
 # Hash#each
 
 each() { (untyped key, untyped value) -> untyped } -> self
@@ -76506,7 +78498,7 @@ each_key() { (untyped key) -> untyped } -> self
 
 キーを 1 つずつ渡す
 
-**ブロックが要る** (無いと NotImplementedError。この版は Enumerator を持たない)。
+ブロックなしは `Enumerator` を返す。
 自分自身を返す。
 ```ruby
 h.each_key { |k| p k }
@@ -76530,6 +78522,27 @@ empty?() -> bool
 
 ```ruby
 return if h.empty?
+```
+
+# Hash#except
+
+except(*untyped keys) -> Hash[untyped, untyped]
+
+指定したキーを除いたハッシュ
+
+```ruby
+h.except(:secret)
+```
+
+# Hash#fetch
+
+fetch(untyped key, ?untyped default) ?{ (untyped key) -> untyped } -> untyped
+
+キーの値を返す (無いときを決められる)
+
+**無いキーは KeyError**。既定値かブロックを渡すと、無いときはそれが返る。
+```ruby
+w = conf.fetch(:width, 320)
 ```
 
 # Hash#has_key?
@@ -76572,6 +78585,16 @@ inspect() -> String
 
 ```ruby
 p h
+```
+
+# Hash#invert
+
+invert() -> Hash[untyped, untyped]
+
+キーと値を入れかえたハッシュ
+
+```ruby
+{a: 1}.invert  #=> {1=>:a}
 ```
 
 # Hash#key
@@ -76640,13 +78663,15 @@ conf = defaults.merge(user)
 
 # Hash#merge!
 
-merge!(Hash other) -> self
+merge!(Hash other, *Hash others) ?{ (untyped key, untyped old, untyped new) -> untyped } -> self
 
 自分に他のハッシュを取り込む
 
-**自分に混ぜる**。
+**自分に混ぜる**。いくつでも渡せる。ブロックがあれば、同じキーの値は
+`{ |key, old, new| ... }` の値になる。**引数なしは ArgumentError** (CRuby は自分を返す)。
 ```ruby
 conf.merge!(user)
+sum.merge!(add) { |k, a, b| a + b }
 ```
 
 # Hash.new
@@ -76790,6 +78815,16 @@ size() -> Integer
 h.size
 ```
 
+# Hash#slice
+
+slice(*untyped keys) -> Hash[untyped, untyped]
+
+指定したキーだけのハッシュ
+
+```ruby
+h.slice(:a, :b)
+```
+
 # Hash#store
 
 store(untyped key, untyped value) -> untyped
@@ -76802,13 +78837,44 @@ h.store(:a, 1)
 
 # Hash#to_h
 
-to_h() -> self
+to_h() ?{ (untyped key, untyped value) -> Array[untyped] } -> Hash[untyped, untyped]
 
-自分自身をハッシュとして返す
+ハッシュとして返す
 
-そのまま返る。
+ブロックなしは自分自身。ブロックは [キー, 値] の組を返し、それで作った新しいハッシュになる。
 ```ruby
 h.to_h
+inv = h.to_h { |k, v| [v, k] }
+```
+
+# Hash#transform_keys
+
+transform_keys() { (untyped key) -> untyped } -> Hash[untyped, untyped]
+
+キーをブロックで変えた新しいハッシュ
+
+```ruby
+h.transform_keys { |k| k.to_s }
+```
+
+# Hash#transform_values
+
+transform_values() { (untyped value) -> untyped } -> Hash[untyped, untyped]
+
+値をブロックで変えた新しいハッシュ
+
+```ruby
+h.transform_values { |v| v * 2 }
+```
+
+# Hash#update
+
+update(Hash other, *Hash others) ?{ (untyped key, untyped old, untyped new) -> untyped } -> self
+
+自分に他のハッシュを取り込む (merge! と同じ)
+
+```ruby
+conf.update(user)
 ```
 
 # Hash#value?
@@ -76950,6 +79016,16 @@ between?(Integer | Float min, Integer | Float max) -> bool
 x.between?(0, 9)
 ```
 
+# Integer#bit_length
+
+bit_length() -> Integer
+
+2 進数での桁数
+
+```ruby
+255.bit_length  #=> 8
+```
+
 # Integer#ceil
 
 ceil(?Integer ndigits) -> Integer
@@ -76969,6 +79045,29 @@ chr() -> String
 **0 から 255** の 1 バイト文字。
 ```ruby
 65.chr  #=> "A"
+```
+
+# Integer#clamp
+
+clamp(Integer | Float | Range min, ?Integer | Float max) -> (Integer | Float)
+
+範囲の中に収める
+
+2 つの端か、範囲を渡す。
+```ruby
+x = x.clamp(0, 319)
+v = v.clamp(0..100)
+```
+
+# Integer#digits
+
+digits(?Integer base) -> Array[Integer]
+
+各桁を下の桁から並べた配列
+
+```ruby
+123.digits      #=> [3, 2, 1]
+255.digits(16)  #=> [15, 15]
 ```
 
 # Integer#div
@@ -77004,6 +79103,16 @@ downto(Integer limit) { (Integer block_limit) -> untyped } -> Integer
 end
 ```
 
+# Integer#even?
+
+even?() -> bool
+
+偶数か
+
+```ruby
+4.even?  #=> true
+```
+
 # Integer#fdiv
 
 fdiv(Integer | Float other) -> Float
@@ -77034,6 +79143,16 @@ floor(?Integer ndigits) -> Integer
 15.floor(-1)  #=> 10
 ```
 
+# Integer#gcd
+
+gcd(Integer other) -> Integer
+
+最大公約数
+
+```ruby
+12.gcd(18)  #=> 6
+```
+
 # Integer#infinite?
 
 infinite?() -> (Integer | nil)
@@ -77044,6 +79163,26 @@ infinite?() -> (Integer | nil)
 n.infinite?  #=> nil
 ```
 
+# Integer#lcm
+
+lcm(Integer other) -> Integer
+
+最小公倍数
+
+```ruby
+4.lcm(6)  #=> 12
+```
+
+# Integer#negative?
+
+negative?() -> bool
+
+0 より小さいか
+
+```ruby
+dx.negative?
+```
+
 # Integer#next
 
 next() -> Integer
@@ -77052,6 +79191,16 @@ next() -> Integer
 
 ```ruby
 1.next  #=> 2
+```
+
+# Integer#odd?
+
+odd?() -> bool
+
+奇数か
+
+```ruby
+3.odd?  #=> true
 ```
 
 # Integer#+
@@ -77277,6 +79426,27 @@ n - 1
 v ^ 0xFF
 ```
 
+# Integer#positive?
+
+positive?() -> bool
+
+0 より大きいか
+
+```ruby
+dx.positive?
+```
+
+# Integer#pow
+
+pow(Integer exponent, ?Integer modulo) -> Integer
+
+べき乗 (法を渡すとその余り)
+
+```ruby
+2.pow(10)     #=> 1024
+2.pow(10, 5)  #=> 4
+```
+
 # Integer#quo
 
 quo(Integer | Float other) -> Float
@@ -77305,7 +79475,7 @@ step(Integer | Float limit, ?Integer | Float step) { (Integer | Float i) -> unty
 
 上限まで刻みながらブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 1.step(10, 4) { |i| p i }  # 1, 5, 9
 ```
@@ -77386,6 +79556,16 @@ upto(Integer limit) { (Integer i) -> untyped } -> self
 
 ```ruby
 1.upto(3) { |i| p i }
+```
+
+# Integer#zero?
+
+zero?() -> bool
+
+0 か
+
+```ruby
+n.zero?
 ```
 # IO
 
@@ -77601,9 +79781,8 @@ JSON::Digger.new('[1, 2]').dig(1).parse
 ```
 # Kernel
 
-`puts` の行は**ログに出る** (画面ではない)。`print` は改行しない。`rand` は max を省くか 0 で
-0 以上 4294967295 以下の整数を返す (CRuby のような小数ではない)。`proc`・`lambda`・
-`->` でブロックを Proc にする。
+`puts` の行は**ログに出る** (画面ではない)。`print` は改行しない。`rand` は CRuby と同じで、
+max を省くと 0 以上 1 未満の小数を返す。`proc`・`lambda`・`->` でブロックを Proc にする。
 
 # Kernel#Array
 
@@ -77659,6 +79838,16 @@ String(untyped object) -> String
 String(12)  #=> "12"
 ```
 
+# Kernel#binding
+
+binding() -> Binding
+
+その場の局所変数を持つ Binding を返す
+
+```ruby
+eval("x + 1", binding)
+```
+
 # Kernel.broadcast_message
 
 broadcast_message(Integer msg_type, String data, ?Integer timeout_ms) -> Integer
@@ -77682,15 +79871,36 @@ caller(?Integer start, ?Integer length) -> Array[String]
 puts caller.first
 ```
 
+# Kernel#catch
+
+catch(?untyped tag) { (untyped tag) -> untyped } -> untyped
+
+throw されるまでブロックを実行する
+
+同じ tag の `throw` でブロックを抜け、`throw` の値を返す (投げられなければブロックの値)。
+入れ子のループを一度に抜けるのに使う。tag を省くと新しいオブジェクトがブロックに渡る。
+```ruby
+hit = catch(:found) do
+  rows.each do |r|
+    r.each { |c| throw :found, c if c.ok }
+  end
+  nil
+end
+```
+
 # Kernel#eval
 
-eval(String code) -> untyped
+eval(String code, ?Binding? binding, ?String file, ?Integer line) -> untyped
 
 文字列を Ruby として実行する
 
-その場でコンパイルするので重い。毎フレームは呼ばない。
+その場でコンパイルするので重い。毎フレームは呼ばない。`binding` を渡すと
+その場の局所変数が見える。file と line はエラーの位置に出る名前と行。
 ```ruby
 eval("1 + 2")  #=> 3
+x = 5
+eval("x + 1", binding)  #=> 6
+eval(src, nil, "level1.rb", 1)
 ```
 
 # Kernel#fail
@@ -77800,16 +80010,19 @@ puts "started"
 
 # Kernel#rand
 
-rand(?Integer max) -> Integer
+rand(?Integer | Float | Range max) -> (Integer | Float)
 
 乱数を返す
 
-**max を省くか 0 を渡すと、0 以上 4294967295 以下の整数** (CRuby のような 0 以上 1 未満の
-Float ではない)。max があれば、**0 以上 max 未満**の整数 (`RNG.random_int % max`)。
-整数だけを受ける (Range・Float は使えない)。**種は与えられない** (`srand` は無い)。
+CRuby と同じ (`Random.rand` と同じ並びから引く)。**max を省くか 0 なら 0 以上 1 未満の
+Float**。整数の max なら **0 以上 max 未満**の整数 (負の max は絶対値、Float の max は
+整数に切り捨てる)。範囲なら範囲の中の数 (`rand(1..6)`)。`srand` で種を与えると、同じ並びを
+作り直せる。並びは端末の語の幅 (ESP32・ブラウザ版の 32 ビットと sim・ネイティブ版の 64
+ビット) で違う。
 ```ruby
 x = rand(10)    #=> 0..9
-t = 2000 + rand(4000)
+d = rand(1..6)
+f = rand        #=> 0.0...1.0
 ```
 
 # Kernel.receive_message
@@ -77852,6 +80065,30 @@ data は 64 バイトまで (**超えると ArgumentError**)。`timeout_ms`
 **false** (例外は出ない)。
 ```ruby
 Kernel.send_message(0, 1, "key_down:13")
+```
+
+# Kernel#srand
+
+srand(?Integer seed) -> Integer
+
+乱数の種を与える
+
+`rand`・`Random.rand`・`shuffle`・`sample` の並びの種を与え、前の種を返す。同じ種なら
+同じ並びになる (ゲームの面の再現・試験)。seed を省くと時刻などから選び直す。
+```ruby
+srand(42)
+a = rand(100)
+```
+
+# Kernel#throw
+
+throw(untyped tag, ?untyped value) -> bot
+
+同じ tag の catch まで抜ける
+
+合う `catch` が無いと UncaughtThrowError。
+```ruby
+throw :found, cell
 ```
 
 # Kernel#usleep
@@ -78716,6 +80953,71 @@ f = Proc.new { |v| v * 2 }
 f = lambda { |x| x * 2 }
 f[3]  #=> 6
 ```
+# Random
+
+`Random.new(seed)` で種を固定すると、同じ並びを作り直せる (ゲームの面の再現・試験)。
+並びは端末の語の幅で違う (ESP32・ブラウザ版の 32 ビットと sim・ネイティブ版の 64 ビット)。
+`Random.new_seed` と `Random::DEFAULT` は無い。
+```ruby
+r = Random.new(42)
+x = r.rand(10)
+```
+
+# Random#bytes
+
+bytes(Integer size) -> String
+
+この並びからバイト列を作る
+
+```ruby
+b = r.bytes(8)
+```
+
+# Random.new
+
+new(?Integer seed) -> Random
+
+乱数の並びを作る
+
+seed を省くと、時刻などから選んだ種で始まる。
+```ruby
+r = Random.new(7)
+```
+
+# Random#rand
+
+rand(?Integer | Float | Range max) -> (Integer | Float)
+
+この並びから乱数を引く
+
+引数の意味は `Random.rand` と同じ。
+```ruby
+r = Random.new(1)
+d = r.rand(1..6)
+```
+
+# Random#srand
+
+srand(?Integer seed) -> Integer
+
+この並びに種を与え直す
+
+前の種を返す。seed を省くと時刻などから選ぶ。
+```ruby
+r.srand(3)
+```
+
+# Random.urandom
+
+urandom(Integer size) -> String
+
+端末の乱数のバイト列
+
+ESP32 は esp_random() (ハードウェアの乱数)、ほかは /dev/urandom (ブラウザ版は
+crypto.getRandomValues)。種に左右されない。
+```ruby
+key = Random.urandom(16)
+```
 # Range
 
 `each` でたどれる。`...` でも `last` は書いた方の端を返す (最後の要素ではない)。
@@ -78875,8 +81177,8 @@ random_int() -> Integer
 
 32 ビットの乱数 (整数)
 
-**0 以上 4294967295 以下**の整数 (負にならない)。範囲を絞るときは `% n` で 0 から n-1 にする
-(`Kernel#rand(n)` と同じ)。**種は与えられない**。
+**0 以上 4294967295 以下**の整数 (負にならない)。範囲を絞るときは `% n` で 0 から n-1 にする。
+**種は与えられない** (`rand(n)` は種を与えられる別の並び)。
 ```ruby
 RNG.random_int % 10   #=> 0..9
 ```
@@ -80166,6 +82468,120 @@ upto(String last, ?bool exclusive) { (String s) -> untyped } -> self
 
 ```ruby
 "a".upto("c") { |s| p s }
+```
+# Struct
+
+`Struct.new(:x, :y)` が新しいクラスを返す。欄は読み書きできる (読むだけなら `Data`)。
+ブロックを渡すとメソッドを足せる。
+```ruby
+Point = Struct.new(:x, :y)
+pt = Point.new(1, 2)
+pt.x += 1
+pt.to_a  #=> [2, 2]
+```
+
+# Struct#each
+
+each() { (untyped value) -> untyped } -> self
+
+欄の値を順に渡す
+
+```ruby
+pt.each { |v| p v }
+```
+
+# Struct#members
+
+members() -> Array[Symbol]
+
+欄の名前の配列
+
+```ruby
+pt.members  #=> [:x, :y]
+```
+
+# Struct.new
+
+new(*Symbol fields, ?keyword_init: bool) ?{ () -> untyped } -> Class
+
+欄の名前からクラスを作る
+
+`keyword_init: true` で `new(x: 1, y: 2)` の形にする。
+```ruby
+Point = Struct.new(:x, :y)
+Cfg = Struct.new(:w, :h,
+  keyword_init: true)
+```
+
+# Struct#[]
+
+[](Symbol | String | Integer field) -> untyped
+
+名前か位置で欄を読む
+
+```ruby
+pt[:x]
+pt[0]
+```
+
+# Struct#[]=
+
+[]=(Symbol | String | Integer field, untyped value) -> untyped
+
+名前か位置で欄に書く
+
+```ruby
+pt[:x] = 5
+```
+
+# Struct#==
+
+==(untyped other) -> bool
+
+全部の欄が == か
+
+```ruby
+Point.new(1, 2) == Point.new(1, 2)
+```
+
+# Struct#size
+
+size() -> Integer
+
+欄の数
+
+```ruby
+pt.size  #=> 2
+```
+
+# Struct#to_a
+
+to_a() -> Array[untyped]
+
+欄の値の配列
+
+```ruby
+x, y = pt.to_a
+```
+
+# Struct#to_h
+
+to_h() ?{ (Symbol name, untyped value) -> Array[untyped] } -> Hash[Symbol, untyped]
+
+欄の名前と値のハッシュ
+
+```ruby
+pt.to_h  #=> {x: 1, y: 2}
+```
+
+# Struct#values
+
+values() -> Array[untyped]
+
+欄の値の配列 (to_a と同じ)
+
+```ruby
+pt.values
 ```
 # Symbol
 

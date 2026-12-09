@@ -262,14 +262,20 @@ nav:
               - "Math": api/reference/Math.md
               - "Math::DomainError": api/reference/Math__DomainError.md
               - "RNG": api/reference/RNG.md
+              - "Random": api/reference/Random.md
               - "UART": api/reference/UART.md
           - Ruby core:
               - "ArgumentError": api/reference/ArgumentError.md
               - "Array": api/reference/Array.md
+              - "Binding": api/reference/Binding.md
               - "Class": api/reference/Class.md
+              - "Comparable": api/reference/Comparable.md
+              - "Data": api/reference/Data.md
               - "Enumerable": api/reference/Enumerable.md
+              - "Enumerator": api/reference/Enumerator.md
               - "Exception": api/reference/Exception.md
               - "FalseClass": api/reference/FalseClass.md
+              - "Fiber": api/reference/Fiber.md
               - "Float": api/reference/Float.md
               - "FrozenError": api/reference/FrozenError.md
               - "Hash": api/reference/Hash.md
@@ -293,6 +299,7 @@ nav:
               - "StandardError": api/reference/StandardError.md
               - "StopIteration": api/reference/StopIteration.md
               - "String": api/reference/String.md
+              - "Struct": api/reference/Struct.md
               - "Symbol": api/reference/Symbol.md
               - "SystemStackError": api/reference/SystemStackError.md
               - "TrueClass": api/reference/TrueClass.md

@@ -154,7 +154,7 @@ i = a.bsearch_index { |x| x >= v }
 
 Run the block for each combination of n
 
-**Needs a block** (without one it raises NotImplementedError: there is no Enumerator).
+Without a block, an `Enumerator`.
 ```ruby
 [1, 2, 3].combination(2) { |c| p c }
 ```
@@ -373,7 +373,7 @@ C (a byte), n/N (big-endian 16/32 bits), v/V (little-endian), a/A (strings) and 
 
 Run the block for each permutation
 
-**Needs a block** (without one: NotImplementedError).
+Without a block, an `Enumerator`.
 ```ruby
 [1, 2].permutation { |q| p q }
 ```
@@ -717,7 +717,7 @@ a.reverse!
 
 Run the block from the last element back
 
-**Needs a block** (without one: NotImplementedError).
+Without a block, an `Enumerator`.
 ```ruby
 a.reverse_each { |v| p v }
 ```
@@ -769,8 +769,7 @@ queue.rotate!
 Return the elements the block accepts
 
 Returns a **new array** of the elements for which the block is true (the original is
-not changed). **A block is required** (without one it raises NotImplementedError;
-this build has no Enumerator).
+not changed). Without a block, an `Enumerator`.
 ```ruby
 ids = ids.select { |i| ok?(i) }
 ```
@@ -815,6 +814,43 @@ Cut elements out and remove them
 
 ```ruby
 a.slice!(0, 2)
+```
+
+### Array#shuffle
+
+<pre class="fmrb-sig"><code>shuffle(?random: <a href="../Random/">Random</a>) -&gt; Array[untyped]</code></pre>
+
+Return a shuffled copy
+
+A new array with the elements in a random order. Pass a `Random` as `random:`
+to shuffle with its sequence (a fixed seed gives the same order); without it the
+default sequence `rand` uses.
+```ruby
+deck = cards.shuffle
+```
+
+### Array#shuffle!
+
+<pre class="fmrb-sig"><code>shuffle!(?random: <a href="../Random/">Random</a>) -&gt; self</code></pre>
+
+Shuffle in place
+
+Shuffles like `shuffle`, in place.
+```ruby
+deck.shuffle!
+```
+
+### Array#sample
+
+<pre class="fmrb-sig"><code>sample(?<a href="../Integer/">Integer</a> n, ?random: <a href="../Random/">Random</a>) -&gt; untyped</code></pre>
+
+Pick elements at random
+
+Without n, one element (nil when empty). With n, an array of n elements from
+different positions (at most the size). `random:` as for `shuffle`.
+```ruby
+c = colors.sample
+two = colors.sample(2)
 ```
 
 ### Array#sort
@@ -939,4 +975,4 @@ Joins the two and drops the duplicates.
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

@@ -72,8 +72,14 @@ Asterism__Types.ja.md
 Asterism__Types.md
 BMP332.ja.md
 BMP332.md
+Binding.ja.md
+Binding.md
 Class.ja.md
 Class.md
+Comparable.ja.md
+Comparable.md
+Data.ja.md
+Data.md
 Digest.ja.md
 Digest.md
 Digest__SHA256.ja.md
@@ -82,10 +88,14 @@ Dir.ja.md
 Dir.md
 Enumerable.ja.md
 Enumerable.md
+Enumerator.ja.md
+Enumerator.md
 Exception.ja.md
 Exception.md
 FalseClass.ja.md
 FalseClass.md
+Fiber.ja.md
+Fiber.md
 File.ja.md
 File.md
 Float.ja.md
@@ -246,6 +256,8 @@ Proc.ja.md
 Proc.md
 RNG.ja.md
 RNG.md
+Random.ja.md
+Random.md
 Range.ja.md
 Range.md
 RangeError.ja.md
@@ -264,6 +276,8 @@ StopIteration.ja.md
 StopIteration.md
 String.ja.md
 String.md
+Struct.ja.md
+Struct.md
 Symbol.ja.md
 Symbol.md
 SystemStackError.ja.md

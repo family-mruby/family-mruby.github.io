@@ -343,6 +343,40 @@ x.to_s
 -2.7.truncate  #=> -2
 ```
 
+### Float#clamp
+
+<pre class="fmrb-sig"><code>clamp(
+  <a href="../Integer/">Integer</a> | Float | <a href="../Range/">Range</a> min,
+  ?<a href="../Integer/">Integer</a> | Float max
+) -&gt; (<a href="../Integer/">Integer</a> | Float)</code></pre>
+
+範囲の中に収める
+
+2 つの端か、範囲を渡す。
+```ruby
+a = a.clamp(0.0, 1.0)
+```
+
+### Float#positive?
+
+<pre class="fmrb-sig"><code>positive?() -&gt; bool</code></pre>
+
+0 より大きいか
+
+```ruby
+vx.positive?
+```
+
+### Float#negative?
+
+<pre class="fmrb-sig"><code>negative?() -&gt; bool</code></pre>
+
+0 より小さいか
+
+```ruby
+vx.negative?
+```
+
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*

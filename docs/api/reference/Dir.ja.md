@@ -146,7 +146,7 @@ Dir.empty?("/home/tmp")
 
 名前を 1 つずつ渡す
 
-**ブロックが要る** (無いと NotImplementedError。Enumerator は入っていない)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 Dir.foreach("/home") { |n| p n }
 ```
@@ -231,8 +231,8 @@ d.rewind
 
 全部の名前を 1 つずつ渡す
 
-`read` を終わりまで回す (先頭に戻さないので、途中まで読んだ後はそこから)。ブロックが要る
-(無いと NotImplementedError)。
+`read` を終わりまで回す (先頭に戻さないので、途中まで読んだ後はそこから)。ブロックなしは
+`Enumerator` を返す。
 ```ruby
 d.each { |n| p n }
 ```
@@ -243,7 +243,7 @@ d.each { |n| p n }
 
 "." と ".." 以外を 1 つずつ渡す
 
-ブロックが要る (無いと NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 d.each_child { |n| p n }
 ```
@@ -292,4 +292,4 @@ d.pos = saved
 
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*

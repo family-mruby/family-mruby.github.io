@@ -2,8 +2,7 @@
 
 印 (キー) で値を引く表
 
-`Enumerable` を取り込む。無い印は nil で、例外にならず、既定値は渡せない。
-String の印と Symbol の印は別物。`each_key` はブロックが要る (この版は Enumerator を持たない)。
+`Enumerable` を取り込む。`[]` で無い印を読むと nil (例外にならない)。無いときの値を決めるなら `fetch(key, 既定値)` か `Hash.new(既定値)`。String の印と Symbol の印は別物。
 
 ## クラスメソッド
 
@@ -146,7 +145,7 @@ end
 
 キーを 1 つずつ渡す
 
-**ブロックが要る** (無いと NotImplementedError。この版は Enumerator を持たない)。自分自身を返す。
+ブロックなしは `Enumerator` を返す。自分自身を返す。
 ```ruby
 h.each_key { |k| p k }
 ```
@@ -279,13 +278,18 @@ conf = defaults.merge(user)
 
 ### Hash#merge!
 
-<pre class="fmrb-sig"><code>merge!(Hash other) -&gt; self</code></pre>
+<pre class="fmrb-sig"><code>merge!(
+  Hash other,
+  *Hash others
+) ?{ (untyped key, untyped old, untyped new) -&gt; untyped } -&gt; self</code></pre>
 
 自分に他のハッシュを取り込む
 
-**自分に混ぜる**。
+**自分に混ぜる**。いくつでも渡せる。ブロックがあれば、同じキーの値は
+`{ |key, old, new| ... }` の値になる。**引数なしは ArgumentError** (CRuby は自分を返す)。
 ```ruby
 conf.merge!(user)
+sum.merge!(add) { |k, a, b| a + b }
 ```
 
 ### Hash#rassoc
@@ -392,13 +396,14 @@ h.store(:a, 1)
 
 ### Hash#to_h
 
-<pre class="fmrb-sig"><code>to_h() -&gt; self</code></pre>
+<pre class="fmrb-sig"><code>to_h() ?{ (untyped key, untyped value) -&gt; <a href="../Array/">Array</a>[untyped] } -&gt; Hash[untyped, untyped]</code></pre>
 
-自分自身をハッシュとして返す
+ハッシュとして返す
 
-そのまま返る。
+ブロックなしは自分自身。ブロックは [キー, 値] の組を返し、それで作った新しいハッシュになる。
 ```ruby
 h.to_h
+inv = h.to_h { |k, v| [v, k] }
 ```
 
 ### Hash#value?
@@ -421,6 +426,104 @@ h.value?(1)
 h.values.each { |v| p v }
 ```
 
+### Hash#dig
+
+<pre class="fmrb-sig"><code>dig(untyped key, *untyped keys) -&gt; untyped</code></pre>
+
+入れ子のハッシュや配列をたどる
+
+途中が nil なら nil を返す。
+```ruby
+conf.dig(:screen, :width)
+```
+
+### Hash#fetch
+
+<pre class="fmrb-sig"><code>fetch(
+  untyped key,
+  ?untyped default
+) ?{ (untyped key) -&gt; untyped } -&gt; untyped</code></pre>
+
+キーの値を返す (無いときを決められる)
+
+**無いキーは KeyError**。既定値かブロックを渡すと、無いときはそれが返る。
+```ruby
+w = conf.fetch(:width, 320)
+```
+
+### Hash#slice
+
+<pre class="fmrb-sig"><code>slice(*untyped keys) -&gt; Hash[untyped, untyped]</code></pre>
+
+指定したキーだけのハッシュ
+
+```ruby
+h.slice(:a, :b)
+```
+
+### Hash#except
+
+<pre class="fmrb-sig"><code>except(*untyped keys) -&gt; Hash[untyped, untyped]</code></pre>
+
+指定したキーを除いたハッシュ
+
+```ruby
+h.except(:secret)
+```
+
+### Hash#transform_values
+
+<pre class="fmrb-sig"><code>transform_values() { (untyped value) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+値をブロックで変えた新しいハッシュ
+
+```ruby
+h.transform_values { |v| v * 2 }
+```
+
+### Hash#transform_keys
+
+<pre class="fmrb-sig"><code>transform_keys() { (untyped key) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+キーをブロックで変えた新しいハッシュ
+
+```ruby
+h.transform_keys { |k| k.to_s }
+```
+
+### Hash#compact
+
+<pre class="fmrb-sig"><code>compact() -&gt; Hash[untyped, untyped]</code></pre>
+
+値が nil の組を除いたハッシュ
+
+```ruby
+h.compact
+```
+
+### Hash#invert
+
+<pre class="fmrb-sig"><code>invert() -&gt; Hash[untyped, untyped]</code></pre>
+
+キーと値を入れかえたハッシュ
+
+```ruby
+{a: 1}.invert  #=> {1=>:a}
+```
+
+### Hash#update
+
+<pre class="fmrb-sig"><code>update(
+  Hash other,
+  *Hash others
+) ?{ (untyped key, untyped old, untyped new) -&gt; untyped } -&gt; self</code></pre>
+
+自分に他のハッシュを取り込む (merge! と同じ)
+
+```ruby
+conf.update(user)
+```
+
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*

@@ -145,6 +145,7 @@
 | <span class="fmrb-name">[`Math`](Math.md)</span> | 三角関数・指数・対数などの数学関数 | 26 |
 | <span class="fmrb-name">[`Math::DomainError`](Math__DomainError.md)</span> | 定義域の外の値を渡したときの例外 | 0 |
 | <span class="fmrb-name">[`RNG`](RNG.md)</span> | 乱数の元 | 3 |
+| <span class="fmrb-name">[`Random`](Random.md)</span> | 種を与えられる乱数の並び | 8 |
 | <span class="fmrb-name">[`UART`](UART.md)</span> | シリアル (UART) で外の機器とやりとりする | 22 |
 
 ## Ruby の基本クラス
@@ -152,18 +153,23 @@
 | クラス / モジュール | 中身 | メソッド数 |
 |---|---|---|
 | <span class="fmrb-name">[`ArgumentError`](ArgumentError.md)</span> | 引数の数か値が合わない | 0 |
-| <span class="fmrb-name">[`Array`](Array.md)</span> | 要素を並べた配列 | 85 |
+| <span class="fmrb-name">[`Array`](Array.md)</span> | 要素を並べた配列 | 88 |
+| <span class="fmrb-name">[`Binding`](Binding.md)</span> | その場の局所変数と self をまとめたもの | 5 |
 | <span class="fmrb-name">[`Class`](Class.md)</span> | クラス自身を表す。 | 3 |
-| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | each を持つものに混ぜる繰り返しの道具 | 22 |
+| <span class="fmrb-name">[`Comparable`](Comparable.md)</span> | 比べられるものに混ぜる道具 | 2 |
+| <span class="fmrb-name">[`Data`](Data.md)</span> | 読むだけの欄を持つ値のクラスを作る | 5 |
+| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | each を持つものに混ぜる繰り返しの道具 | 46 |
+| <span class="fmrb-name">[`Enumerator`](Enumerator.md)</span> | くり返しを値にしたもの | 7 |
 | <span class="fmrb-name">[`Exception`](Exception.md)</span> | 例外のもとになるクラス | 8 |
 | <span class="fmrb-name">[`FalseClass`](FalseClass.md)</span> | 偽を表す false の型 | 3 |
-| <span class="fmrb-name">[`Float`](Float.md)</span> | 小数 (浮動小数点数) | 32 |
+| <span class="fmrb-name">[`Fiber`](Fiber.md)</span> | 途中で止めて後で続きから動かせる処理 | 6 |
+| <span class="fmrb-name">[`Float`](Float.md)</span> | 小数 (浮動小数点数) | 35 |
 | <span class="fmrb-name">[`FrozenError`](FrozenError.md)</span> | 凍結したオブジェクトの変更 | 0 |
-| <span class="fmrb-name">[`Hash`](Hash.md)</span> | 印 (キー) で値を引く表 | 39 |
+| <span class="fmrb-name">[`Hash`](Hash.md)</span> | 印 (キー) で値を引く表 | 48 |
 | <span class="fmrb-name">[`IOError`](IOError.md)</span> | 入出力や機器の口が使えない | 0 |
 | <span class="fmrb-name">[`IndexError`](IndexError.md)</span> | 範囲の外の位置 | 0 |
-| <span class="fmrb-name">[`Integer`](Integer.md)</span> | 整数 | 43 |
-| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | どこからでも呼べる出力・乱数・Proc の道具 | 23 |
+| <span class="fmrb-name">[`Integer`](Integer.md)</span> | 整数 | 54 |
+| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | どこからでも呼べる出力・乱数・Proc の道具 | 27 |
 | <span class="fmrb-name">[`KeyError`](KeyError.md)</span> | 無いキー (Hash#fetch) | 0 |
 | <span class="fmrb-name">[`Module`](Module.md)</span> | クラスとモジュールの操作 | 14 |
 | <span class="fmrb-name">[`NameError`](NameError.md)</span> | 無い名前の定数・変数 | 0 |
@@ -171,7 +177,7 @@
 | <span class="fmrb-name">[`NoMemoryError`](NoMemoryError.md)</span> | メモリが足りない | 0 |
 | <span class="fmrb-name">[`NoMethodError`](NoMethodError.md)</span> | 無いメソッドの呼び出し | 0 |
 | <span class="fmrb-name">[`NotImplementedError`](NotImplementedError.md)</span> | この端末・ビルドには無い機能 | 0 |
-| <span class="fmrb-name">[`Object`](Object.md)</span> | Object を受け手にする呼び方の写し | 44 |
+| <span class="fmrb-name">[`Object`](Object.md)</span> | Object を受け手にする呼び方の写し | 50 |
 | <span class="fmrb-name">[`Proc`](Proc.md)</span> | ブロックを値にしたもの | 4 |
 | <span class="fmrb-name">[`Range`](Range.md)</span> | 範囲 (1..3 や 1...3) | 13 |
 | <span class="fmrb-name">[`RangeError`](RangeError.md)</span> | 範囲の外の数 | 0 |
@@ -180,6 +186,7 @@
 | <span class="fmrb-name">[`StandardError`](StandardError.md)</span> | ふつうの例外のもと (rescue が既定で受ける) | 0 |
 | <span class="fmrb-name">[`StopIteration`](StopIteration.md)</span> | 繰り返しの終わり | 0 |
 | <span class="fmrb-name">[`String`](String.md)</span> | 文字列 (UTF-8) | 114 |
+| <span class="fmrb-name">[`Struct`](Struct.md)</span> | 名前つきの欄を持つクラスを作る | 10 |
 | <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | 名前を表す Symbol (:name) | 7 |
 | <span class="fmrb-name">[`SystemStackError`](SystemStackError.md)</span> | 呼び出しが深すぎる | 0 |
 | <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | 真を表す true の型 | 3 |
@@ -188,4 +195,4 @@
 
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*

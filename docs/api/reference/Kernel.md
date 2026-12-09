@@ -3,9 +3,8 @@
 Output, random numbers, Proc helpers
 
 The line `puts` writes goes to the log, not the screen. `print` adds no newline.
-`rand` with max left out or 0 returns an integer from 0 to 4294967295
-(not a Float as in CRuby). `proc`, `lambda` and `->` turn a block into a
-Proc.
+`rand` is CRuby's: with max left out it returns a Float from 0 up to, but not
+including, 1. `proc`, `lambda` and `->` turn a block into a Proc.
 
 ## Constants
 
@@ -152,13 +151,23 @@ puts caller.first
 
 ### Kernel#eval
 
-<pre class="fmrb-sig"><code>eval(<a href="../String/">String</a> code) -&gt; untyped</code></pre>
+<pre class="fmrb-sig"><code>eval(
+  <a href="../String/">String</a> code,
+  ?<a href="../Binding/">Binding</a>? binding,
+  ?<a href="../String/">String</a> file,
+  ?<a href="../Integer/">Integer</a> line
+) -&gt; untyped</code></pre>
 
 Run a string as Ruby
 
-It compiles on the spot, which is slow; do not call it every frame.
+It compiles on the spot, which is slow; do not call it every frame. With a
+`binding`, the local variables there are visible. file and line are what
+errors show as the place.
 ```ruby
 eval("1 + 2")  #=> 3
+x = 5
+eval("x + 1", binding)  #=> 6
+eval(src, nil, "level1.rb", 1)
 ```
 
 ### Kernel#fail
@@ -223,17 +232,35 @@ puts "started"
 
 ### Kernel#rand
 
-<pre class="fmrb-sig"><code>rand(?<a href="../Integer/">Integer</a> max) -&gt; <a href="../Integer/">Integer</a></code></pre>
+<pre class="fmrb-sig"><code>rand(?<a href="../Integer/">Integer</a> | <a href="../Float/">Float</a> | <a href="../Range/">Range</a> max) -&gt; (<a href="../Integer/">Integer</a> | <a href="../Float/">Float</a>)</code></pre>
 
-Return a random integer
+Return a random number
 
-**With max left out or 0 it returns an integer from 0 to 4294967295** (not a Float in
-0...1 as in CRuby). With max it returns an integer **from 0 up to, but not
-including, max** (`RNG.random_int % max`). Integers only (no Range or Float). **There
-is no way to seed it** (no `srand`).
+As in CRuby (it draws from the same sequence as `Random.rand`). **With max left
+out or 0 it returns a Float from 0 up to, but not including, 1.** With an Integer
+max it returns an integer **from 0 up to, but not including, max** (a negative
+max counts as its absolute value; a Float max is truncated to an Integer). With
+a Range, a number in it (`rand(1..6)`). Seeding with `srand` makes the sequence
+repeatable. The sequence differs with the word size (32 bits on an ESP32 and in
+the browser build, 64 in the simulation and the native program).
 ```ruby
 x = rand(10)    #=> 0..9
-t = 2000 + rand(4000)
+d = rand(1..6)
+f = rand        #=> 0.0...1.0
+```
+
+### Kernel#srand
+
+<pre class="fmrb-sig"><code>srand(?<a href="../Integer/">Integer</a> seed) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Seed the random numbers
+
+Seeds the sequence `rand`, `Random.rand`, `shuffle` and `sample` draw from, and
+returns the previous seed. The same seed gives the same sequence (replaying a
+level, tests). Without seed it picks a new one from the time and the state.
+```ruby
+srand(42)
+a = rand(100)
 ```
 
 ### Kernel#require
@@ -305,6 +332,45 @@ f = ->(v) { v * 2 }
 f.call(3)
 ```
 
+### Kernel#catch
+
+<pre class="fmrb-sig"><code>catch(?untyped tag) { (untyped tag) -&gt; untyped } -&gt; untyped</code></pre>
+
+Run the block until a matching throw
+
+A `throw` with the same tag leaves the block, and its value is returned (the
+block's value when nothing is thrown). For leaving nested loops at once.
+Without tag, a new object is passed to the block.
+```ruby
+hit = catch(:found) do
+  rows.each do |r|
+    r.each { |c| throw :found, c if c.ok }
+  end
+  nil
+end
+```
+
+### Kernel#throw
+
+<pre class="fmrb-sig"><code>throw(untyped tag, ?untyped value) -&gt; bot</code></pre>
+
+Leave to the catch with the same tag
+
+Without a matching `catch`, UncaughtThrowError.
+```ruby
+throw :found, cell
+```
+
+### Kernel#binding
+
+<pre class="fmrb-sig"><code>binding() -&gt; <a href="../Binding/">Binding</a></code></pre>
+
+A Binding with the local variables here
+
+```ruby
+eval("x + 1", binding)
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

@@ -500,6 +500,72 @@ Return string representation
 obj.to_s
 ```
 
+### Object#then
+
+<pre class="fmrb-sig"><code>then() { (self value) -&gt; untyped } -&gt; untyped</code></pre>
+
+Pass itself to the block, return the block's value
+
+```ruby
+w = conf[:w].then { |v| v || 320 }
+```
+
+### Object#yield_self
+
+<pre class="fmrb-sig"><code>yield_self() { (self value) -&gt; untyped } -&gt; untyped</code></pre>
+
+Same as then
+
+```ruby
+n = 3.yield_self { |v| v * 2 }
+```
+
+### Object#tap
+
+<pre class="fmrb-sig"><code>tap() { (self value) -&gt; untyped } -&gt; self</code></pre>
+
+Pass itself to the block, return itself
+
+```ruby
+list = [].tap { |a| a << 1 }
+```
+
+### Object#itself
+
+<pre class="fmrb-sig"><code>itself() -&gt; self</code></pre>
+
+Return itself
+
+```ruby
+list.group_by(&:itself)
+```
+
+### Object#instance_exec
+
+<pre class="fmrb-sig"><code>instance_exec(*untyped arguments) { (*untyped arguments) -&gt; untyped } -&gt; untyped</code></pre>
+
+Run the block with itself as self, with arguments
+
+```ruby
+obj.instance_exec(2) { |x| @a + x }
+```
+
+### Object#instance_eval
+
+<pre class="fmrb-sig"><code>instance_eval(
+  ?<a href="../String/">String</a> code,
+  ?<a href="../String/">String</a> file,
+  ?<a href="../Integer/">Integer</a> line
+) ?{ (self value) -&gt; untyped } -&gt; untyped</code></pre>
+
+Run code with self as itself
+
+Takes a block or a string (compiled on the spot, so slow).
+```ruby
+"abcd".instance_eval { size }
+"abcd".instance_eval("size")
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

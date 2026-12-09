@@ -346,6 +346,40 @@ Truncate toward zero
 -2.7.truncate  #=> -2
 ```
 
+### Float#clamp
+
+<pre class="fmrb-sig"><code>clamp(
+  <a href="../Integer/">Integer</a> | Float | <a href="../Range/">Range</a> min,
+  ?<a href="../Integer/">Integer</a> | Float max
+) -&gt; (<a href="../Integer/">Integer</a> | Float)</code></pre>
+
+Keep it inside a range
+
+Takes the two ends, or a range.
+```ruby
+a = a.clamp(0.0, 1.0)
+```
+
+### Float#positive?
+
+<pre class="fmrb-sig"><code>positive?() -&gt; bool</code></pre>
+
+Whether it is greater than zero
+
+```ruby
+vx.positive?
+```
+
+### Float#negative?
+
+<pre class="fmrb-sig"><code>negative?() -&gt; bool</code></pre>
+
+Whether it is less than zero
+
+```ruby
+vx.negative?
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

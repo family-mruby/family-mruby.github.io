@@ -2,9 +2,9 @@
 
 A table that maps keys to values
 
-Includes `Enumerable`. A missing key gives nil, not an exception, and a
-default value cannot be given. A String key and a Symbol key are
-different. `each_key` needs a block (this build has no Enumerator).
+Includes `Enumerable`. Reading a missing key with `[]` gives nil, not an
+exception. For a fallback, use `fetch(key, default)` or `Hash.new(default)`.
+A String key and a Symbol key are different.
 
 ## Class methods
 
@@ -150,8 +150,7 @@ end
 
 Call the block with each key
 
-**A block is required** (without one it raises NotImplementedError; this build has
-no Enumerator). Returns the hash itself.
+Without a block, an `Enumerator`. Returns the hash itself.
 ```ruby
 h.each_key { |k| p k }
 ```
@@ -285,13 +284,19 @@ conf = defaults.merge(user)
 
 ### Hash#merge!
 
-<pre class="fmrb-sig"><code>merge!(Hash other) -&gt; self</code></pre>
+<pre class="fmrb-sig"><code>merge!(
+  Hash other,
+  *Hash others
+) ?{ (untyped key, untyped old, untyped new) -&gt; untyped } -&gt; self</code></pre>
 
 Merge hash destructively
 
-Merges into this hash.
+Merges into this hash; any number of hashes. With a block, a shared key gets
+the value of `{ |key, old, new| ... }`. **No argument raises ArgumentError**
+(CRuby returns the hash).
 ```ruby
 conf.merge!(user)
+sum.merge!(add) { |k, a, b| a + b }
 ```
 
 ### Hash#rassoc
@@ -398,13 +403,15 @@ h.store(:a, 1)
 
 ### Hash#to_h
 
-<pre class="fmrb-sig"><code>to_h() -&gt; self</code></pre>
+<pre class="fmrb-sig"><code>to_h() ?{ (untyped key, untyped value) -&gt; <a href="../Array/">Array</a>[untyped] } -&gt; Hash[untyped, untyped]</code></pre>
 
-Return self as hash
+Return it as a hash
 
-Returns itself.
+Without a block, the hash itself. The block returns a [key, value] pair, and a
+new hash is built from them.
 ```ruby
 h.to_h
+inv = h.to_h { |k, v| [v, k] }
 ```
 
 ### Hash#value?
@@ -427,6 +434,105 @@ Return all values as array
 h.values.each { |v| p v }
 ```
 
+### Hash#dig
+
+<pre class="fmrb-sig"><code>dig(untyped key, *untyped keys) -&gt; untyped</code></pre>
+
+Dig through nested hashes and arrays
+
+Gives nil when a step on the way is nil.
+```ruby
+conf.dig(:screen, :width)
+```
+
+### Hash#fetch
+
+<pre class="fmrb-sig"><code>fetch(
+  untyped key,
+  ?untyped default
+) ?{ (untyped key) -&gt; untyped } -&gt; untyped</code></pre>
+
+The value of a key, with a fallback
+
+**A missing key raises KeyError**; with a default or a block, that is
+returned instead.
+```ruby
+w = conf.fetch(:width, 320)
+```
+
+### Hash#slice
+
+<pre class="fmrb-sig"><code>slice(*untyped keys) -&gt; Hash[untyped, untyped]</code></pre>
+
+A hash of only the given keys
+
+```ruby
+h.slice(:a, :b)
+```
+
+### Hash#except
+
+<pre class="fmrb-sig"><code>except(*untyped keys) -&gt; Hash[untyped, untyped]</code></pre>
+
+A hash without the given keys
+
+```ruby
+h.except(:secret)
+```
+
+### Hash#transform_values
+
+<pre class="fmrb-sig"><code>transform_values() { (untyped value) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+A new hash with each value mapped
+
+```ruby
+h.transform_values { |v| v * 2 }
+```
+
+### Hash#transform_keys
+
+<pre class="fmrb-sig"><code>transform_keys() { (untyped key) -&gt; untyped } -&gt; Hash[untyped, untyped]</code></pre>
+
+A new hash with each key mapped
+
+```ruby
+h.transform_keys { |k| k.to_s }
+```
+
+### Hash#compact
+
+<pre class="fmrb-sig"><code>compact() -&gt; Hash[untyped, untyped]</code></pre>
+
+A hash without the nil values
+
+```ruby
+h.compact
+```
+
+### Hash#invert
+
+<pre class="fmrb-sig"><code>invert() -&gt; Hash[untyped, untyped]</code></pre>
+
+A hash with keys and values swapped
+
+```ruby
+{a: 1}.invert  #=> {1=>:a}
+```
+
+### Hash#update
+
+<pre class="fmrb-sig"><code>update(
+  Hash other,
+  *Hash others
+) ?{ (untyped key, untyped old, untyped new) -&gt; untyped } -&gt; self</code></pre>
+
+Merge in place (same as merge!)
+
+```ruby
+conf.update(user)
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

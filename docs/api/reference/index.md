@@ -145,6 +145,7 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`Math`](Math.md)</span> | Trigonometric, exponential and logarithmic functions | 26 |
 | <span class="fmrb-name">[`Math::DomainError`](Math__DomainError.md)</span> | Raised for an argument outside the domain | 0 |
 | <span class="fmrb-name">[`RNG`](RNG.md)</span> | The source of random numbers | 3 |
+| <span class="fmrb-name">[`Random`](Random.md)</span> | A sequence of random numbers that can be seeded | 8 |
 | <span class="fmrb-name">[`UART`](UART.md)</span> | Talk to a device over a serial line (UART) | 22 |
 
 ## Ruby core
@@ -152,18 +153,23 @@ Every class an app can use, with every method, constant and example the API sign
 | Class / module | What it is | Methods |
 |---|---|---|
 | <span class="fmrb-name">[`ArgumentError`](ArgumentError.md)</span> | Wrong number or value of arguments | 0 |
-| <span class="fmrb-name">[`Array`](Array.md)</span> | An ordered list of elements | 85 |
+| <span class="fmrb-name">[`Array`](Array.md)</span> | An ordered list of elements | 88 |
+| <span class="fmrb-name">[`Binding`](Binding.md)</span> | The local variables and self of a place | 5 |
 | <span class="fmrb-name">[`Class`](Class.md)</span> | A class itself; read its name | 3 |
-| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | Iteration helpers for anything with each | 22 |
+| <span class="fmrb-name">[`Comparable`](Comparable.md)</span> | Helpers for anything that can be compared | 2 |
+| <span class="fmrb-name">[`Data`](Data.md)</span> | Build a value class with read-only fields | 5 |
+| <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | Iteration helpers for anything with each | 46 |
+| <span class="fmrb-name">[`Enumerator`](Enumerator.md)</span> | An iteration held as a value | 7 |
 | <span class="fmrb-name">[`Exception`](Exception.md)</span> | The base class of every exception | 8 |
 | <span class="fmrb-name">[`FalseClass`](FalseClass.md)</span> | The type of false | 3 |
-| <span class="fmrb-name">[`Float`](Float.md)</span> | A floating-point number | 32 |
+| <span class="fmrb-name">[`Fiber`](Fiber.md)</span> | Code that can stop and go on later | 6 |
+| <span class="fmrb-name">[`Float`](Float.md)</span> | A floating-point number | 35 |
 | <span class="fmrb-name">[`FrozenError`](FrozenError.md)</span> | Changing a frozen object | 0 |
-| <span class="fmrb-name">[`Hash`](Hash.md)</span> | A table that maps keys to values | 39 |
+| <span class="fmrb-name">[`Hash`](Hash.md)</span> | A table that maps keys to values | 48 |
 | <span class="fmrb-name">[`IOError`](IOError.md)</span> | An I/O stream or a device port cannot be used | 0 |
 | <span class="fmrb-name">[`IndexError`](IndexError.md)</span> | An index out of range | 0 |
-| <span class="fmrb-name">[`Integer`](Integer.md)</span> | An integer | 43 |
-| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | Output, random numbers, Proc helpers | 23 |
+| <span class="fmrb-name">[`Integer`](Integer.md)</span> | An integer | 54 |
+| <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | Output, random numbers, Proc helpers | 27 |
 | <span class="fmrb-name">[`KeyError`](KeyError.md)</span> | A missing key (Hash#fetch) | 0 |
 | <span class="fmrb-name">[`Module`](Module.md)</span> | Operations on classes and modules | 14 |
 | <span class="fmrb-name">[`NameError`](NameError.md)</span> | An unknown constant or variable | 0 |
@@ -171,7 +177,7 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`NoMemoryError`](NoMemoryError.md)</span> | Out of memory | 0 |
 | <span class="fmrb-name">[`NoMethodError`](NoMethodError.md)</span> | A call of a method that does not exist | 0 |
 | <span class="fmrb-name">[`NotImplementedError`](NotImplementedError.md)</span> | Not available on this device or build | 0 |
-| <span class="fmrb-name">[`Object`](Object.md)</span> | A copy for calls with Object as the receiver | 44 |
+| <span class="fmrb-name">[`Object`](Object.md)</span> | A copy for calls with Object as the receiver | 50 |
 | <span class="fmrb-name">[`Proc`](Proc.md)</span> | A block held as a value | 4 |
 | <span class="fmrb-name">[`Range`](Range.md)</span> | A range such as 1..3 or 1...3 | 13 |
 | <span class="fmrb-name">[`RangeError`](RangeError.md)</span> | A number out of range | 0 |
@@ -180,6 +186,7 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`StandardError`](StandardError.md)</span> | Ordinary errors (what a bare rescue catches) | 0 |
 | <span class="fmrb-name">[`StopIteration`](StopIteration.md)</span> | The end of an iteration | 0 |
 | <span class="fmrb-name">[`String`](String.md)</span> | A string (UTF-8) | 114 |
+| <span class="fmrb-name">[`Struct`](Struct.md)</span> | Build a class with named fields | 10 |
 | <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | A Symbol such as :name | 7 |
 | <span class="fmrb-name">[`SystemStackError`](SystemStackError.md)</span> | Calls nested too deep | 0 |
 | <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | The type of true | 3 |
@@ -188,4 +195,4 @@ Every class an app can use, with every method, constant and example the API sign
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

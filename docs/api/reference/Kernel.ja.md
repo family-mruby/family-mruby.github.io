@@ -2,9 +2,8 @@
 
 どこからでも呼べる出力・乱数・Proc の道具
 
-`puts` の行は**ログに出る** (画面ではない)。`print` は改行しない。`rand` は max を省くか 0 で
-0 以上 4294967295 以下の整数を返す (CRuby のような小数ではない)。`proc`・`lambda`・
-`->` でブロックを Proc にする。
+`puts` の行は**ログに出る** (画面ではない)。`print` は改行しない。`rand` は CRuby と同じで、
+max を省くと 0 以上 1 未満の小数を返す。`proc`・`lambda`・`->` でブロックを Proc にする。
 
 ## 定数
 
@@ -146,13 +145,21 @@ puts caller.first
 
 ### Kernel#eval
 
-<pre class="fmrb-sig"><code>eval(<a href="../String/">String</a> code) -&gt; untyped</code></pre>
+<pre class="fmrb-sig"><code>eval(
+  <a href="../String/">String</a> code,
+  ?<a href="../Binding/">Binding</a>? binding,
+  ?<a href="../String/">String</a> file,
+  ?<a href="../Integer/">Integer</a> line
+) -&gt; untyped</code></pre>
 
 文字列を Ruby として実行する
 
-その場でコンパイルするので重い。毎フレームは呼ばない。
+その場でコンパイルするので重い。毎フレームは呼ばない。`binding` を渡すとその場の局所変数が見える。file と line はエラーの位置に出る名前と行。
 ```ruby
 eval("1 + 2")  #=> 3
+x = 5
+eval("x + 1", binding)  #=> 6
+eval(src, nil, "level1.rb", 1)
 ```
 
 ### Kernel#fail
@@ -214,15 +221,29 @@ puts "started"
 
 ### Kernel#rand
 
-<pre class="fmrb-sig"><code>rand(?<a href="../Integer/">Integer</a> max) -&gt; <a href="../Integer/">Integer</a></code></pre>
+<pre class="fmrb-sig"><code>rand(?<a href="../Integer/">Integer</a> | <a href="../Float/">Float</a> | <a href="../Range/">Range</a> max) -&gt; (<a href="../Integer/">Integer</a> | <a href="../Float/">Float</a>)</code></pre>
 
 乱数を返す
 
-**max を省くか 0 を渡すと、0 以上 4294967295 以下の整数** (CRuby のような 0 以上 1 未満の
-Float ではない)。max があれば、**0 以上 max 未満**の整数 (`RNG.random_int % max`)。整数だけを受ける (Range・Float は使えない)。**種は与えられない** (`srand` は無い)。
+CRuby と同じ (`Random.rand` と同じ並びから引く)。**max を省くか 0 なら 0 以上 1 未満の
+Float**。整数の max なら **0 以上 max 未満**の整数 (負の max は絶対値、Float の max は整数に切り捨てる)。範囲なら範囲の中の数 (`rand(1..6)`)。`srand` で種を与えると、同じ並びを作り直せる。並びは端末の語の幅 (ESP32・ブラウザ版の 32 ビットと sim・ネイティブ版の 64
+ビット) で違う。
 ```ruby
 x = rand(10)    #=> 0..9
-t = 2000 + rand(4000)
+d = rand(1..6)
+f = rand        #=> 0.0...1.0
+```
+
+### Kernel#srand
+
+<pre class="fmrb-sig"><code>srand(?<a href="../Integer/">Integer</a> seed) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+乱数の種を与える
+
+`rand`・`Random.rand`・`shuffle`・`sample` の並びの種を与え、前の種を返す。同じ種なら同じ並びになる (ゲームの面の再現・試験)。seed を省くと時刻などから選び直す。
+```ruby
+srand(42)
+a = rand(100)
 ```
 
 ### Kernel#require
@@ -292,6 +313,43 @@ f = ->(v) { v * 2 }
 f.call(3)
 ```
 
+### Kernel#catch
+
+<pre class="fmrb-sig"><code>catch(?untyped tag) { (untyped tag) -&gt; untyped } -&gt; untyped</code></pre>
+
+throw されるまでブロックを実行する
+
+同じ tag の `throw` でブロックを抜け、`throw` の値を返す (投げられなければブロックの値)。入れ子のループを一度に抜けるのに使う。tag を省くと新しいオブジェクトがブロックに渡る。
+```ruby
+hit = catch(:found) do
+  rows.each do |r|
+    r.each { |c| throw :found, c if c.ok }
+  end
+  nil
+end
+```
+
+### Kernel#throw
+
+<pre class="fmrb-sig"><code>throw(untyped tag, ?untyped value) -&gt; bot</code></pre>
+
+同じ tag の catch まで抜ける
+
+合う `catch` が無いと UncaughtThrowError。
+```ruby
+throw :found, cell
+```
+
+### Kernel#binding
+
+<pre class="fmrb-sig"><code>binding() -&gt; <a href="../Binding/">Binding</a></code></pre>
+
+その場の局所変数を持つ Binding を返す
+
+```ruby
+eval("x + 1", binding)
+```
+
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*

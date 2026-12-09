@@ -364,7 +364,7 @@ end
 
 上限まで刻みながらブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 1.step(10, 4) { |i| p i }  # 1, 5, 9
 ```
@@ -468,6 +468,123 @@ flags = flags | 0x04
 flags = flags & ~0x04
 ```
 
+### Integer#even?
+
+<pre class="fmrb-sig"><code>even?() -&gt; bool</code></pre>
+
+偶数か
+
+```ruby
+4.even?  #=> true
+```
+
+### Integer#odd?
+
+<pre class="fmrb-sig"><code>odd?() -&gt; bool</code></pre>
+
+奇数か
+
+```ruby
+3.odd?  #=> true
+```
+
+### Integer#zero?
+
+<pre class="fmrb-sig"><code>zero?() -&gt; bool</code></pre>
+
+0 か
+
+```ruby
+n.zero?
+```
+
+### Integer#positive?
+
+<pre class="fmrb-sig"><code>positive?() -&gt; bool</code></pre>
+
+0 より大きいか
+
+```ruby
+dx.positive?
+```
+
+### Integer#negative?
+
+<pre class="fmrb-sig"><code>negative?() -&gt; bool</code></pre>
+
+0 より小さいか
+
+```ruby
+dx.negative?
+```
+
+### Integer#digits
+
+<pre class="fmrb-sig"><code>digits(?Integer base) -&gt; <a href="../Array/">Array</a>[Integer]</code></pre>
+
+各桁を下の桁から並べた配列
+
+```ruby
+123.digits      #=> [3, 2, 1]
+255.digits(16)  #=> [15, 15]
+```
+
+### Integer#pow
+
+<pre class="fmrb-sig"><code>pow(Integer exponent, ?Integer modulo) -&gt; Integer</code></pre>
+
+べき乗 (法を渡すとその余り)
+
+```ruby
+2.pow(10)     #=> 1024
+2.pow(10, 5)  #=> 4
+```
+
+### Integer#gcd
+
+<pre class="fmrb-sig"><code>gcd(Integer other) -&gt; Integer</code></pre>
+
+最大公約数
+
+```ruby
+12.gcd(18)  #=> 6
+```
+
+### Integer#lcm
+
+<pre class="fmrb-sig"><code>lcm(Integer other) -&gt; Integer</code></pre>
+
+最小公倍数
+
+```ruby
+4.lcm(6)  #=> 12
+```
+
+### Integer#bit_length
+
+<pre class="fmrb-sig"><code>bit_length() -&gt; Integer</code></pre>
+
+2 進数での桁数
+
+```ruby
+255.bit_length  #=> 8
+```
+
+### Integer#clamp
+
+<pre class="fmrb-sig"><code>clamp(
+  Integer | <a href="../Float/">Float</a> | <a href="../Range/">Range</a> min,
+  ?Integer | <a href="../Float/">Float</a> max
+) -&gt; (Integer | <a href="../Float/">Float</a>)</code></pre>
+
+範囲の中に収める
+
+2 つの端か、範囲を渡す。
+```ruby
+x = x.clamp(0, 319)
+v = v.clamp(0..100)
+```
+
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*

@@ -18,7 +18,8 @@ r = RNG.random_int % 10
 A random 32-bit integer
 
 An integer from **0 to 4294967295** (never negative). Narrow it with `% n` to get 0
-to n-1 (what `Kernel#rand(n)` does). **There is no way to seed it.**
+to n-1. **There is no way to seed it** (`rand(n)` is another sequence, which can
+be seeded).
 ```ruby
 RNG.random_int % 10   #=> 0..9
 ```
@@ -48,4 +49,4 @@ id = RNG.uuid
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@5d436252.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*

@@ -150,7 +150,7 @@ i = a.bsearch_index { |x| x >= v }
 
 n 個の組み合わせごとにブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError: Enumerator が無い)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 [1, 2, 3].combination(2) { |c| p c }
 ```
@@ -369,7 +369,7 @@ C (1 バイト)・n/N (ビッグエンディアン 16/32 ビット)・v/V (リ�
 
 順列ごとにブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 [1, 2].permutation { |q| p q }
 ```
@@ -709,7 +709,7 @@ a.reverse!
 
 後ろから順にブロックを実行する
 
-**ブロックが要る** (ブロック無しは NotImplementedError)。
+ブロックなしは `Enumerator` を返す。
 ```ruby
 a.reverse_each { |v| p v }
 ```
@@ -760,8 +760,7 @@ queue.rotate!
 
 当てはまる要素だけを新しい配列で返す
 
-ブロックが真を返した要素を集めた**新しい配列**を返す (もとの配列は変わらない)。
-**ブロックが要る** (無いと NotImplementedError。この版は Enumerator を持たない)。
+ブロックが真を返した要素を集めた**新しい配列**を返す (もとの配列は変わらない)。ブロックなしは `Enumerator` を返す。
 ```ruby
 ids = ids.select { |i| ok?(i) }
 ```
@@ -806,6 +805,42 @@ a.size
 
 ```ruby
 a.slice!(0, 2)
+```
+
+### Array#shuffle
+
+<pre class="fmrb-sig"><code>shuffle(?random: <a href="../Random/">Random</a>) -&gt; Array[untyped]</code></pre>
+
+混ぜた配列を返す
+
+要素の順を乱数で混ぜた新しい配列。`random:` に `Random` を渡すとその並びで混ぜる
+(種を固定すれば同じ混ぜ方になる)。省くと `rand` と同じ既定の並び。
+```ruby
+deck = cards.shuffle
+```
+
+### Array#shuffle!
+
+<pre class="fmrb-sig"><code>shuffle!(?random: <a href="../Random/">Random</a>) -&gt; self</code></pre>
+
+自分を混ぜる
+
+`shuffle` と同じ混ぜ方で、自分の順を変える。
+```ruby
+deck.shuffle!
+```
+
+### Array#sample
+
+<pre class="fmrb-sig"><code>sample(?<a href="../Integer/">Integer</a> n, ?random: <a href="../Random/">Random</a>) -&gt; untyped</code></pre>
+
+乱数で要素を選ぶ
+
+n を省くと 1 つ (空なら nil)。n を渡すと、違う位置から n 個を選んだ配列 (要素の数まで)。
+`random:` は `shuffle` と同じ。
+```ruby
+c = colors.sample
+two = colors.sample(2)
 ```
 
 ### Array#sort
@@ -929,4 +964,4 @@ a.unshift(0)
 
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*

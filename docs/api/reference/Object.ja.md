@@ -492,6 +492,72 @@ s = sprintf("%3d%%", n)
 obj.to_s
 ```
 
+### Object#then
+
+<pre class="fmrb-sig"><code>then() { (self value) -&gt; untyped } -&gt; untyped</code></pre>
+
+自分をブロックに渡し、その値を返す
+
+```ruby
+w = conf[:w].then { |v| v || 320 }
+```
+
+### Object#yield_self
+
+<pre class="fmrb-sig"><code>yield_self() { (self value) -&gt; untyped } -&gt; untyped</code></pre>
+
+then と同じ
+
+```ruby
+n = 3.yield_self { |v| v * 2 }
+```
+
+### Object#tap
+
+<pre class="fmrb-sig"><code>tap() { (self value) -&gt; untyped } -&gt; self</code></pre>
+
+自分をブロックに渡し、自分を返す
+
+```ruby
+list = [].tap { |a| a << 1 }
+```
+
+### Object#itself
+
+<pre class="fmrb-sig"><code>itself() -&gt; self</code></pre>
+
+自分を返す
+
+```ruby
+list.group_by(&:itself)
+```
+
+### Object#instance_exec
+
+<pre class="fmrb-sig"><code>instance_exec(*untyped arguments) { (*untyped arguments) -&gt; untyped } -&gt; untyped</code></pre>
+
+自分を self にしてブロックを実行する
+
+```ruby
+obj.instance_exec(2) { |x| @a + x }
+```
+
+### Object#instance_eval
+
+<pre class="fmrb-sig"><code>instance_eval(
+  ?<a href="../String/">String</a> code,
+  ?<a href="../String/">String</a> file,
+  ?<a href="../Integer/">Integer</a> line
+) ?{ (self value) -&gt; untyped } -&gt; untyped</code></pre>
+
+自分を self にして実行する
+
+ブロックか文字列 (その場でコンパイルするので重い) を取る。
+```ruby
+"abcd".instance_eval { size }
+"abcd".instance_eval("size")
+```
+
 ---
 
-*このページは fmruby-core の develop@5d436252 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*
