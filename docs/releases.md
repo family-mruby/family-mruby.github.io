@@ -8,6 +8,17 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.5.1 — 2026-12-10
+
+A fix release. Opening a large mruby app (Chat, for example) no longer restarts the machine.
+Since 3.5.0 the Ruby compiler used much more stack for each level of nested code, and loading an
+app, or a file it requires, could run out of the app's stack. The compiler keeps that use small
+again, and on the ESP32 machines it now compiles on a stack of its own in PSRAM, with no more
+internal RAM used.
+
+The display firmware stays 3.3.0, so a 3.5.0 board needs only the main chip written (NARYA v3's
+WROVER does not need rewriting).
+
 ## 3.5.0 — 2026-12-09
 
 Family mruby now runs on PicoRuby and mruby as of December 2026: code runs faster, JSON.parse is about a hundred times
