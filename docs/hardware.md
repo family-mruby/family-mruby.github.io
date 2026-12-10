@@ -217,7 +217,7 @@ file and app endpoints as on the other boards. Limits are in
 
 The [M5Stack](https://docs.m5stack.com/en/) CoreP4X runs Modern too, with firmware of its own
 (`fmruby-core-corep4x` in the installer; the Tab5's does not run on it). The desktop, the apps
-and the API are the same as on the Tab5. What differs:
+and the API are the same as on the Tab5. The installer has it from the release after 3.5.1. What differs:
 
 | Item | Details |
 |---|---|

@@ -216,7 +216,7 @@ WiFi は [Family mruby コンソール](tools/console.md) から BLE で設定�
 
 [M5Stack](https://docs.m5stack.com/ja/) の CoreP4X でも Modern が動きます。ファームウェアは専用です
 (インストーラの `fmruby-core-corep4x`。Tab5 のものは動きません)。デスクトップ、アプリ、API は
-Tab5 と同じです。違うところは次のとおりです。
+Tab5 と同じです。インストーラから焼けるのは 3.5.1 の次の版からです。違うところは次のとおりです。
 
 | 項目 | 内容 |
 |---|---|
