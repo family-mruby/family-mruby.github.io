@@ -212,11 +212,30 @@ WiFi は [Family mruby コンソール](tools/console.md) から BLE で設定�
 アプリのエンドポイントを使って、WiFi でアプリを送って起動します。制約は
 [制約事項](limitations.md#画面の小さいヘッドレス機-m5stack-sticks3atoms3r) にあります。
 
+## Modern (M5Stack CoreP4X)
+
+[M5Stack](https://docs.m5stack.com/ja/) の CoreP4X でも Modern が動きます。ファームウェアは専用です
+(インストーラの `fmruby-core-corep4x`。Tab5 のものは動きません)。デスクトップ、アプリ、API は
+Tab5 と同じです。違うところは次のとおりです。
+
+| 項目 | 内容 |
+|---|---|
+| 主 MCU | ESP32-P4 (Stamp-P4X)、PSRAM 32MB、フラッシュ 16MB |
+| 表示 | 2.64 インチ 480 x 480 の正方形の液晶、MIPI-DSI、静電容量式タッチつき |
+| 表示バッファ | 480 x 480 の RGB332 を等倍で表示 (拡大しません)。高解像度への切り替えは無く、`fullscreen_hires = true` のアプリも 480 x 480 です |
+| 無線 | WiFi と BLE には ESP32-C6 の拡張 (別売り) が要ります。Tab5 と同じ副チップです |
+| 音声 | 内蔵スピーカー |
+| USB | USB-A ホスト端子 (キーボード・マウス・ハブ)。2 つある USB-C のうち、使うのは電源・書き込み用の方で、USB-C のホスト端子は使いません (USB ホストは同時に 1 つの端子しか動かせないため) |
+| ストレージ | Tab5 と同じフラッシュ 16MB と、microSD スロット (SPI) を `/mnt/sd` として使えます。スロットの電源は表示と一緒に入るので、カードは起動の始めではなく、表示が出た少し後に見えるようになります |
+| 使わないもの | 有線 LAN、カメラ、赤外線 |
+
+`FmrbConst::BOARD` は `"corep4x"` になります。
+
 ## NARYA v4 (開発中)
 
 ESP32-P4 モジュールと HDMI 出力を載せた自作のボードで、Modern が動きます。開発用で販売は
 しておらず、インストーラにもファームウェアはありません。`FmrbConst::BOARD` は
-`"naryav4"` になります。このページで Modern と言うときは Tab5 のことです。
+`"naryav4"` になります。このページのほかの所で Modern と言うときは Tab5 のことです。
 
 ## 関連
 

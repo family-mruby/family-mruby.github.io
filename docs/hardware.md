@@ -213,11 +213,30 @@ starts in it by itself). After that, apps are sent and started over Wi-Fi, the s
 file and app endpoints as on the other boards. Limits are in
 [Limitations](limitations.md#headless-boards-m5stack-sticks3-atoms3r).
 
+## Modern (M5Stack CoreP4X)
+
+The [M5Stack](https://docs.m5stack.com/en/) CoreP4X runs Modern too, with firmware of its own
+(`fmruby-core-corep4x` in the installer; the Tab5's does not run on it). The desktop, the apps
+and the API are the same as on the Tab5. What differs:
+
+| Item | Details |
+|---|---|
+| Main MCU | ESP32-P4 (Stamp-P4X), 32 MB PSRAM, 16 MB flash |
+| Display | 2.64-inch 480 x 480 square panel, MIPI-DSI, with capacitive touch |
+| Framebuffer | 480 x 480 in RGB332, shown 1:1 (no scaling). There is no high-resolution switch: an app with `fullscreen_hires = true` also gets 480 x 480 |
+| Radio | Wi-Fi and BLE need the ESP32-C6 add-on (sold separately), the same coprocessor as on the Tab5 |
+| Audio | Built-in speaker |
+| USB | The USB-A host port (keyboard, mouse, hub). Of the two USB-C ports, the one for power and flashing is used; the USB-C host port is not (only one USB host port can be driven at a time) |
+| Storage | 16 MB of flash as on the Tab5, and the microSD slot (SPI) as `/mnt/sd`. The slot is powered with the display, so the card appears a moment after the display comes up, not at the very start of the boot |
+| Not used | Wired LAN, camera, infrared |
+
+`FmrbConst::BOARD` reads `"corep4x"` on it.
+
 ## NARYA v4 (in development)
 
 A board of our own with an ESP32-P4 module and HDMI out, running Modern. It is used for
 development and is not sold; the installer has no firmware for it, and `FmrbConst::BOARD`
-reads `"naryav4"` on it. When this page says Modern it means the Tab5.
+reads `"naryav4"` on it. Elsewhere on this page, Modern means the Tab5.
 
 ## Related
 
