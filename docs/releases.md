@@ -8,6 +8,18 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.5.2 — 2026-12-12
+
+M5Stack CoreP4X joins the Modern boards, and the Modern boards now run the faster Spinel
+desktop. The launcher has category tabs and a **+ Store** entry; the board images carry a smaller
+set of apps, and the rest (Kamon, Body Sound, Walk Scroller and many more) install from the App
+Store, which can now read several lists. BASIC gets a menu-driven tour, and Ruby apps get
+`File.read`, `File.write` and friends.
+
+The P4 boards (Tab5, CoreP4X, P4-Nano) have a new flash layout and need one full write (it erases
+/home). The display firmware stays 3.3.0, so NARYA v3's WROVER does not need rewriting. An app
+saved with `checkpoint` on an earlier firmware cannot be resumed on 3.5.2.
+
 ## 3.5.1 — 2026-12-10
 
 A fix release. Opening a large mruby app (Chat, for example) no longer restarts the machine.

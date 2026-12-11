@@ -144,7 +144,7 @@ Studio).
 | Item | What it does |
 |---|---|
 | Launcher | The grid of installed apps |
-| Editor | The editor. It is built into the firmware, and heads the launcher grid with the Shell and the App Store |
+| Editor | The editor. It is built into the firmware, and heads the launcher grid with the Shell |
 | File Manager | Browse the flash filesystem |
 | Log Viewer | The system log |
 | Monitor | Running tasks, memory and [services](../file_formats/services.md); a WASM page for [WebAssembly apps](../languages/wasm.md) |
@@ -200,6 +200,10 @@ the PC's own applications (a terminal, a browser) can sit there too.
 
 Double-click an icon to start an app. Arrow keys move the selection and `Enter` starts it.
 
+Tabs under the title bar pick what the grid shows: All, Games, Tools, Demos, Languages and
+Store (the apps the App Store installed). Click a tab, or press `PageUp` / `PageDown` or `1`
+to `6`. Every tab ends with **+ Store**, which opens the App Store **(from 3.5.2)**.
+
 !!! tip "The list is built once, at boot"
     The launcher scans the filesystem when the desktop starts. After you add an app, press
     the **Reload** button in its title bar (or `F5`) to rescan — otherwise your new app will
@@ -207,7 +211,8 @@ Double-click an icon to start an app. Arrow keys move the selection and `Enter` 
     Reload too.
 
 Right-click an icon (on a Tab5, a two-finger tap), or press `Tab` on the selected one, for
-its menu: Add to desktop / Remove from desktop.
+its menu: Add to desktop / Remove from desktop. An app the App Store installed also has
+Delete, which asks before it deletes and names any installed app that needs it.
 
 ## Windows
 

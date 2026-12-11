@@ -81,10 +81,8 @@ to a page. Open two side by side to compare how each language writes the same th
 sources are the SDK's `<language>/examples/tour` (the C one uses the SDK's helper header
 `c/fmrb.h`).
 
-Every directory also has `hello`, the smallest app (the one the SDK guide builds). It is
-hidden from the launcher; start it from the [Shell](../getting_started/shell.md), for example
-`run /app/tinygo/hello.app.wasm`. Each language has its own launcher icon, and a `.wasm`
-whose `.app.toml` names none gets a WebAssembly icon.
+Each language has its own launcher icon, and a `.wasm` whose `.app.toml` names none gets a
+WebAssembly icon. The smallest app, `hello`, is the one the SDK guide builds yourself.
 
 ## Trying an app in the browser
 
