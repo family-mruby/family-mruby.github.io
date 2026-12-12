@@ -82,4 +82,4 @@ bad = @sub.malformed
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*

@@ -13,6 +13,14 @@ IOError. Every other failure is a RuntimeError; the reason (errno) is not told a
 $stdout.puts "hello"
 ```
 
+## Constants
+
+| Name | Type | What it is |
+|---|---|---|
+| <span class="fmrb-name">`SEEK_SET`</span> | [`Integer`](Integer.md) | File#seek: from the start |
+| <span class="fmrb-name">`SEEK_CUR`</span> | [`Integer`](Integer.md) | File#seek: from the current position |
+| <span class="fmrb-name">`SEEK_END`</span> | [`Integer`](Integer.md) | File#seek: from the end |
+
 ## Instance methods
 
 ### IO#read
@@ -113,4 +121,4 @@ f.closed?
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*

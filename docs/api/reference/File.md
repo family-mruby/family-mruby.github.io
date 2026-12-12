@@ -10,10 +10,12 @@ A subclass of IO; write, puts, print, flush, close and closed? are IO's.
 Implemented in the Family mruby gems picoruby-fmrb-filesystem
 (lib/gems/picoruby-fmrb-filesystem/: mrblib/file.rb,
 ports/esp32/fmrb_filesystem.c) and picoruby-fmrb-io.
-**What CRuby's File has and this one lacks**: gets, each_line, readlines,
-seek, eof?, File.read, File.write, File.binread, File.foreach, File.stat,
-File.mtime and more. Read with `read`; to write or read a whole file at
-once use FmrbFile.
+`File.read`, `File.write`, `File.readlines` and `File.foreach` work by
+path, and an open File reads by line with `gets`, `each_line` and
+`readlines` (from the release after 3.5.0).
+The position moves with `seek` and `pos` (`tell`).
+**What CRuby's File has and this one lacks**: eof?, rewind, File.stat,
+File.mtime and more.
 **A failure is a RuntimeError** (no Errno::ENOENT and the like; a missing
 file, a file that cannot be written and too many open files are told apart
 by the message only). Writable places are /home and /tmp (/tmp is a small
@@ -196,6 +198,80 @@ rename(3) (not checked; delete the target first to be sure).
 File.rename("/home/a.tmp", "/home/a.txt")
 ```
 
+### File.read
+
+<pre class="fmrb-sig"><code>read(<a href="../String/">String</a> path) -&gt; <a href="../String/">String</a></code></pre>
+
+Read a whole file into a String
+
+Opens, reads everything and closes. "" for an empty file.
+**A missing file raises RuntimeError ("failed to open file: path")**,
+not nil (there is no Errno::ENOENT). `FmrbFile.read` gives nil instead.
+Unlike CRuby it takes no length or offset.
+```ruby
+text = File.read("/home/memo.txt")
+```
+
+### File.binread
+
+<pre class="fmrb-sig"><code>binread(<a href="../String/">String</a> path) -&gt; <a href="../String/">String</a></code></pre>
+
+Read a whole file (same as File.read)
+
+A String holds the file's bytes as they are, so this is `File.read`.
+Use `bytesize` and `byteslice` on it (`length` counts UTF-8 characters).
+```ruby
+data = File.binread("/home/a.bin")
+n = data.bytesize
+```
+
+### File.write
+
+<pre class="fmrb-sig"><code>write(<a href="../String/">String</a> path, untyped data) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Write a file in place of what was there
+
+Replaces the content with data (creating the file when missing) and
+returns **the number of bytes written**. data that is not a String is
+written with `to_s` (`File.write(p, 12)` writes "12"). To add to the
+end use `File.open(p, "a")`. RuntimeError where it cannot write
+(outside /home and /tmp) or open.
+```ruby
+File.write("/home/memo.txt",
+           "hello\n")   #=> 6
+```
+
+### File.readlines
+
+<pre class="fmrb-sig"><code>readlines(<a href="../String/">String</a> path, ?chomp: bool) -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
+
+Read a file as an Array of lines
+
+Each line **keeps its "\n"** (a last line without one stays as it is);
+`chomp: true` drops "\n" and "\r\n". [] for an empty file; RuntimeError
+when missing (as `File.read`). It reads the whole file at once, so it
+is for small settings and save files.
+```ruby
+File.readlines("/home/a.txt",
+               chomp: true)
+```
+
+### File.foreach
+
+<pre class="fmrb-sig"><code>foreach(<a href="../String/">String</a> path, ?chomp: bool) { (<a href="../String/">String</a> line) -&gt; untyped } -&gt; nil
+foreach(<a href="../String/">String</a> path, ?chomp: bool) -&gt; <a href="../Enumerator/">Enumerator</a></code></pre>
+
+Give a file's lines to the block one by one
+
+Lines are as `File.readlines` gives them (with "\n"; `chomp: true` drops
+it). Returns nil with a block and **an Enumerator without one**. It
+reads the whole file at once. RuntimeError when missing.
+```ruby
+File.foreach("/home/a.txt") do |l|
+  puts l
+end
+```
+
 ### File.open
 
 <pre class="fmrb-sig"><code>open(<a href="../String/">String</a> path, ?<a href="../String/">String</a> mode) -&gt; File
@@ -206,7 +282,7 @@ Open a file
 **Pass a block**: it closes on the way out and returns the block's
 value. The mode is `"r"`, `"w"` or `"a"` (`"r"` when left out; see
 `File.new` for the rest). Reading a missing file raises RuntimeError.
-There is no `File.binread`; use `read`.
+To read or write a whole file, `File.read` and `File.write` are shorter.
 ```ruby
 File.open("/home/a.txt", "r") do |f|
   body = f.read
@@ -234,6 +310,85 @@ File.path("/a/b")  #=> "/a/b"
 ```
 
 ## Instance methods
+
+### File#gets
+
+<pre class="fmrb-sig"><code>gets(?chomp: bool) -&gt; <a href="../String/">String</a>?</code></pre>
+
+Read the next line (nil at the end)
+
+Returns one line with its "\n", and **nil at the end**; `chomp: true`
+drops "\n" and "\r\n". The first call reads all that is left and keeps
+it (not for big files); a later `read` carries on from the next line.
+IOError on a file opened with `"w"` or `"a"`.
+```ruby
+File.open("/home/a.txt") do |f|
+  while (l = f.gets)
+    puts l
+  end
+end
+```
+
+### File#each_line
+
+<pre class="fmrb-sig"><code>each_line(?chomp: bool) { (<a href="../String/">String</a> line) -&gt; untyped } -&gt; self
+each_line(?chomp: bool) -&gt; <a href="../Enumerator/">Enumerator</a></code></pre>
+
+Give the lines left to the block one by one
+
+Lines are as `gets` gives them. Returns self with a block and **an
+Enumerator without one**.
+```ruby
+f.each_line { |l| puts l }
+```
+
+### File#readlines
+
+<pre class="fmrb-sig"><code>readlines(?chomp: bool) -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
+
+The lines left, as an Array
+
+```ruby
+lines = f.readlines(chomp: true)
+```
+
+### File#seek
+
+<pre class="fmrb-sig"><code>seek(<a href="../Integer/">Integer</a> offset, ?<a href="../Integer/">Integer</a> whence) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Move the read/write position
+
+`whence` is `IO::SEEK_SET` (the default, from the start), `IO::SEEK_CUR`
+(from the current position) or `IO::SEEK_END` (from the end); offsets
+are bytes. Returns 0. Lines `gets` has read ahead are dropped, and the
+next `read` or `gets` reads from the new place. RuntimeError if the
+move fails.
+```ruby
+f.seek(100)
+s = f.read(64)
+f.seek(-10, IO::SEEK_END)
+```
+
+### File#pos
+
+<pre class="fmrb-sig"><code>pos() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+The position, in bytes from the start
+
+After `gets`, the place just past the lines given out.
+```ruby
+here = f.pos
+```
+
+### File#tell
+
+<pre class="fmrb-sig"><code>tell() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+The position (alias of pos)
+
+```ruby
+here = f.tell
+```
 
 ### File#path
 
@@ -266,14 +421,10 @@ Without an argument it returns all that is left, in memory at once; for
 a big file pass a length (bytes) and loop. At the end it returns
 **"" and not nil**.
 
-**There is no `gets`** (calling it raises NoMethodError). To work line
-by line, `split("\n")` what you read.
+To read line by line use `gets` or `each_line` (or `File.foreach`).
 ```ruby
 body = f.read
 head = f.read(16)
-body.split("\n").each do |line|
-  handle(line)
-end
 ```
 
 ### File#write
@@ -300,4 +451,4 @@ f.close
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*

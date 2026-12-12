@@ -12,6 +12,14 @@
 $stdout.puts "hello"
 ```
 
+## 定数
+
+| 名前 | 型 | 中身 |
+|---|---|---|
+| <span class="fmrb-name">`SEEK_SET`</span> | [`Integer`](Integer.md) | File#seek の起点: 先頭から |
+| <span class="fmrb-name">`SEEK_CUR`</span> | [`Integer`](Integer.md) | File#seek の起点: 今の位置から |
+| <span class="fmrb-name">`SEEK_END`</span> | [`Integer`](Integer.md) | File#seek の起点: 末尾から |
+
 ## インスタンスメソッド
 
 ### IO#read
@@ -103,4 +111,4 @@ f.closed?
 
 ---
 
-*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*

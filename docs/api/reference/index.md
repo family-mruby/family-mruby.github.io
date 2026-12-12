@@ -6,7 +6,7 @@ Every class an app can use, with every method, constant and example the API sign
 
 | Class / module | What it is | Methods |
 |---|---|---|
-| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | The base of every app; inherit from it | 139 |
+| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | The base of every app; inherit from it | 138 |
 | <span class="fmrb-name">[`FmrbAssoc`](FmrbAssoc.md)</span> | Which app opens which file | 5 |
 | <span class="fmrb-name">[`FmrbColors`](FmrbColors.md)</span> | The colour-name table, and /home/colors.toml | 11 |
 | <span class="fmrb-name">[`FmrbConst`](FmrbConst.md)</span> | Constants: machine, build, keys, theme | 1 |
@@ -67,7 +67,7 @@ Every class an app can use, with every method, constant and example the API sign
 | Class / module | What it is | Methods |
 |---|---|---|
 | <span class="fmrb-name">[`Dir`](Dir.md)</span> | List and operate on directories | 24 |
-| <span class="fmrb-name">[`File`](File.md)</span> | Reading and writing files (File) | 21 |
+| <span class="fmrb-name">[`File`](File.md)</span> | Reading and writing files (File) | 32 |
 | <span class="fmrb-name">[`FmrbFile`](FmrbFile.md)</span> | Read and write whole files by path | 12 |
 | <span class="fmrb-name">[`IO`](IO.md)</span> | An input/output stream | 7 |
 | <span class="fmrb-name">[`Time`](Time.md)</span> | Date and time | 52 |
@@ -195,4 +195,4 @@ Every class an app can use, with every method, constant and example the API sign
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*

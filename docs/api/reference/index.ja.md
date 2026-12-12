@@ -6,7 +6,7 @@
 
 | クラス / モジュール | 中身 | メソッド数 |
 |---|---|---|
-| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | アプリの土台。 | 139 |
+| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | アプリの土台。 | 138 |
 | <span class="fmrb-name">[`FmrbAssoc`](FmrbAssoc.md)</span> | 拡張子から、そのファイルを開く先を引く | 5 |
 | <span class="fmrb-name">[`FmrbColors`](FmrbColors.md)</span> | 色の名前の表と、/home/colors.toml の読み書き | 11 |
 | <span class="fmrb-name">[`FmrbConst`](FmrbConst.md)</span> | 端末・ビルド・キー・テーマの定数の入れもの | 1 |
@@ -67,7 +67,7 @@
 | クラス / モジュール | 中身 | メソッド数 |
 |---|---|---|
 | <span class="fmrb-name">[`Dir`](Dir.md)</span> | ディレクトリの一覧と操作 | 24 |
-| <span class="fmrb-name">[`File`](File.md)</span> | ファイルの読み書き (File) | 21 |
+| <span class="fmrb-name">[`File`](File.md)</span> | ファイルの読み書き (File) | 32 |
 | <span class="fmrb-name">[`FmrbFile`](FmrbFile.md)</span> | ファイルを丸ごと読み書きする | 12 |
 | <span class="fmrb-name">[`IO`](IO.md)</span> | 入出力のストリーム | 7 |
 | <span class="fmrb-name">[`Time`](Time.md)</span> | 日付と時刻 | 52 |
@@ -195,4 +195,4 @@
 
 ---
 
-*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*

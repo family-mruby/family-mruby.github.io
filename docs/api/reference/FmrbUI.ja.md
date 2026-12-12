@@ -48,16 +48,21 @@ end
   <a href="../Integer/">Integer</a> h,
   <a href="../String/">String</a> text,
   ?align: <a href="../Symbol/">Symbol</a>,
-  ?text_size: <a href="../Integer/">Integer</a>
+  ?text_size: <a href="../Integer/">Integer</a>,
+  ?color: <a href="../Integer/">Integer</a>
 ) -&gt; <a href="../FmrbUI__Label/">FmrbUI::Label</a></code></pre>
 
 文字を置く
 
 align: で寄せ方を選べます (:left / :center / :right、既定は :left)。
 text_size: でこの部品だけ文字を大きくできます (1-4)。見出しに使います。
+color: で文字の色 (RGB332) を選べます。既定はテーマの文字の色です。薄い字なら theme_border、強調なら theme_accent を渡します。中央に置くなら align: :center。幅は今の字で測るので、1 文字 6 ドットと決めて計算しなくて済みます。
 ```ruby
 @ui.label(:l_size, 4, 148, 60, 10,
           "大きさ")
+@ui.label(:hint, 4, 160, 60, 10,
+          "押して",
+          color: theme_border)
 ```
 
 ### FmrbUI#button
@@ -468,4 +473,4 @@ c = @ui.bg
 
 ---
 
-*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*

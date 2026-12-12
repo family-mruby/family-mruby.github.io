@@ -1033,15 +1033,25 @@ end
 
 called on key and mouse input
 
-ev is a Hash describing the input. Four fields cover most uses:
+ev is a Hash describing the input. These fields cover most uses:
 
 - `ev[:type]` -- what happened: `:key_down`, `:mouse_up` and so on
-- `ev[:scancode]` -- the key's number. **Look at this, not the character**
-  (kana input delivers the same numbers)
+- `ev[:scancode]` -- where the key is (`FmrbConst::KEY_*`). **Every key
+  used as a command**: arrows, WASD, Enter, Esc, and letter shortcuts
+  such as "n" for next or Ctrl+S. The same on every machine
+- `ev[:character]` -- the character typed, one byte per event. **Only
+  for text being typed** (input fields, editors). It changes with the
+  layout (US/JP), Shift and kana mode, so never match commands on it.
+  **Except** symbol keys whose place moves with the layout (`[` `]`
+  `@` and the like): a command chosen by the key's label is matched on
+  the character (on US and JIS they sit on different keys, so a
+  scancode would not match the label)
 - `ev[:x]` `ev[:y]` -- where the mouse is (from the area's top-left,
   as gfx draws; from the window's: `ev[:wx]` `ev[:wy]`)
 
-Use `ev_ctrl?(ev)` and friends to see whether Ctrl or Shift was held.
+Do not read `ev[:keycode]`: its value changes between machines (SDL
+values in the simulation). Use `ev_ctrl?(ev)`, `ev_shift?(ev)` and
+`ev_alt?(ev)` for the modifiers.
 
 ```ruby
 class MyApp < FmrbApp
@@ -1298,6 +1308,30 @@ draw_window_frame
 @gfx.present
 ```
 
+### FmrbApp#present_window
+
+<pre class="fmrb-sig"><code>present_window() -&gt; void</code></pre>
+
+Put the frame back and present
+
+The same as calling `draw_window_frame` and then `gfx.present`: the one
+line that ends a drawing pass. The base draws the frame when the app
+starts, so an app that draws only inside its area gets the same picture
+from `gfx.present` alone; with this, the frame also comes back after
+`gfx.clear` or a drawing that ran over the frame.
+
+In full screen it only presents. An app drawn with FmrbUI widgets uses
+`@ui.flush` instead (it presents only when something was drawn).
+
+```ruby
+def on_update
+  clear_user_area
+  @gfx.draw_text(4, 4, "Hi", theme_fg)
+  present_window
+  100
+end
+```
+
 ### FmrbApp#clear_user_area
 
 <pre class="fmrb-sig"><code>clear_user_area() -&gt; void</code></pre>
@@ -1414,34 +1448,6 @@ ink on accent or button backgrounds
 ```ruby
 gfx.fill_rect(0, 0, 40, 20,
               theme_fg_light)
-```
-
-### FmrbApp#draw_scrollbar
-
-<pre class="fmrb-sig"><code>draw_scrollbar(<a href="../Integer/">Integer</a> scroll, <a href="../Integer/">Integer</a> total, <a href="../Integer/">Integer</a> visible) -&gt; void</code></pre>
-
-Draw a scrollbar down the right edge
-
-Draws the bar down the right edge. **The position stays yours** -- this
-only paints it.
-```ruby
-draw_scrollbar(@scroll,
-               @lines.size,
-               visible_rows)
-```
-
-### FmrbApp#scrollbar_hit
-
-<pre class="fmrb-sig"><code>scrollbar_hit(<a href="../Integer/">Integer</a> click_x, <a href="../Integer/">Integer</a> click_y) -&gt; <a href="../Symbol/">Symbol</a>?</code></pre>
-
-Work out where the scrollbar was pressed
-
-Where a click landed on the bar, or nil if it missed.
-```ruby
-case scrollbar_hit(ev[:x], ev[:y])
-when :up   then @scroll -= 1
-when :down then @scroll += 1
-end
 ```
 
 ### FmrbApp#wheel_rows
@@ -1668,6 +1674,7 @@ if ev_shift?(ev)
 
 Whether Alt was held
 
+Either side counts.
 ```ruby
 if ev_alt?(ev)
 ```
@@ -1916,4 +1923,4 @@ idle_gc   #=> false (not asked for yet)
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*

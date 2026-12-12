@@ -51,16 +51,24 @@ app happens to be in, and flush hands the app's size back afterwards.
   <a href="../Integer/">Integer</a> h,
   <a href="../String/">String</a> text,
   ?align: <a href="../Symbol/">Symbol</a>,
-  ?text_size: <a href="../Integer/">Integer</a>
+  ?text_size: <a href="../Integer/">Integer</a>,
+  ?color: <a href="../Integer/">Integer</a>
 ) -&gt; <a href="../FmrbUI__Label/">FmrbUI::Label</a></code></pre>
 
 Place a text label
 
 align: chooses the alignment (:left / :center / :right, default :left).
 text_size: enlarges this one widget's text (1-4); useful for a heading.
+color: is the text's RGB332 colour, the theme's text colour if left out;
+pass theme_border for a faint line or theme_accent for emphasis.
+For centred text use align: :center; the width is measured with the
+font, so there is no 6-pixels-a-character sum to write.
 ```ruby
 @ui.label(:l_size, 4, 148, 60, 10,
           "Size")
+@ui.label(:hint, 4, 160, 60, 10,
+          "Click",
+          color: theme_border)
 ```
 
 ### FmrbUI#button
@@ -477,4 +485,4 @@ The widgets placed so far
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*

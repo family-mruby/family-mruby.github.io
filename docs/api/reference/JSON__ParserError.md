@@ -10,4 +10,4 @@ The text does not start with a value, a string is not closed, a `\u` is cut shor
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*

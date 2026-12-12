@@ -954,15 +954,22 @@ end
 
 キーやマウスの入力が来たとき
 
-ev は入力の中身が入った Hash です。よく使うのは次の 4 つ:
+ev は入力の中身が入った Hash です。よく使うのは次のもの:
 
 - `ev[:type]` … `:key_down` `:mouse_up` など、何が起きたか
-- `ev[:scancode]` … 押されたキーの番号。**文字ではなくこちらで見ます**
-  (かな入力のときも同じ番号が届くため)
+- `ev[:scancode]` … 押されたキーの場所の番号 (`FmrbConst::KEY_*`)。
+  **操作に使うキーは全部こちら**: 矢印・WASD・Enter・Esc、
+  「n で次へ」のような英字や Ctrl+S も (どの端末でも同じ番号)
+- `ev[:character]` … 打たれた文字 (1 バイトずつ)。**入力欄や
+  エディタで文字を受け取るときだけ**。配列 (US/JP)・Shift・かな入力で
+  変わるので、操作の判定には使いません。**例外**: 配列で場所の
+  変わる記号のキー (`[` `]` `@` など) を刻印で選ばせる操作は
+  こちら (US と JIS でキーの場所が違い、scancode では刻印と合わない)
 - `ev[:x]` `ev[:y]` … マウスの位置 (gfx と同じ、区画の左上が 0。
   Window の左上からの位置は `ev[:wx]` `ev[:wy]`)
 
-Ctrl や Shift が押されていたかは `ev_ctrl?(ev)` などで調べます。
+`ev[:keycode]` は読みません。端末で値が変わります (sim では SDL の値)。
+Ctrl・Shift・Alt は `ev_ctrl?(ev)` `ev_shift?(ev)` `ev_alt?(ev)` で調べます。
 
 ```ruby
 class MyApp < FmrbApp
@@ -1195,6 +1202,27 @@ draw_window_frame
 @gfx.present
 ```
 
+### FmrbApp#present_window
+
+<pre class="fmrb-sig"><code>present_window() -&gt; void</code></pre>
+
+枠を描き直して画面に出す (描き終わりの 1 行)
+
+`draw_window_frame` と `gfx.present` を続けて呼ぶのと同じです。描き終えたらこれ 1 行で出します。枠は起動したときに基底が描いているので、区画の中だけに描くアプリは `gfx.present` だけでも同じ絵になります。これを使うと、
+`gfx.clear` や区画の外まで描いて枠を消したときも、枠が戻ります。
+
+全画面では枠を描かずに出すだけです。FmrbUI の部品で描くアプリは
+`@ui.flush` (描いたときだけ出す) を使います。
+
+```ruby
+def on_update
+  clear_user_area
+  @gfx.draw_text(4, 4, "Hi", theme_fg)
+  present_window
+  100
+end
+```
+
 ### FmrbApp#clear_user_area
 
 <pre class="fmrb-sig"><code>clear_user_area() -&gt; void</code></pre>
@@ -1304,33 +1332,6 @@ gfx.fill_rect(0, 0, 40, 20,
 ```ruby
 gfx.fill_rect(0, 0, 40, 20,
               theme_fg_light)
-```
-
-### FmrbApp#draw_scrollbar
-
-<pre class="fmrb-sig"><code>draw_scrollbar(<a href="../Integer/">Integer</a> scroll, <a href="../Integer/">Integer</a> total, <a href="../Integer/">Integer</a> visible) -&gt; void</code></pre>
-
-右はしに巻物のつまみを描く
-
-Window の右端にスクロールバーを描く。**位置は自分で持つ** — この呼び出しは絵を描くだけで、値は覚えない。
-```ruby
-draw_scrollbar(@scroll,
-               @lines.size,
-               visible_rows)
-```
-
-### FmrbApp#scrollbar_hit
-
-<pre class="fmrb-sig"><code>scrollbar_hit(<a href="../Integer/">Integer</a> click_x, <a href="../Integer/">Integer</a> click_y) -&gt; <a href="../Symbol/">Symbol</a>?</code></pre>
-
-つまみのどこを押したか調べる
-
-クリックがバーのどこに当たったかを返す。当たっていなければ nil。
-```ruby
-case scrollbar_hit(ev[:x], ev[:y])
-when :up   then @scroll -= 1
-when :down then @scroll += 1
-end
 ```
 
 ### FmrbApp#wheel_rows
@@ -1539,6 +1540,7 @@ if ev_shift?(ev)
 
 Alt を押していたかどうか
 
+左右どちらでも真です。
 ```ruby
 if ev_alt?(ev)
 ```
@@ -1759,4 +1761,4 @@ idle_gc   #=> false (まだ頼んでいない)
 
 ---
 
-*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*

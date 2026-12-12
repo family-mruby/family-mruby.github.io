@@ -7,10 +7,8 @@
 継承元: [`IO`](IO.md)
 
 IO の子クラスで、write・puts・print・flush・close・closed? は IO のもの。実装は Family mruby の gem picoruby-fmrb-filesystem (lib/gems/picoruby-fmrb-filesystem/:
-mrblib/file.rb、ports/esp32/fmrb_filesystem.c) と picoruby-fmrb-io。
-**CRuby の File にあって無いもの**:
-gets・each_line・readlines・seek・eof?・File.read・File.write・File.binread・
-File.foreach・File.stat・File.mtime ほか。読むのは `read`、全体を一度に書く・読むなら FmrbFile。
+mrblib/file.rb、ports/esp32/fmrb_filesystem.c) と picoruby-fmrb-io。パスで丸ごと読み書きする `File.read`・`File.write`・`File.readlines`・`File.foreach` と、開いた File から行で読む `gets`・`each_line`・`readlines` がある (3.5.0 の次から)。読む位置は `seek`・`pos` (`tell`) で動かせる。
+**CRuby の File にあって無いもの**: eof?・rewind・File.stat・File.mtime ほか。
 **失敗は RuntimeError** (Errno::ENOENT などは無く、ファイルが無い・書けない・数が多すぎる、はメッセージだけで区別する)。書いてよい場所は /home と /tmp (/tmp は RAM の上の小さな一時置き場)。
 
 ## 定数
@@ -175,6 +173,71 @@ File.unlink("/home/old.txt")
 File.rename("/home/a.tmp", "/home/a.txt")
 ```
 
+### File.read
+
+<pre class="fmrb-sig"><code>read(<a href="../String/">String</a> path) -&gt; <a href="../String/">String</a></code></pre>
+
+ファイル全体を文字列で読む
+
+開いて全部読み、閉じる。空のファイルは ""。
+**無いと nil でなく RuntimeError ("failed to open file: パス")** (CRuby の Errno::ENOENT は無い)。無いときに nil がよければ `FmrbFile.read`。CRuby と違い、長さ・位置の引数は取らない。
+```ruby
+text = File.read("/home/memo.txt")
+```
+
+### File.binread
+
+<pre class="fmrb-sig"><code>binread(<a href="../String/">String</a> path) -&gt; <a href="../String/">String</a></code></pre>
+
+ファイル全体を読む (File.read と同じ)
+
+文字列はファイルのバイトのままなので、`File.read` と同じ物が返る。長さは `bytesize`、切り出しは `byteslice` で (`length` は UTF-8 の文字数を数える)。
+```ruby
+data = File.binread("/home/a.bin")
+n = data.bytesize
+```
+
+### File.write
+
+<pre class="fmrb-sig"><code>write(<a href="../String/">String</a> path, untyped data) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+ファイルを書き直し、バイト数を返す
+
+data で中身を置き換え (無ければ作る)、**書いたバイト数**を返す。String でない data は
+`to_s` して書く (`File.write(p, 12)` は "12")。足すなら `File.open(p, "a")`。書けない場所 (/home・/tmp の外) や開けないときは RuntimeError。
+```ruby
+File.write("/home/memo.txt",
+           "hello\n")   #=> 6
+```
+
+### File.readlines
+
+<pre class="fmrb-sig"><code>readlines(<a href="../String/">String</a> path, ?chomp: bool) -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
+
+ファイルを行の配列で読む
+
+各行は**改行 "\n" を含む** (最後の行に改行が無ければそのまま)。`chomp: true` で
+"\n" と "\r\n" を落とす。空のファイルは []。無いと RuntimeError (`File.read` と同じ)。中で全体を一度読むので、小さな設定・セーブのファイル向け。
+```ruby
+File.readlines("/home/a.txt",
+               chomp: true)
+```
+
+### File.foreach
+
+<pre class="fmrb-sig"><code>foreach(<a href="../String/">String</a> path, ?chomp: bool) { (<a href="../String/">String</a> line) -&gt; untyped } -&gt; nil
+foreach(<a href="../String/">String</a> path, ?chomp: bool) -&gt; <a href="../Enumerator/">Enumerator</a></code></pre>
+
+ファイルの行を 1 行ずつブロックに渡す
+
+行は `File.readlines` と同じ形 (改行を含む。`chomp: true` で落とす)。ブロックがあれば nil を返し、
+**無ければ Enumerator** を返す。中で全体を一度読む。無いと RuntimeError。
+```ruby
+File.foreach("/home/a.txt") do |l|
+  puts l
+end
+```
+
 ### File.open
 
 <pre class="fmrb-sig"><code>open(<a href="../String/">String</a> path, ?<a href="../String/">String</a> mode) -&gt; File
@@ -183,8 +246,8 @@ open(<a href="../String/">String</a> path, ?<a href="../String/">String</a> mode
 ファイルを開く
 
 **ブロックを渡した形が安全** (抜けるときに閉じ、ブロックの値を返す)。
-mode は `"r"` `"w"` `"a"` (省略すると `"r"`。細かい形は `File.new`)。無いファイルを読もうとすると RuntimeError。**File.binread は無い**
-ので、読むのは `read`。
+mode は `"r"` `"w"` `"a"` (省略すると `"r"`。細かい形は `File.new`)。無いファイルを読もうとすると RuntimeError。全体を読む・書くだけなら
+`File.read`・`File.write` が短い。
 ```ruby
 File.open("/home/a.txt", "r") do |f|
   body = f.read
@@ -212,6 +275,78 @@ File.path("/a/b")  #=> "/a/b"
 ```
 
 ## インスタンスメソッド
+
+### File#gets
+
+<pre class="fmrb-sig"><code>gets(?chomp: bool) -&gt; <a href="../String/">String</a>?</code></pre>
+
+次の 1 行を読む (終わりは nil)
+
+改行 "\n" を含んだ 1 行を返し、**終わりでは nil**。`chomp: true` で "\n" と "\r\n" を落とす。初めて呼んだときに残り全部を読んで持つ (大きなファイル向きでない)。その後の `read` は次の行から続きを返す。`"w"`・`"a"` で開いたものは IOError。
+```ruby
+File.open("/home/a.txt") do |f|
+  while (l = f.gets)
+    puts l
+  end
+end
+```
+
+### File#each_line
+
+<pre class="fmrb-sig"><code>each_line(?chomp: bool) { (<a href="../String/">String</a> line) -&gt; untyped } -&gt; self
+each_line(?chomp: bool) -&gt; <a href="../Enumerator/">Enumerator</a></code></pre>
+
+残りの行を 1 行ずつブロックに渡す
+
+行は `gets` と同じ形。ブロックがあれば self を、**無ければ Enumerator** を返す。
+```ruby
+f.each_line { |l| puts l }
+```
+
+### File#readlines
+
+<pre class="fmrb-sig"><code>readlines(?chomp: bool) -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
+
+残りの行を配列で返す
+
+```ruby
+lines = f.readlines(chomp: true)
+```
+
+### File#seek
+
+<pre class="fmrb-sig"><code>seek(<a href="../Integer/">Integer</a> offset, ?<a href="../Integer/">Integer</a> whence) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+読み書きする位置を動かす
+
+`whence` は `IO::SEEK_SET` (省略時・先頭から)・`IO::SEEK_CUR` (今の位置から)・
+`IO::SEEK_END` (末尾から)。位置はバイトで数える。0 を返す。`gets` で読んで持っている行は捨て、次の `read`・`gets` は動かした先から読む。動かせないと RuntimeError。
+```ruby
+f.seek(100)
+s = f.read(64)
+f.seek(-10, IO::SEEK_END)
+```
+
+### File#pos
+
+<pre class="fmrb-sig"><code>pos() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+今の位置 (先頭からのバイト数)
+
+`gets` の後は、渡した行の次の位置を返す。
+```ruby
+here = f.pos
+```
+
+### File#tell
+
+<pre class="fmrb-sig"><code>tell() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+今の位置 (pos の別名)
+
+```ruby
+here = f.tell
+```
 
 ### File#path
 
@@ -243,13 +378,10 @@ f.path = "/home/b.txt"
 引数なしなら残り全部が文字列で返る。
 **大きいファイルは丸ごとメモリに載る**ので、少しずつ処理するなら長さ (バイト) を渡して回す。終わりまで読んだ後は **nil でなく ""** が返る。
 
-**`gets` (1 行読む) は無い** (呼ぶと NoMethodError)。行で分けるなら、読んだ文字列を `split("\n")` する。
+1 行ずつ読むなら `gets`・`each_line` (`File.foreach` もある)。
 ```ruby
 body = f.read
 head = f.read(16)
-body.split("\n").each do |line|
-  handle(line)
-end
 ```
 
 ### File#write
@@ -276,4 +408,4 @@ f.close
 
 ---
 
-*このページは fmruby-core の develop@811ec0b0 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*

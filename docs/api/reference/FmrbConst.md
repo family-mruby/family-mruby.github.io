@@ -62,6 +62,7 @@ end
 | <span class="fmrb-name">`KEY_BACKSPACE`</span> | [`Integer`](Integer.md) | Backspace (HID 0x2A) |
 | <span class="fmrb-name">`KEY_TAB`</span> | [`Integer`](Integer.md) | Tab (HID 0x2B) |
 | <span class="fmrb-name">`KEY_SPACE`</span> | [`Integer`](Integer.md) | Space (HID 0x2C) |
+| <span class="fmrb-name">`KEY_KP_ENTER`</span> | [`Integer`](Integer.md) | Keypad Enter (HID 0x58) |
 | <span class="fmrb-name">`KEY_MINUS`</span> | [`Integer`](Integer.md) | - (minus) key (HID 0x2D) |
 | <span class="fmrb-name">`KEY_EQUAL`</span> | [`Integer`](Integer.md) | = key (US layout name) (HID 0x2E) |
 | <span class="fmrb-name">`KEY_LBRACKET`</span> | [`Integer`](Integer.md) | [ key (US layout name) (HID 0x2F) |
@@ -200,4 +201,4 @@ FmrbConst.bt_mac   #=> "AA:BB:CC:DD:EE:FF"
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@811ec0b0.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
