@@ -260,6 +260,7 @@
 app_handle_name = "basic_tour"
 app_screen_name = "BASIC Tour"
 app_screen_name_ja = "BASICツアー"
+app_category = "language"
 # A .bas app defaults to fullscreen: the Family BASIC screen is a fixed
 # 28x24 character plane (224x192 px). Set "window" here to run it inside a
 # desktop window instead.
@@ -367,6 +368,7 @@ default_window_pos_y = 15
 app_handle_name = "sample_11_shoot"
 app_screen_name = "Shoot"
 app_screen_name_ja = "シュート"
+app_category = "game"
 10 REM MAZE WALK: A PERFECT MAZE, DUG BY A RECURSIVE BACKTRACKER
 20 REM EVERY CELL IS REACHED EXACTLY ONCE, SO THE GOAL IS ALWAYS REACHABLE
 30 REM AND EVERY PASSAGE IS ONE CHARACTER WIDE
@@ -498,6 +500,7 @@ app_screen_name_ja = "シュート"
 app_handle_name = "sample_12_maze"
 app_screen_name = "Maze"
 app_screen_name_ja = "メイロ"
+app_category = "game"
 10 REM MUSIC AND CIRCLES: A KEYBOARD DRIVEN TOUR OF SOUND AND GRAPHICS
 20 REM 1-4 PLAYS ONE PHRASE, Z PLAYS ALL FOUR, 0 ENDS THE DEMO
 30 REM SHOWS PLAY (3 CHANNELS, T/M/Y/V/O/R), ASYNC PLAYBACK, CLICK, BEEP,
@@ -563,10 +566,12 @@ app_screen_name_ja = "メイロ"
 app_handle_name = "sample_13_music"
 app_screen_name = "Music"
 app_screen_name_ja = "オンガク"
+app_category = "media"
 # The SDK's tour example (c/examples/tour; docs/tour.md is the common
 # specification every language's tour follows). Put it next to
 # tour.app.wasm.
 app_screen_name = "C tour"
+app_category = "language"
 language = "c"
 icon = "usr/share/icon/c.icon"
 default_window_mode = "window"
@@ -2714,6 +2719,7 @@ end
 app_handle_name = "avatar"
 app_screen_name = "Avatar"
 app_screen_name_ja = "アバター"
+app_category = "demo"
 default_window_mode = "window"
 default_window_width = 120
 default_window_height = 86
@@ -2883,6 +2889,7 @@ end
 app_handle_name = "i2c_kbd"
 app_screen_name = "I2C Kbd"
 app_screen_name_ja = "I2Cキー"
+app_category = "iot"
 default_window_mode = "window"
 default_window_width = 200
 default_window_height = 120
@@ -3356,6 +3363,7 @@ end
 app_handle_name = "imu_graph"
 app_screen_name = "IMU Graph"
 app_screen_name_ja = "加速度グラフ"
+app_category = "iot"
 default_window_mode = "window"
 # A window beside the other demo (Body Sound left, IMU Graph right on a
 # 640x360 screen); it lays itself out at any size, so resizing works too.
@@ -3655,6 +3663,7 @@ end
 app_handle_name = "kamon"
 app_screen_name = "Kamon"
 app_screen_name_ja = "家紋"
+app_category = "demo"
 default_window_mode = "window"
 default_window_width = 300
 default_window_height = 210
@@ -4193,6 +4202,7 @@ class LedMatrixApp < FmrbApp
 end
 app_screen_name = "LED Matrix"
 app_screen_name_ja = "LEDマトリクス"
+app_category = "iot"
 default_window_mode = "window"
 default_window_width = 160
 default_window_height = 180
@@ -4614,6 +4624,7 @@ end
 app_handle_name = "midi_apu"
 app_screen_name = "MIDI APU"
 app_screen_name_ja = "MIDI音源"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 160
 default_window_height = 220
@@ -4948,6 +4959,7 @@ end
 app_handle_name = "mml"
 app_screen_name = "MML"
 app_screen_name_ja = "MML演奏"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 178
 default_window_height = 214
@@ -5228,6 +5240,7 @@ end
 app_handle_name = "piano"
 app_screen_name = "Piano"
 app_screen_name_ja = "ピアノ"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 200
 default_window_height = 130
@@ -6209,6 +6222,7 @@ end
 app_handle_name = "picoruby"
 app_screen_name = "PicoRuby demo"
 app_screen_name_ja = "PicoRubyデモ"
+app_category = "demo"
 
 default_window_mode = "window"
 
@@ -6306,6 +6320,7 @@ end
 app_handle_name = "pub_demo"
 app_screen_name = "PubDemo"
 app_screen_name_ja = "Pub通信"
+app_category = "demo"
 default_window_mode = "window"
 default_window_width = 160
 default_window_height = 80
@@ -6367,6 +6382,7 @@ end
 app_handle_name = "sub_demo"
 app_screen_name = "SubDemo"
 app_screen_name_ja = "Sub通信"
+app_category = "demo"
 default_window_mode = "window"
 default_window_width = 160
 default_window_height = 80
@@ -6376,6 +6392,7 @@ launcher_visible = false
 #---fmrb
 # app_screen_name = "Talk Board"
 # app_screen_name_ja = "伝言板"
+# app_category = "tool"
 # default_window_mode = "window"
 # default_window_width = 240
 # default_window_height = 120
@@ -6451,6 +6468,7 @@ end
 #---fmrb
 # app_screen_name = "Talk"
 # app_screen_name_ja = "伝言"
+# app_category = "tool"
 # default_window_mode = "window"
 # default_window_width = 240
 # default_window_height = 130
@@ -7145,6 +7163,7 @@ end
 app_handle_name = "weather"
 app_screen_name = "Weather"
 app_screen_name_ja = "天気"
+app_category = "tool"
 default_window_mode = "window"
 default_window_width = 184
 default_window_height = 100
@@ -7941,6 +7960,7 @@ end
 app_handle_name = "blockgame"
 app_screen_name = "BlockGame"
 app_screen_name_ja = "ブロックゲーム"
+app_category = "game"
 default_window_mode = "window"
 default_window_width = 130
 default_window_height = 180
@@ -9141,6 +9161,7 @@ end
 app_handle_name = "drawing_board"
 app_screen_name = "Board"
 app_screen_name_ja = "お絵かき"
+app_category = "game"
 default_window_mode = "window"
 default_window_width = 372
 default_window_height = 222
@@ -9847,6 +9868,7 @@ app.start()
 app_handle_name = "breakout"
 app_screen_name = "Breakout.py"
 app_screen_name_ja = "ブロック崩し"
+app_category = "game"
 default_window_mode = "window"
 fullscreen_any_size = true   # lays itself out at any size (F11): no 426x240 screen on a 640x360 one
 default_window_width = 250
@@ -10618,6 +10640,7 @@ end
 app_handle_name = "flappy_demo"
 app_screen_name = "FlappyDemo"
 app_screen_name_ja = "フラッピーゲーム"
+app_category = "game"
 default_window_mode = "window"
 default_window_width = 200
 default_window_height = 150
@@ -12614,6 +12637,7 @@ end
 app_handle_name = "mahjong"
 app_screen_name = "Hide Jong"
 app_screen_name_ja = "ヒデ雀"
+app_category = "game"
 default_window_mode = "fullscreen"
 # 640x360 on Modern and the browser build while it is on top.
 fullscreen_hires = true
@@ -18168,6 +18192,7 @@ end
 app_handle_name = "othello_table"
 app_screen_name = "Othello (table)"
 app_screen_name_ja = "オセロ (卓)"
+app_category = "game"
 default_window_mode = "window"
 default_window_width = 372
 default_window_height = 222
@@ -18862,6 +18887,7 @@ end
 app_handle_name = "raycaster"
 app_screen_name = "Raycaster"
 app_screen_name_ja = "迷路"
+app_category = "game"
 default_window_mode = "fullscreen"
 large_memory = 1
 # ロボットエクスプローラー
@@ -19603,6 +19629,7 @@ end
 app_handle_name = "robo_explorer"
 app_screen_name = "RoboExplorer"
 app_screen_name_ja = "ロボットエクスプローラー"
+app_category = "demo"
 default_window_mode = "window"
 default_window_width = 260
 default_window_height = 190
@@ -20002,6 +20029,7 @@ end
 app_handle_name = "robo_pilot"
 app_screen_name = "RoboPilot"
 app_screen_name_ja = "ロボ操縦"
+app_category = "demo"
 default_window_mode = "window"
 default_window_width = 172
 default_window_height = 220
@@ -20377,6 +20405,7 @@ except Exception as e:
 app_handle_name = "robo_pilot_py"
 app_screen_name = "RoboPilot.py"
 app_screen_name_ja = "ロボ操縦(Py)"
+app_category = "demo"
 default_window_mode = "window"
 default_window_width = 160
 default_window_height = 210
@@ -21633,6 +21662,7 @@ end
 app_handle_name = "rpg_demo"
 app_screen_name = "RPG Demo"
 app_screen_name_ja = "RPGデモ"
+app_category = "game"
 default_window_mode = "fullscreen"
 large_memory = 1
 FMAP@ @   !  /app/game/rpg_demo/world.png                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                tantegel_castle  
@@ -22788,6 +22818,7 @@ end
 app_handle_name = "shooter"
 app_screen_name = "Shooter"
 app_screen_name_ja = "シューター"
+app_category = "game"
 default_window_mode = "fullscreen"
 fullscreen_any_size = true   # lays itself out at any size: no 426x240 screen on a 640x360 one
 # The boss brought the script to ~35KB, which the mruby compiler cannot fit in
@@ -22851,6 +22882,7 @@ end
 app_handle_name = "sample_lua_app"
 app_screen_name = "Lua app demo"
 app_screen_name_ja = "Luaデモ"
+app_category = "language"
 #default_window_mode = "background" # or "fullwindow" or "window" or "background"
 default_window_mode = "window" # or "fullwindow" or "window" or "background"
 
@@ -23629,6 +23661,7 @@ require "/app/modern/ai_helper/screen"
 app_handle_name = "ai_helper"
 app_screen_name = "AI Helper"
 app_screen_name_ja = "AI ヘルパー"
+app_category = "development"
 default_window_mode = "window"
 default_window_width = 300
 default_window_height = 222
@@ -25533,6 +25566,7 @@ require "/app/modern/chat/stamps"
 app_handle_name = "chat"
 app_screen_name = "Chat"
 app_screen_name_ja = "チャット"
+app_category = "tool"
 default_window_mode = "window"
 default_window_width = 300
 default_window_height = 210
@@ -27202,6 +27236,7 @@ end
 app_handle_name = "imu"
 app_screen_name = "IMU"
 app_screen_name_ja = "6軸センサ"
+app_category = "iot"
 default_window_mode = "window"
 default_window_width = 240
 default_window_height = 180
@@ -27452,6 +27487,7 @@ end
 app_handle_name = "mic_spectrum"
 app_screen_name = "Mic Spectrum"
 app_screen_name_ja = "マイクの音を見る"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 340
 default_window_height = 180
@@ -27676,6 +27712,7 @@ end
 app_handle_name = "video_play"
 app_screen_name = "VideoPlay"
 app_screen_name_ja = "動画再生"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 332
 default_window_height = 218
@@ -27877,6 +27914,7 @@ app.start()
 app_handle_name = "pybench"
 app_screen_name = "PyBench"
 app_screen_name_ja = "Python計測"
+app_category = "language"
 default_window_mode = "window"
 default_window_width = 180
 default_window_height = 130
@@ -28316,6 +28354,7 @@ PythonDemoApp().start()
 app_handle_name = "python"
 app_screen_name = "Python demo"
 app_screen_name_ja = "Pythonデモ"
+app_category = "language"
 default_window_mode = "window"
 default_window_width = 230
 default_window_height = 175
@@ -28353,6 +28392,7 @@ def rows(app):
 # specification every language's tour follows). Put it next to
 # tour.app.wasm.
 app_screen_name = "Rust tour"
+app_category = "language"
 language = "rust"
 icon = "usr/share/icon/rust.icon"
 default_window_mode = "window"
@@ -28500,6 +28540,7 @@ echo toursent, no echotour: UART2 tour: byeclick ,key code key tour: started on 
 # specification every language's tour follows). Put it next to
 # tour.app.wasm.
 app_screen_name = "TinyGo tour"
+app_category = "language"
 language = "tinygo"
 icon = "usr/share/icon/tinygo.icon"
 default_window_mode = "window"
@@ -28900,6 +28941,7 @@ end
 app_handle_name = "image_viewer"
 app_screen_name = "Image Viewer"
 app_screen_name_ja = "画像ビューワー"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 316
 default_window_height = 222
@@ -29470,6 +29512,7 @@ end
 app_handle_name = "nsf_player"
 app_screen_name = "NSF Player"
 app_screen_name_ja = "NSFプレーヤ"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 280
 default_window_height = 200
@@ -30430,6 +30473,7 @@ end
 app_handle_name = "picorabbit"
 app_screen_name = "PicoRabbit+"
 app_screen_name_ja = "ピコラビット＋"
+app_category = "tool"
 default_window_mode = "fullscreen"
 fullscreen_any_size = true   # lays itself out at any size: no 426x240 screen on a 640x360 one
 icon = "usr/share/icon/ruby.icon"
@@ -30959,6 +31003,7 @@ end
 app_handle_name = "receiving"
 app_screen_name = "Receiving"
 app_screen_name_ja = "受け取り"
+app_category = "tool"
 default_window_mode = "window"
 default_window_width = 300
 default_window_height = 204
@@ -31463,6 +31508,7 @@ app_handle_name = "smf_player"
 large_memory = 1
 app_screen_name = "SMF Player"
 app_screen_name_ja = "SMFプレーヤ"
+app_category = "media"
 default_window_mode = "window"
 default_window_width = 280
 default_window_height = 200
@@ -32168,6 +32214,7 @@ require "/app/tool/sprite_editor/screen"
 app_handle_name = "sprite_editor"
 app_screen_name = "Sprite Editor"
 app_screen_name_ja = "スプライトエディタ"
+app_category = "development"
 default_window_mode = "window"
 default_window_width = 316
 default_window_height = 222
@@ -33140,6 +33187,7 @@ single_instance = true
 # specification every language's tour follows). Put it next to
 # tour.app.wasm.
 app_screen_name = "Zig tour"
+app_category = "language"
 language = "zig"
 icon = "usr/share/icon/zig.icon"
 default_window_mode = "window"
@@ -33983,111 +34031,111 @@ SystemStackError	67879	101
 FalseClass	67980	439
 Fiber	68419	1498
 Float	69917	4583
-FmrbApp	74500	41721
-FmrbAssoc	116221	2583
-FmrbAsterism	118804	3652
-FmrbAsterism__Settings	122456	1100
-FmrbAsterism__Link	123556	3905
-Asterism	127461	3307
-Asterism__Connection	130768	14980
-Asterism__Proxy	145748	1922
-Asterism__AsyncProxy	147670	320
-Asterism__Future	147990	1413
-Asterism__Topic	149403	2152
-Asterism__Subscription	151555	1030
-Asterism__SampleInfo	152585	2330
-Asterism__CurrentCall	154915	684
-Asterism__Error	155599	190
-Asterism__RemoteError	155789	966
-Asterism__TimeoutError	156755	60
-Asterism__EncodeError	156815	59
-Asterism__Credentials	156874	2842
-Asterism__Types	159716	686
-Asterism__Pubs	160402	2334
-Asterism__Sequences	162736	1482
-Asterism__Status	164218	748
-Asterism__Profile	164966	915
-Asterism__SharedSession	165881	362
-FmrbAudio	166243	5849
-FmrbMic	172092	295
-NsfHeader	172387	701
-FmrbConst	173088	785
-Fmrb	173873	105
-Fmrb__Fft	173978	4881
-FmrbFile	178859	2991
-File	181850	7763
-FmrbText	189613	1692
-FmrbGfx	191305	35837
-FmrbVideo	227142	1109
-FmrbHw	228251	1484
-FmrbReceiveConf	229735	6689
-Unit8Encoder	236424	2562
-FmrbMidi	238986	4035
-FmrbMidi__SmfPlayer	243021	8682
-FmrbMidi__MmlPlayer	251703	6244
-FmrbMidi__ApuTransport	257947	3404
-MIDI	261351	112
-MIDI__Device	261463	5298
-FmrbI18n	266761	2379
-Log	269140	1515
-FmrbToml	270655	3217
-FmrbToml__Raw	273872	344
-FmrbColors	274216	3395
-FmrbNet	277611	2372
-FmrbNet__Request	279983	1412
-P5	281395	8146
-BMP332	289541	3238
-Fmrb__Raycast	292779	4636
-SpriteImage	297415	2884
-SpriteInstance	300299	1698
-FmrbHitMask	301997	994
-GfxBlock	302991	800
-FmrbSystem	303791	9358
-FmrbAsterism__TableClient	313149	10732
-TileSheet	323881	1758
-TileMap	325639	3258
-TileRing	328897	1155
-FmrbUI	330052	10421
-FmrbUI__Widget	340473	1958
-FmrbUI__Label	342431	83
-FmrbUI__Button	342514	88
-FmrbUI__Toggle	342602	605
-FmrbUI__TextField	343207	505
-FmrbUI__Enum	343712	133
-FmrbUI__Stepper	343845	1198
-FmrbUI__Scrollbar	345043	1567
-FmrbUI__HitAreas	346610	1495
-GC	348105	6037
-GPIO	354142	5152
-GPIO__Error	359294	637
-Hash	359931	7744
-I2C	367675	3552
-Integer	371227	7439
-IO	378666	2799
-JSON	381465	1605
-JSON__JSONError	383070	193
-JSON__ParserError	383263	115
-JSON__GeneratorError	383378	210
-JSON__DiggerError	383588	144
-JSON__Digger	383732	1388
-Kernel	385120	7445
-Machine	392565	8652
-Math	401217	3861
-Math__DomainError	405078	107
-MessagePack	405185	1333
-NilClass	406518	1347
-Proc	407865	696
-Random	408561	1276
-Range	409837	1904
-RNG	411741	908
-String	412649	19677
-Struct	432326	1530
-Symbol	433856	990
-Time	434846	7051
-TrueClass	441897	338
-UART	442235	7873
-FmrbUart	450108	4094
-Untyped	454202	381
+FmrbApp	74500	41112
+FmrbAssoc	115612	2583
+FmrbAsterism	118195	3652
+FmrbAsterism__Settings	121847	1100
+FmrbAsterism__Link	122947	3905
+Asterism	126852	3307
+Asterism__Connection	130159	14980
+Asterism__Proxy	145139	1922
+Asterism__AsyncProxy	147061	320
+Asterism__Future	147381	1413
+Asterism__Topic	148794	2152
+Asterism__Subscription	150946	1030
+Asterism__SampleInfo	151976	2330
+Asterism__CurrentCall	154306	684
+Asterism__Error	154990	190
+Asterism__RemoteError	155180	966
+Asterism__TimeoutError	156146	60
+Asterism__EncodeError	156206	59
+Asterism__Credentials	156265	2842
+Asterism__Types	159107	686
+Asterism__Pubs	159793	2334
+Asterism__Sequences	162127	1482
+Asterism__Status	163609	748
+Asterism__Profile	164357	915
+Asterism__SharedSession	165272	362
+FmrbAudio	165634	5849
+FmrbMic	171483	295
+NsfHeader	171778	701
+FmrbConst	172479	785
+Fmrb	173264	105
+Fmrb__Fft	173369	4881
+FmrbFile	178250	2991
+File	181241	7763
+FmrbText	189004	1692
+FmrbGfx	190696	35837
+FmrbVideo	226533	1109
+FmrbHw	227642	1484
+FmrbReceiveConf	229126	6689
+Unit8Encoder	235815	2562
+FmrbMidi	238377	4035
+FmrbMidi__SmfPlayer	242412	8682
+FmrbMidi__MmlPlayer	251094	6244
+FmrbMidi__ApuTransport	257338	3404
+MIDI	260742	112
+MIDI__Device	260854	5298
+FmrbI18n	266152	2379
+Log	268531	1515
+FmrbToml	270046	3217
+FmrbToml__Raw	273263	344
+FmrbColors	273607	3395
+FmrbNet	277002	2372
+FmrbNet__Request	279374	1412
+P5	280786	8146
+BMP332	288932	3238
+Fmrb__Raycast	292170	4636
+SpriteImage	296806	2884
+SpriteInstance	299690	1698
+FmrbHitMask	301388	994
+GfxBlock	302382	800
+FmrbSystem	303182	9358
+FmrbAsterism__TableClient	312540	10732
+TileSheet	323272	1758
+TileMap	325030	3258
+TileRing	328288	1155
+FmrbUI	329443	10421
+FmrbUI__Widget	339864	1958
+FmrbUI__Label	341822	83
+FmrbUI__Button	341905	88
+FmrbUI__Toggle	341993	605
+FmrbUI__TextField	342598	505
+FmrbUI__Enum	343103	133
+FmrbUI__Stepper	343236	1198
+FmrbUI__Scrollbar	344434	1567
+FmrbUI__HitAreas	346001	1495
+GC	347496	6037
+GPIO	353533	5152
+GPIO__Error	358685	637
+Hash	359322	7744
+I2C	367066	3552
+Integer	370618	7439
+IO	378057	2799
+JSON	380856	1605
+JSON__JSONError	382461	193
+JSON__ParserError	382654	115
+JSON__GeneratorError	382769	210
+JSON__DiggerError	382979	144
+JSON__Digger	383123	1388
+Kernel	384511	7445
+Machine	391956	8652
+Math	400608	3861
+Math__DomainError	404469	107
+MessagePack	404576	1333
+NilClass	405909	1347
+Proc	407256	696
+Random	407952	1276
+Range	409228	1904
+RNG	411132	908
+String	412040	19677
+Struct	431717	1530
+Symbol	433247	990
+Time	434237	7051
+TrueClass	441288	338
+UART	441626	7873
+FmrbUart	449499	4094
+Untyped	453593	381
 # Array
 
 Includes `Enumerable`. Here `a[i], a[j] = a[j], a[i]` does not work (swap
@@ -38874,20 +38922,6 @@ on `window_gfx`, so it does not work for an app with no canvas.
 draw_resize_mark(w, h)
 ```
 
-# FmrbApp#draw_scrollbar
-
-draw_scrollbar(Integer scroll, Integer total, Integer visible) -> void
-
-Draw a scrollbar down the right edge
-
-Draws the bar down the right edge. **The position stays yours** -- this
-only paints it.
-```ruby
-draw_scrollbar(@scroll,
-               @lines.size,
-               visible_rows)
-```
-
 # FmrbApp#draw_window_frame
 
 draw_window_frame() -> void
@@ -39922,20 +39956,6 @@ The file this app was started from
 "" for an app built into the firmware.
 ```ruby
 FmrbApp.script_path
-```
-
-# FmrbApp#scrollbar_hit
-
-scrollbar_hit(Integer click_x, Integer click_y) -> Symbol?
-
-Work out where the scrollbar was pressed
-
-Where a click landed on the bar, or nil if it missed.
-```ruby
-case scrollbar_hit(ev[:x], ev[:y])
-when :up   then @scroll -= 1
-when :down then @scroll += 1
-end
 ```
 
 # FmrbApp#send_message
@@ -57503,8 +57523,6 @@ theme_fg	FmrbApp
 theme_accent	FmrbApp
 theme_border	FmrbApp
 theme_fg_light	FmrbApp
-draw_scrollbar	FmrbApp
-scrollbar_hit	FmrbApp
 wheel_rows	FmrbApp
 wheel_notches	FmrbApp
 set_window_position	FmrbApp
@@ -59109,111 +59127,111 @@ SystemStackError	71822	89
 FalseClass	71911	449
 Fiber	72360	1693
 Float	74053	4715
-FmrbApp	78768	47212
-FmrbAssoc	125980	2972
-FmrbAsterism	128952	3871
-FmrbAsterism__Settings	132823	1031
-FmrbAsterism__Link	133854	4681
-Asterism	138535	3483
-Asterism__Connection	142018	16915
-Asterism__Proxy	158933	2008
-Asterism__AsyncProxy	160941	329
-Asterism__Future	161270	1310
-Asterism__Topic	162580	2099
-Asterism__Subscription	164679	919
-Asterism__SampleInfo	165598	2263
-Asterism__CurrentCall	167861	745
-Asterism__Error	168606	192
-Asterism__RemoteError	168798	913
-Asterism__TimeoutError	169711	57
-Asterism__EncodeError	169768	50
-Asterism__Credentials	169818	2908
-Asterism__Types	172726	642
-Asterism__Pubs	173368	2411
-Asterism__Sequences	175779	1572
-Asterism__Status	177351	784
-Asterism__Profile	178135	1004
-Asterism__SharedSession	179139	381
-FmrbAudio	179520	6331
-FmrbMic	185851	295
-NsfHeader	186146	726
-FmrbConst	186872	941
-Fmrb	187813	119
-Fmrb__Fft	187932	5297
-FmrbFile	193229	3261
-File	196490	8607
-FmrbText	205097	1686
-FmrbGfx	206783	38041
-FmrbVideo	244824	1149
-FmrbHw	245973	1661
-FmrbReceiveConf	247634	7239
-Unit8Encoder	254873	2772
-FmrbMidi	257645	4365
-FmrbMidi__SmfPlayer	262010	9626
-FmrbMidi__MmlPlayer	271636	6852
-FmrbMidi__ApuTransport	278488	3728
-MIDI	282216	118
-MIDI__Device	282334	5682
-FmrbI18n	288016	2526
-Log	290542	1534
-FmrbToml	292076	3371
-FmrbToml__Raw	295447	360
-FmrbColors	295807	3562
-FmrbNet	299369	2554
-FmrbNet__Request	301923	1516
-P5	303439	8762
-BMP332	312201	3409
-Fmrb__Raycast	315610	4925
-SpriteImage	320535	3061
-SpriteInstance	323596	1772
-FmrbHitMask	325368	1050
-GfxBlock	326418	849
-FmrbSystem	327267	10103
-FmrbAsterism__TableClient	337370	11669
-TileSheet	349039	1938
-TileMap	350977	3446
-TileRing	354423	1230
-FmrbUI	355653	12353
-FmrbUI__Widget	368006	2050
-FmrbUI__Label	370056	87
-FmrbUI__Button	370143	89
-FmrbUI__Toggle	370232	658
-FmrbUI__TextField	370890	533
-FmrbUI__Enum	371423	153
-FmrbUI__Stepper	371576	1239
-FmrbUI__Scrollbar	372815	1704
-FmrbUI__HitAreas	374519	1575
-GC	376094	6621
-GPIO	382715	5601
-GPIO__Error	388316	611
-Hash	388927	8338
-I2C	397265	3899
-Integer	401164	7854
-IO	409018	3030
-JSON	412048	1818
-JSON__JSONError	413866	218
-JSON__ParserError	414084	123
-JSON__GeneratorError	414207	236
-JSON__DiggerError	414443	158
-JSON__Digger	414601	1496
-Kernel	416097	7852
-Machine	423949	9550
-Math	433499	3916
-Math__DomainError	437415	121
-MessagePack	437536	1431
-NilClass	438967	1445
-Proc	440412	770
-Random	441182	1282
-Range	442464	2085
-RNG	444549	1036
-String	445585	21404
-Struct	466989	1570
-Symbol	468559	1050
-Time	469609	7046
-TrueClass	476655	361
-UART	477016	8338
-FmrbUart	485354	4349
-Untyped	489703	385
+FmrbApp	78768	46492
+FmrbAssoc	125260	2972
+FmrbAsterism	128232	3871
+FmrbAsterism__Settings	132103	1031
+FmrbAsterism__Link	133134	4681
+Asterism	137815	3483
+Asterism__Connection	141298	16915
+Asterism__Proxy	158213	2008
+Asterism__AsyncProxy	160221	329
+Asterism__Future	160550	1310
+Asterism__Topic	161860	2099
+Asterism__Subscription	163959	919
+Asterism__SampleInfo	164878	2263
+Asterism__CurrentCall	167141	745
+Asterism__Error	167886	192
+Asterism__RemoteError	168078	913
+Asterism__TimeoutError	168991	57
+Asterism__EncodeError	169048	50
+Asterism__Credentials	169098	2908
+Asterism__Types	172006	642
+Asterism__Pubs	172648	2411
+Asterism__Sequences	175059	1572
+Asterism__Status	176631	784
+Asterism__Profile	177415	1004
+Asterism__SharedSession	178419	381
+FmrbAudio	178800	6331
+FmrbMic	185131	295
+NsfHeader	185426	726
+FmrbConst	186152	941
+Fmrb	187093	119
+Fmrb__Fft	187212	5297
+FmrbFile	192509	3261
+File	195770	8607
+FmrbText	204377	1686
+FmrbGfx	206063	38041
+FmrbVideo	244104	1149
+FmrbHw	245253	1661
+FmrbReceiveConf	246914	7239
+Unit8Encoder	254153	2772
+FmrbMidi	256925	4365
+FmrbMidi__SmfPlayer	261290	9626
+FmrbMidi__MmlPlayer	270916	6852
+FmrbMidi__ApuTransport	277768	3728
+MIDI	281496	118
+MIDI__Device	281614	5682
+FmrbI18n	287296	2526
+Log	289822	1534
+FmrbToml	291356	3371
+FmrbToml__Raw	294727	360
+FmrbColors	295087	3562
+FmrbNet	298649	2554
+FmrbNet__Request	301203	1516
+P5	302719	8762
+BMP332	311481	3409
+Fmrb__Raycast	314890	4925
+SpriteImage	319815	3061
+SpriteInstance	322876	1772
+FmrbHitMask	324648	1050
+GfxBlock	325698	849
+FmrbSystem	326547	10103
+FmrbAsterism__TableClient	336650	11669
+TileSheet	348319	1938
+TileMap	350257	3446
+TileRing	353703	1230
+FmrbUI	354933	12353
+FmrbUI__Widget	367286	2050
+FmrbUI__Label	369336	87
+FmrbUI__Button	369423	89
+FmrbUI__Toggle	369512	658
+FmrbUI__TextField	370170	533
+FmrbUI__Enum	370703	153
+FmrbUI__Stepper	370856	1239
+FmrbUI__Scrollbar	372095	1704
+FmrbUI__HitAreas	373799	1575
+GC	375374	6621
+GPIO	381995	5601
+GPIO__Error	387596	611
+Hash	388207	8338
+I2C	396545	3899
+Integer	400444	7854
+IO	408298	3030
+JSON	411328	1818
+JSON__JSONError	413146	218
+JSON__ParserError	413364	123
+JSON__GeneratorError	413487	236
+JSON__DiggerError	413723	158
+JSON__Digger	413881	1496
+Kernel	415377	7852
+Machine	423229	9550
+Math	432779	3916
+Math__DomainError	436695	121
+MessagePack	436816	1431
+NilClass	438247	1445
+Proc	439692	770
+Random	440462	1282
+Range	441744	2085
+RNG	443829	1036
+String	444865	21404
+Struct	466269	1570
+Symbol	467839	1050
+Time	468889	7046
+TrueClass	475935	361
+UART	476296	8338
+FmrbUart	484634	4349
+Untyped	488983	385
 # Array
 
 `Enumerable` を取り込む。この端末で `a[i], a[j] = a[j], a[i]` は動かない (入れかえは
@@ -63948,20 +63966,6 @@ w x h の Window の右下の角に、タイトルバーの色の三角を描く
 draw_resize_mark(w, h)
 ```
 
-# FmrbApp#draw_scrollbar
-
-draw_scrollbar(Integer scroll, Integer total, Integer visible) -> void
-
-右はしに巻物のつまみを描く
-
-Window の右端にスクロールバーを描く。**位置は自分で持つ** — この呼び出しは
-絵を描くだけで、値は覚えない。
-```ruby
-draw_scrollbar(@scroll,
-               @lines.size,
-               visible_rows)
-```
-
 # FmrbApp#draw_window_frame
 
 draw_window_frame() -> void
@@ -64966,20 +64970,6 @@ script_path() -> String
 ファームに入っているアプリでは "" 。
 ```ruby
 FmrbApp.script_path
-```
-
-# FmrbApp#scrollbar_hit
-
-scrollbar_hit(Integer click_x, Integer click_y) -> Symbol?
-
-つまみのどこを押したか調べる
-
-クリックがバーのどこに当たったかを返す。当たっていなければ nil。
-```ruby
-case scrollbar_hit(ev[:x], ev[:y])
-when :up   then @scroll -= 1
-when :down then @scroll += 1
-end
 ```
 
 # FmrbApp#send_message

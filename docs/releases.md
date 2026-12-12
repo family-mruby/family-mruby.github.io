@@ -8,6 +8,16 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.5.3 — 2026-12-12
+
+The launcher's tabs now follow each app's category (Develop, Tools, Games, Media, Devices,
+Langs, Demos), so apps installed from the App Store sit with the others of their kind; the
+launcher grows with the screen and refreshes itself after an install. The App Store scrolls
+smoothly and redraws after a resize, and the boot logo no longer flashes white.
+
+The flash layout is the same as 3.5.2, and the display firmware stays 3.3.0, so NARYA v3's
+WROVER does not need rewriting.
+
 ## 3.5.2 — 2026-12-12
 
 M5Stack CoreP4X joins the Modern boards, and the Modern boards now run the faster Spinel
