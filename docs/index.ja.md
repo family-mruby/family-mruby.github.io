@@ -10,6 +10,8 @@ Family mruby は、RubyとC言語で実装された、Rubyで書かれたアプ�
 
 パソコンを利用せずとも、それ単体で、キーボードとマウス、ディスプレイをつないで、プログラミングを楽しめる環境を目指しています。
 
+マイコン向けに作っていますが、同じシステムがブラウザのタブ ([スタジオ](getting_started/studio.md)) と、Linux のパソコンの 1 つのプログラム ([Linux 版](getting_started/linux.md)) でも動きます。ボードが無くても、**[ブラウザですぐに試せます](https://family-mruby.github.io/studio/)**。
+
 <div align="center">
   <img src="/images/photo_editor_run.jpg" width="620" alt="flappy.app.rb を開いたエディタと、そこから起動したゲームが隣のウィンドウで動いている">
   <br><em>エディタ、そのコードを実行した結果のアプリ</em>
@@ -22,28 +24,31 @@ FreeRTOSのタスク機能を利用して、Rubyアプリを同時に動かす�
 
 |  | **Modern** | **Retro** |
 |---|---|---|
-| ハードウェア | [M5Stack Tab5](https://docs.m5stack.com/ja/core/Tab5) | [narya-board](https://github.com/family-mruby/narya-board) (専用基板) |
-| 主要チップ | ESP32-P4 (デュアルコア RISC-V) + ESP32-C6 | ESP32-S3 + ESP32-WROVER |
-| 画面 | 本体内蔵の 1280x720 IPS 液晶 (MIPI-DSI) | NTSC コンポジット出力 |
-| 表示バッファ | 426 x 240 を 3 倍に拡大して表示 | 320 x 240 |
-| 音 | 内蔵スピーカー、ヘッドホン端子 | 3.5mm ライン出力 |
-| 入力 | USB キーボード・マウス、タッチパネル、Tab5 Keyboard | USB キーボード・マウス |
+| ハードウェア | [M5Stack Tab5](https://docs.m5stack.com/ja/core/Tab5)、[M5Stack CoreP4X](hardware.md#modern-m5stack-corep4x) | [narya-board](https://github.com/family-mruby/narya-board) (専用基板) |
+| 主要チップ | ESP32-P4 (デュアルコア RISC-V) + ESP32-C6 (CoreP4X は別売りの追加部品) | ESP32-S3 + ESP32-WROVER |
+| 画面 | Tab5 は内蔵の 1280x720 IPS 液晶、CoreP4X は 480x480 の正方形の液晶 (どちらも MIPI-DSI) | NTSC コンポジット出力 |
+| 表示バッファ | Tab5 は 426 x 240 を 3 倍に拡大、CoreP4X は 480 x 480 をそのまま | 320 x 240 |
+| 音 | 内蔵スピーカー (Tab5 はヘッドホン端子も) | 3.5mm ライン出力 |
+| 入力 | USB キーボード・マウス、タッチパネル (Tab5 は Tab5 Keyboard も) | USB キーボード・マウス |
 | 通信 | 内蔵 ESP32-C6 経由の WiFi / BLE | ESP32-S3 の WiFi / BLE |
 | その他 | WiFi経由のリモートデスクトップ | RCA 映像出力、GROVE x2、RTC |
 
 NTSC出力を持つNarya v3基板で動いていた Family mrubyは Retro と呼ぶことにしました。
 Modern は、より高解像度のデジタルディスプレイを前提として、より本格的に開発環境として使うことを想定したバリエーションとして定義しています。
-今はTab5で使うことができます。
+今は M5Stack Tab5 と M5Stack CoreP4X で使えます。HDMI 出力の専用基板 NARYA v4 も開発中です。
 
-[機種の選択](getting_started/choose_hardware.md) に詳細を記載しています。どちらのボードが無くても、
-同じシステムがブラウザのタブ ([スタジオ](getting_started/studio.md)) と [Linux のパソコンのプログラム](getting_started/linux.md) として
-動きます。画面の無い小型機 (M5Stack StickS3、AtomS3R) は、端末どうしが Ruby のオブジェクトを
+[機種の選択](getting_started/choose_hardware.md) に詳細を記載しています。画面の無い小型機 (M5Stack StickS3、AtomS3R) は、端末どうしが Ruby のオブジェクトを
 呼び合い、動いているアプリを受け渡すネットワーク [Asterism](api/network.md#asterism-端末をまたぐオブジェクトとトピック) で
 ほかの端末に加わります。
 
 <div align="center">
   <img src="/images/photo_two_machines.jpg" width="700" alt="左が Retro、右が Modern。同じOSが動いいます">
   <br><em>左が Retro (Narya v3基板 をモニタにつないできる)、右が Modern (M5Stack Tab5)</em>
+</div>
+
+<div align="center">
+  <a href="https://family-mruby.github.io/studio/"><img src="/images/photo_studio.jpg" width="700" alt="ブラウザで動く Family mruby。エディタで BlockGame のコードを開き、隣の Window でそのゲームが動いている"></a>
+  <br><em>ブラウザ版 (<a href="https://family-mruby.github.io/studio/">Family mruby Web Studio</a>)。インストール不要で、同じデスクトップとアプリが動きます</em>
 </div>
 
 ## デモ動画
