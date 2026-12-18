@@ -16,6 +16,10 @@
   }
   body { display: flex; flex-direction: column; align-items: center; }
   h1 { font-size: 16px; margin: 12px 0 8px; }
+  #dev-mark {
+    margin: -4px 0 8px; padding: 2px 8px; font-size: 13px;
+    color: #1a1a22; background: #e8b84a; border-radius: 3px;
+  }
   #screen-box { position: relative; line-height: 0; max-width: 100%; }
   /* Full screen: the box fills the display and the canvas is centred on
      black, so the zoom calculation has the whole screen to work with. */
@@ -223,11 +227,13 @@
   .note { margin: 3px 0 0 102px; color: #9a9aa8; }
   .room-line { margin: 0 0 8px; color: #e0c060; }
   /* Whether the router checks this page's name (main.js doorLine): green
-     when files can go, yellow on the shared connection, grey before. */
+     when files can go, yellow on the shared connection, grey before, red
+     when the door refused the pass. */
   .door-line { margin: 0 0 8px; padding: 3px 8px; border-left: 3px solid #555; }
   .door-line.ok { color: #8fdc8f; border-color: #4f9a4f; background: #1d2a1f; }
   .door-line.shared { color: #e8c860; border-color: #a08a30; background: #2a271a; }
   .door-line.wait { color: #b0b0bc; }
+  .door-line.refused { color: #f08a80; border-color: #a04a40; background: #2a1b1a; }
   .panel select, .panel button, .panel input {
     background: #111; color: #ddd; border: 1px solid #555;
     font-family: monospace; font-size: 14px;
@@ -272,6 +278,7 @@
 </head>
 <body>
 <h1>Family mruby Web Studio</h1>
+<p id="dev-mark" hidden></p>
 <div id="frame">
   <div class="bezel">
     <div class="glass">
@@ -388,13 +395,14 @@
       <input id="router-input" type="text" spellcheck="false"
              autocomplete="off" placeholder="ws/localhost:7449 (as shipped)">
     </div>
-    <p class="note" id="router-note">used from the next start; ?zenoh= in the URL overrides it once</p>
+    <p class="note" id="router-note"></p>
   </section>
 </div>
 <details id="about">
   <summary>How to use it</summary>
   <ul>
-    <li><b>Click the screen</b> to switch the machine on. Mouse and keyboard
+    <li><b>Click the screen</b> to switch the machine on (on a first visit
+      the page reloads itself once to become cross-origin isolated). Mouse and keyboard
       work while it has focus; the top-left menu has the launcher and the
       editor.</li>
     <li><b>Sound</b> starts only after that first click.</li>
@@ -404,17 +412,36 @@
       (where the launcher looks for your apps), and your settings. None of it
       leaves this browser.</li>
     <li><b>Not kept:</b> everything else, <code>/tmp</code> above all. A
-      private window keeps nothing, and a browser may reclaim the space after
-      a long absence.</li>
+      private window, or a browser that refuses storage, keeps nothing after
+      the tab closes. A browser may reclaim the space after a long absence,
+      unless <b>Your files</b> says <i>protected</i>.</li>
     <li><b>Backup:</b> <b>Download</b> saves your work and settings as one
       file; <b>Restore</b> puts them back, here or in another browser.
       <b>Erase</b> clears both, and puts every setting back to its default.</li>
     <li><b>Two tabs:</b> only the first one saves.</li>
     <li><b>Network:</b> Asterism apps reach a Zenoh router over WebSocket
       (<code>ws/&lt;host&gt;:&lt;port&gt;</code>). From an https page that is
-      <code>wss://</code>, except to this computer. This browser joins as
-      the node shown in the panel; a second tab joins under a name of its
-      own that is not kept.</li>
+      <code>wss://</code>, except to this computer. A router typed in the
+      panel is used from the next start; <code>?zenoh=</code> in the address
+      overrides it for one visit. The connection opens when an Asterism app
+      uses it (Receiving, for one). This browser joins as the node shown in
+      the panel; a second tab, or a browser that refuses storage, joins under
+      a name of its own that is not kept.</li>
+    <li><b>A link from the Console:</b> it carries a pass and the node to
+      join as, for that visit only (neither is kept, and the pass goes only
+      over <code>wss://</code>). A link with a pass but no node is refused.
+      The router's door takes the pass when the page opens; it is refused
+      when it has expired, was revoked, or another page took it -- then open
+      the page again from the Console. While the router checks the page's
+      node against your certificate (<i>checked as</i>), files can go;
+      on the shared connection (another name, or a newer page from the
+      Console took the node over) they cannot.</li>
+    <li><b>A room link:</b> the page joins the room until the time shown and
+      takes a seat, whose node it uses; the apps' keys go under
+      <code>room/&lt;slot&gt;/</code>. The room's key is not kept and goes only
+      over <code>wss://</code>, so a room needs an https page and a router
+      that is not this computer. One seat per browser: a newer tab takes it,
+      and reloading takes it back.</li>
     <li><b>Look:</b> <b>CRT</b> draws the screen like a picture tube
       (scanlines, the grille, glow, a curved glass, the colour bleed of a
       composite signal, flicker and noise); each effect has its own
@@ -452,6 +479,8 @@
   //   app=<path>          the app to open (like ?app=)
   //   room=<key>          a room's key (G2): the page joins that room's key
   //                       space through the door; no pass, no node ID
+  //   zenoh_pass_until=<s> until when the pass may first be used (Unix
+  //                       seconds; main.js says so when it has expired)
   // Read before anything else runs, taken out of the address bar at once (the
   // history entry is replaced) and kept only in memory for main.js. The pass
   // goes to the WebSocket link (wss:// only). On a first visit
@@ -459,7 +488,7 @@
   // reload alone gets them back in the fragment, so they are not lost.
   (function () {
     var got = {};
-    var NAMES = ['zenoh_pass', 'zenoh_node', 'app', 'room'];
+    var NAMES = ['zenoh_pass', 'zenoh_node', 'app', 'room', 'zenoh_pass_until'];
     function keep(part, fromQuery) {
       return part.split('&').filter(function (kv) {
         for (var i = 0; i < NAMES.length; i++) {
@@ -488,6 +517,7 @@
       if (got.zenoh_node) window.FMRB_ZENOH_NODE = got.zenoh_node;
       if (got.app) window.FMRB_LINK_APP = got.app;
       if (got.room) window.FMRB_ROOM_KEY = got.room;
+      if (got.zenoh_pass_until) window.FMRB_ZENOH_PASS_UNTIL = got.zenoh_pass_until;
       var back = NAMES.filter(function (n) { return got[n]; }).map(function (n) {
         return n + '=' + encodeURIComponent(got[n]);
       }).join('&');
@@ -501,17 +531,23 @@
     }
   })();
 </script>
-<script src="coi-serviceworker.js?v=b03142db7cf9"></script>
-<script src="keymap.js?v=b03142db7cf9"></script>
+<script src="coi-serviceworker.js?v=2fb7721f3b1f"></script>
+<script src="keymap.js?v=2fb7721f3b1f"></script>
 <script>
   // Where core_web.js/.wasm/.data are served from, and the cache-busting
   // suffix for them. `rake wasm:dist` rewrites both when it lays out a
   // self-contained directory (base "", version "?v=<build stamp>").
   window.FMRB_WASM_BASE = '';
-  window.FMRB_WASM_VER = '?v=b03142db7cf9';
+  window.FMRB_WASM_VER = '?v=2fb7721f3b1f';
+  // The OS version (FMRB_OS_VERSION of fmrb.h), filled in by `rake wasm:dist`;
+  // a page of the same origin asks for it before sending an app (?receive=).
+  window.FMRB_OS_VERSION = '3.6.0';
+  // A trial build's mark (the short commit; rake wasm:dist with
+  // FMRB_WEB_DEV=1), shown in the title and under the heading. Empty: none.
+  window.FMRB_DEV_MARK = '';
 </script>
-<script src="core_web.js?v=b03142db7cf9"></script>
-<script src="crt.js?v=b03142db7cf9"></script>
-<script src="main.js?v=b03142db7cf9"></script>
+<script src="core_web.js?v=2fb7721f3b1f"></script>
+<script src="crt.js?v=2fb7721f3b1f"></script>
+<script src="main.js?v=2fb7721f3b1f"></script>
 </body>
 </html>

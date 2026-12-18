@@ -7,6 +7,20 @@
 // memory, so the page needs cross-origin isolation (rake wasm:serve).
 'use strict';
 
+// A trial build (rake wasm:dist with FMRB_WEB_DEV=1) says so: the OS version
+// does not change (the senders check it), so the page and the About box of
+// the desktop carry "dev <commit>" instead.
+(() => {
+  const mark = String(window.FMRB_DEV_MARK || '');
+  if (!/^[0-9A-Za-z._-]+$/.test(mark)) return;
+  const ver = String(window.FMRB_OS_VERSION || '');
+  const text = '\u958b\u767a\u7248 / development build: Family mruby ' + (ver ? ver + ' ' : '') +
+               '(develop ' + mark + ')';
+  document.title += ' (\u958b\u767a\u7248 ' + mark + ')';
+  const el = document.getElementById('dev-mark');
+  if (el) { el.textContent = text; el.hidden = false; }
+})();
+
 // The router door's pass (doc/ruby_asterism, G1), read from the URL
 // (#zenoh_pass=, or the older ?zenoh_pass=) and taken out of the address bar
 // by the first script of index.html, before anything else runs. Kept only
@@ -28,6 +42,108 @@ function makePageKey() {
   return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 const ZENOH_PAGE = ZENOH_PASS ? makePageKey() : '';
+
+// Until when the pass may first be used (#zenoh_pass_until=, Unix seconds;
+// the console adds its expires_at, asterism-console after 0.4.6), or 0 for
+// a link without it. Kept only here, like the pass.
+const PASS_UNTIL = /^[0-9]{1,12}$/.test(String(window.FMRB_ZENOH_PASS_UNTIL || ''))
+  ? Number(window.FMRB_ZENOH_PASS_UNTIL) : 0;
+try { delete window.FMRB_ZENOH_PASS_UNTIL; } catch (e) { window.FMRB_ZENOH_PASS_UNTIL = undefined; }
+// How taking the pass at load went (claimPassNow, at the end of this file):
+// '', 'trying', 'ok', 'failed' or 'expired'.
+let passClaim = '';
+
+// ---- pass claim: begin (pure; test/web_pass/claim_test.js runs it) ----
+//
+// The page takes its pass as soon as it loads (claimPassNow at the end of
+// this file): one WebSocket to the door with exactly the URL an app's link
+// will use, closed again once the door has let it in. A pass must be used
+// within minutes of being made, and an Asterism app may start much later;
+// from then on the app's connections are the same page connecting again
+// (asterism-console G1.5b), which the door lets through while the pass is
+// open. A browser cannot read why a WebSocket was refused, so the page says
+// what it can: past the pass's expiry, it expired; before, the door refused
+// it (taken by another page, or revoked).
+
+// The URL the link (wasm/zenoh/zp_ws_emscripten.c, zp_ws_js_open, with the
+// endpoint from _z_ws_endpoint_init) opens for locator with a pass, or ''
+// where it sends no pass (not https, a loopback router, a bad locator).
+// Keep the two the same.
+function passDoorUrl(locator, protocol, pass, page) {
+  const m = /^ws\/(.+):([0-9]+)$/.exec(String(locator || ''));
+  if (!m || !pass || protocol !== 'https:') return '';
+  let url = 'ws://' + m[1] + ':' + m[2] + '/';
+  let host;
+  try { host = new URL(url).hostname.toLowerCase(); } catch (e) { return ''; }
+  const loopback = host === 'localhost' || host.endsWith('.localhost') ||
+                   /^127[.][0-9]+[.][0-9]+[.][0-9]+$/.test(host) || host === '[::1]';
+  if (loopback) return '';
+  url = 'wss' + url.slice(2);
+  url += '?pass=' + encodeURIComponent(pass);
+  if (page) url += '&page=' + encodeURIComponent(page);
+  return url + '&door=1';
+}
+
+// What to do at load: { expired: true } (do not try), { url } (claim),
+// or {} (nothing to claim: no pass is sent on this page's links).
+function passClaimPlan(o) {
+  if (!o.pass || o.room || o.refused) return {};
+  if (o.until && o.nowMs >= o.until * 1000) return { expired: true };
+  const url = passDoorUrl(o.locator, o.protocol, o.pass, o.page);
+  return url ? { url: url } : {};
+}
+
+// Opens one WebSocket (WS: the constructor) and calls done(ok, notice)
+// once: ok when the door let it in. Closes it after the door's notice (a
+// Text, asked for with door=1) or waitMs after it opened.
+function claimPassAt(url, WS, done, waitMs, giveUpMs) {
+  let ws;
+  let opened = false;
+  let finished = false;
+  let notice = null;
+  let timer = null;
+  const finish = (ok) => {
+    if (finished) return;
+    finished = true;
+    if (timer) clearTimeout(timer);
+    try { ws.close(1000); } catch (e) { /* already closed */ }
+    done(ok, notice);
+  };
+  try {
+    ws = new WS(url);
+  } catch (e) {
+    finished = true;
+    done(false, null);
+    return;
+  }
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => {
+    opened = true;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => finish(true), waitMs);
+  };
+  ws.onmessage = (ev) => {
+    if (typeof ev.data !== 'string') return;
+    try { notice = JSON.parse(ev.data).door || null; } catch (e) { notice = null; }
+    finish(true);
+  };
+  ws.onerror = () => finish(opened);
+  ws.onclose = () => finish(opened);
+  timer = setTimeout(() => finish(opened), giveUpMs);
+}
+
+// The pass did not get this page in: expired (past until) or refused (the
+// reasons are in the page's "How to use it").
+function passTroubleText(until, nowMs) {
+  const again = '; open the page again from the Console';
+  if (until && nowMs >= until * 1000) {
+    const at = new Date(until * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit',
+                                                           minute: '2-digit', second: '2-digit' });
+    return 'pass expired at ' + at + again;
+  }
+  return 'pass refused' + again;
+}
+// ---- pass claim: end ----
 
 // The node ID and the app a link from the console names for this visit
 // (#zenoh_node=, #app=; doc/ruby_asterism, G1.5), read by the same first
@@ -84,8 +200,7 @@ const ROOM_REFUSED_TEXT = !ROOM_KEY ? '' :
 
 const PASS_WITHOUT_NODE = !ROOM_KEY && !!ZENOH_PASS && !LINK_NODE;
 const PASS_WITHOUT_NODE_TEXT =
-  'This link has a pass but no node ID, so the page does not connect. ' +
-  'Open the browser build again from the console (Browser passes).';
+  'This link has a pass but no node ID. Open the page again from the Console (Browser passes).';
 // The page does not start for these links (the overlay says why).
 const LINK_REFUSED = PASS_WITHOUT_NODE || !!ROOM_REFUSED_TEXT;
 const LINK_REFUSED_TEXT = ROOM_REFUSED_TEXT || PASS_WITHOUT_NODE_TEXT;
@@ -104,6 +219,40 @@ const statusLine = document.getElementById('status');
 let M = null;          // the emscripten module instance
 let lastSeq = -1;
 let imageData = null;
+
+// Shown frames (doc/scroll_lab S1): a frame is shown at the first animation
+// frame that finds a new frame_seq. Over 5 s: the intervals between shown
+// frames, the animation frames between them (1 = every vsync), and the frames
+// the machine made that no animation frame painted (seq jumped by more than
+// 1). Logged to the console as one "shown:" line and kept for the drive's
+// status (shown). Counting only; the painting is unchanged.
+const shownStats = { t0: 0, last: 0, iv: [], ticks: {}, lost: 0, rafs: 0 };
+let shownLine = '';
+
+function shownNote(now, seq) {
+  const st = shownStats;
+  if (st.last) {
+    st.iv.push(now - st.last);
+    st.ticks[st.rafs] = (st.ticks[st.rafs] || 0) + 1;
+    if (lastSeq >= 0 && seq - lastSeq > 1) st.lost += seq - lastSeq - 1;
+  } else {
+    st.t0 = now;
+  }
+  st.last = now;
+  st.rafs = 0;
+  if (now - st.t0 >= 5000 && st.iv.length) {
+    const s = st.iv.slice().sort((a, b) => a - b);
+    const at = (p) => s[Math.max(0, Math.ceil(s.length * p / 100) - 1)].toFixed(1);
+    const ticks = Object.keys(st.ticks).sort((a, b) => a - b).map((k) => `${k}:${st.ticks[k]}`).join(',');
+    shownLine = `shown: n=${s.length} iv_ms median=${at(50)} p95=${at(95)} max=${s[s.length - 1].toFixed(1)} ` +
+                `rafs=${ticks} unpainted=${st.lost}`;
+    console.log(shownLine);
+    st.t0 = now;
+    st.iv = [];
+    st.ticks = {};
+    st.lost = 0;
+  }
+}
 
 // The CRT look (crt.js, doc/web_crt/): the WebGL2 view over #screen while it
 // is on, null while the page draws plain pixels.
@@ -135,10 +284,12 @@ function paint() {
   if (M._fmrb_wasm_clip_out_seq_ptr) clipPollOut();
   if (M._fmrb_wasm_text_cursor) imePollCursor();
   const seq = M._fmrb_wasm_frame_seq();
+  shownStats.rafs++;
   if (seq === lastSeq) {
     if (crt) crt.flush();   // a resize or a setting; nothing when neither
     return;
   }
+  shownNote(performance.now(), seq);
   lastSeq = seq;
   const w = M._fmrb_wasm_frame_width();
   const h = M._fmrb_wasm_frame_height();
@@ -1122,12 +1273,12 @@ function setLook(look) {
         crtView = FmrbCrt.create(crtCanvas);
       }
       if (!crtView) {
-        lookUnavailable('not available in this browser (no WebGL2)');
+        lookUnavailable('unavailable (no WebGL2)');
         return false;
       }
     }
     if (crtView.lost) {
-      lookUnavailable('the graphics context was lost; reload the page');
+      lookUnavailable('graphics context lost; reload the page');
       return false;
     }
     crt = crtView;
@@ -1199,8 +1350,7 @@ applyZoom();
 // coi-serviceworker installs itself and reloads once, and the second load is
 // isolated; if it still is not, the page cannot run and this is why.
 if (typeof crossOriginIsolated !== 'undefined' && !crossOriginIsolated) {
-  statusLine.textContent =
-    'waiting for cross-origin isolation (the page reloads itself once)';
+  statusLine.textContent = 'waiting for cross-origin isolation';
 } else {
   statusLine.textContent = 'ready';
 }
@@ -1260,9 +1410,8 @@ moduleConfig.arguments = [];
     moduleConfig.zenohRoom = ROOM.key;
     moduleConfig.zenohNamespace = ROOM_NAMESPACE;
     moduleConfig.zenohGaveUp = (fails) => {
-      statusLine.textContent = `room ${ROOM.slot}: ${fails} tries to connect again failed; the room may have ` +
-        'closed or ended (ask for a new link)';
-      showRoomState(' -- not connected (the room may have closed)');
+      statusLine.textContent = `room ${ROOM.slot}: not connected after ${fails} tries; ask for a new link`;
+      showRoomState(' -- not connected');
     };
   } else if (ZENOH_PASS && !PASS_WITHOUT_NODE) {
     moduleConfig.zenohPass = ZENOH_PASS;
@@ -1272,9 +1421,11 @@ moduleConfig.arguments = [];
     moduleConfig.zenohDoor = onDoorNotice;
     // The link stopped trying (zp_ws_emscripten.c): with a pass, most likely
     // because the pass has closed.
+    // Unless this page took it at load, the same reasoning as the claim's.
     moduleConfig.zenohGaveUp = (fails) => {
-      statusLine.textContent = `the network: ${fails} tries to connect again failed; the pass may have closed ` +
-        '(open the page again from the console for a new one)';
+      statusLine.textContent = `the network: not connected after ${fails} tries; ` +
+        (passClaim === 'ok' ? 'open the page again from the Console'
+                            : passTroubleText(PASS_UNTIL, Date.now()));
     };
   }
 }
@@ -1545,9 +1696,8 @@ function roomSeatElsewhere() {
 // This tab gives the seat up to the newer tab: no more tries.
 function giveRoomSeatUp(mod) {
   mod.zenohRoomStop = true;
-  statusLine.textContent = 'room ' + ROOM.slot + ': not connected: the room was opened in another tab of this ' +
-    'browser, which has this seat now. Reload this page to take it back.';
-  showRoomState(' -- open in another tab (reload to take the seat back)');
+  statusLine.textContent = 'room ' + ROOM.slot + ': not connected: the seat is in another tab; reload to take it back';
+  showRoomState(' -- seat in another tab');
 }
 
 // Where the room's door takes seat requests: the router of the link (?zenoh=,
@@ -1604,7 +1754,7 @@ async function takeSeat() {
     case 403: return { error: 'The room\'s door refused this link. Ask for the link again.' };
     case 429: return { error: 'Too many tries at the room\'s door; wait a minute.', retry: true };
     case 404: case 405:
-      return { error: 'The room\'s server is too old for this page (it has no seats). Ask whoever runs it to update.' };
+      return { error: 'The room\'s server is too old (no seats). Ask whoever runs it to update.' };
     default: return { error: 'The room\'s door answered ' + res.status + '.', retry: true };
   }
 }
@@ -1627,9 +1777,9 @@ function reseat(mod) {
   reseating = takeSeat().then((got) => {
     if (got.node && got.node === nodeId) return;
     mod.zenohRoomStop = true;
-    const why = got.node ? 'the room\'s door no longer holds this page\'s seat.' : got.error;
+    const why = got.node ? 'the seat was lost.' : got.error;
     statusLine.textContent = 'room ' + ROOM.slot + ': not connected: ' + why + ' Reload the page to take a seat again.';
-    showRoomState(' -- not connected (reload the page)');
+    showRoomState(' -- not connected');
   }).finally(() => {
     mod.zenohSeatWait = false;
     reseating = null;
@@ -1715,22 +1865,22 @@ function onDoorNotice(slot, notice) {
 // files); wait: no WebSocket yet, or none open now.
 function doorLine() {
   if (!ZENOH_PASS || ROOM || PASS_WITHOUT_NODE) return null;
-  const connect = ' (an Asterism app connects it, e.g. Receiving)';
-  if (!doorState) return ['wait', 'Router: not connected yet' + connect];
-  if (!doorOpen) return ['wait', 'Router: not connected now' + connect];
-  if (doorState.verified) {
-    return ['ok', 'Checked by the router: this page is ' + nodeId +
-      ' with your certificate (the console\'s door). Files can go.'];
+  if ((passClaim === 'failed' || passClaim === 'expired') && !doorOpen) {
+    return ['refused', 'Router: ' + passTroubleText(PASS_UNTIL, Date.now())];
   }
+  if (!doorState && passClaim === 'trying') return ['wait', 'Router: taking the pass...'];
+  if (!doorState && passClaim === 'ok') return ['wait', 'Router: pass taken; not connected yet'];
+  if (!doorState) return ['wait', 'Router: not connected yet'];
+  if (!doorOpen) return ['wait', 'Router: not connected now'];
+  if (doorState.verified) return ['ok', 'Router: checked as ' + nodeId + '; files can go'];
   // The pass is someone else's (or this user's other name): the router binds
   // this page to that name, so it cannot act as the one it shows.
-  if (doorState.other) return ['shared', 'The door connected this page as ' + doorState.other + ', not as this ID: no files.'];
+  if (doorState.other) return ['shared', 'Router: connected as ' + doorState.other + ', not ' + nodeId + '; no files'];
   if (doorState.taken) {
-    return ['shared', 'Another page opened later from the console has taken over ' + nodeId +
-      '. This page is on the shared connection now: no files. Open it again from the console to send from here.'];
+    return ['shared', 'Router: ' + nodeId + ' taken over by a newer page; shared connection, no files. ' +
+      'Open the page again from the Console to send from here.'];
   }
-  return ['shared', 'Shared connection: the router does not check this name' +
-    (doorState.why ? ' (' + doorState.why + ')' : '') + '. No files.'];
+  return ['shared', 'Router: shared connection' + (doorState.why ? ' (' + doorState.why + ')' : '') + '; no files'];
 }
 
 // ---- the Network panel: the router, and the ID above -------------------
@@ -1741,7 +1891,6 @@ function doorLine() {
 const routerInput = document.getElementById('router-input');
 const routerNote = document.getElementById('router-note');
 const nodeStateEl = document.getElementById('node-state');
-const ROUTER_NOTE = 'used from the next start; ?zenoh= in the URL overrides it once';
 
 function storedRouter() {
   const v = readConfSettings().zenoh_router || '';
@@ -1751,12 +1900,12 @@ function storedRouter() {
 function showNetworkState() {
   if (nodeStateEl) {
     let text = nodeId ? 'node ' + nodeId : 'node: checking...';
-    if (ROOM) text = nodeId ? 'node ' + nodeId + ' (seat ' + roomSeat + ' in the room)' : 'node: the room gives a seat at start';
-    if (PASS_WITHOUT_NODE) text = 'node: none (the link has a pass but no node ID; not connecting)';
+    if (ROOM) text = nodeId ? 'node ' + nodeId + ' (seat ' + roomSeat + ')' : 'node: given at start';
+    if (PASS_WITHOUT_NODE) text = 'node: none';
     if (PASS_WITHOUT_NODE) { /* said above */ }
-    else if (nodeId && LINK_NODE && !ROOM) text += ' (from the link, this visit)';
-    else if (nodeId && !ROOM && homeWriter === false) text += ' (this tab only)';
-    else if ((nodeId || ROOM) && !nodeKept) text += ' (not kept: storage refused)';
+    else if (nodeId && LINK_NODE && !ROOM) text += ' (from the link)';
+    else if (nodeId && !ROOM && homeWriter === false) text += ' (second tab)';
+    else if ((nodeId || ROOM) && !nodeKept) text += ' (not kept)';
     nodeStateEl.textContent = text;
   }
   const doorEl = document.getElementById('door-state');
@@ -1777,20 +1926,16 @@ function showRoomState(extra) {
   const el = document.getElementById('room-state');
   if (!el) return;
   el.hidden = false;
-  el.textContent = 'Room ' + ROOM.slot + ' until ' + roomUntil() + ': keys under ' + ROOM_NAMESPACE +
-    '/, through the door with the room\'s key' + (extra || '');
+  el.textContent = 'Room ' + ROOM.slot + ' until ' + roomUntil() + (extra || '');
 }
 
 if (routerInput) {
   routerInput.value = storedRouter();
-  if (urlZenoh() && routerNote) {
-    routerNote.textContent = 'this visit: ' + urlZenoh() + ' (from the URL)';
-  }
-  if (ROOM && !LINK_REFUSED && routerNote) {
-    routerNote.textContent += '; room: set for this visit (not kept, sent on wss:// only)';
-  } else if (ZENOH_PASS && !PASS_WITHOUT_NODE && routerNote) {
-    routerNote.textContent += '; pass: set for this visit (not kept, sent on wss:// only)';
-  }
+  const visit = [];
+  if (urlZenoh()) visit.push('this visit: ' + urlZenoh() + ' (from the URL)');
+  if (ROOM && !LINK_REFUSED) visit.push('room: set for this visit');
+  else if (ZENOH_PASS && !PASS_WITHOUT_NODE) visit.push('pass: set for this visit');
+  if (routerNote) routerNote.textContent = visit.join('; ');
   routerInput.addEventListener('change', () => {
     const v = routerInput.value.trim();
     if (v && !ZENOH_RE.test(v)) {
@@ -1802,7 +1947,7 @@ if (routerInput) {
     else delete keys.zenoh_router;
     writeConfSettings(keys);
     routerSetHere = true;
-    routerNote.textContent = 'saved; ' + ROUTER_NOTE;
+    routerNote.textContent = 'saved; used from the next start';
   });
 }
 
@@ -1817,13 +1962,12 @@ function showStorageState() {
   let text;
   if (homeStore === 'persistent') {
     text = 'kept in this browser';
-    if (storageDurable === true) text += ', protected from eviction';
-    else if (storageDurable === false) text += ', but the browser may reclaim it';
+    if (storageDurable === true) text += ', protected';
+    else if (storageDurable === false) text += ', not protected';
   } else if (homeStore === 'second tab' || homeWriter === false) {
-    text = 'another tab has them open -- changes here are NOT saved';
+    text = 'NOT saved: open in another tab';
   } else {
-    text = 'not saved (this browser refuses storage; the tab keeps them only ' +
-           'while it is open)';
+    text = 'not saved: storage refused';
   }
   if (storageUsage) text += ' -- ' + storageUsage;
   storageStateEl.textContent = text;
@@ -2219,7 +2363,7 @@ function humanSize(n) {
 // can carry the pictures and music this is mostly going to be used for.
 function flushAndReport(prefix) {
   if (homeStore !== 'persistent' || !M) {
-    statusLine.textContent = prefix + ' (this browser is not keeping them)';
+    statusLine.textContent = prefix + ' (not kept)';
     return;
   }
   const t0 = performance.now();
@@ -2303,7 +2447,7 @@ async function restoreTarFile(file) {
   }
   flushAndReport('restored ' + got.files + ' file(s)' +
                  (got.settings ? ' and the settings' : '') +
-                 ' -- reload the page to let the machine see them');
+                 '; reload the page to use them');
 }
 
 if (addFilesBtn && addFilesInput) {
@@ -2636,7 +2780,7 @@ if (workRow && WORK_SUPPORTED) {
   workStopBtn.addEventListener('click', async () => {
     await workForget();
     workUnlink('not linked');
-    statusLine.textContent = 'the work folder is no longer watched';
+    statusLine.textContent = 'work folder unlinked';
   });
 
   // Coming back to a folder linked on an earlier visit. The handle is
@@ -3159,6 +3303,30 @@ async function driveLaunch(path, timeoutMs) {
   return { pid: Atomics.load(heap32, M._fmrb_wasm_launch_pid_ptr() >> 2) };
 }
 
+// Stop a user app by its pid (`kill`): the second slot in launch_wasm.c,
+// answered by the same input task. ok 1 = stopped, 0 = no such app,
+// -1 = not a user app's pid.
+async function driveKill(pid, timeoutMs) {
+  if (!M || !M._fmrb_wasm_kill_pid_ptr) throw new Error('this build has no kill');
+  const heap32 = new Int32Array(M.HEAPU8.buffer);
+  const reqIdx = M._fmrb_wasm_kill_req_ptr() >> 2;
+  const doneIdx = M._fmrb_wasm_kill_done_ptr() >> 2;
+  if (Atomics.load(heap32, reqIdx) !== Atomics.load(heap32, doneIdx)) {
+    throw new Error('a kill is still being answered');
+  }
+  Atomics.store(heap32, M._fmrb_wasm_kill_pid_ptr() >> 2, pid);
+  const req = Atomics.add(heap32, reqIdx, 1) + 1;
+  const deadline = performance.now() + timeoutMs;
+  while (Atomics.load(heap32, doneIdx) !== req) {
+    if (performance.now() > deadline) throw new Error('no answer to kill ' + pid);
+    await driveSleep(20);
+  }
+  const ok = Atomics.load(heap32, M._fmrb_wasm_kill_ok_ptr() >> 2);
+  if (ok < 0) throw new Error('kill ' + pid + ': user app pids only');
+  if (ok === 0) throw new Error('kill ' + pid + ': no such app');
+  return { killed: pid };
+}
+
 // One turn of the event loop for the latency probe below. setTimeout, not a
 // MessageChannel ping-pong: the machine's file calls are proxied to this
 // thread, and a tight MessageChannel loop starved them (measured: the whole
@@ -3369,6 +3537,7 @@ async function runDriveCommand(cmd) {
         running: !!M,
         width: canvas.width, height: canvas.height,
         frame: M ? M._fmrb_wasm_frame_seq() : 0,
+        shown: shownLine,
         home: homeStore,
         durable: storageDurable,
         node: nodeId,
@@ -3413,6 +3582,8 @@ async function runDriveCommand(cmd) {
     }
     case 'launch':
       return await driveLaunch(String(cmd.path || ''), (cmd.timeout || 25) * 1000);
+    case 'kill':
+      return await driveKill(Number(cmd.pid) | 0, (cmd.timeout || 25) * 1000);
     case 'seed': {
       // Replace the files put down at every boot (an empty set clears them);
       // they take effect from the next reload.
@@ -3460,6 +3631,99 @@ async function driveLoop() {
   }
 }
 if (DRIVE) driveLoop();
+
+// ---- ?receive=NAME: a page of the same origin sends an app and starts it --
+//
+// Another page served from this origin (the RPG editor in the browser) talks
+// to this one over a BroadcastChannel named by the parameter: it asks what
+// this build is (hello: the OS version and this mouth's version), puts the
+// files of an app where the App Store puts them, and launches or stops it.
+// The same commands as ?drive=1, a few of them only, and files only under
+// /flash/app/usr/ and /flash/home/. A BroadcastChannel reaches the pages of
+// this origin only, and the name is the sender's own (one per editor tab).
+//
+// Message in: {id, cmd: {op, ...}}; answer: {re: id, result} or {re: id, error}.
+// Not on the load coi-serviceworker is about to replace (that page is gone
+// before it could answer; the sender asks again).
+const RECEIVE = new URLSearchParams(location.search).get('receive');
+// The mouth's own version: what a sender checks besides the OS version.
+// 1: hello, status, fs (ls/cat/put/rm), launch, kill, reload.
+const RECEIVE_VERSION = 1;
+const RECEIVE_OPS = ['hello', 'status', 'fs', 'launch', 'kill', 'reload'];
+const RECEIVE_FS = ['/flash/app/usr/', '/flash/home/'];
+
+function receivePathOk(path) {
+  const p = String(path || '');
+  return !p.split('/').includes('..') && RECEIVE_FS.some((d) => p.startsWith(d) || p + '/' === d);
+}
+
+async function runReceiveCommand(cmd) {
+  switch (cmd.op) {
+    case 'hello':
+      return { os_version: window.FMRB_OS_VERSION || null, receive: RECEIVE_VERSION, ops: RECEIVE_OPS,
+               bundle: (window.FMRB_WASM_VER || '').replace(/^[?]v=/, '') || null };
+    case 'status':
+    case 'reload':
+      return runDriveCommand({ op: cmd.op });
+    case 'fs':
+      if (!['ls', 'cat', 'put', 'rm'].includes(cmd.action)) throw new Error('not here: fs ' + cmd.action);
+      if (!receivePathOk(cmd.path)) throw new Error('not here: ' + cmd.path);
+      return runDriveCommand({ op: 'fs', action: cmd.action, path: cmd.path, base64: cmd.base64 });
+    case 'launch':
+      if (!String(cmd.path || '').startsWith('/app/usr/') || String(cmd.path).split('/').includes('..')) {
+        throw new Error('not here: ' + cmd.path);
+      }
+      return runDriveCommand({ op: 'launch', path: cmd.path, timeout: cmd.timeout });
+    case 'kill':
+      return runDriveCommand({ op: 'kill', pid: cmd.pid, timeout: cmd.timeout });
+    default:
+      throw new Error('unknown op: ' + cmd.op);
+  }
+}
+
+if (RECEIVE && typeof BroadcastChannel !== 'undefined' &&
+    !(typeof crossOriginIsolated !== 'undefined' && !crossOriginIsolated)) {
+  const ch = new BroadcastChannel(RECEIVE);
+  let chain = Promise.resolve();
+  ch.onmessage = (ev) => {
+    const m = ev.data;
+    if (!m || m.id === undefined || !m.cmd) return;
+    // One at a time, in the order they came (as the drive loop does).
+    chain = chain.then(async () => {
+      try {
+        ch.postMessage({ re: m.id, result: await runReceiveCommand(m.cmd) });
+      } catch (e) {
+        ch.postMessage({ re: m.id, error: String(e && e.message ? e.message : e) });
+      }
+    });
+  };
+}
+
+// The pass, taken for this page now (see "pass claim" at the top). Not
+// on the load that coi-serviceworker is about to replace: that page would
+// take the pass with a key the reloaded page does not have.
+function claimPassNow() {
+  if (typeof crossOriginIsolated !== 'undefined' && !crossOriginIsolated) return;
+  const plan = passClaimPlan({
+    pass: ZENOH_PASS, page: ZENOH_PAGE, until: PASS_UNTIL, nowMs: Date.now(), room: !!ROOM_KEY,
+    refused: LINK_REFUSED, locator: urlZenoh() || storedRouter(), protocol: location.protocol,
+  });
+  const trouble = (state) => {
+    passClaim = state;
+    statusLine.textContent = 'the network: ' + passTroubleText(PASS_UNTIL, Date.now());
+    showNetworkState();
+  };
+  if (plan.expired) { trouble('expired'); return; }
+  if (!plan.url) return;
+  passClaim = 'trying';
+  showNetworkState();
+  claimPassAt(plan.url, WebSocket, (ok) => {
+    if (!ok) { trouble('failed'); return; }
+    passClaim = 'ok';
+    showNetworkState();
+  }, 1500, 20000);
+}
+claimPassNow();
 
 // ?autostart=1 presses the power switch itself -- the headless regression's
 // hand. No gesture means the AudioContext may be refused; that path already

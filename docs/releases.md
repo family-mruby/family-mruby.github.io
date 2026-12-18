@@ -8,6 +8,17 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.6.0 — 2026-12-19
+
+Apps start with much less memory: gems only some apps use (Asterism, MIDI, the network, JSON
+and a few more) are set up the first time an app names them, so a small app takes about half of
+what it did. Scrolling a map is smooth on the P4 boards and in the browser, sprites can change
+their order and show part of their image, Modern machines get four extra canvases, and the editor
+keeps its argument hints in long documents. The scrollbar and the launcher's windows are rounder.
+RPG Demo 2.0, Star Well and the RPG engine are in the App Store's development tab.
+
+NARYA v3's WROVER must be rewritten (display firmware 3.6.0); the flash layout does not change.
+
 ## 3.5.3 — 2026-12-12
 
 The launcher's tabs now follow each app's category (Develop, Tools, Games, Media, Devices,
