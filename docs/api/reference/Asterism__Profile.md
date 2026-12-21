@@ -39,4 +39,4 @@ p = Asterism::Profile.check(raw)
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

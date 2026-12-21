@@ -20,6 +20,21 @@ Load a map file
 map = TileMap.new("/app/img/world.map.bin")
 ```
 
+### TileMap.from_bytes
+
+<pre class="fmrb-sig"><code>from_bytes(<a href="../String/">String</a> data) -&gt; TileMap</code></pre>
+
+Make a map from a String
+
+Either the bytes of a `.map.bin` or the text of a `.map.json`. For a map
+kept in one file with other tables: cut it out and hand it here. A
+`.map.bin` String is **used as it is, not copied**, so `set_tile` writes
+into it.
+```ruby
+bin = File.read(path)
+map = TileMap.from_bytes(bin)
+```
+
 ## Instance methods
 
 ### TileMap#width
@@ -148,6 +163,21 @@ picks the layer.
 t = map.tile_at(3, 5)
 ```
 
+### TileMap#set_tile
+
+<pre class="fmrb-sig"><code>set_tile(<a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y, <a href="../Integer/">Integer</a>? id, ?layer: <a href="../Integer/">Integer</a>) -&gt; void</code></pre>
+
+Change the tile number at that square
+
+An opened chest, an opened door. The coordinates are **tiles**; nil
+empties the square. On a `.map.bin` map the number is 0 to 254. Outside
+the map or a missing layer raises ArgumentError. **A TileRing is not
+told**: when one shows the map, call `ring.invalidate(x, y)`.
+```ruby
+map.set_tile(x, y, OPEN_CHEST)
+ring.invalidate(x, y)
+```
+
 ### TileMap#walkable?
 
 <pre class="fmrb-sig"><code>walkable?(<a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y) -&gt; bool</code></pre>
@@ -215,4 +245,4 @@ map.render_view(sheet,
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

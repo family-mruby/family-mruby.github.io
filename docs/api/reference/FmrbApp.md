@@ -418,6 +418,42 @@ m = FmrbApp.app_meta(
 m["app_screen_name"] if m
 ```
 
+### FmrbApp.app_dir
+
+<pre class="fmrb-sig"><code>app_dir() -&gt; <a href="../String/">String</a>?</code></pre>
+
+The directory of the running app
+
+The directory of the script that was
+started (no / at the end). An app from
+the store is in /app/usr/<id> or on
+the SD card, /mnt/sd/app/usr/<id>, so
+it reads its pictures, sounds and other
+.rb files from here. nil when unknown.
+Firmware up to 3.6.0 has none: ask
+respond_to? first.
+```ruby
+dir = FmrbApp.app_dir
+require "#{dir}/stage"
+```
+
+### FmrbApp.app_dir_of
+
+<pre class="fmrb-sig"><code>app_dir_of(<a href="../String/">String</a> id) -&gt; <a href="../String/">String</a>?</code></pre>
+
+Where another installed app is
+
+The directory of the app id the store
+installed: the board's own storage
+(/app/usr/<id>) first, then the SD card
+(/mnt/sd/app/usr/<id>); nil when it is
+in neither. For requiring another app's
+.rb files.
+```ruby
+dir = FmrbApp.app_dir_of("rd_engine")
+require "#{dir}/rd_engine" if dir
+```
+
 ### FmrbApp.free_bytes
 
 <pre class="fmrb-sig"><code>free_bytes(<a href="../String/">String</a> path) -&gt; <a href="../Integer/">Integer</a>?</code></pre>
@@ -1518,24 +1554,46 @@ toggle_fullscreen if sc == 0x44
 
 ### FmrbApp#create_canvas_gfx
 
-<pre class="fmrb-sig"><code>create_canvas_gfx(<a href="../Integer/">Integer</a> width, <a href="../Integer/">Integer</a> height) -&gt; <a href="../FmrbGfx/">FmrbGfx</a></code></pre>
+<pre class="fmrb-sig"><code>create_canvas_gfx(
+  width: <a href="../Integer/">Integer</a>,
+  height: <a href="../Integer/">Integer</a>,
+  ?z_offset: <a href="../Integer/">Integer</a>,
+  ?transparent: bool,
+  ?transparent_color: <a href="../Integer/">Integer</a>
+) -&gt; <a href="../FmrbGfx/">FmrbGfx</a></code></pre>
 
 Make a second canvas of its own
 
 Makes another canvas owned by this app and returns an FmrbGfx bound to
-it. It is deleted when the app ends, a crash included.
+it. It is deleted when the app ends, a crash included. Up to four per
+app on Modern and two on Retro (the simulator: those of the machine it
+stands in for); past that a RuntimeError, `Extra canvas limit reached
+(2, Retro)`.
 
-**It takes keyword arguments** -- the signature above is written
-positionally because the type engine has no keywords. The real call is:
+**Takes keyword arguments** (width: and height: are required).
+
+- `z_offset:` (1 when left out): the stacking order, added to the app's
+  own canvas's. 1 is above the app's canvas, -1 below
+- `transparent:` (false when left out): true leaves out the pixels of
+  `transparent_color:` so the canvas below shows. For a window over a
+  map, make the upper canvas this way
+- `transparent_color:` (RGB332, 0 when left out): the colour left out.
+  A new canvas is all 0, so with 0 it is see-through until drawn on
 
 ```ruby
-g = create_canvas_gfx(
-  width: 200, height: 100)
-g.present(20, 40)
+map = create_canvas_gfx(
+  width: 192, height: 192)
+ui = create_canvas_gfx(
+  width: 320, height: 240,
+  z_offset: 2, transparent: true,
+  transparent_color: 0)
 ```
 
 **Meant for fullscreen apps.** The window manager does not follow extra
 canvases across a change of focus.
+
+Show and hide it with `set_visible` on the FmrbGfx returned. The form
+without the wrapper is `create_canvas_gfx_raw` (for Lua, Python, wasm).
 
 ### FmrbApp#delete_canvas_gfx
 
@@ -1545,6 +1603,42 @@ Let go of a canvas it made
 
 ```ruby
 delete_canvas_gfx(@layer)
+```
+
+### FmrbApp#create_canvas_gfx_raw
+
+<pre class="fmrb-sig"><code>create_canvas_gfx_raw(
+  <a href="../Integer/">Integer</a> width,
+  <a href="../Integer/">Integer</a> height,
+  <a href="../Integer/">Integer</a> z_offset,
+  bool transparent,
+  <a href="../Integer/">Integer</a> transparent_color
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Make an extra canvas (all arguments)
+
+The wrapper is create_canvas_gfx (Ruby uses that). The result is a
+drawer number, which in Lua, Python and wasm is the receiver of FmrbGfx
+as it is (the Lua and Python wrappers return an FmrbGfx). transparent is
+a bool, transparent_color RGB332. As many as create_canvas_gfx allows
+(four on Modern, two on Retro; past that it fails). In a window app the
+window manager does not follow it across a change of focus.
+```ruby
+d = create_canvas_gfx_raw(
+  192, 192, 1, false, 0)
+```
+
+### FmrbApp#delete_canvas_gfx_raw
+
+<pre class="fmrb-sig"><code>delete_canvas_gfx_raw(<a href="../Integer/">Integer</a> gfx) -&gt; void</code></pre>
+
+Let go of an extra canvas (all arguments)
+
+Takes the number create_canvas_gfx_raw returned: deletes the canvas and
+closes the number. One that is not on an extra canvas is an
+ArgumentError. The wrapper is delete_canvas_gfx.
+```ruby
+delete_canvas_gfx_raw(d)
 ```
 
 ### FmrbApp#app_settings
@@ -1923,4 +2017,4 @@ idle_gc   #=> false (not asked for yet)
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

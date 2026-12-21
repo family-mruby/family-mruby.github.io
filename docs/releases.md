@@ -8,6 +8,16 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.7.0 — 2026-12-21
+
+The Modern machines, the Linux build and the browser build run Ruby gems such as rack, Sinatra and
+mqtt, installed from the App Store or with `gem install`, and serve Web apps written as a `config.ru`.
+An app's memory now grows by pages as it needs it, the App Store has tabs and keeps an app's actions
+under its details, and buttons and tabs have rounded corners.
+
+NARYA v3's WROVER does not need to be rewritten (display firmware stays 3.6.0); the flash layout does
+not change.
+
 ## 3.6.0 — 2026-12-19
 
 Apps start with much less memory: gems only some apps use (Asterism, MIDI, the network, JSON

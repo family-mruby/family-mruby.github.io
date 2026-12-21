@@ -15,7 +15,17 @@ What is drawn here is put on the screen with a SpriteInstance.
 Make an image (the size is in pixels)
 
 **Takes keyword arguments**; the signature is positional because the type
-engine has none.
+engine has none. The whole machine holds at most 256 images on Modern and
+64 on Retro (the desktop and the other apps too; the simulator: those of
+the machine it stands in for). When one cannot be made it raises
+RuntimeError, whose message gives the limit. Put many pictures on one
+sheet and choose the rect with `SpriteInstance#source_rect=`.
+
+Pixels of `transparent_color:` are left out. **A colour other than 0**
+works on the Modern ESP32, the Linux program and the browser from the
+firmware after 3.5.3; before that only 0 is left out there (the
+simulator and Retro always did). An app keyed on another colour sets
+`app_min_os` in its .app.toml to a version after 3.5.3.
 ```ruby
 img = SpriteImage.new(gfx,
       width: 16, height: 16,
@@ -85,7 +95,8 @@ Change the see-through colour
 
 From now on the pixels of color are left out where the image is placed
 or stamped; use false draws every pixel. Drawing asked for earlier keeps
-the old colour.
+the old colour. Which firmware leaves out a colour other than 0 on a
+sprite: see `SpriteImage.new`.
 ```ruby
 img.set_transparent(0xE3)
 img.set_transparent(0, false)
@@ -171,4 +182,4 @@ img.destroy
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

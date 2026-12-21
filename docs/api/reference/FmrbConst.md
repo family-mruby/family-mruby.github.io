@@ -199,6 +199,17 @@ Returns "-" while unknown and on linux. `MAC_ADDRESS` is the start-up value.
 FmrbConst.bt_mac   #=> "AA:BB:CC:DD:EE:FF"
 ```
 
+### FmrbConst.os_version_label
+
+<pre class="fmrb-sig"><code>os_version_label() -&gt; <a href="../String/">String</a></code></pre>
+
+OS version for display (dev mark on a trial build)
+
+A trial browser build says "3.5.3 (dev 1a2b3c4d)". Compare versions with `OS_VERSION`.
+```ruby
+FmrbConst.os_version_label   #=> "3.5.3"
+```
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

@@ -20,6 +20,19 @@ web の地図エディタが書き出した JSON を読む。
 map = TileMap.new("/app/img/world.map.bin")
 ```
 
+### TileMap.from_bytes
+
+<pre class="fmrb-sig"><code>from_bytes(<a href="../String/">String</a> data) -&gt; TileMap</code></pre>
+
+文字列から地図を作る
+
+`.map.bin` の中身 (バイト列) でも `.map.json` の文字列でもよい。地図をほかの表と 1 つのファイルに入れたとき、切り出して渡す。
+`.map.bin` の文字列は**写さずにそのまま使う**ので、`set_tile` はその文字列を書き換える。
+```ruby
+bin = File.read(path)
+map = TileMap.from_bytes(bin)
+```
+
 ## インスタンスメソッド
 
 ### TileMap#width
@@ -146,6 +159,20 @@ map.walkable_tiles
 t = map.tile_at(3, 5)
 ```
 
+### TileMap#set_tile
+
+<pre class="fmrb-sig"><code>set_tile(<a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y, <a href="../Integer/">Integer</a>? id, ?layer: <a href="../Integer/">Integer</a>) -&gt; void</code></pre>
+
+そのマスのタイル番号を変える
+
+開いた宝箱・開いた扉など。**升目の座標**。nil で空のマスにする。
+`.map.bin` の地図では番号は 0〜254。地図の外・無い段は ArgumentError。
+**TileRing には伝わらない**: 見せているなら `ring.invalidate(x, y)` を呼ぶ。
+```ruby
+map.set_tile(x, y, OPEN_CHEST)
+ring.invalidate(x, y)
+```
+
 ### TileMap#walkable?
 
 <pre class="fmrb-sig"><code>walkable?(<a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y) -&gt; bool</code></pre>
@@ -210,4 +237,4 @@ map.render_view(sheet,
 
 ---
 
-*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*

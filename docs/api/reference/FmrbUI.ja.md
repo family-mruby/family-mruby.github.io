@@ -186,13 +186,37 @@ x, y, w, h は**バーそのもの**の矩形で、動かす一覧のもので�
 **位置を持つのはアプリ**です。キーなどで動かしたら `set_value`、件数が変わったら `set_range` で入れ、バーを押されたら `value` で読み戻します。ホイールには応えません (`wheel_rows` で自分で受ける)。
 
 **押した瞬間に** handle が id を返し (離したときではない)、押し続けても返るのは最初の 1 回だけです。1 回で 1 つ動き、端で押したときは返りません。押している間の向きは `direction` で読み、繰り返しはアプリがします。全部が見えている (total が visible 以下の) 間は何も描かず、
-**クリックも後ろの一覧へ通ります**。作るのは on_create が前提です (作る呼び出しは確保が起きる。大きさが変わるアプリは on_resize で作り直す)。
+**クリックも後ろの一覧へ通ります**。作るのは on_create が前提です (作る呼び出しは確保が起きる。大きさが変わるアプリは on_resize で作り直す)。大きさを変えられる Window で右下の角まで届くバーは、角 (`resize_corner`)
+の分だけ自分で短く描き、そこへの押しも受けません。
 ```ruby
 @ui.scrollbar(:sb, w - 10, y, 10, h,
               0, rows, 0)
 # ...
 @ui.set_range(:sb, @files.size, rows)
 @ui.set_value(:sb, @scroll)
+```
+
+### FmrbUI#tabs
+
+<pre class="fmrb-sig"><code>tabs(
+  <a href="../Symbol/">Symbol</a> id,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> w,
+  <a href="../Integer/">Integer</a> h,
+  <a href="../Array/">Array</a>[<a href="../String/">String</a>] labels,
+  ?selected: <a href="../Integer/">Integer</a>,
+  ?text_size: <a href="../Integer/">Integer</a>
+) -&gt; <a href="../FmrbUITabs/">FmrbUITabs</a></code></pre>
+
+タブの並びを置く
+
+labels の 1 つにタブ 1 つを x から左詰めで並べ、下の線を w いっぱいに引きます。選んでいるタブは背が高く上辺に強調色の帯があり、下の線が開いて中身とつながります。タブの幅は文字に合わせます (最小幅あり。文字は切らないので短く)。`selected:` (省略すると 0) は最初に選ぶ添字です。
+**選びが変わったときだけ** handle が id を返し、`value` が添字です。クリックで選び (離したとき)、クリックしたあとは焦点を持ち、左右のキーで隣へ移ります (端で止まり、巡回しません)。`focus` で焦点を渡すこともできます。描くのはタブの所と下の線だけで、最後のタブより右 (線の上) はアプリの物です。小さな部品 (再読み込みの印など) を置けて、そこへのクリックもアプリに届きます。初めて使うときに読み込むので、使わないアプリの VM は増えません。
+```ruby
+@ui.tabs(:tabs, 0, 2, w, 15, ["Find", "Installed", "Lists"])
+# ...
+when :tabs then show_face(@ui.value(:tabs))
 ```
 
 ### FmrbUI#option_text
@@ -256,7 +280,7 @@ name = @ui.field_text(:name)
 
 焦点を当てる
 
-nil を渡すと焦点を外します。文字入力欄以外を渡した場合も外れます。
+nil を渡すと焦点を外します。文字入力欄とタブ以外を渡した場合も外れます。
 ```ruby
 @ui.focus(:name)
 @ui.focus(nil)
@@ -473,4 +497,4 @@ c = @ui.bg
 
 ---
 
-*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*

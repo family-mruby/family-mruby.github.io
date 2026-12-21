@@ -409,7 +409,7 @@ gfx.fill_round_rect(10, 10, 80, 40,
 角の丸いボタンの絵を描く
 
 地を fill で塗り、label を fg で中央に描く (今のフォント)。**絵だけ**で、押せる範囲は持たない。毎回描く画面では FmrbUI::HitAreas#add と
-2 行で使う。8 番目に角の半径を渡せる (既定 3)。
+2 行で使う。8 番目に角の半径を渡せる (既定は FmrbUI の部品と同じ 2)。
 
 ```ruby
 @gfx.draw_button(x, y, 60, 16, "OK",
@@ -1084,7 +1084,8 @@ gfx.present_raw(0, 0, false)
 
 この画面を片づける
 
-自分で作った canvas を片づける。アプリの終了時には自動で消えるので、途中で要らなくなったときだけ呼ぶ。
+自分で作った canvas を片づける。アプリの終了時には自動で消えるので、途中で要らなくなったときだけ呼ぶ。`create_canvas_gfx` の canvas は消え、枠が空く (`delete_canvas_gfx` と同じ)。アプリ本体の canvas (`gfx`・
+`window_gfx`・壁紙) では、この FmrbGfx が使えなくなるだけで canvas は残る。
 ```ruby
 g = create_canvas_gfx(width: 64,
                      height: 64)
@@ -1104,9 +1105,19 @@ g.destroy
 
 canvas より小さい表示範囲を、canvas の上で動かす。canvas は輪として扱われ、元の四角は端で回り込む。表示範囲より少し大きい canvas を用意し、動いた分だけ新しく見えるところにタイルを描き足せば、大きな地図を描き直さずに流せる。
 
-Modern (ESP32-P4) だけの機能で、Retro の描画側はこの命令を無視する。
-FmrbConst::CHIP_MODEL == "ESP32-P4" で分ける。
+動かした表示範囲が画面に出るのは、次にどれかの canvas を present したとき
+(その present と同じ 1 こまで)。地図の上に人などを描くなら、表示範囲を動かし、人を置いてから present すれば、背景と人がずれずに動く。地図の
+canvas そのものを present しなくてよい。
+
+効くのは core が自分で描く所: Modern の ESP32、Linux 版、ブラウザ版。
+Retro の ESP32 と Linux の sim (Retro・Modern とも) の描画側はこの命令を無視し、canvas 全体が出る。HW_FAMILY だけでは Modern の sim が入るので、
+BOARD と NATIVE も見て分ける。sim では効かないので、輪の道は
+Linux 版かブラウザ版で試す。
 ```ruby
+@scroll =
+  FmrbConst::HW_FAMILY == "modern" &&
+  (FmrbConst::BOARD != "linux" ||
+   FmrbConst::NATIVE)
 @map_gfx.set_viewport(vx % bw, vy % bh,
                       160, 120)
 ```
@@ -1117,11 +1128,36 @@ FmrbConst::CHIP_MODEL == "ESP32-P4" で分ける。
 
 ずらした場所を元に戻す
 
-set_viewport で決めた切り出しをやめ、canvas 全体を合成に戻す。
-set_viewport と同じく Modern (ESP32-P4) だけで効く。
+set_viewport で決めた切り出しをやめ、canvas 全体を合成に戻す。効く所は set_viewport と同じ (Modern の ESP32、Linux 版、ブラウザ版)。
 ```ruby
 @map_gfx.set_viewport(8, 0, 160, 120)
 @map_gfx.clear_viewport
+```
+
+### FmrbGfx#set_visible
+
+<pre class="fmrb-sig"><code>set_visible(bool visible) -&gt; FmrbGfx</code></pre>
+
+追加の canvas を見せる・隠す
+
+`create_canvas_gfx` で作った canvas だけに効く。隠しても中身は残り、
+`set_visible(true)` で、隠す前に最後に present した絵がそのまま出る。隠している間の present は画面に出さない (絵も写さない) ので、隠したまま描き続けてよい。見せた後の次の present で新しい絵になる。一時停止 (Ctrl+Tab で裏へ回す) から戻っても、隠した canvas は隠れたまま。アプリ本体の canvas (`gfx`・`window_gfx`・壁紙) に呼ぶと ArgumentError:
+Window の見え方は Window の管理側が決めるため。
+```ruby
+@menu.set_visible(false)
+@menu.set_visible(true)
+```
+
+### FmrbGfx#visible?
+
+<pre class="fmrb-sig"><code>visible?() -&gt; bool</code></pre>
+
+見せているか
+
+`set_visible` で決めた値。作ったばかりの canvas と、アプリ本体の canvas は
+true。一時停止で隠れている間も、アプリが決めた値を返す。
+```ruby
+@menu.set_visible(!@menu.visible?)
 ```
 
 ### FmrbGfx#set_composite_regions
@@ -1192,7 +1228,9 @@ gfx.clear_sprite_clip
 スプライトの絵を作る
 
 描画側に width x height の絵を作り、番号を返す。use_transparent が真なら
-transparent_color の画素は抜ける。包みは SpriteImage.new。
+transparent_color の画素は抜ける。包みは SpriteImage.new。絵の数は端末全体で (デスクトップとほかのアプリも合わせて) Modern 256 枚・
+Retro 64 枚まで (sim は模した機種の数)。多くの絵は 1 枚のシートにまとめて、
+set_sprite_source で矩形を選ぶとよい。
 ```ruby
 id = gfx.create_sprite_image(16, 16,
                              0x00, true)
@@ -1283,7 +1321,8 @@ gfx.set_sprite_image_transparent(
 
 スプライトの絵を画面に置く
 
-置いた絵の番号を返す。image_ids はパラパラ漫画の絵の番号 (1〜8 枚)。座標は原点から (絵に描いている間も)。z が大きいほど手前。包みは SpriteInstance.new。
+置いた絵の番号を返す。image_ids はパラパラ漫画の絵の番号で、Modern は 1〜16 枚、
+Retro は 1〜8 枚 (sim は模した機種の数。超えると ArgumentError)。座標は原点から (絵に描いている間も)。z が大きいほど手前 (同じ z どうしの順は決まっていない。後から変えるのは set_sprite_z)。包みは SpriteInstance.new。
 ```ruby
 sp = gfx.create_sprite_instance(
   [id1, id2], 40, 80, 0)
@@ -1333,6 +1372,37 @@ gfx.set_sprite_visible(sp, false)
 0 が 1 枚目。包みは SpriteInstance#frame=。
 ```ruby
 gfx.set_sprite_frame(sp, 1)
+```
+
+### FmrbGfx#set_sprite_source
+
+<pre class="fmrb-sig"><code>set_sprite_source(
+  <a href="../Integer/">Integer</a> instance_id,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> w,
+  <a href="../Integer/">Integer</a> h
+) -&gt; FmrbGfx</code></pre>
+
+置いた絵に、絵の一部の矩形だけを出させる
+
+今のこまの絵のうち (x, y, w, h) の矩形だけを、置いた位置に出す。人の 4 向き× 2 歩を 1 枚のシートに並べ、歩くたびに矩形を替える、という使い方。
+w か h が 0 なら絵の全体に戻る。矩形は絵の中に切る (はみ出した所は描かない)。透ける色は絵のまま。包みは SpriteInstance#source_rect=。
+```ruby
+gfx.set_sprite_source(sp,
+  16, 0, 16, 16)
+```
+
+### FmrbGfx#set_sprite_z
+
+<pre class="fmrb-sig"><code>set_sprite_z(<a href="../Integer/">Integer</a> instance_id, <a href="../Integer/">Integer</a> z) -&gt; FmrbGfx</code></pre>
+
+置いた絵の重なりの順 (z) を変える
+
+z が大きいほど手前 (create_sprite_instance の z と同じ)。次の present の合成から新しい順で重なる。同じ z どうしの順は決まっていない (重なる物には違う z を)。z は -32768〜32767 (外れると ArgumentError)。包みは SpriteInstance#z=。
+```ruby
+gfx.set_sprite_z(sp, 120)
+gfx.present
 ```
 
 ### FmrbGfx#delete_all_sprites
@@ -1481,4 +1551,4 @@ st[:size]
 
 ---
 
-*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*

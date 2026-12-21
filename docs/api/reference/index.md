@@ -6,10 +6,10 @@ Every class an app can use, with every method, constant and example the API sign
 
 | Class / module | What it is | Methods |
 |---|---|---|
-| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | The base of every app; inherit from it | 138 |
+| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | The base of every app; inherit from it | 142 |
 | <span class="fmrb-name">[`FmrbAssoc`](FmrbAssoc.md)</span> | Which app opens which file | 5 |
 | <span class="fmrb-name">[`FmrbColors`](FmrbColors.md)</span> | The colour-name table, and /home/colors.toml | 11 |
-| <span class="fmrb-name">[`FmrbConst`](FmrbConst.md)</span> | Constants: machine, build, keys, theme | 1 |
+| <span class="fmrb-name">[`FmrbConst`](FmrbConst.md)</span> | Constants: machine, build, keys, theme | 2 |
 | <span class="fmrb-name">[`FmrbI18n`](FmrbI18n.md)</span> | Switch the display between Japanese and English | 8 |
 | <span class="fmrb-name">[`FmrbReceiveConf`](FmrbReceiveConf.md)</span> | Read and write the receive settings | 19 |
 | <span class="fmrb-name">[`FmrbSystem`](FmrbSystem.md)</span> | The machine's settings and services | 40 |
@@ -24,10 +24,10 @@ Every class an app can use, with every method, constant and example the API sign
 |---|---|---|
 | <span class="fmrb-name">[`BMP332`](BMP332.md)</span> | RGB332 pictures (8-bit BMP and palette PNG) | 7 |
 | <span class="fmrb-name">[`Fmrb::Raycast`](Fmrb__Raycast.md)</span> | Ray casting over a grid map | 14 |
-| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 94 |
+| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 98 |
 | <span class="fmrb-name">[`FmrbHitMask`](FmrbHitMask.md)</span> | The hit shape of a frameless window, per pixel | 7 |
 | <span class="fmrb-name">[`FmrbText`](FmrbText.md)</span> | Fit and wrap a text in pixels | 3 |
-| <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | Widget container | 30 |
+| <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | Widget container | 31 |
 | <span class="fmrb-name">[`FmrbUI::Button`](FmrbUI__Button.md)</span> | A push button | 1 |
 | <span class="fmrb-name">[`FmrbUI::Enum`](FmrbUI__Enum.md)</span> | A choice picker | 1 |
 | <span class="fmrb-name">[`FmrbUI::HitAreas`](FmrbUI__HitAreas.md)</span> | Click targets of a screen redrawn every time | 5 |
@@ -37,14 +37,15 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`FmrbUI::TextField`](FmrbUI__TextField.md)</span> | A one-line text field | 3 |
 | <span class="fmrb-name">[`FmrbUI::Toggle`](FmrbUI__Toggle.md)</span> | An on/off toggle | 5 |
 | <span class="fmrb-name">[`FmrbUI::Widget`](FmrbUI__Widget.md)</span> | What every widget has | 13 |
+| <span class="fmrb-name">[`FmrbUITabs`](FmrbUITabs.md)</span> | A row of tabs | 2 |
 | <span class="fmrb-name">[`FmrbVideo`](FmrbVideo.md)</span> | A handle on the video being played | 9 |
 | <span class="fmrb-name">[`GfxBlock`](GfxBlock.md)</span> | A draft for drawing the same shape over and over | 4 |
 | <span class="fmrb-name">[`P5`](P5.md)</span> | Draw in the style of p5.js | 43 |
 | <span class="fmrb-name">[`SpriteImage`](SpriteImage.md)</span> | The picture data of a sprite | 13 |
-| <span class="fmrb-name">[`SpriteInstance`](SpriteInstance.md)</span> | One sprite placed on the screen | 11 |
-| <span class="fmrb-name">[`TileMap`](TileMap.md)</span> | The map itself | 17 |
-| <span class="fmrb-name">[`TileRing`](TileRing.md)</span> | Redraws only what is in view | 4 |
-| <span class="fmrb-name">[`TileSheet`](TileSheet.md)</span> | One picture with tiles laid side by side | 8 |
+| <span class="fmrb-name">[`SpriteInstance`](SpriteInstance.md)</span> | One sprite placed on the screen | 15 |
+| <span class="fmrb-name">[`TileMap`](TileMap.md)</span> | The map itself | 19 |
+| <span class="fmrb-name">[`TileRing`](TileRing.md)</span> | Redraws only what is in view | 6 |
+| <span class="fmrb-name">[`TileSheet`](TileSheet.md)</span> | One picture with tiles laid side by side | 9 |
 
 ## Sound
 
@@ -195,4 +196,4 @@ Every class an app can use, with every method, constant and example the API sign
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

@@ -16,7 +16,8 @@ Tiles are taken out by number and drawn.
   cols: <a href="../Integer/">Integer</a>,
   ?rows: <a href="../Integer/">Integer</a>,
   ?tile_size: <a href="../Integer/">Integer</a>,
-  ?source: <a href="../String/">String</a>
+  ?source: <a href="../String/">String</a>,
+  ?transparent_color: <a href="../Integer/">Integer</a>
 ) -&gt; TileSheet</code></pre>
 
 Load a sheet of tiles
@@ -25,7 +26,9 @@ Reads a grid of pictures from one PNG (or BMP).
 **Takes keyword arguments** (cols: is required; `tile_size:` is 16 when left
 out). path is on the graphics side: send it with
 sync_file first. Without rows:, give source: the picture on this side,
-whose header has the height.
+whose header has the height. Pixels of `transparent_color:` (RGB332, 0
+when left out) are left out when stamped, on every display. The keyword
+is there from the firmware after 3.5.3 (always 0 before).
 ```ruby
 gfx.sync_file(src, dest: dst)
 sheet = TileSheet.new(gfx, dst,
@@ -47,6 +50,16 @@ rows = h / 16
 ```
 
 ## Instance methods
+
+### TileSheet#gfx
+
+<pre class="fmrb-sig"><code>gfx() -&gt; <a href="../FmrbGfx/">FmrbGfx</a></code></pre>
+
+The canvas it stamps on
+
+```ruby
+g = sheet.gfx
+```
 
 ### TileSheet#image
 
@@ -121,4 +134,4 @@ sheet.destroy
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

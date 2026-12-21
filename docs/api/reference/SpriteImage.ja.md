@@ -14,7 +14,13 @@
 
 絵を作る (大きさはドット)
 
-**キーワード引数で呼ぶ** (上の形は型推論の都合)。
+**キーワード引数で呼ぶ** (上の形は型推論の都合)。絵の数は端末全体で Modern 256 枚・Retro 64 枚まで (デスクトップとほかのアプリも合わせて。sim は模した機種の数)。作れないと RuntimeError で、文に上限の数が出る。たくさんの絵は 1 枚のシートにまとめ、
+`SpriteInstance#source_rect=` で矩形を選ぶ。
+
+`transparent_color:` の色の画素が抜ける。**0 以外の色**は、Modern の
+ESP32・Linux 版・ブラウザ版では 3.5.3 より後のファームで効き、それまでは
+0 しか抜けない (sim と Retro は前から効く)。0 以外を使うアプリは
+.app.toml の `app_min_os` を 3.5.3 より後の版にする。
 ```ruby
 img = SpriteImage.new(gfx,
       width: 16, height: 16,
@@ -82,7 +88,7 @@ img.use_transparent?
 
 透ける色を替える
 
-これから置く・押すとき color の画素が抜ける。use に false を渡すと全部の画素を描く。前に頼んだ描画は前の色のまま。
+これから置く・押すとき color の画素が抜ける。use に false を渡すと全部の画素を描く。前に頼んだ描画は前の色のまま。0 以外の色がスプライトで効く版は `SpriteImage.new` の説明。
 ```ruby
 img.set_transparent(0xE3)
 img.set_transparent(0, false)
@@ -163,4 +169,4 @@ img.destroy
 
 ---
 
-*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*

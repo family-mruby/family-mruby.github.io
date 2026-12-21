@@ -438,7 +438,7 @@ Draw the picture of a rounded button
 Fills it with fill and centres label in fg with the current font.
 **Only the picture**: it has no click target. On a screen redrawn every time,
 pair it with FmrbUI::HitAreas#add. An eighth argument sets the corner
-radius (default 3).
+radius (by default 2, as FmrbUI's widgets).
 
 ```ruby
 @gfx.draw_button(x, y, 60, 16, "OK",
@@ -1177,7 +1177,10 @@ gfx.present_raw(0, 0, false)
 Let go of this canvas
 
 Throws away a canvas made by the app. They go on their own when the
-app ends, so this is for one that is finished with early.
+app ends, so this is for one that is finished with early. A canvas of
+`create_canvas_gfx` is deleted and its slot freed (as by
+`delete_canvas_gfx`). On the app's own canvases (`gfx`, `window_gfx`,
+the wallpaper) only this FmrbGfx stops working; the canvas stays.
 ```ruby
 g = create_canvas_gfx(width: 64,
                      height: 64)
@@ -1200,9 +1203,22 @@ as a torus, so the source rectangle wraps at the edges: with a canvas a
 little larger than the viewport, stamping only the newly exposed tiles as
 it moves scrolls an arbitrarily large world without redrawing it.
 
-Modern (ESP32-P4) only; the Retro backend ignores the command. Gate it on
-FmrbConst::CHIP_MODEL == "ESP32-P4".
+The moved viewport shows at the next present of any canvas, in the frame
+that present makes. To move a map with people over it, move the
+viewport, place the people, then present: background and people move
+together. The map's canvas itself need not be presented.
+
+It works where the core draws by itself: the Modern ESP32, the Linux
+program and the browser. The Retro ESP32 and the Linux simulator (Retro
+and Modern alike) ignore the command and show the whole canvas. HW_FAMILY
+alone takes the Modern simulator in, so look at BOARD and NATIVE too.
+It does not work in the simulator: try the ring in the Linux program or
+the browser.
 ```ruby
+@scroll =
+  FmrbConst::HW_FAMILY == "modern" &&
+  (FmrbConst::BOARD != "linux" ||
+   FmrbConst::NATIVE)
 @map_gfx.set_viewport(vx % bw, vy % bh,
                       160, 120)
 ```
@@ -1213,11 +1229,42 @@ FmrbConst::CHIP_MODEL == "ESP32-P4".
 
 Put the shown part back
 
-Undo set_viewport: the whole canvas is composited again. Modern
-(ESP32-P4) only, as set_viewport is.
+Undo set_viewport: the whole canvas is composited again. It works where
+set_viewport does (the Modern ESP32, the Linux program, the browser).
 ```ruby
 @map_gfx.set_viewport(8, 0, 160, 120)
 @map_gfx.clear_viewport
+```
+
+### FmrbGfx#set_visible
+
+<pre class="fmrb-sig"><code>set_visible(bool visible) -&gt; FmrbGfx</code></pre>
+
+Show or hide an extra canvas
+
+Only for a canvas made with `create_canvas_gfx`. Hiding keeps what is on
+it: `set_visible(true)` shows again what was presented last before it
+was hidden. Presents while hidden do not reach the screen (nor copy the
+picture), so the app may go on drawing; the first present after showing
+brings the picture up to date. A hidden canvas stays hidden when the app
+comes back from being suspended (Ctrl+Tab). On the app's own canvases
+(`gfx`, `window_gfx`, the wallpaper) it raises ArgumentError: how a
+window is shown is the window manager's to decide.
+```ruby
+@menu.set_visible(false)
+@menu.set_visible(true)
+```
+
+### FmrbGfx#visible?
+
+<pre class="fmrb-sig"><code>visible?() -&gt; bool</code></pre>
+
+Whether it is shown
+
+What `set_visible` chose. A new canvas and the app's own canvases are
+true. While the app is suspended it still answers what the app chose.
+```ruby
+@menu.set_visible(!@menu.visible?)
 ```
 
 ### FmrbGfx#set_composite_regions
@@ -1301,7 +1348,10 @@ Make a sprite image
 Makes a width x height image on the graphics side and returns its
 number. With use_transparent,
 the pixels of transparent_color are see-through. The wrapper is
-SpriteImage.new.
+SpriteImage.new. The whole machine (the desktop and the other apps too)
+holds at most 256 images on Modern and 64 on Retro (the simulator: those
+of the machine it stands in for). Many pictures fit one sheet, with
+set_sprite_source choosing the rect.
 ```ruby
 id = gfx.create_sprite_image(16, 16,
                              0x00, true)
@@ -1403,8 +1453,10 @@ gfx.set_sprite_image_transparent(
 Place sprite images on the canvas
 
 Returns the placed sprite's number. image_ids are the frames of a flip
-book (1 to 8). The position is from
-the origin, also while drawing into a sprite image; a larger z is nearer.
+book: 1 to 16 on Modern, 1 to 8 on Retro (the simulator: those of the
+machine it stands in for; more raise ArgumentError). The position is from
+the origin, also while drawing into a sprite image; a larger z is nearer
+(the order within one z is not defined; set_sprite_z changes it later).
 The wrapper is SpriteInstance.new.
 ```ruby
 sp = gfx.create_sprite_instance(
@@ -1456,6 +1508,45 @@ Which frame a placed sprite shows
 0 is the first. The wrapper is SpriteInstance#frame=.
 ```ruby
 gfx.set_sprite_frame(sp, 1)
+```
+
+### FmrbGfx#set_sprite_source
+
+<pre class="fmrb-sig"><code>set_sprite_source(
+  <a href="../Integer/">Integer</a> instance_id,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> w,
+  <a href="../Integer/">Integer</a> h
+) -&gt; FmrbGfx</code></pre>
+
+Show only a rect of a placed sprite's image
+
+Shows only the rect (x, y, w, h) of the current frame's image, at the
+placed position: four directions by two steps of a person on one sheet,
+with the rect changed at each step. w or h of 0 shows the whole image
+again. The rect is cut to the image (what lies outside is not drawn). The
+image's see-through colour applies. The wrapper is
+SpriteInstance#source_rect=.
+```ruby
+gfx.set_sprite_source(sp,
+  16, 0, 16, 16)
+```
+
+### FmrbGfx#set_sprite_z
+
+<pre class="fmrb-sig"><code>set_sprite_z(<a href="../Integer/">Integer</a> instance_id, <a href="../Integer/">Integer</a> z) -&gt; FmrbGfx</code></pre>
+
+Change a placed sprite's z
+
+A larger z is nearer (as create_sprite_instance's z). Sprites are stacked
+by the new z from the next present's compositing on. The order among
+sprites of the same z is not defined (give overlapping ones different
+z). z is -32768 to 32767 (ArgumentError outside). The wrapper is
+SpriteInstance#z=.
+```ruby
+gfx.set_sprite_z(sp, 120)
+gfx.present
 ```
 
 ### FmrbGfx#delete_all_sprites
@@ -1616,4 +1707,4 @@ st[:size]
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

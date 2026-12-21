@@ -190,13 +190,48 @@ nothing. `direction` says which way a held bar goes; the app does the
 repeating. While everything fits (total at most visible) it draws
 nothing and **clicks pass through to the list behind**. It is meant to
 be made in on_create (making allocates; an app whose window resizes
-builds it again in on_resize).
+builds it again in on_resize). In a resizable window a bar that reaches
+the bottom-right corner stops short of it (`resize_corner`) by itself,
+and a press there is not the bar's.
 ```ruby
 @ui.scrollbar(:sb, w - 10, y, 10, h,
               0, rows, 0)
 # ...
 @ui.set_range(:sb, @files.size, rows)
 @ui.set_value(:sb, @scroll)
+```
+
+### FmrbUI#tabs
+
+<pre class="fmrb-sig"><code>tabs(
+  <a href="../Symbol/">Symbol</a> id,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> w,
+  <a href="../Integer/">Integer</a> h,
+  <a href="../Array/">Array</a>[<a href="../String/">String</a>] labels,
+  ?selected: <a href="../Integer/">Integer</a>,
+  ?text_size: <a href="../Integer/">Integer</a>
+) -&gt; <a href="../FmrbUITabs/">FmrbUITabs</a></code></pre>
+
+Place a row of tabs
+
+One tab per label, left-aligned from x, and the line under them across
+all of w. The chosen tab is taller, has the highlight along its top and
+stands open to what is under it. A tab is as wide as its label (with a
+minimum; labels are not cut, so keep them short). `selected:` (0 when
+left out) is the index chosen first.
+**handle returns the id only when the choice changes**; `value` is the
+index. A click chooses (on release) and gives the tabs the focus, and
+Left / Right then move to the next one (stopping at the ends). `focus`
+gives them the focus too. Only the tabs and the line are drawn: right of
+the last tab, above the line, is the app's, for a small control (a
+reload mark), and a click there reaches the app. Loaded the first time
+it is used, so an app without tabs carries none of it.
+```ruby
+@ui.tabs(:tabs, 0, 2, w, 15, ["Find", "Installed", "Lists"])
+# ...
+when :tabs then show_face(@ui.value(:tabs))
 ```
 
 ### FmrbUI#option_text
@@ -258,7 +293,8 @@ Replace what is in the field
 
 Give a widget the focus
 
-nil takes the focus away, and so does anything that is not a text field.
+nil takes the focus away, and so does anything that is not a text field
+or tabs.
 ```ruby
 @ui.focus(:name)
 @ui.focus(nil)
@@ -485,4 +521,4 @@ The widgets placed so far
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@8c8dcc7b.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*

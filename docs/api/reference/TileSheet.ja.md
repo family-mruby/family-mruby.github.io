@@ -16,7 +16,8 @@
   cols: <a href="../Integer/">Integer</a>,
   ?rows: <a href="../Integer/">Integer</a>,
   ?tile_size: <a href="../Integer/">Integer</a>,
-  ?source: <a href="../String/">String</a>
+  ?source: <a href="../String/">String</a>,
+  ?transparent_color: <a href="../Integer/">Integer</a>
 ) -&gt; TileSheet</code></pre>
 
 タイルの絵を読み込む
@@ -24,7 +25,7 @@
 並んだ絵を 1 枚の PNG (か BMP) から読む。**キーワード引数で呼ぶ**
 (cols: は必須、`tile_size:` は省略すると 16)。path は描画側のパスで、先に
 sync_file で送る。rows: を省くなら source: に core の側の元の絵を渡す
-(頭から高さを読む)。
+(頭から高さを読む)。`transparent_color:` (RGB332、省略すると 0) の色の画素は押すときに抜ける (どの描画側でも)。この引数は 3.5.3 より後のファームから (それまでは 0 に決まっている)。
 ```ruby
 gfx.sync_file(src, dest: dst)
 sheet = TileSheet.new(gfx, dst,
@@ -44,6 +45,16 @@ rows = h / 16
 ```
 
 ## インスタンスメソッド
+
+### TileSheet#gfx
+
+<pre class="fmrb-sig"><code>gfx() -&gt; <a href="../FmrbGfx/">FmrbGfx</a></code></pre>
+
+押す先の画面
+
+```ruby
+g = sheet.gfx
+```
 
 ### TileSheet#image
 
@@ -116,4 +127,4 @@ sheet.destroy
 
 ---
 
-*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*

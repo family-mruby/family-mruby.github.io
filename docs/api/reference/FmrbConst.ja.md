@@ -196,6 +196,17 @@ end
 FmrbConst.bt_mac   #=> "AA:BB:CC:DD:EE:FF"
 ```
 
+### FmrbConst.os_version_label
+
+<pre class="fmrb-sig"><code>os_version_label() -&gt; <a href="../String/">String</a></code></pre>
+
+表示用の OS の版 (試し版は dev 付き)
+
+試し版のブラウザ版では "3.5.3 (dev 1a2b3c4d)"。版の比べには `OS_VERSION` を使う。
+```ruby
+FmrbConst.os_version_label   #=> "3.5.3"
+```
+
 ---
 
-*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*

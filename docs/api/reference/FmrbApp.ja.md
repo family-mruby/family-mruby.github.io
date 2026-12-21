@@ -387,6 +387,36 @@ m = FmrbApp.app_meta(
 m["app_screen_name"] if m
 ```
 
+### FmrbApp.app_dir
+
+<pre class="fmrb-sig"><code>app_dir() -&gt; <a href="../String/">String</a>?</code></pre>
+
+起動中のアプリのディレクトリ
+
+起動したスクリプトのあるディレクトリ
+(末尾に / は付かない)。ストアのアプリは内蔵の /app/usr/<id> にも SD の
+/mnt/sd/app/usr/<id> にも入るので、自分の絵・音・続きの .rb はここから読む。分からないときは nil。3.6.0
+までのファームには無いので、
+respond_to? で確かめて使う。
+```ruby
+dir = FmrbApp.app_dir
+require "#{dir}/stage"
+```
+
+### FmrbApp.app_dir_of
+
+<pre class="fmrb-sig"><code>app_dir_of(<a href="../String/">String</a> id) -&gt; <a href="../String/">String</a>?</code></pre>
+
+入っている別のアプリのディレクトリ
+
+ストアで入れたアプリ id のディレクトリ。内蔵 (/app/usr/<id>)、SD
+(/mnt/sd/app/usr/<id>) の順に探し、無ければ nil。別のアプリの .rb を
+require するときに使う。
+```ruby
+dir = FmrbApp.app_dir_of("rd_engine")
+require "#{dir}/rd_engine" if dir
+```
+
 ### FmrbApp.free_bytes
 
 <pre class="fmrb-sig"><code>free_bytes(<a href="../String/">String</a> path) -&gt; <a href="../Integer/">Integer</a>?</code></pre>
@@ -1396,22 +1426,43 @@ toggle_fullscreen if sc == 0x44
 
 ### FmrbApp#create_canvas_gfx
 
-<pre class="fmrb-sig"><code>create_canvas_gfx(<a href="../Integer/">Integer</a> width, <a href="../Integer/">Integer</a> height) -&gt; <a href="../FmrbGfx/">FmrbGfx</a></code></pre>
+<pre class="fmrb-sig"><code>create_canvas_gfx(
+  width: <a href="../Integer/">Integer</a>,
+  height: <a href="../Integer/">Integer</a>,
+  ?z_offset: <a href="../Integer/">Integer</a>,
+  ?transparent: bool,
+  ?transparent_color: <a href="../Integer/">Integer</a>
+) -&gt; <a href="../FmrbGfx/">FmrbGfx</a></code></pre>
 
 自分用の画面をもう一枚作る
 
 このアプリの持ちものとして canvas をもう 1 枚作り、それに結び付いた
 FmrbGfx を返します。終了時 (異常終了も含む) に自動で消えます。
+1 つのアプリで Modern は 4 枚、Retro は 2 枚まで (sim は模した機種の数。超えると RuntimeError `Extra canvas limit reached (2, Retro)`)。
 
-**呼び方はキーワード引数です** — 上のシグネチャは型推論の都合で位置引数の形に直してあります。実際にはこう書きます:
+**キーワード引数で呼ぶ** (width: と height: は必須)。
+
+- `z_offset:` (省略すると 1): 重なりの順。アプリの canvas の順に足した
+  所に置く。1 ならアプリの canvas の上、-1 なら下
+- `transparent:` (省略すると false): true にすると `transparent_color:`
+  の画素が抜け、下の canvas が見える。地図の上に Window を重ねるとき、
+  上に置く canvas をこれにする
+- `transparent_color:` (RGB332、省略すると 0): 抜ける色。
+  作ったばかりの canvas は全部 0 なので、0 なら描くまで透けている
 
 ```ruby
-g = create_canvas_gfx(
-  width: 200, height: 100)
-g.present(20, 40)
+map = create_canvas_gfx(
+  width: 192, height: 192)
+ui = create_canvas_gfx(
+  width: 320, height: 240,
+  z_offset: 2, transparent: true,
+  transparent_color: 0)
 ```
 
 **全画面のアプリ向け**です。Window のアプリで使うと、フォーカスが移ったときに Window の管理側が追いかけてくれません。
+
+見せる・隠すは返った FmrbGfx の `set_visible`。包みでない形は
+`create_canvas_gfx_raw` (Lua・Python・wasm 向け)。
 
 ### FmrbApp#delete_canvas_gfx
 
@@ -1421,6 +1472,36 @@ g.present(20, 40)
 
 ```ruby
 delete_canvas_gfx(@layer)
+```
+
+### FmrbApp#create_canvas_gfx_raw
+
+<pre class="fmrb-sig"><code>create_canvas_gfx_raw(
+  <a href="../Integer/">Integer</a> width,
+  <a href="../Integer/">Integer</a> height,
+  <a href="../Integer/">Integer</a> z_offset,
+  bool transparent,
+  <a href="../Integer/">Integer</a> transparent_color
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+自分用の画面を作る (省略なしの形)
+
+包みは create_canvas_gfx (Ruby はそちらを使う)。返すのは描き手の番号で、
+Lua・Python・wasm ではそのまま FmrbGfx の受け手になる (Lua と Python の包みは FmrbGfx を返す)。transparent は bool、transparent_color は RGB332。枚数は create_canvas_gfx と同じ (Modern は 4 枚、Retro は 2 枚。超えると失敗)。Window のアプリでは、フォーカスが移っても Window の管理側が追いかけない。
+```ruby
+d = create_canvas_gfx_raw(
+  192, 192, 1, false, 0)
+```
+
+### FmrbApp#delete_canvas_gfx_raw
+
+<pre class="fmrb-sig"><code>delete_canvas_gfx_raw(<a href="../Integer/">Integer</a> gfx) -&gt; void</code></pre>
+
+作った画面を片づける (省略なしの形)
+
+create_canvas_gfx_raw の番号を渡す。canvas を消し、番号も閉じる。追加の canvas でない番号は ArgumentError。包みは delete_canvas_gfx。
+```ruby
+delete_canvas_gfx_raw(d)
 ```
 
 ### FmrbApp#app_settings
@@ -1761,4 +1842,4 @@ idle_gc   #=> false (まだ頼んでいない)
 
 ---
 
-*このページは fmruby-core の develop@8c8dcc7b の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*
