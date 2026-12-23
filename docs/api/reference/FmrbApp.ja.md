@@ -324,6 +324,7 @@ FmrbApp.enable_cursor
 
 マウスの矢印を見せるか隠すか
 
+マウスを使わない全画面のゲームで、on_create で隠す。アプリが終わったときや裏に退いたときは、システムが矢印を戻す (表に戻るとまた隠れる)。
 ```ruby
 FmrbApp.set_cursor_visible(false)
 ```
@@ -1461,6 +1462,9 @@ ui = create_canvas_gfx(
 
 **全画面のアプリ向け**です。Window のアプリで使うと、フォーカスが移ったときに Window の管理側が追いかけてくれません。
 
+画面ほどの大きい絵を毎こまずらす (流れる景色など) なら、絵を canvas に
+1 回だけ描いて `set_viewport` で動かす。毎こま draw_tile で描き直すより軽い。`set_viewport` の効かない Retro では draw_tile で描く。
+
 見せる・隠すは返った FmrbGfx の `set_visible`。包みでない形は
 `create_canvas_gfx_raw` (Lua・Python・wasm 向け)。
 
@@ -1842,4 +1846,4 @@ idle_gc   #=> false (まだ頼んでいない)
 
 ---
 
-*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*

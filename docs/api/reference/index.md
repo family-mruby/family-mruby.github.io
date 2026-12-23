@@ -24,7 +24,9 @@ Every class an app can use, with every method, constant and example the API sign
 |---|---|---|
 | <span class="fmrb-name">[`BMP332`](BMP332.md)</span> | RGB332 pictures (8-bit BMP and palette PNG) | 7 |
 | <span class="fmrb-name">[`Fmrb::Raycast`](Fmrb__Raycast.md)</span> | Ray casting over a grid map | 14 |
-| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 98 |
+| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 106 |
+| <span class="fmrb-name">[`FmrbGfx::Camera3D`](FmrbGfx__Camera3D.md)</span> | The camera a 3D scene is seen from | 34 |
+| <span class="fmrb-name">[`FmrbGfx::Mesh`](FmrbGfx__Mesh.md)</span> | A 3D shape: its points and the lines between them | 4 |
 | <span class="fmrb-name">[`FmrbHitMask`](FmrbHitMask.md)</span> | The hit shape of a frameless window, per pixel | 7 |
 | <span class="fmrb-name">[`FmrbText`](FmrbText.md)</span> | Fit and wrap a text in pixels | 3 |
 | <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | Widget container | 31 |
@@ -196,4 +198,4 @@ Every class an app can use, with every method, constant and example the API sign
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

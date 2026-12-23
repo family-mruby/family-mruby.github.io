@@ -8,6 +8,16 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.8.0 — 2026-12-24
+
+Two new games, Swing Adventure and Vector Wing, are in the App Store, and the links on the
+[front page](index.md) open them in the browser. On the Modern machines, number-crunching methods
+marked `# @native` are turned into machine code on the machine when an app starts. Drawing gained 3D
+lines, meshes and fog, and games keep a steadier frame rate. The File Manager pastes folders, and the
+App Store shows an app's Japanese name when the language is Japanese.
+
+NARYA v3's WROVER must be rewritten (display firmware 3.8.0); the flash layout does not change.
+
 ## 3.7.0 — 2026-12-21
 
 The Modern machines, the Linux build and the browser build run Ruby gems such as rack, Sinatra and

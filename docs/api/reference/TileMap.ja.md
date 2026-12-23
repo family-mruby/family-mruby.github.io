@@ -4,7 +4,7 @@
 
 使い方は [タイルマップ](../tilemap.md) のページにあります。
 
-web の地図エディタが書き出した JSON を読む。
+地図のファイル (.map.bin か .map.json、形は fmrb_map) を読む。
 
 ## クラスメソッド
 
@@ -237,4 +237,4 @@ map.render_view(sheet,
 
 ---
 
-*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*

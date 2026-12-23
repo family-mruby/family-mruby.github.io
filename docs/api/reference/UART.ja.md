@@ -14,7 +14,7 @@
 |---|---|---|
 | Tab5 | 1・2・3・4 | Grove の G53・G54 |
 | NARYA v4 (P4-Nano) | 1・2・3・4 | 拡張のピンヘッダ |
-| AtomS3R・StickS3 | 1・2 | Grove |
+| AtomS3R・StickS3・StopWatch | 1・2 | Grove |
 | NARYA v3 | 2 | GROVE 2 の 47・48 |
 | Linux sim | 2 (偽物) | 47・48 など |
 
@@ -328,4 +328,4 @@ u.closed?   #=> false
 
 ---
 
-*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*

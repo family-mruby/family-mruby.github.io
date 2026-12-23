@@ -4,7 +4,7 @@ The map itself
 
 How to use it: [Tile Maps](../tilemap.md).
 
-Reads the JSON that the web map editor writes out.
+Reads a map file (.map.bin or .map.json, the fmrb_map format).
 
 ## Class methods
 
@@ -245,4 +245,4 @@ map.render_view(sheet,
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

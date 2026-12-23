@@ -62,6 +62,25 @@
 FmrbGfx.rgb_to_332(255, 0, 0)  #=> 224
 ```
 
+### FmrbGfx.draw_lines_max
+
+<pre class="fmrb-sig"><code>draw_lines_max() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+draw_lines が 1 回で引ける線の数
+
+Modern・ブラウザ版・ネイティブ版は 4096、Retro と Mini (S3 の機械と Retro の sim) は 1024。
+```ruby
+FmrbGfx.draw_lines_max  #=> 4096
+```
+
+### FmrbGfx.project3d_raw
+
+<pre class="fmrb-sig"><code>project3d_raw(bin cam, <a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y, <a href="../Integer/">Integer</a> z) -&gt; bin?</code></pre>
+
+3D の点の画面の位置 (詰めた数のまま)
+
+cam は draw_mesh_raw と同じ。int32 の sx・sy (8 バイト) か、手前の面より手前なら nil。ふつうは FmrbGfx::Camera3D#project を使う。
+
 ### FmrbGfx.video_control
 
 <pre class="fmrb-sig"><code>video_control(:play | :pause | :stop | :rewind action) -&gt; video_status?</code></pre>
@@ -263,6 +282,116 @@ c = @gfx.get_pixel(60, 40)
 gfx.draw_line(0, 0, 100, 60,
               FmrbGfx::WHITE)
 ```
+
+### FmrbGfx#draw_lines
+
+<pre class="fmrb-sig"><code>draw_lines(
+  <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] coords,
+  <a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] colors
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+線をまとめて引く
+
+coords は `[x0, y0, x1, y1, ...]` の整数の配列 (線 1 本に 4 つ)。
+colors は全部の線の色 1 つか、線ごとの色の配列 (本数と同じ長さ)。返り値は引いた本数。draw_line を本数だけ呼ぶのと同じ画素になり、
+1 本ごとの手間が無いぶん速い (線の多い 3D やグラフに)。
+
+1 回の本数には上限がある (FmrbGfx.draw_lines_max。Modern 4096、
+Retro と Mini 1024)。超えたとき、coords の数が 4 の倍数でないとき、色の数が本数と合わないときは ArgumentError。
+```ruby
+n = @gfx.draw_lines(
+  [0, 0, 100, 60, 0, 60, 100, 0],
+  FmrbGfx::WHITE)
+@gfx.draw_lines([0, 0, 50, 50],
+  [FmrbGfx::RED])
+```
+
+### FmrbGfx#draw_lines_raw
+
+<pre class="fmrb-sig"><code>draw_lines_raw(bin coords, bin colors) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+draw_lines の中身 (詰めた数のまま渡す)
+
+coords は線ごとに int16 を 4 つ (リトルエンディアン)、colors は 1 バイト
+(全部の線の色) か線ごとに 1 バイト。返り値は引いた本数。ふつうは
+draw_lines を使う。
+
+### FmrbGfx#draw_mesh
+
+<pre class="fmrb-sig"><code>draw_mesh(
+  <a href="../FmrbGfx__Mesh/">FmrbGfx::Mesh</a> mesh,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> z,
+  ?yaw: <a href="../Integer/">Integer</a>,
+  ?pitch: <a href="../Integer/">Integer</a>,
+  ?roll: <a href="../Integer/">Integer</a>,
+  ?scale: <a href="../Integer/">Integer</a>,
+  ?color: <a href="../Integer/">Integer</a>?
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+3D の形を置いて線で描く
+
+mesh (FmrbGfx::Mesh) を (x, y, z) に置き、yaw・pitch・roll で回し、scale
+(256 で 1 倍) で大きさを変えて、cam (FmrbGfx::Camera3D) から見た線を描く。返り値は描いた線の数。計算は本体の C の整数で、どの機種でも同じ線になる。
+
+- 角度は 1 周 1024 (256 で 90 度)。回す順は roll・pitch・yaw
+- 手前の面 (near) をまたぐ線はそこで切り、奥の面 (far) の先も切る
+- 描く区画の外にある線は送らない (数に入らない)。形がまるごと画面の外
+  (外接球が見える範囲の外) なら計算もせずに 0 を返す
+- 形に面 (faces:) があれば、裏を向いた面だけにある線は描かない
+- カメラに霧 (fog_far) があれば、奥の線ほど fog_color に近い色になる
+- color を渡すと、その回だけ全部の線をその色にする (光る・点滅)
+- Float を渡すと整数に丸める。scale の Float は倍率 (1.5 → 384)
+```ruby
+n = @gfx.draw_mesh(@cube, @cam,
+  0, 0, 300, yaw: @t, scale: 512)
+```
+
+### FmrbGfx#draw_lines3d
+
+<pre class="fmrb-sig"><code>draw_lines3d(
+  <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] coords,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  <a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] colors
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+3D の線をまとめて描く
+
+coords は `[x0, y0, z0, x1, y1, z1, ...]` (線 1 本に 6 つ)。地面の格子や弾の軌跡のような、形にしない線に。color は 1 つか線ごとの配列。切り方・霧・返り値は draw_mesh と同じ。本数の上限は
+FmrbGfx.draw_lines_max。数が 6 の倍数でない・色の数が合わない・上限を超えたときは ArgumentError。
+```ruby
+@gfx.draw_lines3d(
+  [-100, 0, 50, 100, 0, 50], @cam,
+  FmrbGfx::GREEN)
+```
+
+### FmrbGfx#draw_mesh_raw
+
+<pre class="fmrb-sig"><code>draw_mesh_raw(
+  bin cam,
+  bin points,
+  bin edges,
+  bin colors,
+  bin cull,
+  bin pose
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+draw_mesh の中身 (詰めた数のまま渡す)
+
+cam は int32 を 15 (x y z yaw pitch roll focal cx cy near far fog_near
+fog_far fog_color fog_steps)、points は点ごとに int32 を 3、edges は線ごとに uint16 を 2、colors は 1 バイトか線ごとに 1 バイト、cull は形の外接球と面 (本体の C が作る。空なら省かない)、pose は int32 を 8 (x y z
+yaw pitch roll scale color。color は -1 で形の色)。どれもリトルエンディアン。ふつうは draw_mesh を使う。
+
+### FmrbGfx#draw_lines3d_raw
+
+<pre class="fmrb-sig"><code>draw_lines3d_raw(bin cam, bin coords, bin colors) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+draw_lines3d の中身 (詰めた数のまま渡す)
+
+cam は draw_mesh_raw と同じ、coords は線ごとに int32 を 6、colors は
+1 バイトか線ごとに 1 バイト。ふつうは draw_lines3d を使う。
 
 ### FmrbGfx#draw_thick_line
 
@@ -1467,7 +1596,7 @@ gfx.export_frame("/home/shot.jpg")
 映像の明るさを決める
 
 Retro のコンポジット映像の明るさを決める。Modern には効かない。
-CRT のつまみで合わせきれないときに使う。
+CRT のつまみで合わせきれないときに使う。StopWatch では画面 (AMOLED) の明るさ (0〜255) になる。
 ```ruby
 @gfx.set_output_level(200)
 ```
@@ -1551,4 +1680,4 @@ st[:size]
 
 ---
 
-*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*

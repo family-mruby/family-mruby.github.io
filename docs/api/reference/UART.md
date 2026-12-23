@@ -16,7 +16,7 @@ The units (`unit:`) and the pins depend on the board (a unit is the number of
 |---|---|---|
 | Tab5 | 1, 2, 3, 4 | the Grove port, G53 and G54 |
 | NARYA v4 (P4-Nano) | 1, 2, 3, 4 | the expansion header |
-| AtomS3R, StickS3 | 1, 2 | Grove |
+| AtomS3R, StickS3, StopWatch | 1, 2 | Grove |
 | NARYA v3 | 2 | GROVE 2, 47 and 48 |
 | Linux sim | 2 (a stand-in) | 47, 48 and others |
 
@@ -355,4 +355,4 @@ u.closed?   #=> false
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

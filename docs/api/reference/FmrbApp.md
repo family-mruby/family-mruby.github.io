@@ -348,6 +348,9 @@ FmrbApp.enable_cursor
 
 Show or hide the mouse pointer
 
+For a fullscreen game played without the mouse: hide it in on_create. The
+system shows it again when the app ends or is put behind (and hides it
+again when the app comes back).
 ```ruby
 FmrbApp.set_cursor_visible(false)
 ```
@@ -1580,6 +1583,11 @@ stands in for); past that a RuntimeError, `Extra canvas limit reached
 - `transparent_color:` (RGB332, 0 when left out): the colour left out.
   A new canvas is all 0, so with 0 it is see-through until drawn on
 
+To move a picture about as large as the screen every frame (scrolling
+scenery), draw it once on a canvas and move that with `set_viewport`: it
+costs less than drawing it again with draw_tile. On Retro, where
+`set_viewport` does nothing, draw it with draw_tile.
+
 ```ruby
 map = create_canvas_gfx(
   width: 192, height: 192)
@@ -2017,4 +2025,4 @@ idle_gc   #=> false (not asked for yet)
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

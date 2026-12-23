@@ -24,7 +24,9 @@
 |---|---|---|
 | <span class="fmrb-name">[`BMP332`](BMP332.md)</span> | RGB332 の絵 (8 ビット BMP・パレット PNG) | 7 |
 | <span class="fmrb-name">[`Fmrb::Raycast`](Fmrb__Raycast.md)</span> | 格子の地図を壁までの距離で見る | 14 |
-| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | 絵を描く画面。 | 98 |
+| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | 絵を描く画面。 | 106 |
+| <span class="fmrb-name">[`FmrbGfx::Camera3D`](FmrbGfx__Camera3D.md)</span> | 3D を見るカメラ | 34 |
+| <span class="fmrb-name">[`FmrbGfx::Mesh`](FmrbGfx__Mesh.md)</span> | 3D の形 (点と線の表) | 4 |
 | <span class="fmrb-name">[`FmrbHitMask`](FmrbHitMask.md)</span> | 枠なし Window の当たりの形 (画素単位) | 7 |
 | <span class="fmrb-name">[`FmrbText`](FmrbText.md)</span> | 文字を px で測って詰める・折る道具 | 3 |
 | <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | 部品の入れ物 | 31 |
@@ -196,4 +198,4 @@
 
 ---
 
-*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*

@@ -162,6 +162,8 @@ nav:
               - "BMP332": api/reference/BMP332.md
               - "Fmrb::Raycast": api/reference/Fmrb__Raycast.md
               - "FmrbGfx": api/reference/FmrbGfx.md
+              - "FmrbGfx::Camera3D": api/reference/FmrbGfx__Camera3D.md
+              - "FmrbGfx::Mesh": api/reference/FmrbGfx__Mesh.md
               - "FmrbHitMask": api/reference/FmrbHitMask.md
               - "FmrbText": api/reference/FmrbText.md
               - "FmrbUI": api/reference/FmrbUI.md

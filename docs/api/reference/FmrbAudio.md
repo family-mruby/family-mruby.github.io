@@ -159,6 +159,9 @@ return if bytes.nil?
 
 Pause the song
 
+Holds the song of play, or of play_slot on MAIN; `resume` goes on from
+there. The effects (SUB) and WAVs keep sounding. `stop`, or playing
+another song, ends the pause.
 ```ruby
 @audio.pause
 ```
@@ -309,4 +312,4 @@ Stop a note
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

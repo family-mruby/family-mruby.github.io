@@ -7002,6 +7002,7 @@ class DrawingBoardApp < FmrbApp
   LINE_POINTS = 1024
   MAX_STROKES = 1000
   MAX_POINTS = 40000
+  SEGS = 64             # segments made ready at a time
   # A part goes to the host once this many points wait, or this long after the last.
   SEND_POINTS = 48
   SEND_MS = 200
@@ -7047,6 +7048,9 @@ class DrawingBoardApp < FmrbApp
     @s_w = []
     @s_p = []             # String: 4 bytes a point (x high, x low, y high, y low)
     @s_box = []           # [x0, y0, x1, y1] of each stroke, board coordinates
+    @k0 = @k1 = @k2 = @k3 = 0   # clip_seg's answer
+    @segs = Array.new(SEGS * 4, 0)   # x0, y0, x1, y1 of each (cut_segs)
+    @nsegs = 0
     @npoints = 0
     @loading = false
     @pic_v = 0
@@ -7599,22 +7603,66 @@ class DrawingBoardApp < FmrbApp
     end
     i = 1
     while i < n
+      i = cut_segs(s, i, n)
+      j = 0
+      while j < @nsegs
+        seg(@segs[j], @segs[j + 1], @segs[j + 2], @segs[j + 3], px, color)
+        j += 4
+      end
+    end
+  end
+
+  # @rbs @cx: int32
+  # @rbs @cy: int32
+  # @rbs @sk: int32
+  # @rbs @rl: int32
+  # @rbs @rt: int32
+  # @rbs @rr: int32
+  # @rbs @rb: int32
+  # @rbs @k0: int32
+  # @rbs @k1: int32
+  # @rbs @k2: int32
+  # @rbs @k3: int32
+  # @rbs @segs: Array[int32]
+  # @rbs @nsegs: int32
+
+  # The segments of s to draw, from the one that ends at point i on, as many
+  # as @segs holds: on the screen (as sx and sy), without those that miss the
+  # rectangle or are shorter than a pixel. Returns the point to go on from.
+  # @native
+  #: (String, int32, int32) -> int32
+  def cut_segs(s, i, n)
+    b = i * 4
+    bx0 = s.getbyte(b - 4) * 256 + s.getbyte(b - 3)
+    by0 = s.getbyte(b - 2) * 256 + s.getbyte(b - 1)
+    j = 0
+    while i < n && j < SEGS * 4
       b = i * 4
       bx1 = s.getbyte(b) * 256 + s.getbyte(b + 1)
       by1 = s.getbyte(b + 2) * 256 + s.getbyte(b + 3)
       if clip_seg(bx0, by0, bx1, by1)
-        x0 = sx(@k0)
-        y0 = sy(@k1)
-        x1 = sx(@k2)
-        y1 = sy(@k3)
-        seg(x0, y0, x1, y1, px, color) if x0 != x1 || y0 != y1 || i == 1
+        x0 = @cx + @k0 * @sk / 1024
+        y0 = @cy + @k1 * @sk / 1024
+        x1 = @cx + @k2 * @sk / 1024
+        y1 = @cy + @k3 * @sk / 1024
+        if x0 != x1 || y0 != y1 || i == 1
+          @segs[j] = x0
+          @segs[j + 1] = y0
+          @segs[j + 2] = x1
+          @segs[j + 3] = y1
+          j += 4
+        end
       end
       bx0 = bx1
       by0 = by1
       i += 1
     end
+    @nsegs = j
+    i
   end
 
+  # @native
+  #: (int32, int32) -> int32
   def outcode(x, y)
     c = 0
     c |= 1 if x < @rl
@@ -7626,6 +7674,8 @@ class DrawingBoardApp < FmrbApp
 
   # Cohen-Sutherland: the segment cut at the rectangle into @k0..@k3;
   # false when it misses it.
+  # @native
+  #: (int32, int32, int32, int32) -> bool
   def clip_seg(x0, y0, x1, y1)
     c0 = outcode(x0, y0)
     c1 = outcode(x1, y1)
@@ -17179,15 +17229,19 @@ single_instance = true
 #   Keyboard: Left/Right = Turn, Up/Down = Move, Space = Shoot, B = engine
 #   Gamepad: Left stick/D-pad = Move+Turn
 #
-# The ray loop is not in this file. It lives in the picoruby-fmrb-raycast gem,
-# which runs the same Ruby on two engines: the mruby VM interpreting it, and
-# Spinel running it as compiled native code. B swaps between them mid-game and
-# the HUD shows how long the last frame's rays took, so the difference appears
-# under a picture that does not change (doc/raycast_spinel/plan.md).
+# B goes round the engines that cast the rays, mid-game:
+#   - "aot": this file's own cast_all, on a machine that turns marked methods
+#     (# @native) into machine code (mruby-pico-aot). The first one there.
+#   - "spinel": the picoruby-fmrb-raycast gem, the same loop in Ruby compiled
+#     into the firmware by Spinel (doc/raycast_spinel/plan.md).
+#   - "ruby": the mruby VM interprets it. Where nothing is made native that is
+#     cast_all and the first one; where it is, the gem's copy of the loop.
+# The HUD shows how long the last frame's rays took, so the difference appears
+# under a picture that does not change.
 #
-# A raycaster suits that comparison better than the FFT did. Every value in the
-# cast is a fixed-point integer, so there is no double arithmetic being emulated
-# in software underneath -- what the two numbers differ by is the engine.
+# Every value in the cast is a fixed-point integer, so there is no double
+# arithmetic being emulated in software underneath -- what the two numbers
+# differ by is the engine.
 
 class RaycasterApp < FmrbApp
   # Fixed-point scale (multiply by 256)
@@ -17199,9 +17253,9 @@ class RaycasterApp < FmrbApp
   VP_W = 160
   VP_H = 150
   STRIP_W = 4
-  # VP_W / STRIP_W, and it must equal RaycastCore::NUM_RAYS -- the gem decides
-  # how many rays come back, this decides how they are drawn. Changing one
-  # without the other leaves strips undrawn or reads past the buffer.
+  # VP_W / STRIP_W, and it must equal RaycastCore::NUM_RAYS -- on Spinel the
+  # gem decides how many rays come back. Changing one without the other leaves
+  # strips undrawn or reads past the buffer.
   NUM_RAYS = 40
 
   # Player
@@ -17226,13 +17280,13 @@ class RaycasterApp < FmrbApp
   C_ENEMY_D = 0x61  # dark magenta
   C_CROSS   = 0xFF  # crosshair
 
-  # Wall colors by map value (1-4)
+  # Wall colors, two for each map value: a vertical face, a horizontal one
   WALL_COLORS = [
-    nil,
-    [0xE0, 0x80],  # 1: red wall, dark red
-    [0x1C, 0x08],  # 2: green wall, dark green
-    [0x17, 0x03],  # 3: cyan-blue wall, dark blue
-    [0xFC, 0x90],  # 4: yellow wall, dark yellow
+    0xFF, 0xFF,  # 0: the ray hit nothing
+    0xE0, 0x80,  # 1: red wall, dark red
+    0x1C, 0x08,  # 2: green wall, dark green
+    0x17, 0x03,  # 3: cyan-blue wall, dark blue
+    0xFC, 0x90,  # 4: yellow wall, dark yellow
   ]
 
   # 32x32 map (0=empty, 1-4=wall types). Small rooms off two long corridors,
@@ -17280,10 +17334,14 @@ class RaycasterApp < FmrbApp
   # FOV = 60 degrees
   FOV = 60
   HALF_FOV = 30
+  MAX_STEPS = 24    # a ray gives up after this many grid cells
 
-  # The engines the B key rotates through. :ruby first so the demo opens on the
-  # interpreter and the improvement is what you press for.
-  BACKENDS = [:ruby, :spinel]
+  # @rbs @sin: Array[int32]
+  # @rbs @cos: Array[int32]
+  # @rbs @ray_dist: Array[int32]
+  # @rbs @ray_color: Array[int32]
+  # @rbs @strip_top: Array[int32]
+  # @rbs @strip_h: Array[int32]
 
   # How long on_update asks to sleep between frames. The old 100ms was three
   # quarters of a frame on any machine, which hid everything else: the ray cast
@@ -17303,9 +17361,12 @@ class RaycasterApp < FmrbApp
     super()
     @input = {}
 
-    # The ray loop and its trig tables belong to the gem now.
-    @caster = nil
-    @backend_idx = 0
+    # What B goes round. PicoAOT is there when methods were made native.
+    @engines = Object.const_defined?(:PicoAOT) ? [:aot, :spinel, :ruby] : [:ruby, :spinel]
+    @engine = @engines[0]
+    @caster = nil      # the gem's caster while Spinel casts
+    @core = nil        # the gem's loop while the VM is to run it on a machine with "aot"
+    make_tables
     @last_us = 0
     @draw_us = 0
     @draw_count = 0
@@ -17342,56 +17403,185 @@ class RaycasterApp < FmrbApp
 
   def on_create
     Log.info("Raycaster on_create")
+    FmrbApp.set_cursor_visible(false)   # played with keys only
     @frame_ms = FAST_BOARDS.include?(FmrbConst::BOARD) ? FRAME_MS_FAST : FRAME_MS_SLOW
     Log.info("Raycaster board=#{FmrbConst::BOARD} frame=#{@frame_ms}ms")
-    open_caster
+    Log.info("Raycaster engine: #{@engine}")
     cast_rays
     draw_frame
   end
 
   # ---- Ray engine ----
 
-  def backend
-    BACKENDS[@backend_idx]
+  # Whole degrees to fixed-point sine and cosine, and what a cast leaves for
+  # the drawing: a distance and a colour for each ray.
+  def make_tables
+    @sin = []
+    @cos = []
+    deg = 0
+    while deg < 360
+      rad = deg * Math::PI / 180.0
+      @sin << (Math.sin(rad) * FP_ONE).to_i
+      @cos << (Math.cos(rad) * FP_ONE).to_i
+      deg += 1
+    end
+    @ray_dist = Array.new(NUM_RAYS, 1)
+    @ray_color = Array.new(NUM_RAYS, C_WHITE)
+    @strip_top = Array.new(NUM_RAYS, 0)
+    @strip_h = Array.new(NUM_RAYS, 0)
   end
 
-  # Build the caster for the current backend and hand it the world. Falls
-  # through to the next engine if this build has not got the one asked for,
-  # rather than failing to start.
-  def open_caster
+  # The engine after this one. Spinel is passed over when this build has not
+  # got it or another app holds it.
+  def next_engine
+    i = @engines.index(@engine) + 1
+    i = 0 if i == @engines.size
     @caster.close if @caster
     @caster = nil
-    tried = 0
-    while tried < BACKENDS.size
-      if Fmrb::Raycast.available?(backend)
-        @caster = Fmrb::Raycast.new(backend: backend)
-        @caster.set_map(WORLD_MAP, MAP_W, MAP_H)
-        Log.info("Raycaster engine: #{@caster.backend}")
-        return
-      end
-      @backend_idx = (@backend_idx + 1) % BACKENDS.size
-      tried += 1
+    @core = nil
+    if @engines[i] == :spinel && !open_spinel
+      i += 1
+      i = 0 if i == @engines.size
     end
-    raise RuntimeError, "no raycast engine in this build"
+    if i > 0 && @engines[i] == :ruby
+      @core = RaycastCore.new(Fmrb::Raycast.pack_map(WORLD_MAP, MAP_W, MAP_H), MAP_W, MAP_H, 0)
+    end
+    @engine = @engines[i]
+    Log.info("Raycaster engine: #{@engine}")
+  end
+
+  def open_spinel
+    return false unless Fmrb::Raycast.available?(:spinel)
+    c = Fmrb::Raycast.new(backend: :spinel)
+    return false unless c.backend == :spinel
+    c.set_map(WORLD_MAP, MAP_W, MAP_H)
+    @caster = c
+    true
   end
 
   def cast_rays
-    # The rays stay packed inside the caster; read them with dist/wall/side.
-    # Unpacking them into Hashes cost 40 objects a frame for nothing the
-    # drawing code needed.
-    @last_us = @caster.cast(@px, @py, @pa)
+    if @caster
+      # The gem's own call under Raycast#cast, for the packed rays: reading
+      # them with dist/wall/side is three calls a ray.
+      r = RaycastNative.cast(@px, @py, @pa)
+      @last_us = r[0]
+      unpack_rays(r[1])
+    elsif @core
+      t0 = Fmrb::Raycast.micros
+      buf = @core.cast_packed(@px, @py, @pa)
+      @last_us = Fmrb::Raycast.micros - t0
+      unpack_rays(buf)
+    else
+      t0 = Fmrb::Raycast.micros
+      cast_all(@px, @py, @pa)
+      @last_us = Fmrb::Raycast.micros - t0
+    end
+  end
+
+  # Six bytes a ray: the distance (int32, little-endian), the wall, the side
+  # @native
+  #: (String) -> void
+  def unpack_rays(buf)
+    i = 0
+    o = 0
+    while i < NUM_RAYS
+      @ray_dist[i] = buf.getbyte(o) | (buf.getbyte(o + 1) << 8) |
+                     (buf.getbyte(o + 2) << 16) | (buf.getbyte(o + 3) << 24)
+      @ray_color[i] = WALL_COLORS[buf.getbyte(o + 4) * 2 + buf.getbyte(o + 5)]
+      i += 1
+      o += 6
+    end
+  end
+
+  # @native
+  #: (int32, int32, int32) -> void
+  def cast_all(px, py, pa)
+    i = 0
+    while i < NUM_RAYS
+      cast_ray(i, px, py, pa, pa - HALF_FOV + (i * FOV / NUM_RAYS))
+      i += 1
+    end
+  end
+
+  # One ray, by DDA over the grid, as RaycastCore#cast_ray_into. Every
+  # comparison is a cross-multiplication so the loop never divides to compare:
+  # `dx/cos < dy/sin` becomes `dx*sin < dy*cos`.
+  # @native
+  #: (int32, int32, int32, int32, int32) -> void
+  def cast_ray(i, px, py, pa, angle)
+    a = angle % 360
+    sin_a = @sin[a]
+    cos_a = @cos[a]
+    # A zero component would divide by zero below
+    cos_a = 1 if cos_a == 0
+    sin_a = 1 if sin_a == 0
+
+    map_x = px / CELL_SIZE
+    map_y = py / CELL_SIZE
+
+    # Along each axis: the way to the next cell edge, over the ray's component
+    if cos_a > 0
+      step_x = 1
+      t_x_num = (map_x + 1) * CELL_SIZE - px
+      t_x_den = cos_a
+    else
+      step_x = -1
+      t_x_num = px - map_x * CELL_SIZE
+      t_x_num = 1 if t_x_num == 0
+      t_x_den = -cos_a
+    end
+    if sin_a > 0
+      step_y = 1
+      t_y_num = (map_y + 1) * CELL_SIZE - py
+      t_y_den = sin_a
+    else
+      step_y = -1
+      t_y_num = py - map_y * CELL_SIZE
+      t_y_num = 1 if t_y_num == 0
+      t_y_den = -sin_a
+    end
+
+    side = 0     # 0 = hit a vertical wall face, 1 = horizontal
+    hit = 0
+    depth = 0
+    step_n = 0
+    while step_n < MAX_STEPS
+      if t_x_num * t_y_den < t_y_num * t_x_den
+        map_x += step_x
+        depth = t_x_num * FP_ONE / t_x_den
+        t_x_num += CELL_SIZE
+        side = 0
+      else
+        map_y += step_y
+        depth = t_y_num * FP_ONE / t_y_den
+        t_y_num += CELL_SIZE
+        side = 1
+      end
+      hit = map_at(map_x, map_y)
+      break if hit > 0
+      step_n += 1
+    end
+
+    # Fisheye: the distance that matters for the wall's height on screen is the
+    # one perpendicular to the view, not along the ray.
+    depth = depth * @cos[(angle - pa) % 360] / FP_ONE
+    depth = 1 if depth == 0
+    @ray_dist[i] = depth
+    @ray_color[i] = WALL_COLORS[hit * 2 + side]
   end
 
   # ---- Helpers ----
 
   def fp_sin(deg)
-    @caster.fp_sin(deg)
+    @sin[deg % 360]
   end
 
   def fp_cos(deg)
-    @caster.fp_cos(deg)
+    @cos[deg % 360]
   end
 
+  # @native
+  #: (int32, int32) -> int32
   def map_at(mx, my)
     return 1 if mx < 0 || mx >= MAP_W || my < 0 || my >= MAP_H
     WORLD_MAP[my * MAP_W + mx]
@@ -17442,8 +17632,7 @@ class RaycasterApp < FmrbApp
       elsif sc == FmrbConst::KEY_Q  # quit
         stop
       elsif sc == FmrbConst::KEY_B  # next engine
-        @backend_idx = (@backend_idx + 1) % BACKENDS.size
-        open_caster
+        next_engine
         @needs_draw = true
       end
     when :key_up
@@ -17513,7 +17702,7 @@ class RaycasterApp < FmrbApp
         # one sample each there was no telling whether the shortfall was a
         # frame that skipped the draw, time spent outside this task, or a
         # measurement that simply missed a stretch.
-        Log.info("Raycaster frame: engine=#{@caster.backend} cast=#{@last_us}us " \
+        Log.info("Raycaster frame: engine=#{@engine} cast=#{@last_us}us " \
                  "draw=#{@draw_us}us rest=#{now - t_enter - @last_us - @draw_us}us " \
                  "gap=#{@gap_us}us avg_frame=#{span / 32}us | acc: " \
                  "update=#{@acc_update / 32}us gap=#{@acc_gap / 32}us " \
@@ -17604,7 +17793,7 @@ class RaycasterApp < FmrbApp
       # Enemy must be within ~5 degrees of crosshair
       if angle_diff.abs < 5 && dist < best_dist
         # Check wall occlusion: is wall closer than enemy?
-        wall_dist = @caster.dist(NUM_RAYS / 2)
+        wall_dist = @ray_dist[NUM_RAYS / 2]
         next if wall_dist > 0 && dist >= wall_dist   # wall is closer
         best_dist = dist
         best_enemy = e
@@ -17619,6 +17808,8 @@ class RaycasterApp < FmrbApp
   end
 
   # Integer square root
+  # @native
+  #: (int32) -> int32
   def isqrt(n)
     return 0 if n <= 0
     x = n
@@ -17684,7 +17875,7 @@ class RaycasterApp < FmrbApp
       # Check wall occlusion using depth buffer
       strip_idx = screen_x / STRIP_W
       if strip_idx >= 0 && strip_idx < NUM_RAYS
-        wall_dist = @caster.dist(strip_idx)
+        wall_dist = @ray_dist[strip_idx]
         next if perp_dist >= wall_dist
       end
 
@@ -17726,26 +17917,11 @@ class RaycasterApp < FmrbApp
     @gfx.fill_rect(vp_x, vp_y, VP_W, half_h, C_CEIL)
     @gfx.fill_rect(vp_x, vp_y + half_h, VP_W, half_h, C_FLOOR)
 
-    # Draw wall strips from ray buffer
+    # Draw wall strips, one for each ray
+    make_strips(vp_y)
     i = 0
     while i < NUM_RAYS
-      dist = @caster.dist(i)
-      wall = @caster.wall(i)
-      side = @caster.side(i)
-
-      wall_h = VP_H * CELL_SIZE / dist
-      wall_h = VP_H if wall_h > VP_H
-      wall_top = vp_y + (VP_H - wall_h) / 2
-
-      colors = WALL_COLORS[wall]
-      if colors
-        color = side == 1 ? colors[1] : colors[0]
-      else
-        color = C_WHITE
-      end
-
-      strip_x = vp_x + i * STRIP_W
-      @gfx.fill_rect(strip_x, wall_top, STRIP_W, wall_h, color)
+      @gfx.fill_rect(vp_x + i * STRIP_W, @strip_top[i], STRIP_W, @strip_h[i], @ray_color[i])
       i += 1
     end
 
@@ -17782,10 +17958,9 @@ class RaycasterApp < FmrbApp
     end
     @gfx.draw_text(ox + 4, hud_y + 2, "SCORE:#{@score} ENEMY:#{alive_count}", C_HUD_TXT, C_HUD_BG)
     # The engine and what the last cast cost. This line is the demo: press B
-    # and only these two fields change. The engine is the one that runs, which
-    # is :ruby when another app holds the Spinel raycast instance.
+    # and only these two fields change.
     @gfx.draw_text(ox + 4, hud_y + 11,
-                   "[B]#{@caster.backend} cast:#{@last_us}us draw:#{@draw_us}us",
+                   "[B]#{@engine} cast:#{@last_us}us draw:#{@draw_us}us",
                    C_HUD_TXT, C_HUD_BG)
 
     # Mini-map (right side of viewport, every 4th frame to save draw calls)
@@ -17794,6 +17969,20 @@ class RaycasterApp < FmrbApp
     end
 
     @gfx.present
+  end
+
+  # Where each strip of wall starts, and its height
+  # @native
+  #: (int32) -> void
+  def make_strips(vp_y)
+    i = 0
+    while i < NUM_RAYS
+      h = VP_H * CELL_SIZE / @ray_dist[i]
+      h = VP_H if h > VP_H
+      @strip_h[i] = h
+      @strip_top[i] = vp_y + (VP_H - h) / 2
+      i += 1
+    end
   end
 
   # A window on the map around the player, not the whole thing. The map is 32x32
@@ -17826,9 +18015,7 @@ class RaycasterApp < FmrbApp
       while rx < span
         wall = WORLD_MAP[(cy0 + ry) * MAP_W + (cx0 + rx)]
         if wall > 0
-          colors = WALL_COLORS[wall]
-          c = colors ? colors[0] : C_WHITE
-          @gfx.fill_rect(mx0 + rx * cell_px, my0 + ry * cell_px, cell_px, cell_px, c)
+          @gfx.fill_rect(mx0 + rx * cell_px, my0 + ry * cell_px, cell_px, cell_px, WALL_COLORS[wall * 2])
         end
         rx += 1
       end
@@ -25785,20 +25972,25 @@ class MicSpectrumApp < FmrbApp
     t0 = FmrbApp.uptime_us
     us, mag = @fft.run(bytes, 1)
     @ms = (FmrbApp.uptime_us - t0) / 1000
-    scale_bars(mag)
+    scale_bars(mag, bars_height)
   end
 
-  # Magnitudes to bar heights, with the peak marks sinking a little each frame.
   def bars_height
     h = @user_area_height - HEADER_H - RULER_H
     h < 8 ? 8 : h
   end
 
-  def scale_bars(mag)
-    height = bars_height
+  # Magnitudes to bar heights, with the peak marks sinking a little each frame.
+  # mag has two bytes a bin, as Fmrb::Fft.bin reads them.
+  # @rbs @bars: Array[int32]
+  # @rbs @peaks: Array[int32]
+  # @native
+  #: (String, int32) -> void
+  def scale_bars(mag, height)
     i = 0
     while i < SHOWN_BINS
-      v = Fmrb::Fft.bin(mag, i + 1)   # skip bin 0: DC, always the loudest
+      b = (i + 1) * 2   # skip bin 0: DC, always the loudest
+      v = mag.getbyte(b) | (mag.getbyte(b + 1) << 8)
       # Fixed scale rather than auto-gain: a quiet room should look quiet.
       # Divisor halved (3000 -> 1500) to roughly double the bar sensitivity.
       # One divisor for every engine: the Q15 backends return magnitudes on
@@ -31715,6 +31907,22 @@ class SpriteEditorApp < FmrbApp
 
   def push_undo
     snap = "\x00" * (@rw * @rh)
+    copy_region(snap)
+    @undo << [@rx, @ry, @rw, @rh, snap]
+    @undo.shift if @undo.size > UNDO_MAX
+  end
+
+  # @rbs @pix: String
+  # @rbs @iw: int32
+  # @rbs @rx: int32
+  # @rbs @ry: int32
+  # @rbs @rw: int32
+  # @rbs @rh: int32
+
+  # The region's pixels into snap
+  # @native
+  #: (String) -> void
+  def copy_region(snap)
     y = 0
     while y < @rh
       base = (@ry + y) * @iw + @rx
@@ -31725,21 +31933,12 @@ class SpriteEditorApp < FmrbApp
       end
       y += 1
     end
-    @undo << [@rx, @ry, @rw, @rh, snap]
-    @undo.shift if @undo.size > UNDO_MAX
   end
 
-  def undo
-    if @undo.empty?
-      show_message(@w[:nothing_to_undo])
-      return
-    end
-    u = @undo.pop
-    rx = u[0]
-    ry = u[1]
-    rw = u[2]
-    rh = u[3]
-    snap = u[4]
+  # A step's pixels back to where they were
+  # @native
+  #: (int32, int32, int32, int32, String) -> void
+  def put_back(rx, ry, rw, rh, snap)
     y = 0
     while y < rh
       base = (ry + y) * @iw + rx
@@ -31750,6 +31949,17 @@ class SpriteEditorApp < FmrbApp
       end
       y += 1
     end
+  end
+
+  def undo
+    if @undo.empty?
+      show_message(@w[:nothing_to_undo])
+      return
+    end
+    u = @undo.pop
+    rx = u[0]
+    ry = u[1]
+    put_back(rx, ry, u[2], u[3], u[4])
     @dirty = true
     # back to the tile the step was in
     if @sheet && (rx != @rx || ry != @ry)
@@ -31837,20 +32047,44 @@ class SpriteEditorApp < FmrbApp
   def flood(x, y, c)
     from = px_at(x, y)
     return if from == c
-    stack = [y * @rw + x]
-    while stack.size > 0
-      k = stack.pop
+    spread(x, y, from, c, Array.new(@rw * @rh, 0))
+    @dirty = true
+  end
+
+  # A pixel is painted when it goes on the stack, so each goes there once.
+  # @native
+  #: (int32, int32, int32, int32, Array[int32]) -> void
+  def spread(x, y, from, c, stack)
+    @pix.setbyte((@ry + y) * @iw + @rx + x, c)
+    stack[0] = y * @rw + x
+    n = 1
+    while n > 0
+      n -= 1
+      k = stack[n]
       px = k % @rw
       py = k / @rw
       i = (@ry + py) * @iw + @rx + px
-      next if @pix.getbyte(i) != from
-      @pix.setbyte(i, c)
-      stack << k - 1 if px > 0
-      stack << k + 1 if px < @rw - 1
-      stack << k - @rw if py > 0
-      stack << k + @rw if py < @rh - 1
+      if px > 0 && @pix.getbyte(i - 1) == from
+        @pix.setbyte(i - 1, c)
+        stack[n] = k - 1
+        n += 1
+      end
+      if px < @rw - 1 && @pix.getbyte(i + 1) == from
+        @pix.setbyte(i + 1, c)
+        stack[n] = k + 1
+        n += 1
+      end
+      if py > 0 && @pix.getbyte(i - @iw) == from
+        @pix.setbyte(i - @iw, c)
+        stack[n] = k - @rw
+        n += 1
+      end
+      if py < @rh - 1 && @pix.getbyte(i + @iw) == from
+        @pix.setbyte(i + @iw, c)
+        stack[n] = k + @rw
+        n += 1
+      end
     end
-    @dirty = true
   end
 
   def clear_region
@@ -34206,7 +34440,14 @@ display_mode = "tab5_dsi" # Tab5 MIPI-DSI panel, driven locally (ntsc_ipc / spi_
 # (wasm/CMakeLists.txt) because browser memory is not the device's, and says so
 # here. Anything above the ceiling is clamped with a warning at boot.
 max_apps = 32
-debug_mode = true
+# The periodic statistics (task and VM pool tables, frame times) in the log.
+# false: the tables once, about 30 seconds after boot. true: all of them, every
+# 5-10 seconds, for a soak or a stutter hunt.
+uart_stats = false
+# What goes out on the serial line: "all", "warn" (warnings and errors only) or
+# "auto" ("warn" on a release firmware, else "all"). The log viewer's log is
+# the same whichever is chosen.
+uart_log = "auto"
 # No radios on the web build: BLE / WiFi settings are not present here.
 mouse_scale_x = 0.5
 mouse_scale_y = 0.5
@@ -34366,7 +34607,14 @@ display_mode = "tab5_dsi" # Tab5 MIPI-DSI panel, driven locally (ntsc_ipc / spi_
 # (wasm/CMakeLists.txt) because browser memory is not the device's, and says so
 # here. Anything above the ceiling is clamped with a warning at boot.
 max_apps = 32
-debug_mode = true
+# The periodic statistics (task and VM pool tables, frame times) in the log.
+# false: the tables once, about 30 seconds after boot. true: all of them, every
+# 5-10 seconds, for a soak or a stutter hunt.
+uart_stats = false
+# What goes out on the serial line: "all", "warn" (warnings and errors only) or
+# "auto" ("warn" on a release firmware, else "all"). The log viewer's log is
+# the same whichever is chosen.
+uart_log = "auto"
 # No radios on the web build: BLE / WiFi settings are not present here.
 mouse_scale_x = 0.5
 mouse_scale_y = 0.5
@@ -34540,112 +34788,114 @@ SystemStackError	67879	101
 FalseClass	67980	439
 Fiber	68419	1498
 Float	69917	4583
-FmrbApp	74500	43767
-FmrbAssoc	118267	2583
-FmrbAsterism	120850	3652
-FmrbAsterism__Settings	124502	1100
-FmrbAsterism__Link	125602	3905
-Asterism	129507	3307
-Asterism__Connection	132814	14980
-Asterism__Proxy	147794	1922
-Asterism__AsyncProxy	149716	320
-Asterism__Future	150036	1413
-Asterism__Topic	151449	2152
-Asterism__Subscription	153601	1030
-Asterism__SampleInfo	154631	2330
-Asterism__CurrentCall	156961	684
-Asterism__Error	157645	190
-Asterism__RemoteError	157835	966
-Asterism__TimeoutError	158801	60
-Asterism__EncodeError	158861	59
-Asterism__Credentials	158920	2842
-Asterism__Types	161762	686
-Asterism__Pubs	162448	2334
-Asterism__Sequences	164782	1482
-Asterism__Status	166264	748
-Asterism__Profile	167012	915
-Asterism__SharedSession	167927	362
-FmrbAudio	168289	5849
-FmrbMic	174138	295
-NsfHeader	174433	701
-FmrbConst	175134	1038
-Fmrb	176172	105
-Fmrb__Fft	176277	4881
-FmrbFile	181158	2991
-File	184149	7763
-FmrbText	191912	1692
-FmrbGfx	193604	39145
-FmrbVideo	232749	1109
-FmrbHw	233858	1484
-FmrbReceiveConf	235342	6689
-Unit8Encoder	242031	2562
-FmrbMidi	244593	4035
-FmrbMidi__SmfPlayer	248628	8682
-FmrbMidi__MmlPlayer	257310	6244
-FmrbMidi__ApuTransport	263554	3404
-MIDI	266958	112
-MIDI__Device	267070	5298
-FmrbI18n	272368	2379
-Log	274747	1515
-FmrbToml	276262	3217
-FmrbToml__Raw	279479	344
-FmrbColors	279823	3395
-FmrbNet	283218	2372
-FmrbNet__Request	285590	1412
-P5	287002	8146
-BMP332	295148	3238
-Fmrb__Raycast	298386	4636
-SpriteImage	303022	3626
-SpriteInstance	306648	3177
-FmrbHitMask	309825	994
-GfxBlock	310819	800
-FmrbSystem	311619	9358
-FmrbAsterism__TableClient	320977	10732
-TileSheet	331709	2046
-TileMap	333755	4095
-TileRing	337850	2135
-FmrbUI	339985	11674
-FmrbUI__Widget	351659	1958
-FmrbUI__Label	353617	83
-FmrbUI__Button	353700	88
-FmrbUI__Toggle	353788	605
-FmrbUI__TextField	354393	505
-FmrbUITabs	354898	264
-FmrbUI__Enum	355162	133
-FmrbUI__Stepper	355295	1198
-FmrbUI__Scrollbar	356493	1567
-FmrbUI__HitAreas	358060	1495
-GC	359555	6037
-GPIO	365592	5152
-GPIO__Error	370744	637
-Hash	371381	7744
-I2C	379125	3552
-Integer	382677	7439
-IO	390116	2799
-JSON	392915	1605
-JSON__JSONError	394520	193
-JSON__ParserError	394713	115
-JSON__GeneratorError	394828	210
-JSON__DiggerError	395038	144
-JSON__Digger	395182	1388
-Kernel	396570	7445
-Machine	404015	8652
-Math	412667	3861
-Math__DomainError	416528	107
-MessagePack	416635	1333
-NilClass	417968	1347
-Proc	419315	696
-Random	420011	1276
-Range	421287	1904
-RNG	423191	908
-String	424099	19677
-Struct	443776	1530
-Symbol	445306	990
-Time	446296	7051
-TrueClass	453347	338
-UART	453685	7873
-FmrbUart	461558	4094
-Untyped	465652	381
+FmrbApp	74500	44206
+FmrbAssoc	118706	2583
+FmrbAsterism	121289	3652
+FmrbAsterism__Settings	124941	1100
+FmrbAsterism__Link	126041	3905
+Asterism	129946	3307
+Asterism__Connection	133253	14980
+Asterism__Proxy	148233	1922
+Asterism__AsyncProxy	150155	320
+Asterism__Future	150475	1413
+Asterism__Topic	151888	2152
+Asterism__Subscription	154040	1030
+Asterism__SampleInfo	155070	2330
+Asterism__CurrentCall	157400	684
+Asterism__Error	158084	190
+Asterism__RemoteError	158274	966
+Asterism__TimeoutError	159240	60
+Asterism__EncodeError	159300	59
+Asterism__Credentials	159359	2842
+Asterism__Types	162201	686
+Asterism__Pubs	162887	2334
+Asterism__Sequences	165221	1482
+Asterism__Status	166703	748
+Asterism__Profile	167451	915
+Asterism__SharedSession	168366	362
+FmrbAudio	168728	6018
+FmrbMic	174746	295
+NsfHeader	175041	701
+FmrbConst	175742	1038
+Fmrb	176780	105
+Fmrb__Fft	176885	4881
+FmrbFile	181766	2991
+File	184757	7763
+FmrbText	192520	1692
+FmrbGfx	194212	43391
+FmrbGfx__Mesh	237603	1597
+FmrbGfx__Camera3D	239200	4984
+FmrbVideo	244184	1109
+FmrbHw	245293	1484
+FmrbReceiveConf	246777	6689
+Unit8Encoder	253466	2562
+FmrbMidi	256028	4035
+FmrbMidi__SmfPlayer	260063	8682
+FmrbMidi__MmlPlayer	268745	6244
+FmrbMidi__ApuTransport	274989	3404
+MIDI	278393	112
+MIDI__Device	278505	5298
+FmrbI18n	283803	2379
+Log	286182	1515
+FmrbToml	287697	3217
+FmrbToml__Raw	290914	344
+FmrbColors	291258	3395
+FmrbNet	294653	2372
+FmrbNet__Request	297025	1412
+P5	298437	8146
+BMP332	306583	3238
+Fmrb__Raycast	309821	4636
+SpriteImage	314457	3626
+SpriteInstance	318083	3177
+FmrbHitMask	321260	994
+GfxBlock	322254	800
+FmrbSystem	323054	9358
+FmrbAsterism__TableClient	332412	10732
+TileSheet	343144	2046
+TileMap	345190	4107
+TileRing	349297	2135
+FmrbUI	351432	11674
+FmrbUI__Widget	363106	1958
+FmrbUI__Label	365064	83
+FmrbUI__Button	365147	88
+FmrbUI__Toggle	365235	605
+FmrbUI__TextField	365840	505
+FmrbUITabs	366345	264
+FmrbUI__Enum	366609	133
+FmrbUI__Stepper	366742	1198
+FmrbUI__Scrollbar	367940	1567
+FmrbUI__HitAreas	369507	1495
+GC	371002	6037
+GPIO	377039	5152
+GPIO__Error	382191	637
+Hash	382828	7744
+I2C	390572	3552
+Integer	394124	7439
+IO	401563	2799
+JSON	404362	1605
+JSON__JSONError	405967	193
+JSON__ParserError	406160	115
+JSON__GeneratorError	406275	210
+JSON__DiggerError	406485	144
+JSON__Digger	406629	1388
+Kernel	408017	7445
+Machine	415462	8652
+Math	424114	3861
+Math__DomainError	427975	107
+MessagePack	428082	1333
+NilClass	429415	1347
+Proc	430762	696
+Random	431458	1276
+Range	432734	1904
+RNG	434638	908
+String	435546	19677
+Struct	455223	1530
+Symbol	456753	990
+Time	457743	7051
+TrueClass	464794	338
+UART	465132	7884
+FmrbUart	473016	4094
+Untyped	477110	381
 # Array
 
 Includes `Enumerable`. Here `a[i], a[j] = a[j], a[i]` does not work (swap
@@ -39406,6 +39656,11 @@ stands in for); past that a RuntimeError, `Extra canvas limit reached
 - `transparent_color:` (RGB332, 0 when left out): the colour left out.
   A new canvas is all 0, so with 0 it is see-through until drawn on
 
+To move a picture about as large as the screen every frame (scrolling
+scenery), draw it once on a canvas and move that with `set_viewport`: it
+costs less than drawing it again with draw_tile. On Retro, where
+`set_viewport` does nothing, draw it with draw_tile.
+
 ```ruby
 map = create_canvas_gfx(
   width: 192, height: 192)
@@ -40596,6 +40851,9 @@ set_cursor_visible(bool visible) -> void
 
 Show or hide the mouse pointer
 
+For a fullscreen game played without the mouse: hide it in on_create. The
+system shows it again when the app ends or is put behind (and hides it
+again when the app comes back).
 ```ruby
 FmrbApp.set_cursor_visible(false)
 ```
@@ -43439,6 +43697,9 @@ pause() -> void
 
 Pause the song
 
+Holds the song of play, or of play_slot on MAIN; `resume` goes on from
+there. The effects (SUB) and WAVs keep sounding. `stop`, or playing
+another song, ends the pause.
 ```ruby
 @audio.pause
 ```
@@ -44854,6 +45115,119 @@ gfx.draw_line(0, 0, 100, 60,
               FmrbGfx::WHITE)
 ```
 
+# FmrbGfx#draw_lines
+
+draw_lines(Array[Integer] coords, Integer | Array[Integer] colors) -> Integer
+
+Draw many lines in one call
+
+coords is an Array of Integers, `[x0, y0, x1, y1, ...]` (four a line).
+colors is one color for every line, or an Array with a color per line
+(as long as the lines). Returns how many lines it drew. The pixels are
+those of draw_line called for each line; it is faster, without the
+cost of one call a line (3D shapes, graphs).
+
+One call takes a limited number of lines (FmrbGfx.draw_lines_max:
+4096 on Modern, 1024 on Retro and Mini). Past it, with a coords length that is
+not a multiple of 4, or with a color count that is not the line count,
+it raises ArgumentError.
+```ruby
+n = @gfx.draw_lines(
+  [0, 0, 100, 60, 0, 60, 100, 0],
+  FmrbGfx::WHITE)
+@gfx.draw_lines([0, 0, 50, 50],
+  [FmrbGfx::RED])
+```
+
+# FmrbGfx#draw_lines3d
+
+draw_lines3d(Array[Integer] coords, FmrbGfx::Camera3D cam, Integer | Array[Integer] colors) -> Integer
+
+Draw many 3D lines in one call
+
+coords is `[x0, y0, z0, x1, y1, z1, ...]` (six a line): ground grids,
+shot trails and other lines that are no shape. color is one color or an
+Array with one a line. Cut, fogged and counted as draw_mesh does. The most lines
+is FmrbGfx.draw_lines_max. A length that is not 6 a line, a color count
+that is not the line count, or too many lines raise ArgumentError.
+```ruby
+@gfx.draw_lines3d(
+  [-100, 0, 50, 100, 0, 50], @cam,
+  FmrbGfx::GREEN)
+```
+
+# FmrbGfx#draw_lines3d_raw
+
+draw_lines3d_raw(bin cam, bin coords, bin colors) -> Integer
+
+What draw_lines3d sends, its numbers packed
+
+cam as for draw_mesh_raw, coords 6 int32 a line, colors one byte or one
+a line. Use draw_lines3d.
+
+# FmrbGfx.draw_lines_max
+
+draw_lines_max() -> Integer
+
+The most lines one draw_lines takes
+
+4096 on Modern, the browser and the native builds; 1024 on Retro and
+Mini (the S3 machines, and the Retro sim).
+```ruby
+FmrbGfx.draw_lines_max  #=> 4096
+```
+
+# FmrbGfx#draw_lines_raw
+
+draw_lines_raw(bin coords, bin colors) -> Integer
+
+What draw_lines sends, its numbers packed
+
+coords holds four int16 a line (little-endian); colors is one byte
+(every line's color) or a byte a line. Returns how many lines it drew.
+Use draw_lines.
+
+# FmrbGfx#draw_mesh
+
+draw_mesh(FmrbGfx::Mesh mesh, FmrbGfx::Camera3D cam, Integer x, Integer y, Integer z, ?yaw: Integer, ?pitch: Integer, ?roll: Integer, ?scale: Integer, ?color: Integer?) -> Integer
+
+Draw a 3D shape's lines, placed and turned
+
+Puts mesh (FmrbGfx::Mesh) at (x, y, z), turned by yaw, pitch and roll and
+sized by scale (256 is 1x), and draws its lines as cam
+(FmrbGfx::Camera3D) sees them. Returns how many lines it drew. The
+calculation is the firmware's integer C: the same lines on every
+machine.
+
+- An angle is 1024 a turn (256 is 90 degrees); the turns are roll,
+  then pitch, then yaw
+- A line across the near plane is cut there, and past the far plane too
+- Lines off the area being drawn are not sent (nor counted). A shape
+  wholly off the view (its bounding sphere) returns 0 without the maths
+- With faces (Mesh's faces:), a line only on faces turned away is not
+  drawn
+- With the camera's fog (fog_far), deeper lines come nearer fog_color
+- color draws every line in that color this once (a flash, a blink)
+- A Float is rounded to an integer; a Float scale is a factor (1.5 is
+  384)
+```ruby
+n = @gfx.draw_mesh(@cube, @cam,
+  0, 0, 300, yaw: @t, scale: 512)
+```
+
+# FmrbGfx#draw_mesh_raw
+
+draw_mesh_raw(bin cam, bin points, bin edges, bin colors, bin cull, bin pose) -> Integer
+
+What draw_mesh sends, its numbers packed
+
+cam is 15 int32 (x y z yaw pitch roll focal cx cy near far fog_near
+fog_far fog_color fog_steps), points 3 int32 a point, edges 2 uint16 a
+line, colors one byte or one a line, cull the shape's bounding sphere and
+faces (made by the firmware's C; empty for no culling), pose 8 int32 (x
+y z yaw pitch roll scale color; color -1 for the shape's). All
+little-endian. Use draw_mesh.
+
 # FmrbGfx#draw_picture
 
 draw_picture(String path, Integer x, Integer y) -> bool
@@ -45374,6 +45748,15 @@ present (present(x, y) gives a position).
 gfx.present_raw(0, 0, false)
 ```
 
+# FmrbGfx.project3d_raw
+
+project3d_raw(bin cam, Integer x, Integer y, Integer z) -> bin?
+
+Where a 3D point is on the screen, packed
+
+cam as for draw_mesh_raw. Two int32, sx and sy (8 bytes), or nil before
+the near plane. Use FmrbGfx::Camera3D#project.
+
 # FmrbGfx#put_picture
 
 put_picture(String name, Integer width, Integer height, String pixels) -> bool
@@ -45515,7 +45898,8 @@ set_output_level(Integer level) -> FmrbGfx
 Set the video brightness
 
 Sets the brightness of Retro's composite video signal. It does nothing on
-Modern. For when a CRT's own controls do not get there.
+Modern. For when a CRT's own controls do not get there. On the StopWatch it is
+the brightness of the AMOLED panel (0-255).
 ```ruby
 @gfx.set_output_level(200)
 ```
@@ -45870,6 +46254,431 @@ SpriteImage#write_pixels.
 ```ruby
 gfx.write_sprite_image(img.id, 0, 0,
   16, 16, pixels)
+```
+# FmrbGfx::Mesh
+
+Checked once when made and copied into the packed form the firmware's C
+reads (in the app's VM); its bounding sphere and its faces' planes are
+worked out then, once. Make it once, not every frame. Drawn with
+FmrbGfx#draw_mesh.
+
+# FmrbGfx::Mesh#face_count
+
+face_count() -> Integer
+
+How many faces (faces:, 0 without)
+
+```ruby
+sq.face_count  #=> 1
+```
+
+# FmrbGfx::Mesh#line_count
+
+line_count() -> Integer
+
+How many lines
+
+```ruby
+sq.line_count  #=> 3
+```
+
+# FmrbGfx::Mesh.new
+
+new(Array[Integer] points, Array[Integer] edges, ?(Integer | Array[Integer])? color, ?faces: Array[Array[Integer]]?) -> FmrbGfx::Mesh
+
+Make a shape from points and lines
+
+points is `[x, y, z, ...]` (three a point), edges `[a, b, ...]` (two
+point numbers a line). color is one color (white when left out) or an
+Array with one a line. The most points and lines are
+FmrbGfx.draw_lines_max. Counts that do not match, a number past the
+points, or too many raise ArgumentError. A Float is rounded.
+
+faces: lists the faces (an Array of three or more point numbers each),
+their points going counter-clockwise on the screen when the face is
+seen from its front. With them, a line only on faces turned away is not
+drawn (a line between two faces when both are, a line on one face when
+that one is). A line on no face is always drawn. The most faces is
+FmrbGfx.draw_lines_max too.
+```ruby
+sq = FmrbGfx::Mesh.new(
+  [0, 0, 0, 40, 0, 0, 40, 40, 0],
+  [0, 1, 1, 2, 2, 0], FmrbGfx::RED,
+  faces: [[0, 1, 2]])
+```
+
+# FmrbGfx::Mesh#point_count
+
+point_count() -> Integer
+
+How many points
+
+```ruby
+sq.point_count  #=> 3
+```
+# FmrbGfx::Camera3D
+
+The camera looks down +z, x to the right and y up; a point (x, y, z), as
+the camera sees it, is at `(cx + x * focal / z, cy - y * focal / z)`.
+Angles are 1024 a turn, turned roll, then pitch, then yaw. Every value is
+an integer (a Float is rounded). Give it to FmrbGfx#draw_mesh and
+FmrbGfx#draw_lines3d.
+
+# FmrbGfx::Camera3D#cx
+
+cx() -> Integer
+
+The screen center's x
+
+```ruby
+@cam.cx
+```
+
+# FmrbGfx::Camera3D#cx=
+
+cx=(Integer v) -> Integer
+
+Set cx
+
+```ruby
+@cam.cx = 10
+```
+
+# FmrbGfx::Camera3D#cy
+
+cy() -> Integer
+
+The screen center's y
+
+```ruby
+@cam.cy
+```
+
+# FmrbGfx::Camera3D#cy=
+
+cy=(Integer v) -> Integer
+
+Set cy
+
+```ruby
+@cam.cy = 10
+```
+
+# FmrbGfx::Camera3D#far
+
+far() -> Integer
+
+The far plane's distance (0 for none)
+
+```ruby
+@cam.far
+```
+
+# FmrbGfx::Camera3D#far=
+
+far=(Integer v) -> Integer
+
+Set far
+
+```ruby
+@cam.far = 10
+```
+
+# FmrbGfx::Camera3D#focal
+
+focal() -> Integer
+
+The focal length (larger zooms in)
+
+```ruby
+@cam.focal
+```
+
+# FmrbGfx::Camera3D#focal=
+
+focal=(Integer v) -> Integer
+
+Set focal
+
+```ruby
+@cam.focal = 10
+```
+
+# FmrbGfx::Camera3D#fog_color
+
+fog_color() -> Integer
+
+The fog's color (the background's)
+
+```ruby
+@cam.fog_color
+```
+
+# FmrbGfx::Camera3D#fog_color=
+
+fog_color=(Integer v) -> Integer
+
+Set fog_color
+
+```ruby
+@cam.fog_color = FmrbGfx::BLACK
+```
+
+# FmrbGfx::Camera3D#fog_far
+
+fog_far() -> Integer
+
+The depth that is all fog (0 for none)
+
+```ruby
+@cam.fog_far
+```
+
+# FmrbGfx::Camera3D#fog_far=
+
+fog_far=(Integer v) -> Integer
+
+Set fog_far
+
+```ruby
+@cam.fog_far = 1500
+```
+
+# FmrbGfx::Camera3D#fog_near
+
+fog_near() -> Integer
+
+The depth the fog starts at
+
+```ruby
+@cam.fog_near
+```
+
+# FmrbGfx::Camera3D#fog_near=
+
+fog_near=(Integer v) -> Integer
+
+Set fog_near
+
+```ruby
+@cam.fog_near = 300
+```
+
+# FmrbGfx::Camera3D#fog_steps
+
+fog_steps() -> Integer
+
+How many steps the fog has (1 to 64)
+
+```ruby
+@cam.fog_steps
+```
+
+# FmrbGfx::Camera3D#fog_steps=
+
+fog_steps=(Integer v) -> Integer
+
+Set fog_steps
+
+```ruby
+@cam.fog_steps = 4
+```
+
+# FmrbGfx::Camera3D#move_to
+
+move_to(Integer x, Integer y, Integer z) -> FmrbGfx::Camera3D
+
+Move the camera
+
+```ruby
+@cam.move_to(0, 40, -100)
+```
+
+# FmrbGfx::Camera3D#near
+
+near() -> Integer
+
+The near plane's distance (1 or more)
+
+```ruby
+@cam.near
+```
+
+# FmrbGfx::Camera3D#near=
+
+near=(Integer v) -> Integer
+
+Set near
+
+```ruby
+@cam.near = 10
+```
+
+# FmrbGfx::Camera3D.new
+
+new(?x: Integer, ?y: Integer, ?z: Integer, ?yaw: Integer, ?pitch: Integer, ?roll: Integer, ?focal: Integer, ?cx: Integer, ?cy: Integer, ?near: Integer, ?far: Integer, ?fog_near: Integer, ?fog_far: Integer, ?fog_color: Integer, ?fog_steps: Integer) -> FmrbGfx::Camera3D
+
+Make a camera
+
+Left out, the place and the angles are 0, focal 256, cx and cy 0, near
+10 and far 0 (no far plane). Set cx and cy to the middle of the area.
+
+Fog: with fog_far past fog_near, a line's color goes toward fog_color
+(make it the background's) in fog_steps steps from depth fog_near to
+fog_far (no fog by default, fog_color 0, fog_steps 8). A line's depth is
+its middle. The steps are those of RGB332's red, green and blue on every
+board. With fog the lines go with a color each, 15 to a command, not 17.
+```ruby
+@cam = FmrbGfx::Camera3D.new(
+  focal: 220, cx: 213, cy: 96,
+  near: 12, far: 2000,
+  fog_near: 300, fog_far: 1500)
+```
+
+# FmrbGfx::Camera3D#pitch
+
+pitch() -> Integer
+
+Turn up or down (1024 a turn, + is up)
+
+```ruby
+@cam.pitch
+```
+
+# FmrbGfx::Camera3D#pitch=
+
+pitch=(Integer v) -> Integer
+
+Set pitch
+
+```ruby
+@cam.pitch = 10
+```
+
+# FmrbGfx::Camera3D#project
+
+project(Integer x, Integer y, Integer z) -> [ Integer, Integer ]?
+
+Where a 3D point is on the screen
+
+Returns `[sx, sy]`, or nil before the near plane (behind the camera
+too). Draws nothing (hit tests, labels). The same calculation as
+draw_mesh.
+```ruby
+pos = @cam.project(0, 0, 300)
+@gfx.draw_text(pos[0], pos[1],
+  "A", FmrbGfx::WHITE) if pos
+```
+
+# FmrbGfx::Camera3D#roll
+
+roll() -> Integer
+
+The tilt (1024 a turn)
+
++ tilts the camera to the left (the scene turns clockwise on the screen).
+```ruby
+@cam.roll
+```
+
+# FmrbGfx::Camera3D#roll=
+
+roll=(Integer v) -> Integer
+
+Set roll
+
+```ruby
+@cam.roll = 10
+```
+
+# FmrbGfx::Camera3D#turn_to
+
+turn_to(Integer yaw, Integer pitch, Integer roll) -> FmrbGfx::Camera3D
+
+Turn the camera
+
+```ruby
+@cam.turn_to(@yaw, 0, 0)
+```
+
+# FmrbGfx::Camera3D#x
+
+x() -> Integer
+
+The camera's x
+
+```ruby
+@cam.x
+```
+
+# FmrbGfx::Camera3D#x=
+
+x=(Integer v) -> Integer
+
+Set x
+
+```ruby
+@cam.x = 10
+```
+
+# FmrbGfx::Camera3D#y
+
+y() -> Integer
+
+The camera's y (up is +)
+
+```ruby
+@cam.y
+```
+
+# FmrbGfx::Camera3D#y=
+
+y=(Integer v) -> Integer
+
+Set y
+
+```ruby
+@cam.y = 10
+```
+
+# FmrbGfx::Camera3D#yaw
+
+yaw() -> Integer
+
+Turn left or right (1024 a turn, + is right)
+
+```ruby
+@cam.yaw
+```
+
+# FmrbGfx::Camera3D#yaw=
+
+yaw=(Integer v) -> Integer
+
+Set yaw
+
+```ruby
+@cam.yaw = 10
+```
+
+# FmrbGfx::Camera3D#z
+
+z() -> Integer
+
+The camera's z (it looks down +z)
+
+```ruby
+@cam.z
+```
+
+# FmrbGfx::Camera3D#z=
+
+z=(Integer v) -> Integer
+
+Set z
+
+```ruby
+@cam.z = 10
 ```
 # FmrbVideo
 
@@ -50776,7 +51585,7 @@ px = sheet.tile_size
 ```
 # TileMap
 
-Reads the JSON that the web map editor writes out.
+Reads a map file (.map.bin or .map.json, the fmrb_map format).
 
 # TileMap#event_at
 
@@ -57460,7 +58269,7 @@ The units (`unit:`) and the pins depend on the board (a unit is the number of
 |---|---|---|
 | Tab5 | 1, 2, 3, 4 | the Grove port, G53 and G54 |
 | NARYA v4 (P4-Nano) | 1, 2, 3, 4 | the expansion header |
-| AtomS3R, StickS3 | 1, 2 | Grove |
+| AtomS3R, StickS3, StopWatch | 1, 2 | Grove |
 | NARYA v3 | 2 | GROVE 2, 47 and 48 |
 | Linux sim | 2 (a stand-in) | 47, 48 and others |
 
@@ -58793,6 +59602,12 @@ clear	FmrbGfx
 set_pixel	FmrbGfx
 get_pixel	FmrbGfx
 draw_line	FmrbGfx
+draw_lines	FmrbGfx
+draw_lines_raw	FmrbGfx
+draw_mesh	FmrbGfx
+draw_lines3d	FmrbGfx
+draw_mesh_raw	FmrbGfx
+draw_lines3d_raw	FmrbGfx
 draw_thick_line	FmrbGfx
 draw_rect	FmrbGfx
 fill_rect	FmrbGfx
@@ -58875,9 +59690,51 @@ transfer_file	FmrbGfx
 transfer_file_raw	FmrbGfx
 file_status	FmrbGfx
 rgb_to_332	FmrbGfx
+draw_lines_max	FmrbGfx
+project3d_raw	FmrbGfx
 video_control	FmrbGfx
 video_status	FmrbGfx
 hsv_to_rgb	FmrbGfx
+FmrbGfx::Mesh	FmrbGfx__Mesh
+new	FmrbGfx__Mesh
+point_count	FmrbGfx__Mesh
+line_count	FmrbGfx__Mesh
+face_count	FmrbGfx__Mesh
+FmrbGfx::Camera3D	FmrbGfx__Camera3D
+new	FmrbGfx__Camera3D
+move_to	FmrbGfx__Camera3D
+turn_to	FmrbGfx__Camera3D
+project	FmrbGfx__Camera3D
+x	FmrbGfx__Camera3D
+x=	FmrbGfx__Camera3D
+y	FmrbGfx__Camera3D
+y=	FmrbGfx__Camera3D
+z	FmrbGfx__Camera3D
+z=	FmrbGfx__Camera3D
+yaw	FmrbGfx__Camera3D
+yaw=	FmrbGfx__Camera3D
+pitch	FmrbGfx__Camera3D
+pitch=	FmrbGfx__Camera3D
+roll	FmrbGfx__Camera3D
+roll=	FmrbGfx__Camera3D
+focal	FmrbGfx__Camera3D
+focal=	FmrbGfx__Camera3D
+cx	FmrbGfx__Camera3D
+cx=	FmrbGfx__Camera3D
+cy	FmrbGfx__Camera3D
+cy=	FmrbGfx__Camera3D
+near	FmrbGfx__Camera3D
+near=	FmrbGfx__Camera3D
+far	FmrbGfx__Camera3D
+far=	FmrbGfx__Camera3D
+fog_near	FmrbGfx__Camera3D
+fog_near=	FmrbGfx__Camera3D
+fog_far	FmrbGfx__Camera3D
+fog_far=	FmrbGfx__Camera3D
+fog_color	FmrbGfx__Camera3D
+fog_color=	FmrbGfx__Camera3D
+fog_steps	FmrbGfx__Camera3D
+fog_steps=	FmrbGfx__Camera3D
 FmrbVideo	FmrbVideo
 width	FmrbVideo
 height	FmrbVideo
@@ -60025,112 +60882,114 @@ SystemStackError	71822	89
 FalseClass	71911	449
 Fiber	72360	1693
 Float	74053	4715
-FmrbApp	78768	49395
-FmrbAssoc	128163	2972
-FmrbAsterism	131135	3871
-FmrbAsterism__Settings	135006	1031
-FmrbAsterism__Link	136037	4681
-Asterism	140718	3483
-Asterism__Connection	144201	16915
-Asterism__Proxy	161116	2008
-Asterism__AsyncProxy	163124	329
-Asterism__Future	163453	1310
-Asterism__Topic	164763	2099
-Asterism__Subscription	166862	919
-Asterism__SampleInfo	167781	2263
-Asterism__CurrentCall	170044	745
-Asterism__Error	170789	192
-Asterism__RemoteError	170981	913
-Asterism__TimeoutError	171894	57
-Asterism__EncodeError	171951	50
-Asterism__Credentials	172001	2908
-Asterism__Types	174909	642
-Asterism__Pubs	175551	2411
-Asterism__Sequences	177962	1572
-Asterism__Status	179534	784
-Asterism__Profile	180318	1004
-Asterism__SharedSession	181322	381
-FmrbAudio	181703	6331
-FmrbMic	188034	295
-NsfHeader	188329	726
-FmrbConst	189055	1209
-Fmrb	190264	119
-Fmrb__Fft	190383	5297
-FmrbFile	195680	3261
-File	198941	8607
-FmrbText	207548	1686
-FmrbGfx	209234	41646
-FmrbVideo	250880	1149
-FmrbHw	252029	1661
-FmrbReceiveConf	253690	7239
-Unit8Encoder	260929	2772
-FmrbMidi	263701	4365
-FmrbMidi__SmfPlayer	268066	9626
-FmrbMidi__MmlPlayer	277692	6852
-FmrbMidi__ApuTransport	284544	3728
-MIDI	288272	118
-MIDI__Device	288390	5682
-FmrbI18n	294072	2526
-Log	296598	1534
-FmrbToml	298132	3371
-FmrbToml__Raw	301503	360
-FmrbColors	301863	3562
-FmrbNet	305425	2554
-FmrbNet__Request	307979	1516
-P5	309495	8762
-BMP332	318257	3409
-Fmrb__Raycast	321666	4925
-SpriteImage	326591	3808
-SpriteInstance	330399	3364
-FmrbHitMask	333763	1050
-GfxBlock	334813	849
-FmrbSystem	335662	10103
-FmrbAsterism__TableClient	345765	11669
-TileSheet	357434	2267
-TileMap	359701	4375
-TileRing	364076	2302
-FmrbUI	366378	13867
-FmrbUI__Widget	380245	2050
-FmrbUI__Label	382295	87
-FmrbUI__Button	382382	89
-FmrbUI__Toggle	382471	658
-FmrbUI__TextField	383129	533
-FmrbUITabs	383662	313
-FmrbUI__Enum	383975	153
-FmrbUI__Stepper	384128	1239
-FmrbUI__Scrollbar	385367	1704
-FmrbUI__HitAreas	387071	1575
-GC	388646	6621
-GPIO	395267	5601
-GPIO__Error	400868	611
-Hash	401479	8338
-I2C	409817	3899
-Integer	413716	7854
-IO	421570	3030
-JSON	424600	1818
-JSON__JSONError	426418	218
-JSON__ParserError	426636	123
-JSON__GeneratorError	426759	236
-JSON__DiggerError	426995	158
-JSON__Digger	427153	1496
-Kernel	428649	7852
-Machine	436501	9550
-Math	446051	3916
-Math__DomainError	449967	121
-MessagePack	450088	1431
-NilClass	451519	1445
-Proc	452964	770
-Random	453734	1282
-Range	455016	2085
-RNG	457101	1036
-String	458137	21404
-Struct	479541	1570
-Symbol	481111	1050
-Time	482161	7046
-TrueClass	489207	361
-UART	489568	8338
-FmrbUart	497906	4349
-Untyped	502255	385
+FmrbApp	78768	49866
+FmrbAssoc	128634	2972
+FmrbAsterism	131606	3871
+FmrbAsterism__Settings	135477	1031
+FmrbAsterism__Link	136508	4681
+Asterism	141189	3483
+Asterism__Connection	144672	16915
+Asterism__Proxy	161587	2008
+Asterism__AsyncProxy	163595	329
+Asterism__Future	163924	1310
+Asterism__Topic	165234	2099
+Asterism__Subscription	167333	919
+Asterism__SampleInfo	168252	2263
+Asterism__CurrentCall	170515	745
+Asterism__Error	171260	192
+Asterism__RemoteError	171452	913
+Asterism__TimeoutError	172365	57
+Asterism__EncodeError	172422	50
+Asterism__Credentials	172472	2908
+Asterism__Types	175380	642
+Asterism__Pubs	176022	2411
+Asterism__Sequences	178433	1572
+Asterism__Status	180005	784
+Asterism__Profile	180789	1004
+Asterism__SharedSession	181793	381
+FmrbAudio	182174	6535
+FmrbMic	188709	295
+NsfHeader	189004	726
+FmrbConst	189730	1209
+Fmrb	190939	119
+Fmrb__Fft	191058	5297
+FmrbFile	196355	3261
+File	199616	8607
+FmrbText	208223	1686
+FmrbGfx	209909	46316
+FmrbGfx__Mesh	256225	1733
+FmrbGfx__Camera3D	257958	5235
+FmrbVideo	263193	1149
+FmrbHw	264342	1661
+FmrbReceiveConf	266003	7239
+Unit8Encoder	273242	2772
+FmrbMidi	276014	4365
+FmrbMidi__SmfPlayer	280379	9626
+FmrbMidi__MmlPlayer	290005	6852
+FmrbMidi__ApuTransport	296857	3728
+MIDI	300585	118
+MIDI__Device	300703	5682
+FmrbI18n	306385	2526
+Log	308911	1534
+FmrbToml	310445	3371
+FmrbToml__Raw	313816	360
+FmrbColors	314176	3562
+FmrbNet	317738	2554
+FmrbNet__Request	320292	1516
+P5	321808	8762
+BMP332	330570	3409
+Fmrb__Raycast	333979	4925
+SpriteImage	338904	3808
+SpriteInstance	342712	3364
+FmrbHitMask	346076	1050
+GfxBlock	347126	849
+FmrbSystem	347975	10103
+FmrbAsterism__TableClient	358078	11669
+TileSheet	369747	2267
+TileMap	372014	4391
+TileRing	376405	2302
+FmrbUI	378707	13867
+FmrbUI__Widget	392574	2050
+FmrbUI__Label	394624	87
+FmrbUI__Button	394711	89
+FmrbUI__Toggle	394800	658
+FmrbUI__TextField	395458	533
+FmrbUITabs	395991	313
+FmrbUI__Enum	396304	153
+FmrbUI__Stepper	396457	1239
+FmrbUI__Scrollbar	397696	1704
+FmrbUI__HitAreas	399400	1575
+GC	400975	6621
+GPIO	407596	5601
+GPIO__Error	413197	611
+Hash	413808	8338
+I2C	422146	3899
+Integer	426045	7854
+IO	433899	3030
+JSON	436929	1818
+JSON__JSONError	438747	218
+JSON__ParserError	438965	123
+JSON__GeneratorError	439088	236
+JSON__DiggerError	439324	158
+JSON__Digger	439482	1496
+Kernel	440978	7852
+Machine	448830	9550
+Math	458380	3916
+Math__DomainError	462296	121
+MessagePack	462417	1431
+NilClass	463848	1445
+Proc	465293	770
+Random	466063	1282
+Range	467345	2085
+RNG	469430	1036
+String	470466	21404
+Struct	491870	1570
+Symbol	493440	1050
+Time	494490	7046
+TrueClass	501536	361
+UART	501897	8350
+FmrbUart	510247	4349
+Untyped	514596	385
 # Array
 
 `Enumerable` を取り込む。この端末で `a[i], a[j] = a[j], a[i]` は動かない (入れかえは
@@ -64851,6 +65710,10 @@ ui = create_canvas_gfx(
 **全画面のアプリ向け**です。Window のアプリで使うと、フォーカスが移ったとき
 に Window の管理側が追いかけてくれません。
 
+画面ほどの大きい絵を毎こまずらす (流れる景色など) なら、絵を canvas に
+1 回だけ描いて `set_viewport` で動かす。毎こま draw_tile で描き直すより
+軽い。`set_viewport` の効かない Retro では draw_tile で描く。
+
 見せる・隠すは返った FmrbGfx の `set_visible`。包みでない形は
 `create_canvas_gfx_raw` (Lua・Python・wasm 向け)。
 
@@ -65993,6 +66856,8 @@ set_cursor_visible(bool visible) -> void
 
 マウスの矢印を見せるか隠すか
 
+マウスを使わない全画面のゲームで、on_create で隠す。アプリが終わったときや裏に退いたときは、
+システムが矢印を戻す (表に戻るとまた隠れる)。
 ```ruby
 FmrbApp.set_cursor_visible(false)
 ```
@@ -68828,6 +69693,8 @@ pause() -> void
 
 曲をいったん止める
 
+止まるのは play と MAIN の play_slot の曲。`resume` でその場所から続く。
+効果音 (SUB)・WAV は止まらない。`stop` か、次の曲を鳴らすと、一時停止は解ける。
 ```ruby
 @audio.pause
 ```
@@ -70194,6 +71061,112 @@ gfx.draw_line(0, 0, 100, 60,
               FmrbGfx::WHITE)
 ```
 
+# FmrbGfx#draw_lines
+
+draw_lines(Array[Integer] coords, Integer | Array[Integer] colors) -> Integer
+
+線をまとめて引く
+
+coords は `[x0, y0, x1, y1, ...]` の整数の配列 (線 1 本に 4 つ)。
+colors は全部の線の色 1 つか、線ごとの色の配列 (本数と同じ長さ)。
+返り値は引いた本数。draw_line を本数だけ呼ぶのと同じ画素になり、
+1 本ごとの手間が無いぶん速い (線の多い 3D やグラフに)。
+
+1 回の本数には上限がある (FmrbGfx.draw_lines_max。Modern 4096、
+Retro と Mini 1024)。超えたとき、coords の数が 4 の倍数でないとき、色の数が
+本数と合わないときは ArgumentError。
+```ruby
+n = @gfx.draw_lines(
+  [0, 0, 100, 60, 0, 60, 100, 0],
+  FmrbGfx::WHITE)
+@gfx.draw_lines([0, 0, 50, 50],
+  [FmrbGfx::RED])
+```
+
+# FmrbGfx#draw_lines3d
+
+draw_lines3d(Array[Integer] coords, FmrbGfx::Camera3D cam, Integer | Array[Integer] colors) -> Integer
+
+3D の線をまとめて描く
+
+coords は `[x0, y0, z0, x1, y1, z1, ...]` (線 1 本に 6 つ)。地面の
+格子や弾の軌跡のような、形にしない線に。color は 1 つか線ごとの配列。
+切り方・霧・返り値は draw_mesh と同じ。本数の上限は
+FmrbGfx.draw_lines_max。数が 6 の倍数でない・色の数が合わない・
+上限を超えたときは ArgumentError。
+```ruby
+@gfx.draw_lines3d(
+  [-100, 0, 50, 100, 0, 50], @cam,
+  FmrbGfx::GREEN)
+```
+
+# FmrbGfx#draw_lines3d_raw
+
+draw_lines3d_raw(bin cam, bin coords, bin colors) -> Integer
+
+draw_lines3d の中身 (詰めた数のまま渡す)
+
+cam は draw_mesh_raw と同じ、coords は線ごとに int32 を 6、colors は
+1 バイトか線ごとに 1 バイト。ふつうは draw_lines3d を使う。
+
+# FmrbGfx.draw_lines_max
+
+draw_lines_max() -> Integer
+
+draw_lines が 1 回で引ける線の数
+
+Modern・ブラウザ版・ネイティブ版は 4096、Retro と Mini (S3 の機械と Retro の sim) は 1024。
+```ruby
+FmrbGfx.draw_lines_max  #=> 4096
+```
+
+# FmrbGfx#draw_lines_raw
+
+draw_lines_raw(bin coords, bin colors) -> Integer
+
+draw_lines の中身 (詰めた数のまま渡す)
+
+coords は線ごとに int16 を 4 つ (リトルエンディアン)、colors は 1 バイト
+(全部の線の色) か線ごとに 1 バイト。返り値は引いた本数。ふつうは
+draw_lines を使う。
+
+# FmrbGfx#draw_mesh
+
+draw_mesh(FmrbGfx::Mesh mesh, FmrbGfx::Camera3D cam, Integer x, Integer y, Integer z, ?yaw: Integer, ?pitch: Integer, ?roll: Integer, ?scale: Integer, ?color: Integer?) -> Integer
+
+3D の形を置いて線で描く
+
+mesh (FmrbGfx::Mesh) を (x, y, z) に置き、yaw・pitch・roll で回し、scale
+(256 で 1 倍) で大きさを変えて、cam (FmrbGfx::Camera3D) から見た線を
+描く。返り値は描いた線の数。計算は本体の C の整数で、どの機種でも同じ
+線になる。
+
+- 角度は 1 周 1024 (256 で 90 度)。回す順は roll・pitch・yaw
+- 手前の面 (near) をまたぐ線はそこで切り、奥の面 (far) の先も切る
+- 描く区画の外にある線は送らない (数に入らない)。形がまるごと画面の外
+  (外接球が見える範囲の外) なら計算もせずに 0 を返す
+- 形に面 (faces:) があれば、裏を向いた面だけにある線は描かない
+- カメラに霧 (fog_far) があれば、奥の線ほど fog_color に近い色になる
+- color を渡すと、その回だけ全部の線をその色にする (光る・点滅)
+- Float を渡すと整数に丸める。scale の Float は倍率 (1.5 → 384)
+```ruby
+n = @gfx.draw_mesh(@cube, @cam,
+  0, 0, 300, yaw: @t, scale: 512)
+```
+
+# FmrbGfx#draw_mesh_raw
+
+draw_mesh_raw(bin cam, bin points, bin edges, bin colors, bin cull, bin pose) -> Integer
+
+draw_mesh の中身 (詰めた数のまま渡す)
+
+cam は int32 を 15 (x y z yaw pitch roll focal cx cy near far fog_near
+fog_far fog_color fog_steps)、points は点ごとに int32 を 3、edges は線
+ごとに uint16 を 2、colors は 1 バイトか線ごとに 1 バイト、cull は形の
+外接球と面 (本体の C が作る。空なら省かない)、pose は int32 を 8 (x y z
+yaw pitch roll scale color。color は -1 で形の色)。どれもリトル
+エンディアン。ふつうは draw_mesh を使う。
+
 # FmrbGfx#draw_picture
 
 draw_picture(String path, Integer x, Integer y) -> bool
@@ -70695,6 +71668,15 @@ positioned が false なら Window の位置に出し (x, y は使わない)、t
 gfx.present_raw(0, 0, false)
 ```
 
+# FmrbGfx.project3d_raw
+
+project3d_raw(bin cam, Integer x, Integer y, Integer z) -> bin?
+
+3D の点の画面の位置 (詰めた数のまま)
+
+cam は draw_mesh_raw と同じ。int32 の sx・sy (8 バイト) か、手前の面より
+手前なら nil。ふつうは FmrbGfx::Camera3D#project を使う。
+
 # FmrbGfx#put_picture
 
 put_picture(String name, Integer width, Integer height, String pixels) -> bool
@@ -70829,7 +71811,7 @@ set_output_level(Integer level) -> FmrbGfx
 映像の明るさを決める
 
 Retro のコンポジット映像の明るさを決める。Modern には効かない。
-CRT のつまみで合わせきれないときに使う。
+CRT のつまみで合わせきれないときに使う。StopWatch では画面 (AMOLED) の明るさ (0〜255) になる。
 ```ruby
 @gfx.set_output_level(200)
 ```
@@ -71169,6 +72151,427 @@ pixels は w * h バイト (上の行から)。絵の (x, y) から書き、絵�
 ```ruby
 gfx.write_sprite_image(img.id, 0, 0,
   16, 16, pixels)
+```
+# FmrbGfx::Mesh
+
+作るときに一度だけ数を確かめて、本体の C の配列の形 (アプリの VM の中)
+に写す。外接球 (形を囲む球) と面の向きもこのときに 1 回だけ求める。
+毎こま作り直さない。描くのは FmrbGfx#draw_mesh。
+
+# FmrbGfx::Mesh#face_count
+
+face_count() -> Integer
+
+面の数 (faces: の数、無ければ 0)
+
+```ruby
+sq.face_count  #=> 1
+```
+
+# FmrbGfx::Mesh#line_count
+
+line_count() -> Integer
+
+線の数
+
+```ruby
+sq.line_count  #=> 3
+```
+
+# FmrbGfx::Mesh.new
+
+new(Array[Integer] points, Array[Integer] edges, ?(Integer | Array[Integer])? color, ?faces: Array[Array[Integer]]?) -> FmrbGfx::Mesh
+
+点と線から形を作る
+
+points は `[x, y, z, ...]` の整数 (点 1 つに 3 つ)、edges は
+`[a, b, ...]` の点の番号の組 (線 1 本に 2 つ)。color は 1 つ (省略すると
+白) か、線ごとの配列。点の数と線の数の上限は FmrbGfx.draw_lines_max。
+数が合わない・番号が点の外・上限を超えたときは ArgumentError。
+Float は整数に丸める。
+
+faces: は面の表 (面ごとに 3 つ以上の点の番号の配列)。点は、面を表から
+見て画面の上で左回り (反時計回り) の順に並べる。渡すと、裏を向いた面
+だけにある線を描かない (両側に面のある線は両方が裏のとき、片側だけの
+線はその面が裏のとき)。どの面の辺でもない線はいつも描く。面の数の
+上限も FmrbGfx.draw_lines_max。
+```ruby
+sq = FmrbGfx::Mesh.new(
+  [0, 0, 0, 40, 0, 0, 40, 40, 0],
+  [0, 1, 1, 2, 2, 0], FmrbGfx::RED,
+  faces: [[0, 1, 2]])
+```
+
+# FmrbGfx::Mesh#point_count
+
+point_count() -> Integer
+
+点の数
+
+```ruby
+sq.point_count  #=> 3
+```
+# FmrbGfx::Camera3D
+
+カメラは +z の向きを見る (x が右、y が上)。点 (x, y, z) は
+`(cx + x * focal / z, cy - y * focal / z)` に映る (カメラから見た座標で)。
+角度は 1 周 1024 で、回す順は roll・pitch・yaw。値は全部整数 (Float は
+丸める)。FmrbGfx#draw_mesh・FmrbGfx#draw_lines3d に渡す。
+
+# FmrbGfx::Camera3D#cx
+
+cx() -> Integer
+
+画面の中心 x
+
+```ruby
+@cam.cx
+```
+
+# FmrbGfx::Camera3D#cx=
+
+cx=(Integer v) -> Integer
+
+cx を変える
+
+```ruby
+@cam.cx = 10
+```
+
+# FmrbGfx::Camera3D#cy
+
+cy() -> Integer
+
+画面の中心 y
+
+```ruby
+@cam.cy
+```
+
+# FmrbGfx::Camera3D#cy=
+
+cy=(Integer v) -> Integer
+
+cy を変える
+
+```ruby
+@cam.cy = 10
+```
+
+# FmrbGfx::Camera3D#far
+
+far() -> Integer
+
+奥の面の距離 (0 で無し)
+
+```ruby
+@cam.far
+```
+
+# FmrbGfx::Camera3D#far=
+
+far=(Integer v) -> Integer
+
+far を変える
+
+```ruby
+@cam.far = 10
+```
+
+# FmrbGfx::Camera3D#focal
+
+focal() -> Integer
+
+焦点距離 (大きいほど望遠)
+
+```ruby
+@cam.focal
+```
+
+# FmrbGfx::Camera3D#focal=
+
+focal=(Integer v) -> Integer
+
+focal を変える
+
+```ruby
+@cam.focal = 10
+```
+
+# FmrbGfx::Camera3D#fog_color
+
+fog_color() -> Integer
+
+霧の色 (背景の色)
+
+```ruby
+@cam.fog_color
+```
+
+# FmrbGfx::Camera3D#fog_color=
+
+fog_color=(Integer v) -> Integer
+
+fog_color を変える
+
+```ruby
+@cam.fog_color = FmrbGfx::BLACK
+```
+
+# FmrbGfx::Camera3D#fog_far
+
+fog_far() -> Integer
+
+霧だけになる奥行き (0 で霧なし)
+
+```ruby
+@cam.fog_far
+```
+
+# FmrbGfx::Camera3D#fog_far=
+
+fog_far=(Integer v) -> Integer
+
+fog_far を変える
+
+```ruby
+@cam.fog_far = 1500
+```
+
+# FmrbGfx::Camera3D#fog_near
+
+fog_near() -> Integer
+
+霧の始まる奥行き
+
+```ruby
+@cam.fog_near
+```
+
+# FmrbGfx::Camera3D#fog_near=
+
+fog_near=(Integer v) -> Integer
+
+fog_near を変える
+
+```ruby
+@cam.fog_near = 300
+```
+
+# FmrbGfx::Camera3D#fog_steps
+
+fog_steps() -> Integer
+
+霧の段の数 (1〜64)
+
+```ruby
+@cam.fog_steps
+```
+
+# FmrbGfx::Camera3D#fog_steps=
+
+fog_steps=(Integer v) -> Integer
+
+fog_steps を変える
+
+```ruby
+@cam.fog_steps = 4
+```
+
+# FmrbGfx::Camera3D#move_to
+
+move_to(Integer x, Integer y, Integer z) -> FmrbGfx::Camera3D
+
+位置を移す
+
+```ruby
+@cam.move_to(0, 40, -100)
+```
+
+# FmrbGfx::Camera3D#near
+
+near() -> Integer
+
+手前の面の距離 (1 以上)
+
+```ruby
+@cam.near
+```
+
+# FmrbGfx::Camera3D#near=
+
+near=(Integer v) -> Integer
+
+near を変える
+
+```ruby
+@cam.near = 10
+```
+
+# FmrbGfx::Camera3D.new
+
+new(?x: Integer, ?y: Integer, ?z: Integer, ?yaw: Integer, ?pitch: Integer, ?roll: Integer, ?focal: Integer, ?cx: Integer, ?cy: Integer, ?near: Integer, ?far: Integer, ?fog_near: Integer, ?fog_far: Integer, ?fog_color: Integer, ?fog_steps: Integer) -> FmrbGfx::Camera3D
+
+カメラを作る
+
+省略すると位置と向きは 0、focal 256、cx・cy 0、near 10、far 0 (奥の面
+無し)。cx・cy は描く区画の中心にする。
+
+霧: fog_far を fog_near より大きくすると、線の色が奥行き fog_near から
+fog_far にかけて fog_color (背景の色にする) へ fog_steps 段で近づく
+(既定は霧なし、fog_color 0、fog_steps 8)。線の奥行きは線の中点。色は
+どの機種でも RGB332 の赤・緑・青をそれぞれ段にする。霧のあいだは
+線ごとの色で送るので、1 通に入る線が 17 本から 15 本になる。
+```ruby
+@cam = FmrbGfx::Camera3D.new(
+  focal: 220, cx: 213, cy: 96,
+  near: 12, far: 2000,
+  fog_near: 300, fog_far: 1500)
+```
+
+# FmrbGfx::Camera3D#pitch
+
+pitch() -> Integer
+
+上下の向き (1 周 1024、+ で上)
+
+```ruby
+@cam.pitch
+```
+
+# FmrbGfx::Camera3D#pitch=
+
+pitch=(Integer v) -> Integer
+
+pitch を変える
+
+```ruby
+@cam.pitch = 10
+```
+
+# FmrbGfx::Camera3D#project
+
+project(Integer x, Integer y, Integer z) -> [ Integer, Integer ]?
+
+3D の点の画面の位置
+
+`[sx, sy]` を返す。手前の面より手前 (カメラの後ろを含む) なら nil。
+描かない (当たり判定・文字の位置に)。draw_mesh と同じ計算。
+```ruby
+pos = @cam.project(0, 0, 300)
+@gfx.draw_text(pos[0], pos[1],
+  "A", FmrbGfx::WHITE) if pos
+```
+
+# FmrbGfx::Camera3D#roll
+
+roll() -> Integer
+
+傾き (1 周 1024)
+
++ でカメラが左に傾く (映る景色は右回りに回る)。
+```ruby
+@cam.roll
+```
+
+# FmrbGfx::Camera3D#roll=
+
+roll=(Integer v) -> Integer
+
+roll を変える
+
+```ruby
+@cam.roll = 10
+```
+
+# FmrbGfx::Camera3D#turn_to
+
+turn_to(Integer yaw, Integer pitch, Integer roll) -> FmrbGfx::Camera3D
+
+向きを変える
+
+```ruby
+@cam.turn_to(@yaw, 0, 0)
+```
+
+# FmrbGfx::Camera3D#x
+
+x() -> Integer
+
+カメラの位置 x
+
+```ruby
+@cam.x
+```
+
+# FmrbGfx::Camera3D#x=
+
+x=(Integer v) -> Integer
+
+x を変える
+
+```ruby
+@cam.x = 10
+```
+
+# FmrbGfx::Camera3D#y
+
+y() -> Integer
+
+カメラの位置 y (上が +)
+
+```ruby
+@cam.y
+```
+
+# FmrbGfx::Camera3D#y=
+
+y=(Integer v) -> Integer
+
+y を変える
+
+```ruby
+@cam.y = 10
+```
+
+# FmrbGfx::Camera3D#yaw
+
+yaw() -> Integer
+
+左右の向き (1 周 1024、+ で右)
+
+```ruby
+@cam.yaw
+```
+
+# FmrbGfx::Camera3D#yaw=
+
+yaw=(Integer v) -> Integer
+
+yaw を変える
+
+```ruby
+@cam.yaw = 10
+```
+
+# FmrbGfx::Camera3D#z
+
+z() -> Integer
+
+カメラの位置 z (見る向きが +)
+
+```ruby
+@cam.z
+```
+
+# FmrbGfx::Camera3D#z=
+
+z=(Integer v) -> Integer
+
+z を変える
+
+```ruby
+@cam.z = 10
 ```
 # FmrbVideo
 
@@ -75995,7 +77398,7 @@ px = sheet.tile_size
 ```
 # TileMap
 
-web の地図エディタが書き出した JSON を読む。
+地図のファイル (.map.bin か .map.json、形は fmrb_map) を読む。
 
 # TileMap#event_at
 
@@ -82606,7 +84009,7 @@ true ^ true  #=> false
 |---|---|---|
 | Tab5 | 1・2・3・4 | Grove の G53・G54 |
 | NARYA v4 (P4-Nano) | 1・2・3・4 | 拡張のピンヘッダ |
-| AtomS3R・StickS3 | 1・2 | Grove |
+| AtomS3R・StickS3・StopWatch | 1・2 | Grove |
 | NARYA v3 | 2 | GROVE 2 の 47・48 |
 | Linux sim | 2 (偽物) | 47・48 など |
 

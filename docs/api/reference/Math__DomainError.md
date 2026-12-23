@@ -8,4 +8,4 @@ A StandardError. The message looks like "Numerical argument is out of domain - s
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

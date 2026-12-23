@@ -146,6 +146,7 @@ return if bytes.nil?
 
 曲をいったん止める
 
+止まるのは play と MAIN の play_slot の曲。`resume` でその場所から続く。効果音 (SUB)・WAV は止まらない。`stop` か、次の曲を鳴らすと、一時停止は解ける。
 ```ruby
 @audio.pause
 ```
@@ -288,4 +289,4 @@ sweep は 0 (包みと同じ)。包みは note_on。
 
 ---
 
-*このページは fmruby-core の develop@b8eca141 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*

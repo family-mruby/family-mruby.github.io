@@ -69,6 +69,27 @@ transparency key, so a window painted with it shows through.
 FmrbGfx.rgb_to_332(255, 0, 0)  #=> 224
 ```
 
+### FmrbGfx.draw_lines_max
+
+<pre class="fmrb-sig"><code>draw_lines_max() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+The most lines one draw_lines takes
+
+4096 on Modern, the browser and the native builds; 1024 on Retro and
+Mini (the S3 machines, and the Retro sim).
+```ruby
+FmrbGfx.draw_lines_max  #=> 4096
+```
+
+### FmrbGfx.project3d_raw
+
+<pre class="fmrb-sig"><code>project3d_raw(bin cam, <a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y, <a href="../Integer/">Integer</a> z) -&gt; bin?</code></pre>
+
+Where a 3D point is on the screen, packed
+
+cam as for draw_mesh_raw. Two int32, sx and sy (8 bytes), or nil before
+the near plane. Use FmrbGfx::Camera3D#project.
+
 ### FmrbGfx.video_control
 
 <pre class="fmrb-sig"><code>video_control(:play | :pause | :stop | :rewind action) -&gt; video_status?</code></pre>
@@ -282,6 +303,132 @@ Draw a straight line
 gfx.draw_line(0, 0, 100, 60,
               FmrbGfx::WHITE)
 ```
+
+### FmrbGfx#draw_lines
+
+<pre class="fmrb-sig"><code>draw_lines(
+  <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] coords,
+  <a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] colors
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Draw many lines in one call
+
+coords is an Array of Integers, `[x0, y0, x1, y1, ...]` (four a line).
+colors is one color for every line, or an Array with a color per line
+(as long as the lines). Returns how many lines it drew. The pixels are
+those of draw_line called for each line; it is faster, without the
+cost of one call a line (3D shapes, graphs).
+
+One call takes a limited number of lines (FmrbGfx.draw_lines_max:
+4096 on Modern, 1024 on Retro and Mini). Past it, with a coords length that is
+not a multiple of 4, or with a color count that is not the line count,
+it raises ArgumentError.
+```ruby
+n = @gfx.draw_lines(
+  [0, 0, 100, 60, 0, 60, 100, 0],
+  FmrbGfx::WHITE)
+@gfx.draw_lines([0, 0, 50, 50],
+  [FmrbGfx::RED])
+```
+
+### FmrbGfx#draw_lines_raw
+
+<pre class="fmrb-sig"><code>draw_lines_raw(bin coords, bin colors) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+What draw_lines sends, its numbers packed
+
+coords holds four int16 a line (little-endian); colors is one byte
+(every line's color) or a byte a line. Returns how many lines it drew.
+Use draw_lines.
+
+### FmrbGfx#draw_mesh
+
+<pre class="fmrb-sig"><code>draw_mesh(
+  <a href="../FmrbGfx__Mesh/">FmrbGfx::Mesh</a> mesh,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> z,
+  ?yaw: <a href="../Integer/">Integer</a>,
+  ?pitch: <a href="../Integer/">Integer</a>,
+  ?roll: <a href="../Integer/">Integer</a>,
+  ?scale: <a href="../Integer/">Integer</a>,
+  ?color: <a href="../Integer/">Integer</a>?
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Draw a 3D shape's lines, placed and turned
+
+Puts mesh (FmrbGfx::Mesh) at (x, y, z), turned by yaw, pitch and roll and
+sized by scale (256 is 1x), and draws its lines as cam
+(FmrbGfx::Camera3D) sees them. Returns how many lines it drew. The
+calculation is the firmware's integer C: the same lines on every
+machine.
+
+- An angle is 1024 a turn (256 is 90 degrees); the turns are roll,
+  then pitch, then yaw
+- A line across the near plane is cut there, and past the far plane too
+- Lines off the area being drawn are not sent (nor counted). A shape
+  wholly off the view (its bounding sphere) returns 0 without the maths
+- With faces (Mesh's faces:), a line only on faces turned away is not
+  drawn
+- With the camera's fog (fog_far), deeper lines come nearer fog_color
+- color draws every line in that color this once (a flash, a blink)
+- A Float is rounded to an integer; a Float scale is a factor (1.5 is
+  384)
+```ruby
+n = @gfx.draw_mesh(@cube, @cam,
+  0, 0, 300, yaw: @t, scale: 512)
+```
+
+### FmrbGfx#draw_lines3d
+
+<pre class="fmrb-sig"><code>draw_lines3d(
+  <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] coords,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  <a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] colors
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Draw many 3D lines in one call
+
+coords is `[x0, y0, z0, x1, y1, z1, ...]` (six a line): ground grids,
+shot trails and other lines that are no shape. color is one color or an
+Array with one a line. Cut, fogged and counted as draw_mesh does. The most lines
+is FmrbGfx.draw_lines_max. A length that is not 6 a line, a color count
+that is not the line count, or too many lines raise ArgumentError.
+```ruby
+@gfx.draw_lines3d(
+  [-100, 0, 50, 100, 0, 50], @cam,
+  FmrbGfx::GREEN)
+```
+
+### FmrbGfx#draw_mesh_raw
+
+<pre class="fmrb-sig"><code>draw_mesh_raw(
+  bin cam,
+  bin points,
+  bin edges,
+  bin colors,
+  bin cull,
+  bin pose
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+What draw_mesh sends, its numbers packed
+
+cam is 15 int32 (x y z yaw pitch roll focal cx cy near far fog_near
+fog_far fog_color fog_steps), points 3 int32 a point, edges 2 uint16 a
+line, colors one byte or one a line, cull the shape's bounding sphere and
+faces (made by the firmware's C; empty for no culling), pose 8 int32 (x
+y z yaw pitch roll scale color; color -1 for the shape's). All
+little-endian. Use draw_mesh.
+
+### FmrbGfx#draw_lines3d_raw
+
+<pre class="fmrb-sig"><code>draw_lines3d_raw(bin cam, bin coords, bin colors) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+What draw_lines3d sends, its numbers packed
+
+cam as for draw_mesh_raw, coords 6 int32 a line, colors one byte or one
+a line. Use draw_lines3d.
 
 ### FmrbGfx#draw_thick_line
 
@@ -1616,7 +1763,8 @@ gfx.export_frame("/home/shot.jpg")
 Set the video brightness
 
 Sets the brightness of Retro's composite video signal. It does nothing on
-Modern. For when a CRT's own controls do not get there.
+Modern. For when a CRT's own controls do not get there. On the StopWatch it is
+the brightness of the AMOLED panel (0-255).
 ```ruby
 @gfx.set_output_level(200)
 ```
@@ -1707,4 +1855,4 @@ st[:size]
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

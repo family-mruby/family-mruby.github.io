@@ -8,4 +8,4 @@ String literals may be frozen. Start from `"".dup` for a string you will change.
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@b8eca141.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*

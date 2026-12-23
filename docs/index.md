@@ -23,6 +23,23 @@ and as a single program on a Linux PC ([Linux](getting_started/linux.md)). No bo
 [PicoRuby](https://github.com/picoruby/picoruby) runs on top of FreeRTOS. Ruby apps run at
 the same time as FreeRTOS tasks, each with its own memory.
 
+## Play in your browser
+
+Click a picture: Family mruby starts in the browser, gets the game from the official App Store and
+opens it. The next time it is already there. All of them are written in Ruby, and the same games
+install on the Modern machines from the App Store. Open them on a computer with a keyboard.
+
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=swing_adventure"><img src="/images/game_swing_adventure.png" width="340" alt="Swing Adventure"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=swing_adventure">Swing Adventure</a></strong><br>A side-scrolling action game: swing through ruins on a rope<br><em>Left/right: run, Z: jump, X: rope</em></td>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=vector_wing"><img src="/images/game_vector_wing.png" width="340" alt="Vector Wing"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=vector_wing">Vector Wing</a></strong><br>A wireframe 3D shooter<br><em>Arrows: move, Z: shoot, X: bomb</em></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=dungeon_tale"><img src="/images/game_dungeon_tale.png" width="340" alt="Dungeon Tale"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=dungeon_tale">Dungeon Tale</a></strong> (in development)<br>A first-person dungeon RPG with a party of four<br><em>Arrows, Enter</em></td>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=nova_front"><img src="/images/game_nova_front.png" width="340" alt="Nova Front"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=nova_front">Nova Front</a></strong> (in development)<br>A turn-based tactics game<br><em>Arrows, Enter</em></td>
+</tr>
+</table>
+
 ## Modern and Retro
 
 |  | **Modern** | **Retro** |

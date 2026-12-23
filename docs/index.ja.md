@@ -20,6 +20,23 @@ Family mruby は、RubyとC言語で実装された、Rubyで書かれたアプ�
 [PicoRuby](https://github.com/picoruby/picoruby) を FreeRTOS の上で実行しています。
 FreeRTOSのタスク機能を利用して、Rubyアプリを同時に動かすことができ、それぞれが独立したメモリ領域を持ちます。
 
+## ブラウザで遊ぶ
+
+絵を押すと、ブラウザの中で Family mruby が起動し、公式の App Store からゲームを取得して、そのまま始まります。
+2 回目からは取得済みのものが動きます。どれも Ruby で書かれていて、同じものを Modern の端末にも App Store から入れられます。
+キーボードのあるパソコンで開いてください。
+
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=swing_adventure"><img src="/images/game_swing_adventure.png" width="340" alt="Swing Adventure"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=swing_adventure">Swing Adventure</a></strong><br>縄で振れて遺跡を進む横スクロールアクション<br><em>左右: 走る、Z: 跳ぶ、X: 縄</em></td>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=vector_wing"><img src="/images/game_vector_wing.png" width="340" alt="Vector Wing"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=vector_wing">Vector Wing</a></strong><br>線で描いた立体シューティング<br><em>矢印: 動く、Z: 撃つ、X: ボム</em></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=dungeon_tale"><img src="/images/game_dungeon_tale.png" width="340" alt="Dungeon Tale"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=dungeon_tale">Dungeon Tale</a></strong> (開発中)<br>4 人で潜る一人称の迷宮 RPG<br><em>矢印、Enter</em></td>
+<td align="center" width="50%"><a href="https://family-mruby.github.io/studio/?app=nova_front"><img src="/images/game_nova_front.png" width="340" alt="Nova Front"></a><br><strong><a href="https://family-mruby.github.io/studio/?app=nova_front">Nova Front</a></strong> (開発中)<br>ターン制の戦術シミュレーション<br><em>矢印、Enter</em></td>
+</tr>
+</table>
+
 ## ModernとRetro
 
 |  | **Modern** | **Retro** |
