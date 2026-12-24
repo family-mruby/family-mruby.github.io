@@ -83,7 +83,8 @@ desktop — is chosen by a **machine definition**, a small TOML file. The packag
 | `cardputer_zero`, `cardputer_zero_hdmi` | The arm64 package's two launchers (the 320x170 built-in screen with a keyboard-only desktop, and HDMI) |
 
 `--machine` takes a name or a path to your own file, and `--set key=value` changes one field
-(`--set display.rotate=90`). A definition whose screen, input or sound cannot be opened is
+(`--set display.rotate=90`).
+`--set screen.form=320x240` or `640x360` picks the screen size instead of 426x240 **(3.3.0)**. A definition whose screen, input or sound cannot be opened is
 refused with the reason (exit code 3) rather than quietly falling back to something else.
 
 ## Settings

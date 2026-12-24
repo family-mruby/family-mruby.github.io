@@ -28,7 +28,7 @@ Config ダイアログから。システムメニューの Config には、実�
 | キー | 型 | 意味 |
 |---|---|---|
 | `system_name` | string | 起動時と About に出る名前 |
-| `display_width` / `display_height` | int | 表示バッファの大きさ。Modern は 426 x 240、Retro は 320 x 240 |
+| `display_width` / `display_height` | int | 表示バッファの大きさ。Modern は 426 x 240 か 640 x 360 ([解像度](../getting_started/desktop.md#画面の解像度-modern))、Retro は 320 x 240 |
 | `display_margin_x` / `display_margin_y` | int | 画面の端に空けておく画素数。Retro ではブラウン管が端を隠す (オーバースキャン) ので余白が要りますが、Modern はバッファ全体が見えるのでどちらも 0 です |
 | `default_user_app_width` / `default_user_app_height` | int | アプリの `.app.toml` に指定が無いときのウィンドウの大きさ |
 | `display_mode` | string | どの表示ドライバを使うか (下記) |
@@ -126,6 +126,15 @@ app = "app/tool/nsf_player.app.rb"
 `app` には、組み込みの名前 (`launcher` / `file_manager` / `log_viewer`)、システムアプリの
 場所 (`default/shell` / `default/editor`)、またはファイルの場所を書きます。
 [デスクトップ](../getting_started/desktop.md) を参照してください。
+
+### `[[launcher_exclude]]`
+
+ランチャーに出さない `/app` の下のフォルダです。ファイルは残るので、Shell やエディタからは動かせます。
+
+```toml
+[[launcher_exclude]]
+dir = "debug"
+```
 
 ### `[[sync_files]]`
 

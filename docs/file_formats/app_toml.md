@@ -65,6 +65,7 @@ Place the pair under `/app/<category>/` (where `category` is any subdirectory su
 | `task_stack_kb` | integer | Optional | 16 | The app task's C stack, in KB. Raise it only if the app hits a stack protection fault. Clamped to 16-64 |
 | `fullscreen_switchable` | integer (0/1) | Optional | `0` | Set to `1` if a fullscreen app can be parked and restored on `Ctrl` + `Tab` (it must rebuild its canvas in `on_resume`) |
 | `fullscreen_hires` | bool | Optional | `false` | Let a fullscreen app run at 640x360 while it is fullscreen (Modern and the browser build). The size arrives in `on_resize` |
+| `fullscreen_any_size` | bool | Optional | `false` | The app lays itself out at any fullscreen size, so a 640x360 screen is not switched to 426x240 for it (Modern) |
 | `window_frame` | string | Optional | `"normal"` | `"none"` for a window with no frame, title bar or close button ([below](#frameless-windows)) |
 | `window_drag` | string | Optional | `"title"` (framed), `"anywhere"` (frameless) | Where the window can be grabbed and moved: `"title"`, `"anywhere"` or `"none"` |
 | `single_instance` | bool | Optional | `false` | Refuse a second copy of the same file |

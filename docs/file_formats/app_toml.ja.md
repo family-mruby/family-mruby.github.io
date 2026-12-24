@@ -64,6 +64,7 @@ my_clock.app.toml
 | `task_stack_kb` | integer | 任意 | 16 | アプリのタスクが使う C スタックの KB 数。スタック保護の例外が出るときだけ上げます。16〜64 に収められます |
 | `fullscreen_switchable` | integer (0/1) | 任意 | `0` | 全画面アプリを `Ctrl` + `Tab` で退避・復帰させてよいなら `1`（`on_resume` で描画面を作り直す必要があります） |
 | `fullscreen_hires` | bool | 任意 | `false` | 全画面の間だけ 640x360 で動かしてよい (Modern とブラウザ版)。大きさは `on_resize` で届く |
+| `fullscreen_any_size` | bool | 任意 | `false` | 全画面でどの大きさにも合わせて描けるアプリ。640x360 の画面でも 426x240 に切り替えない (Modern) |
 | `window_frame` | string | 任意 | `"normal"` | `"none"` で枠・タイトルバー・閉じるボタンの無いウィンドウ ([後述](#枠なしのウィンドウ)) |
 | `window_drag` | string | 任意 | `"title"` (枠つき)、`"anywhere"` (枠なし) | ウィンドウをどこで掴んで動かすか: `"title"`・`"anywhere"`・`"none"` |
 | `single_instance` | bool | 任意 | `false` | 同じファイルの 2 つ目の起動を断る |

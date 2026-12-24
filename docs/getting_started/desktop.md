@@ -83,7 +83,7 @@ half-width/full-width key — or with no keyboard at all — that click is the w
 `Ctrl` + `Space` does the same thing from the keyboard.
 
 **Kanji conversion.** On a board with the kanji dictionary on its SD card
-(`/sd/dict/fmrb_kanji.dic`), a reading typed in kana mode collects in
+(`/sd/dict/fmrb_kanji.dic`, or the larger `fmrb_kanji_4m.dic`), a reading typed in kana mode collects in
 a line at the bottom of the screen: `Space` (or the JIS Henkan key) shows candidates and steps
 through them, `Enter` or a digit commits, `Esc` goes back. Without the dictionary kana input
 works as before. Studio uses the browser's own Japanese input method and the Linux program
@@ -144,12 +144,12 @@ Studio).
 | Item | What it does |
 |---|---|
 | Launcher | The grid of installed apps |
-| Editor | The editor. It is built into the firmware, and heads the launcher grid with the Shell |
+| Editor | [The editor](editor.md). It is built into the firmware, and heads the launcher grid with the Shell |
 | File Manager | Browse the flash filesystem |
 | Log Viewer | The system log |
 | Monitor | Running tasks, memory and [services](../file_formats/services.md); a WASM page for [WebAssembly apps](../languages/wasm.md) |
 | Set Clock | Date and time |
-| Config | Language, keyboard layout, pointer speed, theme, wallpaper, timezone, volume, Wi-Fi and BLE autostart, display margins |
+| Config | Language, keyboard layout, pointer speed, theme, wallpaper, [resolution](#screen-resolution-modern), timezone, volume, Wi-Fi and BLE autostart, remote control, display margins |
 | Mute / Unmute | The same switch as the speaker in the menu bar |
 | Storage | Clear cached files |
 | Network | Wi-Fi state, address, hostname, and the [Wi-Fi page](wifi.md) |
@@ -163,6 +163,28 @@ Reboot is the power button at the right end of the menu bar.
 Whatever Config changes is written back into `/etc/system_conf.toml`, keeping your
 comments and other settings intact. On hardware the dialog offers Save & Reboot for the
 settings that only take effect at startup.
+
+### Screen resolution (Modern)
+
+On the Tab5 and the P4-Nano, Config's Display page has a choice of two **(since 3.1.0)**:
+
+| Resolution | Good for | Starts with it |
+|---|---|---|
+| 426x240 | Large text | Tab5 |
+| 640x360 | Several windows side by side on an HDMI monitor | P4-Nano |
+
+At 640x360 the screen still switches to 426x240 while a fullscreen game made for that size is in front.
+
+If the screen does not come up, press `Shift` again and again on a keyboard plugged into the machine while it
+starts. It starts at 426x240 that one time; choose again in Config.
+
+### Letting someone help (the remote shell)
+
+From the Terminal of an [Asterism console](https://github.com/ruby-asterism/asterism-console), someone you
+allow can look at this machine's files and apps and put things right **(since 3.1.0)**. It is off at first;
+turn on **Remote shell** in the Receiving app. While someone is in, the menu bar shows `RS`. They cannot read
+the files with the keys and the Wi-Fi passwords. The details are on the machine, in
+`/usr/share/doc/remote_shell.md`.
 
 ### What happens before the desktop
 

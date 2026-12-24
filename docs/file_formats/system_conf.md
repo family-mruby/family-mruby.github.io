@@ -29,7 +29,7 @@ take effect at startup.
 | Key | Type | Meaning |
 |---|---|---|
 | `system_name` | string | Name shown at boot and in About |
-| `display_width` / `display_height` | int | Framebuffer size. 426 x 240 on Modern, 320 x 240 on Retro |
+| `display_width` / `display_height` | int | Framebuffer size. 426 x 240 or 640 x 360 on Modern ([resolution](../getting_started/desktop.md#screen-resolution-modern)), 320 x 240 on Retro |
 | `display_margin_x` / `display_margin_y` | int | Pixels to keep clear at the edges. Retro needs a margin because a CRT hides the border under overscan; Modern shows the whole framebuffer, so both are 0 |
 | `default_user_app_width` / `default_user_app_height` | int | Window size an app gets when its `.app.toml` does not say |
 | `display_mode` | string | Which display driver to use (below) |
@@ -128,6 +128,15 @@ app = "app/tool/nsf_player.app.rb"
 `app` is either a built-in name (`launcher`, `file_manager`, `log_viewer`), a system app path
 (`default/shell`, `default/editor`), or a path to a file. See
 [The Desktop](../getting_started/desktop.md).
+
+### `[[launcher_exclude]]`
+
+Folders under `/app` the launcher does not show. The files stay, and still run from the Shell and the editor.
+
+```toml
+[[launcher_exclude]]
+dir = "debug"
+```
 
 ### `[[sync_files]]`
 

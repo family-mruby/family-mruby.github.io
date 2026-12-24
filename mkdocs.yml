@@ -56,6 +56,7 @@ plugins:
             For BOOTH Buyers: BOOTHで購入した方へ
             Setup: 起動まで
             The Desktop: デスクトップ
+            The Editor: エディタ
             Hello World: Hello World
             Connecting to Wi-Fi: WiFi につなぐ
             Simulator: シミュレータ
@@ -120,6 +121,7 @@ nav:
       - Setup (Retro): getting_started/setup.md
       - For BOOTH Buyers: getting_started/booth.md
       - The Desktop: getting_started/desktop.md
+      - The Editor: getting_started/editor.md
       - Hello World: getting_started/hello_world.md
       - Connecting to Wi-Fi: getting_started/wifi.md
       - Family mruby Studio (Web): getting_started/studio.md

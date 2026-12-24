@@ -87,6 +87,8 @@ makes `handle` report the id, `Escape` drops the focus. The caret does not blink
 would mean drawing every frame — and there are no arrow keys: characters go on the end and
 backspace takes from the end.
 
+Japanese can be typed too **(since 3.3.0)**. `max` counts half-width characters; a full-width one counts as two.
+
 ## Driving it
 
 | Method | |
