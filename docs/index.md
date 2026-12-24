@@ -25,8 +25,8 @@ the same time as FreeRTOS tasks, each with its own memory.
 
 ## Play in your browser
 
-Click a picture: Family mruby starts in the browser, gets the game from the official App Store and
-opens it. The next time it is already there. All of them are written in Ruby, and the same games
+Click a picture, then click the "Click to start" screen once: Family mruby starts in the browser, gets
+the game from the official App Store and opens it. The next time it is already there. All of them are written in Ruby, and the same games
 install on the Modern machines from the App Store. Open them on a computer with a keyboard.
 
 <table>
