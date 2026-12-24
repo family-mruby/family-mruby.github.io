@@ -56,13 +56,20 @@ take effect at startup.
 |---|---|---|---|
 | `language` | `"en"` / `"ja"` | `"en"` | UI language. Apps that provide `app_screen_name_<lang>` follow it |
 | `timezone` | string | | POSIX timezone, e.g. `JST-9`, `UTC`, `EST5` |
-| `debug_mode` | bool | `true` | Extra logging |
+| `uart_log` | string | `"auto"` | What goes out on the serial line: `"all"`, `"warn"` (warnings and errors only) or `"auto"` (`"warn"` on a release firmware, else `"all"`). The log viewer shows the same either way **(since 3.8.0)** |
+| `uart_stats` | bool | `false` | Send the tables of tasks and memory and other statistics to the serial line regularly **(since 3.8.0)**. It replaces `debug_mode`; an old `debug_mode` line is ignored |
 | `max_apps` | int | (the build's ceiling) | How many app slots this machine hands out. A value above what the firmware was built for is clamped, not refused |
 | `ble_auto_start` | bool | `true` | Start BLE at boot. It means different things on the two machines -- see below |
 | `wifi_auto_start` | bool | `false` | Start Wi-Fi at boot |
 | `app_spawn_margin_kb` | int | `30` | Internal RAM, in KB, a starting app has to leave for the rest of the machine. A start that would eat into it is refused. Boards only |
 | `boot_splash` | bool | `true` | The logo and the chord at power-on. `false` skips both and saves about 1.2 seconds (2.7 in 3.0.0) |
 | `startup_app` | string | `""` | One app to open as soon as the desktop is up, by path (`/app/game/blockgame.app.rb`). Empty means the ordinary desktop |
+| `boot_mode` | string | `"desktop"` | `"app"` runs `startup_app` alone, full screen, with no desktop |
+| `startup_app_retries` | int | `3` | With `boot_mode = "app"`, how many times an app that dies is started again. After that the machine stops and shows why |
+| `audio_mute` / `audio_volume` | bool / int | `false` / `7` | Mute, and the volume (0 to 10). Changing them on the desktop rewrites these lines |
+| `audio_level_min` / `audio_level_max` | float | `-50.0` / `0.0` | The volume's range in dB. The Tab5's lower end is -16.7 by default |
+| `kanji_convert` | bool | `true` | Kanji conversion in kana input. It works only with a dictionary file in place |
+| `kanji_dict` | string | (none) | The dictionary's path. Without it, `/sd/dict/fmrb_kanji_4m.dic`, else `/sd/dict/fmrb_kanji.dic` |
 | `wallpaper` | string | `""` | Desktop picture. Empty means whatever the theme says, `"none"` leaves a plain colour, and a path wins over both. Any `.png` in `/home/backgrounds` shows up in Config's list |
 
 !!! note "On Retro these two conflict"

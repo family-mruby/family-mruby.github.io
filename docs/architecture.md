@@ -14,7 +14,7 @@ program run next to the desktop.
 
 | | |
 |---|---|
-| User app slots | 5 on Modern, the Linux builds and Studio (`max_apps` can lower it). 3 at a time on the ESP32-S3 boards (Retro, StickS3, AtomS3R) |
+| User app slots | 5 on Modern, 28 on the Linux program and Studio (`max_apps` can lower it). 3 at a time on the ESP32-S3 boards (Retro, StickS3, AtomS3R) |
 | Heap per app | Depends on the machine — see the table below |
 | Languages | Ruby (PicoRuby), MicroPython, BASIC, Lua; and, as [WebAssembly apps](languages/wasm.md) on WAMR, C, TinyGo, Rust and Zig (not on the ESP32-S3 boards; from 3.1.0) |
 
@@ -23,22 +23,20 @@ program run next to the desktop.
 | Retro, StickS3, AtomS3R (ESP32-S3) | 500 KB | 1 MB |
 | Modern (ESP32-P4) | 1 MB | 2 MB |
 | Linux simulator and Linux program (64-bit) | 1.5 MB | 3 MB |
-| Studio (WebAssembly, 32-bit) | 1.5 MB | 3 MB |
+| Studio (WebAssembly, 32-bit) | 1 MB | 2 MB |
 
-The pool does not grow. Everything the app has — its objects, the compiler working on its
-source, the files it `require`s — comes out of it, and an allocation fails when no single
-free block is large enough, not only when the total runs out. The Linux builds are 64-bit,
-so the same script takes about one and a half times the room there; the larger pool makes
-them about as tight as Modern. Studio is 32-bit with the same larger pool, so it is looser
-than a board: an app that fits in Studio may not fit on a board.
+Everything the app has comes out of its pool: its objects, the compiler working on its source, the files it
+`require`s. Since 3.7.0, except on the ESP32-S3 boards, a pool that is still short after a garbage collection
+grows a page at a time (1 MB; 1.5 MB on 64-bit Linux), up to 6 pages by default. The Linux builds are
+64-bit, so the same script takes about one and a half times the room there; the larger page makes them about
+as tight as Modern.
 
 A separate pool is not just tidiness: memory fragmentation stays inside the app that caused
 it, and when an app dies its whole pool is reclaimed at once.
 
-On Modern and the Linux and browser builds each slot has its own ordinary pool: the first
-three are reserved when the system starts and the rest are taken from PSRAM the first time
-an app lands in them. There is only one `large_memory` pool there, so only one such app
-runs at a time, and an app that does not need it should not ask for it.
+On Modern and the Linux and browser builds a pool is a set of pages from one shared area. When an app ends
+its pages go back there for the next one. Two `large_memory` apps run at a time on Modern, so an app that
+does not need it should not ask for it.
 
 The ESP32-S3 boards have three pools in all, reserved at boot: one ordinary and two large.
 An ordinary app takes the ordinary pool, or a free large one when that is taken; a

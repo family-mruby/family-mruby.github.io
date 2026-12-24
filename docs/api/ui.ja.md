@@ -67,13 +67,14 @@ end
 
 | 作り方 | |
 |---|---|
-| `label(id, x, y, w, h, text, align: :left, text_size: nil)` | 文字。`align:` は `:left` / `:center` / `:right` |
+| `label(id, x, y, w, h, text, align: :left, text_size: nil, color: nil)` | 文字。`align:` は `:left` / `:center` / `:right`。`color:` は文字の色 **(3.5.2 から)** |
 | `button(id, x, y, w, h, text, accent: nil)` | 押しボタン。押している間は反転し、その上で離したときに `handle` が id を返します |
 | `toggle(id, x, y, w, h, text, group: nil, on: false, on_text: nil)` | 入切。同じ `group:` を付けたものは 1 つだけが入になります |
 | `stepper(id, x, y, w, h, value, min, max, step = 1)` | 「< 値 >」の形。`min` / `max` で止まります |
 | `enum(id, x, y, w, h, options, index: 0)` | 「< 選択肢 >」の形。動かしても文字を作り直さないので Stepper より軽い部品です |
 | `scrollbar(id, x, y, w, h, total, visible, scroll = 0)` | スクロールバー |
 | `text_field(id, x, y, w, h, text = "", max: 32)` | 1 行の文字入力欄 |
+| `tabs(id, x, y, w, h, labels, selected: 0)` | タブ。選ぶものが変わったときだけ `handle` が id を返し、`value(id)` が番号です **(3.7.0 から)** |
 
 `accent:` を渡すと、テーマのボタン色ではなくその色 (RGB332) で塗ります。色そのものが意味を
 持つ数少ない場合だけに使ってください (確認ダイアログの Yes、再生の停止など)。Toggle では

@@ -164,11 +164,13 @@ when :gamepad_axis
 | `set_window_position(x, y)` | Change the window position |
 | `clear_user_area(color = FmrbConst::THEME_WINDOW_BG)` | Fill the app's area (inside the title bar and border). The default follows the system theme, and the call redraws the window frame and marks any attached widgets |
 | `draw_window_frame` | Draw the window frame again (title bar + border). `clear_user_area` already does this; call it only after drawing into the corners of the area, whose rounding the frame draws over |
+| `present_window` | Draw the window frame again and present, as the last line of a drawing pass **(since 3.5.2)** |
 | `window_gfx` | A second `FmrbGfx` on the same canvas whose (0, 0) is the window's top-left, for drawing outside the area — a frame or title of the app's own. Call `set_font` on `@gfx`; the font belongs to the canvas |
 | `request_fullscreen(on)` / `toggle_fullscreen` | Switch between windowed and fullscreen. The VM keeps running, so app state survives; the answer arrives as `on_resize`, with `fullscreen?` and the user area already updated |
 | `request_file_select(mode = "open")` | Invoke the system file selection dialog |
 | `sync_file(path, dest: nil)` | Make the graphics/audio side's copy of a file match this one, transferring it only when it differs. A headless app can do this too |
 | `request_reload` | Reload the script (the window menu's Reload) |
+| `FmrbApp.set_cursor_visible(false)` | Hide the mouse pointer, from `on_create` of a fullscreen game played without the mouse. The system shows it again when the app ends or is put behind |
 | `request_window_menu(x, y)` | Open the window menu (Send to, Reload, Close) at a point of the window |
 
 Scrollbars moved: `draw_scrollbar` and `scrollbar_hit` are gone, and a scrollbar is now a
@@ -210,6 +212,8 @@ returns an `FmrbGfx` bound to a canvas of the app's own, and `delete_canvas_gfx(
 releases it (they also go when the app does, including on a crash). Position and show it
 with `gfx.present(x, y)`; combine it with
 [`set_viewport`](fmrb_gfx.md#hardware-scrolling-modern-only) for a hardware-scrolled layer.
+An app may have four on Modern and two on Retro. `gfx.set_visible(false)` hides one and `true` shows it
+**(since 3.6.0)**.
 
 This is for fullscreen apps: the window manager does not follow extra canvases across a
 change of focus.
@@ -330,7 +334,7 @@ Pass root-relative paths (e.g. `/home/foo.txt`) or SD card paths like `/mnt/sd/.
 | `FmrbApp.heap_info` | ESP-IDF heap info (`free`, `total`, `min_free`, `largest_block`, etc.) |
 | `FmrbApp.enable_cursor` | Show mouse cursor (delayed until the first mouse movement) |
 | `FmrbApp.set_cursor_visible(visible)` | Immediately show/hide cursor. Useful for hiding in fullscreen games and restoring on exit |
-| `FmrbApp.uptime_us` / `FmrbApp.uptime_ms` | Microseconds / milliseconds since boot (`uptime_ms` is in the development version) |
+| `FmrbApp.uptime_us` / `FmrbApp.uptime_ms` | Microseconds / milliseconds since boot (`uptime_ms` since 3.1.0) |
 | `FmrbApp.wifi_info` / `FmrbApp.wifi_connected?` | The network the machine is on, and whether it is on one |
 | `FmrbApp.usb_devices` | What is plugged into the USB host port |
 | `FmrbApp.set_kana_mode(mode)` | Switch kana input: 0 ASCII, 1 hiragana, 2 katakana. The change comes back as a `kana_mode` event |
@@ -339,6 +343,7 @@ Pass root-relative paths (e.g. `/home/foo.txt`) or SD card paths like `/mnt/sd/.
 | `FmrbApp.clipboard` / `FmrbApp.set_clipboard(text)` | The shared clipboard |
 | `FmrbApp.app_meta(path)` | The metadata of an app file (`.app.toml` and `#---fmrb` merged) as a Hash of Strings, or `nil` |
 | `FmrbApp.pid` / `FmrbApp.script_path` | This app's process id, and the file it was started from |
+| `FmrbApp.app_dir` / `FmrbApp.app_dir_of(id)` | This app's folder / the folder of an app the store installed. An app may be on the SD card, so build the paths of its files from this **(since 3.7.0)** |
 | `FmrbApp.checkpoint(pid)` / `FmrbApp.move(pid, to)` | Ask for another app to be written to an image, or moved to another machine (the shell's `checkpoint` / [`amove`](../getting_started/shell.md#moving-apps-and-files-between-machines)) |
 | `FmrbApp._get_last_error` | Last app error (returns `{name:, error:}` if present) |
 

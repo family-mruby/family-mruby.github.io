@@ -53,6 +53,8 @@ as a wallpaper in Config, alongside the ones in `/usr/share/backgrounds`. Nothin
 |---|---|
 | `File.open(path, mode = "r", &block)` | Opens with a block for automatic close (recommended) |
 | `File.new(path, mode = "r", perm = 0666)` | Opens a file (requires manual `close`) |
+| `File.read(path)` / `File.write(path, data)` | Read / write a whole file **(since 3.5.2)** |
+| `File.readlines(path, chomp: false)` / `File.foreach(path, chomp: false) { \|line\| ... }` | Read as an array of lines / one line at a time **(since 3.5.2)** |
 | `File.exist?(path)` / `File.exists?(path)` | Check existence |
 | `File.file?(path)` | Check if it is a regular file |
 | `File.directory?(path)` | Check if it is a directory |
@@ -64,6 +66,8 @@ as a wallpaper in Config, alongside the ones in `/usr/share/backgrounds`. Nothin
 | `File.basename(path, suffix = "")` | Extract file name |
 | `File.dirname(path, level = 1)` | Extract directory portion |
 | `File.extname(path)` | Extract extension (including the leading `.`) |
+
+An open file reads line by line with `gets` and `each_line`, and `seek`, `pos` and `tell` handle the position **(since 3.5.2)**.
 
 ### Mode Strings
 
@@ -133,7 +137,7 @@ list_files("/usr/share/sounds/nsf")
 
 ## Whole files by path (`FmrbFile`)
 
-**(development version)** A module of functions that take a path and read or write the whole
+**(since 3.1.0)** A module of functions that take a path and read or write the whole
 file at once, with nothing to open or close. It is the same in every language an app can be
 written in — Ruby, Lua, MicroPython and [WebAssembly](../languages/wasm.md) — which makes it the
 way to handle files in an app meant to be read across languages. `File` stays as it is.

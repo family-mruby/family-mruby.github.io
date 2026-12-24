@@ -23,8 +23,8 @@ Internally, it sends `MSG_TYPE_APP_AUDIO` messages to the kernel, which are proc
 |---|---|
 | `play(path, track: 0)` | Start playing a file |
 | `stop` | Stop playback |
-| `pause` | Pause playback |
-| `resume` | Resume playback |
+| `pause` | Pause the song. Sound effects and WAVs keep sounding |
+| `resume` | Go on from where it was paused |
 
 `path` is a file path (e.g. `/usr/share/sounds/nsf/song.nsf`). `track:` specifies the track number (used for files like NSF that contain multiple tracks).
 
@@ -40,7 +40,7 @@ Internally, it sends `MSG_TYPE_APP_AUDIO` messages to the kernel, which are proc
 | `stop_wav` | Stop it |
 
 Mono, 8-48 kHz, up to 2 MB, either 16-bit PCM or 4-bit IMA-ADPCM (WAV format `0x11`, about a
-quarter of the size; in the development version). An ADPCM file is decoded as it plays, so
+quarter of the size; since 3.1.0). An ADPCM file is decoded as it plays, so
 it takes no more memory than the file itself. `ffmpeg -i in.wav -ac 1 -c:a adpcm_ima_wav
 out.wav` makes one; the voices that ship with the system are stored this way. It rides over whatever the sound chip is playing,
 so a spoken line or a recorded chime does not interrupt the music. One clip at a time for
@@ -158,7 +158,7 @@ A playback GUI sample is available in `tool/nsf_player.app.rb`. For details, see
 
 An NSF has no length, so the audio side decides when a song is over — silence, its loop
 heard twice, or a time limit — and stops it. Ask about once a second and move on when it is
-over (development branch, after 3.0.0):
+over (since 3.1.0):
 
 ```ruby
 st = @audio.nsf_status            # nil when there is no answer

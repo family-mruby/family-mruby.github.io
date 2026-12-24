@@ -53,6 +53,8 @@
 |---|---|
 | `File.open(path, mode = "r", &block)` | ブロック付きで自動 close（推奨） |
 | `File.new(path, mode = "r", perm = 0666)` | ファイルを開く（要 `close`） |
+| `File.read(path)` / `File.write(path, data)` | 丸ごと読む / 書く **(3.5.2 から)** |
+| `File.readlines(path, chomp: false)` / `File.foreach(path, chomp: false) { \|line\| ... }` | 行の配列で読む / 1 行ずつ渡す **(3.5.2 から)** |
 | `File.exist?(path)` / `File.exists?(path)` | 存在確認 |
 | `File.file?(path)` | 通常ファイルか |
 | `File.directory?(path)` | ディレクトリか |
@@ -64,6 +66,8 @@
 | `File.basename(path, suffix = "")` | ファイル名抽出 |
 | `File.dirname(path, level = 1)` | ディレクトリ部分抽出 |
 | `File.extname(path)` | 拡張子抽出（先頭の `.` を含む） |
+
+開いたファイルでは、`gets`・`each_line` で 1 行ずつ読み、`seek`・`pos`・`tell` で位置を扱えます **(3.5.2 から)**。
 
 ### モード文字列
 
@@ -133,7 +137,7 @@ list_files("/usr/share/sounds/nsf")
 
 ## パスで丸ごと読み書きする (`FmrbFile`)
 
-**(開発版)** パスを渡してファイル全体を一度に読み書きする関数のモジュールです。開く・閉じるは
+**(3.1.0 から)** パスを渡してファイル全体を一度に読み書きする関数のモジュールです。開く・閉じるは
 ありません。アプリを書けるどの言語 (Ruby、Lua、MicroPython、[WebAssembly](../languages/wasm.md)) でも
 同じなので、言語をまたいで読まれるアプリのファイルの扱いに向いています。`File` は今までどおりです。
 

@@ -48,7 +48,7 @@ SpriteImage.new(gfx,
 | `set_target` | Subsequent `@gfx.fill_rect` etc. draw into this image |
 | `reset_target` | Restore the drawing target to the screen canvas |
 | `draw { |gfx| ... }` | Syntactic sugar that makes this image the drawing target only within the block |
-| `load_bmp(path)` | Load a picture into the image: a PNG or an RGB332 BMP, told apart by its first bytes (decoded on the graphics side, fast). PNG is in the development version |
+| `load_bmp(path)` | Load a picture into the image: a PNG or an RGB332 BMP, told apart by its first bytes (decoded on the graphics side, fast). PNG since 3.1.0 |
 | `destroy` | Release resources |
 
 | Attribute | Description |
@@ -90,7 +90,7 @@ directory (like `rpg_demo`) keeps it beside its code. Either way the copy goes u
 The file is a PNG or an 8-bit BMP. A PNG's colours become RGB332 by keeping the top
 3/3/2 bits of red, green and blue, and its alpha is not transparency — the image's
 `transparent_color` is. A BMP's bytes are RGB332 colour values, not palette indices. The
-bundled artwork is small palette PNGs (in the development version; 3.0.0 reads BMP only).
+bundled artwork is small palette PNGs (since 3.1.0; 3.0.0 reads BMP only).
 A whole picture to draw once goes through the other door,
 [`FmrbGfx#create_image`](fmrb_gfx.md#images). See
 [Image & Icon Files](../file_formats/image_formats.md).
@@ -101,10 +101,10 @@ Images and instances are the machine's, not the app's: every app draws from the 
 
 | | Modern | Retro |
 |---|---|---|
-| `SpriteImage` | 160 | 64 |
+| `SpriteImage` | 256 | 64 |
 | `SpriteInstance` | 320 | 128 |
 
-An instance takes up to 8 frames.
+An instance takes up to 16 frames on Modern and 8 on Retro.
 
 ## SpriteInstance
 
@@ -128,7 +128,18 @@ Passing multiple `SpriteImage` objects in `images` creates animation frames.
 | `move(x, y)` | Change position |
 | `visible = bool` | Show / hide |
 | `frame = index` | Animation frame number |
+| `z = value` | Change the stacking order; the larger is in front **(since 3.6.0)** |
+| `source_rect = [x, y, w, h]` | Show only a part of the image; `nil` shows all of it again **(since 3.6.0)** |
 | `destroy` | Release resources |
+
+On a map seen from above, use the y of the feet as z and the nearer person is in front. With all the steps
+of a walk on one picture, `source_rect` picks one: one image and one instance are enough.
+
+```ruby
+hero.source_rect = [16 * step, 16 * dir, 16, 16]
+hero.z = hero.y + hero.height
+@gfx.present
+```
 
 ### Example: Animated Sprite
 

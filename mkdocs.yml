@@ -73,10 +73,12 @@ plugins:
             Sprites: スプライト
             UI Widgets: UI 部品
             Tile Maps: タイルマップ
+            Machine Code (@native): 数値計算を機械語に (@native)
             Processing-style Drawing: Processing 風の描画
             Sound: 音声
             MIDI: MIDI
             Network: ネットワーク
+            Gems & Web Apps: gem と Web アプリ
             Inter-App Messaging: アプリ間通信
             Files & I/O: ファイル・I/O
             Logging: ログ
@@ -129,6 +131,7 @@ nav:
       - Overview: api/index.md
       - Application: api/fmrb_app.md
       - Drawing: api/fmrb_gfx.md
+      - Machine Code (@native): api/native.md
       - Sprites: api/sprite.md
       - UI Widgets: api/ui.md
       - Tile Maps: api/tilemap.md
@@ -136,6 +139,7 @@ nav:
       - Sound: api/audio.md
       - MIDI: api/midi.md
       - Network: api/network.md
+      - Gems & Web Apps: api/web_apps.md
       - Inter-App Messaging: api/pubsub.md
       - Files & I/O: api/filesystem.md
       - Logging: api/log.md

@@ -110,7 +110,7 @@ USB HID Usage IDs. Compare with `ev[:scancode]` in `on_event(ev)`.
 |---|---|
 | Letters | `KEY_A` .. `KEY_Z` |
 | Numbers | `KEY_1` .. `KEY_9`, `KEY_0` |
-| Control | `KEY_ENTER`, `KEY_ESC`, `KEY_BACKSPACE`, `KEY_TAB`, `KEY_SPACE` |
+| Control | `KEY_ENTER`, `KEY_KP_ENTER` (keypad, since 3.5.2), `KEY_ESC`, `KEY_BACKSPACE`, `KEY_TAB`, `KEY_SPACE` |
 | Symbols | `KEY_MINUS`, `KEY_EQUAL`, `KEY_LBRACKET`, `KEY_RBRACKET`, `KEY_BACKSLASH`, `KEY_SEMICOLON`, `KEY_QUOTE`, `KEY_GRAVE`, `KEY_COMMA`, `KEY_PERIOD`, `KEY_SLASH` |
 | Locks | `KEY_CAPSLOCK`, `KEY_SCROLLLOCK`, `KEY_NUMLOCK` |
 | Function | `KEY_F1` .. `KEY_F12` |

@@ -77,7 +77,7 @@ Internal flash (16 MB) and the microSD slot. The slot is on the P4's SDMMC host
 is no card-detect line, so the system assumes a card is in.
 
 The 16 MB of flash holds the firmware and the LittleFS filesystem (`/app`, `/home`, `/usr`,
-`/etc` ...). In the development version the Japanese fonts (the efont faces at 12 px, 12 px bold and 16 px,
+`/etc` ...). Since 3.1.0 the Japanese fonts (the efont faces at 12 px, 12 px bold and 16 px,
 about 1.3 MB) have moved out of the firmware into a partition of their own at the end of the
 flash, and the filesystem is about 6.7 MB instead of 8 MB. The fonts are read straight from
 flash, so they take no RAM; the small 8 px font stays in the firmware and stands in for all

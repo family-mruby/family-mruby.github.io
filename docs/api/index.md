@@ -25,6 +25,8 @@ Lists all public Ruby APIs provided by Family mruby. Click each API name to jump
 | `SpriteImage` / `SpriteInstance` / `GfxBlock` | Sprites | [Sprites](sprite.md) |
 | `FmrbUI` | Buttons, toggles, steppers and the rest, for an app that draws its own window | [UI Widgets](ui.md) |
 | `TileSheet` / `TileMap` | Tile map rendering, from a packed `.map.bin` or fmrb_map JSON | [Tile Maps](tilemap.md) |
+| `# @native` | Marks a numeric method to become machine code (Modern) | [Machine code](native.md) |
+| gems, `config.ru` | Install CRuby gems, serve Web apps (Modern) | [Gems and Web apps](web_apps.md) |
 | `P5` | Processing/p5.js-style drawing DSL | [Processing-style Drawing](p5.md) |
 | `FmrbAudio` | BGM, sound effects, tone synthesis, WAV playback and the microphone (`@audio`) | [Sound](audio.md) |
 | `MIDI::Device` / `FmrbMidi` | MIDI out, to the built-in APU or an external instrument | [MIDI](midi.md) |
@@ -102,6 +104,8 @@ Lists all public Ruby APIs provided by Family mruby. Click each API name to jump
 | `draw_ellipse` / `fill_ellipse(x, y, rx, ry, color)` | Ellipse |
 | `draw_triangle` / `fill_triangle(x0,y0,x1,y1,x2,y2,color)` | Triangle |
 | `draw_arc` / `fill_arc(x, y, r0, r1, ang0, ang1, color)` | Arc |
+| `draw_lines(coords, colors)` | Many lines in one call |
+| `draw_mesh` / `draw_lines3d` | [3D lines](fmrb_gfx.md#many-lines-at-once-and-3d-lines) |
 | `blend_rect(x, y, w, h, color, mode:)` | Semi-transparent rectangle (mode: 0=ADD, 1=XOR) |
 | `set_text_size(size)` | Text size (1 to 4) |
 | `draw_text(x, y, text, color [, bg_color])` | Text drawing |

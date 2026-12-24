@@ -67,13 +67,14 @@ back any text size or font it changed. The name is fixed.
 
 | Factory | |
 |---|---|
-| `label(id, x, y, w, h, text, align: :left, text_size: nil)` | Text. `align:` is `:left` / `:center` / `:right` |
+| `label(id, x, y, w, h, text, align: :left, text_size: nil, color: nil)` | Text. `align:` is `:left` / `:center` / `:right`. `color:` is the text's colour **(since 3.5.2)** |
 | `button(id, x, y, w, h, text, accent: nil)` | A push button. Inverted while held; `handle` reports the id when it is released on top of it |
 | `toggle(id, x, y, w, h, text, group: nil, on: false, on_text: nil)` | On/off. Toggles sharing a `group:` behave as radio buttons |
 | `stepper(id, x, y, w, h, value, min, max, step = 1)` | A `< value >` control. Stops at `min` / `max` |
 | `enum(id, x, y, w, h, options, index: 0)` | A `< choice >` control over an array of strings. Builds no string when moved, so it is lighter than a Stepper |
 | `scrollbar(id, x, y, w, h, total, visible, scroll = 0)` | A scrollbar |
 | `text_field(id, x, y, w, h, text = "", max: 32)` | One line of text input |
+| `tabs(id, x, y, w, h, labels, selected: 0)` | Tabs. `handle` returns the id only when the choice changes, and `value(id)` is its index **(since 3.7.0)** |
 
 `accent:` paints a button in a given RGB332 colour instead of the theme's. Reserve it for
 the few controls whose colour carries meaning — a confirm dialog's Yes, a transport's Stop.

@@ -53,6 +53,12 @@ Place the pair under `/app/<category>/` (where `category` is any subdirectory su
 | `min_window_width` | integer | Optional | `0` | Smallest width the user may resize to. `0` uses the system default (64) |
 | `min_window_height` | integer | Optional | `0` | Smallest height the user may resize to. `0` uses the system default (64) |
 | `large_memory` | integer (0/1) | Optional | `0` | Set to `1` to allocate a larger heap (for memory-intensive apps) |
+| `max_pages` | integer | Optional | `6` | How many pages the app's memory may grow to while it runs, up to 16. A page is 1 MB (1.5 MB on 64-bit Linux). Modern, the Linux program and Studio **(since 3.7.0)** |
+| `unlimited_memory` | integer (0/1) | Optional | `0` | `1` removes the page limit. The Linux program and Studio only **(since 3.7.0)** |
+| `rack` / `rack_port` | string / integer | Optional | (none) / `8080` | The `config.ru` of a [Web app](../api/web_apps.md), and the port it listens on **(since 3.7.0)** |
+| `app_gems` | array | Optional | (none) | The [gems](../api/web_apps.md) the app uses; the store installs them with it **(since 3.7.0)** |
+| `app_category` | string | Optional | (by its folder) | The [launcher tab](#launcher-tabs) **(since 3.5.3)** |
+| `app_min_os` | string | Optional | (none) | The oldest version it runs on (`"3.8.0"`). The App Store does not install it on an older one |
 | `launcher_visible` | bool / string | Optional | `true` | Set to `false` or `0` to hide the app from the launcher |
 | `rounded_corners` | bool / string | Optional | `true` | Set to `false` to disable window corner transparency (optimization to gain fps) |
 | `app_screen_name_<lang>` | string | Optional | (none) | Localized display name, e.g. `app_screen_name_ja`. Used when the system language matches; otherwise `app_screen_name` |
@@ -64,6 +70,7 @@ Place the pair under `/app/<category>/` (where `category` is any subdirectory su
 | `single_instance` | bool | Optional | `false` | Refuse a second copy of the same file |
 | `exclusive_group` | string | Optional | (none) | Refuse to start while another app with the same name (up to 15 bytes) runs, for apps that share a single resource |
 | `movable` | bool | Optional | `false` | The app may be written to an image and moved to another machine ([Moving a running app](../api/fmrb_app.md#moving-a-running-app)) |
+| `native` | string | Optional | (none) | `"off"` keeps the methods marked [`# @native`](../api/native.md) as Ruby (Modern) **(since 3.8.0)** |
 | `requires` | array | Optional | (none) | Method names a movable app cannot go on without; it is not moved to a build that lacks them |
 | `screens` / `needs_pointer` | array / bool | Optional | (none) | For the keyboard-only desktop of the Linux program (320x170): the screen shapes the app can draw (`["426x240", "320x170"]`), and `needs_pointer = false` when it works without a mouse. Write them before the first `[table]` |
 | `icon` | string | Optional | (default per extension) | Icon file path (`.icon` format) |
@@ -166,7 +173,26 @@ In `fullscreen` mode, window size and position are ignored.
 
 ## When Large Memory Is Needed
 
-Setting `large_memory = 1` selects a larger memory pool slot at startup. Currently only one slot is available.
+`large_memory = 1` starts the app with about twice the memory. On Modern, the Linux program and Studio an
+app's memory also grows by pages while it runs. The sizes, and how many such apps run at a time, are in
+[Limitations](../limitations.md#heap-size).
+
+## Launcher tabs
+
+`app_category` picks the tab the app is under:
+
+| `app_category` | Tab |
+|---|---|
+| `development` | Develop |
+| `tool` | Tools |
+| `game` | Games |
+| `media` | Media |
+| `iot` | Devices |
+| `language` | Langs |
+| `demo` / `education` | Demos |
+
+Without it the folder decides (`/app/game` and so on). The other keys of an app for the App Store are in
+[the README of family-mruby-apps](https://github.com/family-mruby/family-mruby-apps#readme).
 
 ## Specifying an Icon
 

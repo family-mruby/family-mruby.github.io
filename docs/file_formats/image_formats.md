@@ -10,7 +10,7 @@ This page describes the image and icon formats supported by Family mruby, along 
 
 ## PNG
 
-`FmrbGfx#create_image` and `load_image` take a PNG. In the development version
+`FmrbGfx#create_image` and `load_image` take a PNG. Since 3.1.0
 `SpriteImage#load_bmp` (and so `TileSheet`) reads one too, telling it from a BMP by the first
 bytes: the colours become RGB332 by keeping the top 3/3/2 bits of red, green and blue, and
 transparency is the sprite's `transparent_color`, not the PNG's alpha.

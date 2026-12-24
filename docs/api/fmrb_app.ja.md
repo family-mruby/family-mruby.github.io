@@ -162,11 +162,13 @@ when :gamepad_axis
 | `set_window_position(x, y)` | ウィンドウ位置を変更 |
 | `clear_user_area(color = FmrbConst::THEME_WINDOW_BG)` | アプリの描画領域（タイトルバー・枠の内側）を塗りつぶす。既定色はシステムのテーマに従い、この呼び出しでウィンドウ枠の描き直しと、付いている部品の再描画指定も行われる |
 | `draw_window_frame` | ウィンドウ枠（タイトルバー + 縁）を描き直す。`clear_user_area` が済ませるので、呼ぶのは描画領域の隅に描いたあと (枠の角の丸みが描画領域にかかるため) だけ |
+| `present_window` | ウィンドウ枠を描き直して `present` する。描画の最後の 1 行に使う **(3.5.2 から)** |
 | `window_gfx` | 同じキャンバスに描く 2 つめの `FmrbGfx` で、(0, 0) がウィンドウの左上。描画領域の外 (自前の枠やタイトル) に描くときに使う。書体はキャンバスで共通なので `set_font` は `@gfx` で呼ぶ |
 | `request_fullscreen(on)` / `toggle_fullscreen` | ウィンドウと全画面を切り替える。VM は動いたままなのでアプリの状態は残る。結果は `on_resize` で届き、そのとき `fullscreen?` と描画可能領域は更新済み |
 | `request_file_select(mode = "open")` | システムのファイル選択ダイアログを呼び出し |
 | `sync_file(path, dest: nil)` | 描画・音声側にあるファイルの複製を、こちらのものと一致させる。違うときだけ転送する。画面を持たないアプリでも使える |
 | `request_reload` | スクリプトをリロード（ウィンドウのメニューの「読み直し」） |
+| `FmrbApp.set_cursor_visible(false)` | マウスの矢印を隠す。マウスを使わない全画面のゲームで、`on_create` から呼ぶ。アプリが終わるか裏に退くと、システムが矢印を戻す |
 | `request_window_menu(x, y)` | ウィンドウのメニュー（送る・読み直し・閉じる）をウィンドウ内の位置に出す |
 
 スクロールバーは移動しました。`draw_scrollbar` と `scrollbar_hit` は無くなり、部品になって
@@ -207,7 +209,8 @@ when :gamepad_axis
 は、アプリ自身が持つキャンバスに結びついた `FmrbGfx` を返します。`delete_canvas_gfx(gfx)`
 で解放します (アプリが終わるとき、落ちたときにも自動で解放されます)。位置を決めて出すのは
 `gfx.present(x, y)` で、[`set_viewport`](fmrb_gfx.md#ハードウェアスクロール-modern-のみ) と
-組み合わせるとハードウェアでスクロールする層になります。
+組み合わせるとハードウェアでスクロールする層になります。1 つのアプリで Modern は 4 枚、Retro は 2 枚までです。
+`gfx.set_visible(false)` で隠し、`true` で出します **(3.6.0 から)**。
 
 これは全画面のアプリ向けです。ウィンドウの管理は、焦点が移ったときに増やしたキャンバスまでは
 面倒を見ません。
@@ -325,7 +328,7 @@ end
 | `FmrbApp.heap_info` | ESP-IDF ヒープ情報（`free`, `total`, `min_free`, `largest_block` ほか） |
 | `FmrbApp.enable_cursor` | マウスカーソルを表示（最初のマウス移動まで遅延あり） |
 | `FmrbApp.set_cursor_visible(visible)` | カーソルの即時表示／非表示。フルスクリーンゲームで非表示にし、終了時に戻す用途 |
-| `FmrbApp.uptime_us` / `FmrbApp.uptime_ms` | 起動からのマイクロ秒 / ミリ秒 (`uptime_ms` は開発中の版) |
+| `FmrbApp.uptime_us` / `FmrbApp.uptime_ms` | 起動からのマイクロ秒 / ミリ秒 (`uptime_ms` は 3.1.0 から) |
 | `FmrbApp.wifi_info` / `FmrbApp.wifi_connected?` | つながっているネットワークの情報と、つながっているかどうか |
 | `FmrbApp.usb_devices` | USB ホスト端子につながっているもの |
 | `FmrbApp.set_kana_mode(mode)` | かな入力の切替。0 ASCII、1 ひらがな、2 カタカナ。結果は `kana_mode` イベントで返ります |
@@ -334,6 +337,7 @@ end
 | `FmrbApp.clipboard` / `FmrbApp.set_clipboard(text)` | 共有のクリップボード |
 | `FmrbApp.app_meta(path)` | アプリファイルの記述 (`.app.toml` と `#---fmrb` を合わせたもの) を文字列の Hash で。アプリでなければ `nil` |
 | `FmrbApp.pid` / `FmrbApp.script_path` | 自分のプロセス id と、起動したファイル |
+| `FmrbApp.app_dir` / `FmrbApp.app_dir_of(id)` | このアプリのフォルダ / ストアで入れたアプリのフォルダ。アプリは SD カードにも入るので、素材のパスはこれで作る **(3.7.0 から)** |
 | `FmrbApp.checkpoint(pid)` / `FmrbApp.move(pid, to)` | ほかのアプリをイメージに書く・別の端末へ移すよう頼む (Shell の `checkpoint` / [`amove`](../getting_started/shell.md#端末の間でアプリとファイルを運ぶ)) |
 | `FmrbApp._get_last_error` | 最後のアプリエラー（あれば `{name:, error:}`） |
 

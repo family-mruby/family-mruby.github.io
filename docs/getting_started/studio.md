@@ -53,6 +53,11 @@ changing it reloads the page.
 A link can also start one app: add `?app=/app/game/blockgame.app.rb` to the
 URL and it opens once, on that visit.
 
+An app of the official App Store opens by its id alone, as in `?app=swing_adventure`
+**(since 3.8.0)**. The first time the page shows the store fetching it and then starts it; after
+that the installed one starts at once. The [front page](../index.md#play-in-your-browser) lists
+games to play this way.
+
 ## Your files
 
 What you write is kept. `/home` — the programs you save, your colours, your

@@ -10,7 +10,7 @@ Family mruby が対応する画像・アイコン形式と、その作成・変�
 
 ## PNG
 
-`FmrbGfx#create_image` と `load_image` は PNG を受けます。開発中の版では `SpriteImage#load_bmp`
+`FmrbGfx#create_image` と `load_image` は PNG を受けます。3.1.0 からは `SpriteImage#load_bmp`
 (と、それを使う `TileSheet`) も PNG を読めます。BMP とは先頭のバイトで見分けます。色は赤・緑・青の
 上位 3/3/2 ビットを残して RGB332 になり、透明はスプライトの `transparent_color` で決まります
 (PNG のアルファではありません)。
@@ -127,7 +127,7 @@ icon = "/usr/share/icon/myapp.icon"
 `.icon` のテキストは元のデータです。ランチャーが読むのはその隣の絵 (`<名前>.png`、PNG が無ければ
 `<名前>.bmp`) で、12x12 の格子を 2 倍の大きさで描いたものです。自分のアイコンを作るときは、
 fmruby-core の `tools/gen_icon_png.rb` (か `rake icons`) で `.icon` から PNG を作り、2 つを並べて
-置きます **(開発版)**。
+置きます **(3.1.0 から)**。
 
 ## 関連
 

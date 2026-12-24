@@ -3,9 +3,6 @@
 The Shell is Family mruby's command line. Open it from the launcher, the desktop icon, or by
 pressing `S` on the desktop; `help` lists the commands on the machine you are using.
 
-Commands marked **(development version)** are on the development branch (and in
-[Studio](studio.md)) but not in 3.0.0.
-
 ## Using the Shell
 
 | Key | Effect |
@@ -48,13 +45,18 @@ an argument ends at a space.
 
 | Command | What it does | Example |
 |---|---|---|
-| `ps` | Lists the running tasks (PID, type, engine, state, name), background jobs and services. The ENGINE column says what runs each app: `mruby`, `lua`, `basic`, `python`, `wasm` or `native` (ENGINE is in the development version) | `ps` |
+| `ps` | Lists the running tasks (PID, type, engine, state, name), background jobs and services. The ENGINE column says what runs each app: `mruby`, `lua`, `basic`, `python`, `wasm` or `native` (ENGINE since 3.1.0) | `ps` |
 | `kill <pid>` | Ends a user app, by its PID from `ps` | `kill 12` |
 | `kill <service>` | Stops a [service](../file_formats/services.md) for this session | `kill hourly_chime` |
 | `kill_job <id>` | Stops a background job, by its JOB id from `ps` | `kill_job 1` |
 | `svc list` | Lists the background services | `svc list` |
 | `svc start` / `svc stop <name>` | Starts or stops a service for this session | `svc start timesync` |
 | `svc enable` / `svc disable <name>` | The same, and remembered across boots | `svc disable hourly_chime` |
+
+## Gems
+
+`gem search`, `gem install`, `gem list` and `gem remove` handle Ruby gems **(since 3.7.0, not on Retro)**.
+See [Gems and Web apps](../api/web_apps.md).
 
 ## Moving apps and files between machines
 
@@ -67,16 +69,16 @@ by its Asterism node ID, which `anodes` shows.
 |---|---|---|
 | `checkpoint [-r] <pid>` | Writes an app to an image, `/tmp/<name>.ckpt`, and closes it. `-r` starts it again at once | `checkpoint -r 14` |
 | `restore <image>` | Starts an app from its image | `restore /tmp/counter.ckpt` |
-| `amove <pid\|name> <node>` | Moves a running app to another machine. The name is the one `ps` shows. 3.0.0 has this as `move <pid> <node>` **(development version)** | `amove Counter fmruby-aaaaaa` |
-| `anodes [list]` | The machines on Asterism now, with their names; this one is marked **(development version)** | `anodes` |
-| `anodes info <node>` | One machine: its profile, its apps and their status, and whether it takes files and apps **(development version)** | `anodes info fmruby-aaaaaa` |
-| `asend <node> <file> [-o] [-s]` | Sends a file to another machine's `/home/inbox/`. `-o` overwrites a file of the same name there (otherwise it gets a name of its own); `-s` (or `--sd`) puts it on that machine's SD card, in `/sd/inbox/` **(development version)** | `asend fmruby-aaaaaa /home/hello.rb` |
-| `asend -c` | Stops the file being sent **(development version)** | `asend -c` |
-| `asend -l` | Who may send files to this machine **(development version)** | `asend -l` |
-| `asend on\|off` | Keeps this machine on the network for sending, so the window menu's **Send to** lists the machines at once; `asend` alone says whether it is on. `asend` and `amove` work without it **(development version)** | `asend on` |
-| `areceive` | Whether this machine receives files and apps, and from whom **(development version)** | `areceive` |
-| `areceive on\|off` | Starts or stops receiving **(development version)** | `areceive on` |
-| `areceive allow\|deny <file\|checkpoint> <node>` | Lets a machine send files (`file`) or move apps (`checkpoint`) here, or takes that back. `*` stands for everyone on the network **(development version)** | `areceive allow file fmruby-aaaaaa` |
+| `amove <pid\|name> <node>` | Moves a running app to another machine. The name is the one `ps` shows. 3.0.0 has this as `move <pid> <node>` **(since 3.1.0)** | `amove Counter fmruby-aaaaaa` |
+| `anodes [list]` | The machines on Asterism now, with their names; this one is marked **(since 3.1.0)** | `anodes` |
+| `anodes info <node>` | One machine: its profile, its apps and their status, and whether it takes files and apps **(since 3.1.0)** | `anodes info fmruby-aaaaaa` |
+| `asend <node> <file> [-o] [-s]` | Sends a file to another machine's `/home/inbox/`. `-o` overwrites a file of the same name there (otherwise it gets a name of its own); `-s` (or `--sd`) puts it on that machine's SD card, in `/sd/inbox/` **(since 3.1.0)** | `asend fmruby-aaaaaa /home/hello.rb` |
+| `asend -c` | Stops the file being sent **(since 3.1.0)** | `asend -c` |
+| `asend -l` | Who may send files to this machine **(since 3.1.0)** | `asend -l` |
+| `asend on\|off` | Keeps this machine on the network for sending, so the window menu's **Send to** lists the machines at once; `asend` alone says whether it is on. `asend` and `amove` work without it **(since 3.1.0)** | `asend on` |
+| `areceive` | Whether this machine receives files and apps, and from whom **(since 3.1.0)** | `areceive` |
+| `areceive on\|off` | Starts or stops receiving **(since 3.1.0)** | `areceive on` |
+| `areceive allow\|deny <file\|checkpoint> <node>` | Lets a machine send files (`file`) or move apps (`checkpoint`) here, or takes that back. `*` stands for everyone on the network **(since 3.1.0)** | `areceive allow file fmruby-aaaaaa` |
 
 Moving an app works between machines on the same version.
 
@@ -104,7 +106,7 @@ sender through as well. When the machine is a member of a [console](../tools/con
 into the same file adds the senders chosen there; `areceive` shows it but leaves it alone.
 Either switch on starts the transfer app at boot.
 
-**(development version)** The `enabled` and `send_enabled` switches, the `/etc` copy, the
+**(since 3.1.0)** The `enabled` and `send_enabled` switches, the `/etc` copy, the
 `[file]` list and the Receiving app are new. 3.0.0 reads only
 `/home/asterism/receive.toml`, and only its `[checkpoint] from` list.
 

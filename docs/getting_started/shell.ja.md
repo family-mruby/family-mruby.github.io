@@ -3,9 +3,6 @@
 Shell は Family mruby のコマンドラインです。ランチャー、デスクトップのアイコン、または
 デスクトップで `S` を押して開きます。`help` で、その端末で使えるコマンドの一覧が出ます。
 
-**(開発版)** と書いたコマンドは開発ブランチ (と [スタジオ](studio.md)) にあり、3.0.0 には
-ありません。
-
 ## 操作
 
 | キー | 働き |
@@ -48,13 +45,18 @@ Shell は Family mruby のコマンドラインです。ランチャー、デス
 
 | コマンド | 内容 | 例 |
 |---|---|---|
-| `ps` | 動いているタスク (PID、種類、エンジン、状態、名前)、バックグラウンドのジョブ、サービスを一覧します。ENGINE の欄は各アプリを動かしているもの (`mruby`・`lua`・`basic`・`python`・`wasm`・`native`) です (ENGINE は開発版から) | `ps` |
+| `ps` | 動いているタスク (PID、種類、エンジン、状態、名前)、バックグラウンドのジョブ、サービスを一覧します。ENGINE の欄は各アプリを動かしているもの (`mruby`・`lua`・`basic`・`python`・`wasm`・`native`) です (ENGINE は 3.1.0 からから) | `ps` |
 | `kill <pid>` | ユーザのアプリを終了させます (PID は `ps` で) | `kill 12` |
 | `kill <service>` | [サービス](../file_formats/services.md) をこのセッションの間だけ止めます | `kill hourly_chime` |
 | `kill_job <id>` | バックグラウンドのジョブを止めます (`ps` の JOB の番号) | `kill_job 1` |
 | `svc list` | バックグラウンドのサービスを一覧します | `svc list` |
 | `svc start` / `svc stop <name>` | サービスをこのセッションの間だけ起動・停止します | `svc start timesync` |
 | `svc enable` / `svc disable <name>` | 同じことをして、再起動の後も覚えておきます | `svc disable hourly_chime` |
+
+## gem
+
+`gem search`・`gem install`・`gem list`・`gem remove` で Ruby の gem を扱います **(3.7.0 から、Retro 以外)**。
+[gem と Web アプリ](../api/web_apps.md) を参照してください。
 
 ## 端末の間でアプリとファイルを運ぶ
 
@@ -67,16 +69,16 @@ Shell は Family mruby のコマンドラインです。ランチャー、デス
 |---|---|---|
 | `checkpoint [-r] <pid>` | アプリをイメージ `/tmp/<name>.ckpt` に書いて閉じます。`-r` ですぐ起動し直します | `checkpoint -r 14` |
 | `restore <image>` | イメージからアプリを起動します | `restore /tmp/counter.ckpt` |
-| `amove <pid\|name> <node>` | 動いているアプリを別の端末へ移します。名前は `ps` に出るもの。3.0.0 では `move <pid> <node>` です **(開発版)** | `amove Counter fmruby-aaaaaa` |
-| `anodes [list]` | 今 Asterism にいる端末を名前つきで一覧します。この端末には印が付きます **(開発版)** | `anodes` |
-| `anodes info <node>` | 1 台の端末について、プロフィール、アプリとその状態、ファイルとアプリを受け取るかを表示します **(開発版)** | `anodes info fmruby-aaaaaa` |
-| `asend <node> <file> [-o] [-s]` | ファイルを相手の端末の `/home/inbox/` に送ります。`-o` で同じ名前のファイルを上書きします (付けなければ別の名前になります)。`-s` (または `--sd`) で相手の SD カードの `/sd/inbox/` に置きます **(開発版)** | `asend fmruby-aaaaaa /home/hello.rb` |
-| `asend -c` | 送っているファイルを取りやめます **(開発版)** | `asend -c` |
-| `asend -l` | この端末にファイルを送ってよい相手を表示します **(開発版)** | `asend -l` |
-| `asend on\|off` | 送るためにこの端末をネットワークにつないだままにし、ウィンドウのメニューの **送る** にすぐ相手が並ぶようにします。`asend` だけなら今の状態を表示します。`asend` でのファイル送信と `amove` は、これが off でも使えます **(開発版)** | `asend on` |
-| `areceive` | この端末がファイルとアプリを受け取るか、誰から受け取るかを表示します **(開発版)** | `areceive` |
-| `areceive on\|off` | 受け取りを始める・やめます **(開発版)** | `areceive on` |
-| `areceive allow\|deny <file\|checkpoint> <node>` | ある端末にファイルを送ること (`file`) やアプリを移すこと (`checkpoint`) を許す・取り消します。`*` はネットワークの全員です **(開発版)** | `areceive allow file fmruby-aaaaaa` |
+| `amove <pid\|name> <node>` | 動いているアプリを別の端末へ移します。名前は `ps` に出るもの。3.0.0 では `move <pid> <node>` です **(3.1.0 から)** | `amove Counter fmruby-aaaaaa` |
+| `anodes [list]` | 今 Asterism にいる端末を名前つきで一覧します。この端末には印が付きます **(3.1.0 から)** | `anodes` |
+| `anodes info <node>` | 1 台の端末について、プロフィール、アプリとその状態、ファイルとアプリを受け取るかを表示します **(3.1.0 から)** | `anodes info fmruby-aaaaaa` |
+| `asend <node> <file> [-o] [-s]` | ファイルを相手の端末の `/home/inbox/` に送ります。`-o` で同じ名前のファイルを上書きします (付けなければ別の名前になります)。`-s` (または `--sd`) で相手の SD カードの `/sd/inbox/` に置きます **(3.1.0 から)** | `asend fmruby-aaaaaa /home/hello.rb` |
+| `asend -c` | 送っているファイルを取りやめます **(3.1.0 から)** | `asend -c` |
+| `asend -l` | この端末にファイルを送ってよい相手を表示します **(3.1.0 から)** | `asend -l` |
+| `asend on\|off` | 送るためにこの端末をネットワークにつないだままにし、ウィンドウのメニューの **送る** にすぐ相手が並ぶようにします。`asend` だけなら今の状態を表示します。`asend` でのファイル送信と `amove` は、これが off でも使えます **(3.1.0 から)** | `asend on` |
+| `areceive` | この端末がファイルとアプリを受け取るか、誰から受け取るかを表示します **(3.1.0 から)** | `areceive` |
+| `areceive on\|off` | 受け取りを始める・やめます **(3.1.0 から)** | `areceive on` |
+| `areceive allow\|deny <file\|checkpoint> <node>` | ある端末にファイルを送ること (`file`) やアプリを移すこと (`checkpoint`) を許す・取り消します。`*` はネットワークの全員です **(3.1.0 から)** | `areceive allow file fmruby-aaaaaa` |
 
 アプリを移せるのは、同じ版の端末どうしです。
 
@@ -103,7 +105,7 @@ from = ["*"]            # "*": ネットワークの全員
 同じファイルに書く節で、コンソールで選んだ相手が加わります。`areceive` はその節を表示しますが、
 書き換えません。2 つのスイッチのどちらかが on なら、起動時に転送のアプリが立ち上がります。
 
-**(開発版)** `enabled` と `send_enabled` のスイッチ、`/etc` の写し、`[file]` の一覧、受け取りの
+**(3.1.0 から)** `enabled` と `send_enabled` のスイッチ、`/etc` の写し、`[file]` の一覧、受け取りの
 アプリは新しいものです。3.0.0 は `/home/asterism/receive.toml` だけを、それも
 `[checkpoint] from` の一覧だけを読みます。
 

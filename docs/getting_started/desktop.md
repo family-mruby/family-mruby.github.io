@@ -200,9 +200,11 @@ the PC's own applications (a terminal, a browser) can sit there too.
 
 Double-click an icon to start an app. Arrow keys move the selection and `Enter` starts it.
 
-Tabs under the title bar pick what the grid shows: All, Games, Tools, Demos, Languages and
-Store (the apps the App Store installed). Click a tab, or press `PageUp` / `PageDown` or `1`
-to `6`. Every tab ends with **+ Store**, which opens the App Store **(from 3.5.2)**.
+Tabs under the title bar pick what the grid shows: All, Develop, Tools, Games, Media, Devices,
+Langs, Demos and Store (the apps the App Store installed). A tab with no app in it is not shown.
+Click a tab, or press `PageUp` / `PageDown` or `1` to `9`; **<** and **>** at the ends reach the
+tabs that do not fit. Every tab ends with **+ Store**, which opens the App Store. An app from the
+store is under its kind and under Store.
 
 !!! tip "The list is built once, at boot"
     The launcher scans the filesystem when the desktop starts. After you add an app, press

@@ -89,6 +89,49 @@ FmrbGfx.hsv_to_rgb(120, 255, 255) # → [r, g, b] (各 0..255)
 
 `draw_arc` / `fill_arc` の角度は整数（度数）。`r0` が内径、`r1` が外径。
 
+## 線をまとめて引く・3D の線
+
+線が多いときは、1 本ずつ `draw_line` を呼ぶより、まとめて渡す方が速くなります **(3.8.0 から)**。
+
+| メソッド | 用途 |
+|---|---|
+| `draw_lines(coords, colors)` | `[x0, y0, x1, y1, ...]` の線をまとめて引く。`colors` は色 1 つか、線ごとの色の配列 |
+| `draw_mesh(mesh, cam, x, y, z, yaw:, pitch:, roll:, scale:, color:)` | 3D の形を置いて、回して、カメラから見た線で描く |
+| `draw_lines3d(coords, cam, colors)` | `[x0, y0, z0, x1, y1, z1, ...]` の 3D の線をまとめて引く。地面の格子などに |
+
+形は `FmrbGfx::Mesh` (点と線の表)、見る位置は `FmrbGfx::Camera3D` で、どちらも 1 回だけ作って使い回します。
+角度は 1 周が 1024 です。1 回に引ける本数の上限は `FmrbGfx.draw_lines_max` で、Modern とブラウザ版は 4096、
+Retro は 1024 です。
+
+```ruby
+class CubeDemo < FmrbApp
+  def on_create
+    @cube = FmrbGfx::Mesh.new(
+      [-40, -40, -40, 40, -40, -40, 40, 40, -40, -40, 40, -40,
+       -40, -40, 40, 40, -40, 40, 40, 40, 40, -40, 40, 40],
+      [0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7],
+      FmrbGfx::CYAN)
+    @cam = FmrbGfx::Camera3D.new(
+      focal: 220, cx: @user_area_width / 2, cy: @user_area_height / 2)
+    @turn = 0
+  end
+
+  def on_update
+    @turn += 8
+    clear_user_area(FmrbGfx::BLACK)
+    @gfx.draw_mesh(@cube, @cam, 0, 0, 300, yaw: @turn, pitch: @turn / 2)
+    @gfx.present
+    33
+  end
+end
+```
+
+- `Mesh` に `faces:` を渡すと、裏を向いた面だけの線を描きません。
+- `Camera3D` の `fog_near:`・`fog_far:`・`fog_color:` で、奥の線ほど背景の色に近づきます。
+- `cam.project(x, y, z)` は、その点の画面の位置を返します。当たり判定や文字の位置に使えます。
+
+引数のすべては[クラスリファレンス](reference/index.md)にあります。
+
 ## テキスト描画
 
 ```ruby
@@ -234,7 +277,7 @@ img = @gfx.create_image("/usr/share/backgrounds/bg_426x240.png")
 
 !!! note "入口が 2 つ"
     `create_image` が受けるのは PNG で、1 枚の絵として描くためのものです。スプライトやタイルの
-    素材はもう 1 つの入口 [`SpriteImage#load_bmp`](sprite.md#spriteimage) で読みます。開発中の版では、
+    素材はもう 1 つの入口 [`SpriteImage#load_bmp`](sprite.md#spriteimage) で読みます。3.1.0 からは
     こちらは RGB332 の BMP に加えて PNG も読めます。BMP を `create_image` に渡しても例外にはならず、
     画面と同じ大きさの空の画像ができて何も出ません。
     [画像・アイコンファイル](../file_formats/image_formats.md) を参照してください。

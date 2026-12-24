@@ -31,22 +31,31 @@ Family mrubyは、PicoRubyのコアの部分のみをベースとしており、
 
 PicoRubyはmrubyをベースとしており、CRubyで標準的に使えるメソッドが使えないことがあります。
 
+3.5.0 で、使えるものが大きく増えました。`sort_by`・`sum`・`each_slice`・`group_by`・`tally`・`shuffle`・`dig`・
+`transform_values`・`clamp`・`tap`、`Struct`、`Data.define`、`Fiber`、`Enumerator`、`catch`/`throw`、文字列の `eval`
+などです。使うアプリは `.app.toml` に `app_min_os = "3.5.0"` と書きます。引数の無い `rand` は、CRuby と
+同じく 0 以上 1 未満の小数を返します (3.4.0 までは整数)。使えるクラスとメソッドは
+[クラスリファレンス](api/reference/index.md) にあります。
+
 ## ヒープのサイズ
 
 Family mruby の各アプリは独立した Ruby VM として動作し、それぞれが PSRAM 上に 独自のヒープとスタック を持ちます。
 
-| 項目 | Retro・StickS3・AtomS3R | Modern | Linux のシミュレータ・Linux 版 | Studio |
-|---|---|---|---|---|
-| 標準アプリのヒープ | 500 KB | 1024 KB | 1536 KB | 1536 KB |
-| `large_memory = 1` 指定時のヒープ | 1024 KB | 2048 KB | 3072 KB | 3072 KB |
-| 同時に動くユーザアプリ | 3 | 5 | 5 | 5 |
-| 同時に動く `large_memory` のアプリ | 2 | 1 | 1 | 1 |
+| 項目 | Retro・StickS3・AtomS3R | Modern | Linux のシミュレータ | Linux 版 | Studio |
+|---|---|---|---|---|---|
+| 起動時のヒープ | 500 KB | 1 MB | 1.5 MB | 1.5 MB | 1 MB |
+| `large_memory = 1` の起動時 | 1 MB | 2 MB | 3 MB | 3 MB | 2 MB |
+| 伸びる上限 | 伸びない | 6 MB | 9 MB | 9 MB | 6 MB |
+| 同時に動くユーザアプリ | 3 | 5 | 5 | 28 | 28 |
+| 同時に動く `large_memory` のアプリ | 2 | 2 | 2 | 28 | 28 |
+
+3.7.0 から、Retro・StickS3・AtomS3R 以外では、足りなくなったアプリのヒープがページ単位で伸びます。
+上限は [`max_pages`](file_formats/app_toml.md) で変えられます。端末全体のメモリが少ないときは、上限まで
+伸びないことがあります。1 回の割り当て (大きな文字列や配列 1 つ) は 1 ページまでです。
 
 ユーザアプリの数は [system_conf.toml](file_formats/system_conf.md) の `max_apps` で減らせます。
-プールは伸びません。求めた大きさの連続した空きが 1 つも無ければ、合計に余裕があっても
-メモリ不足になります。Linux の 2 つは 64 ビットで、同じスクリプトにおよそ 1.5 倍の場所が
-要るので、Modern とほぼ同じ厳しさです。Studio はどの実機よりも緩いので、大きなアプリは
-実機でも確認してください。
+シミュレータと Linux 版は 64 ビットで、同じスクリプトにおよそ 1.5 倍の場所が要ります。Studio と Linux 版は
+同時に動かせる数が実機より多いので、大きなアプリは実機でも確認してください。
 
 ヒープの使用状況はモニターアプリで確認できます。
 

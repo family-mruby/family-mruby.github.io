@@ -55,13 +55,20 @@ Config ダイアログから。システムメニューの Config には、実�
 |---|---|---|---|
 | `language` | `"en"` / `"ja"` | `"en"` | 画面の言語。`app_screen_name_<言語>` を持つアプリはこれに従います |
 | `timezone` | string | | POSIX の時間帯。`JST-9`、`UTC`、`EST5` など |
-| `debug_mode` | bool | `true` | ログを多めに出す |
+| `uart_log` | string | `"auto"` | シリアルに出すログ。`"all"` は全部、`"warn"` は警告とエラーだけ、`"auto"` はリリースのファームなら `"warn"`、それ以外は `"all"`。ログビューアの内容は変わりません **(3.8.0 から)** |
+| `uart_stats` | bool | `false` | タスクとメモリの表などの統計を、定期的にシリアルへ出す **(3.8.0 から)**。`debug_mode` の代わりで、古い `debug_mode` の行は無視されます |
 | `max_apps` | int | (ビルドの上限) | 本体が配るアプリ枠の数。ファームウェアが持つ数を超える値は、拒否ではなく上限に丸められます |
 | `ble_auto_start` | bool | `true` | 起動時に BLE を立ち上げる。機種によって意味が違います (下記) |
 | `wifi_auto_start` | bool | `false` | 起動時に WiFi を立ち上げる |
 | `app_spawn_margin_kb` | int | `30` | アプリを起動するときにシステム側へ残す内蔵 RAM (KB)。ここを食う起動は断られます。実機のみ |
 | `boot_splash` | bool | `true` | 電源投入時のロゴと和音。`false` で両方とばし、約 1.2 秒短くなります (3.0.0 では 2.7 秒) |
 | `startup_app` | string | `""` | デスクトップが出たらすぐ開くアプリをパスで指定 (`/app/game/blockgame.app.rb`)。空なら通常のデスクトップ |
+| `boot_mode` | string | `"desktop"` | `"app"` にすると、デスクトップを出さずに `startup_app` だけを全画面で動かす |
+| `startup_app_retries` | int | `3` | `boot_mode = "app"` のアプリが落ちたとき、起動し直す回数。使い切ると理由を画面に出して止まる |
+| `audio_mute` / `audio_volume` | bool / int | `false` / `7` | 消音と音量 (0〜10)。デスクトップで変えると書き換わります |
+| `audio_level_min` / `audio_level_max` | float | `-50.0` / `0.0` | 音量の範囲 (dB)。Tab5 の下限の既定は -16.7 |
+| `kanji_convert` | bool | `true` | かな入力での漢字変換。辞書のファイルがあるときだけ働く |
+| `kanji_dict` | string | （なし） | 辞書のパス。省略すると `/sd/dict/fmrb_kanji_4m.dic`、無ければ `/sd/dict/fmrb_kanji.dic` |
 | `wallpaper` | string | `""` | デスクトップの絵。空ならテーマ任せ、`"none"` なら単色、パスを書くとそれが優先されます。`/home/backgrounds` に置いた `.png` は Config の一覧に出ます |
 
 !!! note "Retro ではこの 2 つがぶつかります"

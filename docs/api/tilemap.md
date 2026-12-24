@@ -26,7 +26,7 @@ TileSheet.new(gfx, path, cols:, rows: nil, tile_size: 16, source: nil)
 | `cols:` | Number of columns in the sheet (in tiles) |
 | `rows:` | Number of rows. If `nil`, read from the picture's header in `source:`, or, without it, estimated from the file size on the graphics side (an 8-bit BMP only) |
 | `tile_size:` | Pixel width and height of a single tile (default: 16) |
-| `source:` | This side's copy of the picture, the one sent with `sync_file`; its header gives the height. Pass it for a PNG when `rows:` is `nil` **(development version)** |
+| `source:` | This side's copy of the picture, the one sent with `sync_file`; its header gives the height. Pass it for a PNG when `rows:` is `nil` **(since 3.1.0)** |
 
 Internally creates a `SpriteImage` with transparent color `0` and calls `load_bmp`.
 
@@ -77,6 +77,9 @@ large one took the best part of a minute; the packed form is read rather than pa
 the same map arrives in milliseconds. The JSON stays readable and diffable, so it is the
 form to keep in a repository — export the packed one beside it.
 
+`TileMap.from_bytes(data)` makes one from a String with either format instead of a file
+**(since 3.6.0)**.
+
 ### Methods
 
 | Method | Purpose |
@@ -86,6 +89,7 @@ form to keep in a repository — export the packed one beside it.
 | `tile_at(x, y, layer: 0)` | The tile id at those tile coordinates, or `nil` when it is out of range or empty |
 | `walkable?(x, y)` | Whether the tile there is in `walkable_tiles`. Out of range is `false` |
 | `event_at(x, y)` | Return the event Hash at tile coordinates (x, y). Returns `nil` if none |
+| `set_tile(x, y, id, layer: 0)` | Change the tile there; `nil` empties it. When a `TileRing` shows the map, call `ring.invalidate(x, y)` too **(since 3.6.0)** |
 
 | Attribute | Description |
 |---|---|

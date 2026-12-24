@@ -52,6 +52,12 @@ my_clock.app.toml
 | `min_window_width` | integer | 任意 | `0` | ユーザーが縮められる下限の幅。`0` ならシステム既定 (64) |
 | `min_window_height` | integer | 任意 | `0` | ユーザーが縮められる下限の高さ。`0` ならシステム既定 (64) |
 | `large_memory` | integer (0/1) | 任意 | `0` | `1` で大きいヒープ領域を確保（メモリを多く使うアプリ用） |
+| `max_pages` | integer | 任意 | `6` | 動いている間にメモリを何ページまで伸ばすか。最大 16。1 ページは 1 MB (64 ビットの Linux は 1.5 MB)。Modern・Linux 版・スタジオ **(3.7.0 から)** |
+| `unlimited_memory` | integer (0/1) | 任意 | `0` | `1` でページの上限を無くす。Linux 版とスタジオだけ **(3.7.0 から)** |
+| `rack` / `rack_port` | string / integer | 任意 | （なし） / `8080` | [Web アプリ](../api/web_apps.md)の `config.ru` と、待ち受けるポート **(3.7.0 から)** |
+| `app_gems` | array | 任意 | （なし） | アプリが使う [gem](../api/web_apps.md)。ストアが一緒に入れる **(3.7.0 から)** |
+| `app_category` | string | 任意 | （置き場所で決まる） | [ランチャーのタブ](#ランチャーのタブ) **(3.5.3 から)** |
+| `app_min_os` | string | 任意 | （なし） | 動く一番古いバージョン (`"3.8.0"`)。古い端末では App Store が入れない |
 | `launcher_visible` | bool / string | 任意 | `true` | `false` または `0` でランチャーから非表示 |
 | `rounded_corners` | bool / string | 任意 | `true` | `false` でウィンドウ角の透過処理を無効化（fps を稼ぎたいときの最適化） |
 | `app_screen_name_<lang>` | string | 任意 | （なし） | 言語別の表示名。例: `app_screen_name_ja`。システムの言語と一致するときに使われ、無ければ `app_screen_name` |
@@ -63,6 +69,7 @@ my_clock.app.toml
 | `single_instance` | bool | 任意 | `false` | 同じファイルの 2 つ目の起動を断る |
 | `exclusive_group` | string | 任意 | （なし） | 同じ名前 (15 バイトまで) を書いたアプリが動いている間は起動を断る。1 つしかない資源を取り合うアプリ向け |
 | `movable` | bool | 任意 | `false` | イメージに書いて別の端末へ運んでよい ([動いているアプリを運ぶ](../api/fmrb_app.md#動いているアプリを運ぶ)) |
+| `native` | string | 任意 | （なし） | `"off"` で、[`# @native`](../api/native.md) の印を付けたメソッドも Ruby のまま動かす (Modern) **(3.8.0 から)** |
 | `requires` | array | 任意 | （なし） | 運べるアプリが無いと続けられないメソッドの名前。それが無いビルドへは移らない |
 | `screens` / `needs_pointer` | array / bool | 任意 | （なし） | Linux 版のキーボード専用のデスクトップ (320x170) 向け。描ける画面の形 (`["426x240", "320x170"]`) と、マウスなしで使えるなら `needs_pointer = false`。最初の `[表]` より前に書く |
 | `icon` | string | 任意 | (拡張子別の既定) | アイコンファイルパス（`.icon` 形式） |
@@ -163,8 +170,26 @@ default_window_mode = "fullscreen"
 
 ## 大量メモリを必要とする場合
 
-`large_memory = 1` を指定すると、起動時に大きいメモリプールスロットが選択されます。
-現在は１スロットのみ存在してます。
+`large_memory = 1` を指定すると、2 倍ほど大きいメモリで起動します。Modern・Linux 版・スタジオでは、
+足りなくなると動いている間にもページ単位で伸びます。大きさと同時に動かせる数は
+[制約事項](../limitations.md#ヒープのサイズ) にあります。
+
+## ランチャーのタブ
+
+`app_category` で、アプリが並ぶタブを選びます。
+
+| `app_category` | タブ |
+|---|---|
+| `development` | 開発 |
+| `tool` | ツール |
+| `game` | ゲーム |
+| `media` | メディア |
+| `iot` | デバイス |
+| `language` | 言語 |
+| `demo` / `education` | デモ |
+
+どれも書かなければ、置いたフォルダ (`/app/game` など) で決まります。App Store に出すアプリのほかのキーは、
+[family-mruby-apps の README (英語)](https://github.com/family-mruby/family-mruby-apps#readme) にあります。
 
 ## アイコン指定
 

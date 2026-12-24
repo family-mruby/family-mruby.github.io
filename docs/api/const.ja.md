@@ -110,7 +110,7 @@ USB HID Usage ID。`on_event(ev)` の `ev[:scancode]` と比較します。
 |---|---|
 | 英字 | `KEY_A` .. `KEY_Z` |
 | 数字 | `KEY_1` .. `KEY_9`, `KEY_0` |
-| 制御 | `KEY_ENTER`, `KEY_ESC`, `KEY_BACKSPACE`, `KEY_TAB`, `KEY_SPACE` |
+| 制御 | `KEY_ENTER`, `KEY_KP_ENTER` (テンキー、3.5.2 から), `KEY_ESC`, `KEY_BACKSPACE`, `KEY_TAB`, `KEY_SPACE` |
 | 記号 | `KEY_MINUS`, `KEY_EQUAL`, `KEY_LBRACKET`, `KEY_RBRACKET`, `KEY_BACKSLASH`, `KEY_SEMICOLON`, `KEY_QUOTE`, `KEY_GRAVE`, `KEY_COMMA`, `KEY_PERIOD`, `KEY_SLASH` |
 | ロック | `KEY_CAPSLOCK`, `KEY_SCROLLLOCK`, `KEY_NUMLOCK` |
 | ファンクション | `KEY_F1` .. `KEY_F12` |

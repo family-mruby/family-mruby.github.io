@@ -31,22 +31,31 @@ As a result, there may be differences in the available classes and method behavi
 
 PicoRuby is based on mruby, so some methods that are standard in CRuby may not be available.
 
+3.5.0 added many: `sort_by`, `sum`, `each_slice`, `group_by`, `tally`, `shuffle`, `dig`, `transform_values`,
+`clamp`, `tap`, `Struct`, `Data.define`, `Fiber`, `Enumerator`, `catch`/`throw`, `eval` of a string and more.
+An app that uses them says `app_min_os = "3.5.0"` in its `.app.toml`. `rand` without an argument returns a
+Float from 0 up to 1, as in CRuby (an Integer up to 3.4.0). The classes and methods there are in the
+[class reference](api/reference/index.md).
+
 ## Heap Size
 
 Each Family mruby app runs as an independent Ruby VM, with its own heap and stack allocated on PSRAM.
 
-| Item | Retro, StickS3, AtomS3R | Modern | Linux simulator, Linux program | Studio |
-|---|---|---|---|---|
-| Standard app heap | 500 KB | 1024 KB | 1536 KB | 1536 KB |
-| Heap with `large_memory = 1` | 1024 KB | 2048 KB | 3072 KB | 3072 KB |
-| User apps at a time | 3 | 5 | 5 | 5 |
-| `large_memory` apps at a time | 2 | 1 | 1 | 1 |
+| Item | Retro, StickS3, AtomS3R | Modern | Linux simulator | Linux program | Studio |
+|---|---|---|---|---|---|
+| Heap at start | 500 KB | 1 MB | 1.5 MB | 1.5 MB | 1 MB |
+| At start with `large_memory = 1` | 1 MB | 2 MB | 3 MB | 3 MB | 2 MB |
+| Grows up to | does not grow | 6 MB | 9 MB | 9 MB | 6 MB |
+| User apps at a time | 3 | 5 | 5 | 28 | 28 |
+| `large_memory` apps at a time | 2 | 2 | 2 | 28 | 28 |
 
-`max_apps` in [system_conf.toml](file_formats/system_conf.md) lowers the number of user
-apps. The pool does not grow: an app runs out when no single free block is large enough,
-which can happen well before the total is used up. The Linux builds are 64-bit and need
-about 1.5 times the room for the same script, so they are about as tight as Modern; Studio
-is looser than any board, so check a large app on a board too.
+Since 3.7.0 the heap of an app that runs short grows by pages, except on Retro, StickS3 and AtomS3R.
+[`max_pages`](file_formats/app_toml.md) changes the limit. When the whole machine is short of memory an app
+may not reach it. One allocation (a single large string or array) is at most one page.
+
+`max_apps` in [system_conf.toml](file_formats/system_conf.md) lowers the number of user apps. The simulator
+and the Linux program are 64-bit and need about 1.5 times the room for the same script. Studio and the Linux
+program run more apps at a time than a board, so check a large app on a board too.
 
 You can check heap usage in the Monitor app.
 

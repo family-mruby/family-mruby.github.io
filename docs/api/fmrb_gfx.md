@@ -89,6 +89,49 @@ All take a `color` (RGB332) as the last argument.
 
 Angles for `draw_arc` / `fill_arc` are integers in degrees. `r0` is the inner radius, `r1` is the outer radius.
 
+## Many lines at once, and 3D lines
+
+With many lines, one call that takes them all is faster than `draw_line` for each **(since 3.8.0)**.
+
+| Method | Purpose |
+|---|---|
+| `draw_lines(coords, colors)` | Draws the lines `[x0, y0, x1, y1, ...]`. `colors` is one colour, or an array with one a line |
+| `draw_mesh(mesh, cam, x, y, z, yaw:, pitch:, roll:, scale:, color:)` | Places and turns a 3D shape and draws its lines as the camera sees them |
+| `draw_lines3d(coords, cam, colors)` | Draws the 3D lines `[x0, y0, z0, x1, y1, z1, ...]`, for a ground grid and the like |
+
+A shape is an `FmrbGfx::Mesh` (its points and lines) and the view an `FmrbGfx::Camera3D`; make each once
+and keep it. Angles are 1024 a turn. One call takes up to `FmrbGfx.draw_lines_max` lines: 4096 on
+Modern and in the browser, 1024 on Retro.
+
+```ruby
+class CubeDemo < FmrbApp
+  def on_create
+    @cube = FmrbGfx::Mesh.new(
+      [-40, -40, -40, 40, -40, -40, 40, 40, -40, -40, 40, -40,
+       -40, -40, 40, 40, -40, 40, 40, 40, 40, -40, 40, 40],
+      [0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7],
+      FmrbGfx::CYAN)
+    @cam = FmrbGfx::Camera3D.new(
+      focal: 220, cx: @user_area_width / 2, cy: @user_area_height / 2)
+    @turn = 0
+  end
+
+  def on_update
+    @turn += 8
+    clear_user_area(FmrbGfx::BLACK)
+    @gfx.draw_mesh(@cube, @cam, 0, 0, 300, yaw: @turn, pitch: @turn / 2)
+    @gfx.present
+    33
+  end
+end
+```
+
+- With `faces:`, a `Mesh` leaves out lines that are only on faces turned away.
+- `fog_near:`, `fog_far:` and `fog_color:` of `Camera3D` bring deeper lines nearer the background's colour.
+- `cam.project(x, y, z)` returns where a point is on the screen, for hit tests and labels.
+
+Every argument is in the [class reference](reference/index.md).
+
 ## Text Drawing
 
 ```ruby
@@ -235,8 +278,8 @@ Or all of it at once:
 
 !!! note "Two doors"
     `create_image` takes a PNG, a whole picture to draw. A sprite or a tile sheet goes
-    through the other door, [`SpriteImage#load_bmp`](sprite.md#spriteimage), which in the
-    development version reads a PNG as well as an RGB332 BMP. Handing a BMP to
+    through the other door, [`SpriteImage#load_bmp`](sprite.md#spriteimage), which since
+    3.1.0 reads a PNG as well as an RGB332 BMP. Handing a BMP to
     `create_image` does not raise — you get an empty image the size of the screen and
     nothing appears. See [Image & Icon Files](../file_formats/image_formats.md).
 

@@ -24,6 +24,8 @@ Family mruby が提供する Ruby 公開 API をすべて一覧します。各 A
 | `SpriteImage` / `SpriteInstance` / `GfxBlock` | スプライト | [スプライト](sprite.md) |
 | `FmrbUI` | ボタン・切替・数値入力など。自分でウィンドウを描くアプリ向け | [UI 部品](ui.md) |
 | `TileSheet` / `TileMap` | タイルマップ描画。`.map.bin` か fmrb_map JSON から読む | [タイルマップ](tilemap.md) |
+| `# @native` | 数値計算のメソッドを機械語にする印 (Modern) | [数値計算を機械語にする](native.md) |
+| gem・`config.ru` | CRuby の gem を入れる、Web アプリを配る (Modern) | [gem と Web アプリ](web_apps.md) |
 | `P5` | Processing/p5.js 風の描画 DSL | [Processing 風の描画](p5.md) |
 | `FmrbAudio` | BGM・効果音・音声合成・WAV 再生・マイク（`@audio`） | [音声](audio.md) |
 | `MIDI::Device` / `FmrbMidi` | MIDI 出力。内蔵 APU にも外部音源にも | [MIDI](midi.md) |
@@ -101,6 +103,8 @@ Family mruby が提供する Ruby 公開 API をすべて一覧します。各 A
 | `draw_ellipse` / `fill_ellipse(x, y, rx, ry, color)` | 楕円 |
 | `draw_triangle` / `fill_triangle(x0,y0,x1,y1,x2,y2,color)` | 三角形 |
 | `draw_arc` / `fill_arc(x, y, r0, r1, ang0, ang1, color)` | 円弧 |
+| `draw_lines(coords, colors)` | 線をまとめて引く |
+| `draw_mesh` / `draw_lines3d` | [3D の線](fmrb_gfx.md#線をまとめて引く3d-の線) |
 | `blend_rect(x, y, w, h, color, mode:)` | 半透明矩形 (mode: 0=ADD, 1=XOR) |
 | `set_text_size(size)` | テキストサイズ (1〜4) |
 | `draw_text(x, y, text, color [, bg_color])` | 文字描画 |

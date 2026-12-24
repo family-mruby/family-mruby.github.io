@@ -26,7 +26,7 @@ TileSheet.new(gfx, path, cols:, rows: nil, tile_size: 16, source: nil)
 | `cols:` | シートの列数（タイル単位） |
 | `rows:` | 行数。`nil` なら `source:` の絵のヘッダから読み、`source:` が無ければグラフィックス側のファイルの大きさから推定（8 ビットの BMP のときだけ） |
 | `tile_size:` | 1 タイルのピクセル幅・高さ（既定: 16） |
-| `source:` | こちら側にある元の絵 (`sync_file` で送ったもの)。ヘッダから高さを読みます。PNG で `rows:` が `nil` のときに渡します **(開発版)** |
+| `source:` | こちら側にある元の絵 (`sync_file` で送ったもの)。ヘッダから高さを読みます。PNG で `rows:` が `nil` のときに渡します **(3.1.0 から)** |
 
 内部で透過色 `0` の `SpriteImage` を作り、絵を `load_bmp` します。
 
@@ -77,6 +77,9 @@ TileMap.new(path)
 出てきます。JSON は人が読めて差分も取れるので、リポジトリに置くのはこちらにして、
 詰めた形を隣に書き出すとよいでしょう。
 
+ファイルでなく String から作るときは `TileMap.from_bytes(data)` です。中身は同じ 2 つの形式のどちらかです
+**(3.6.0 から)**。
+
 ### メソッド
 
 | メソッド | 用途 |
@@ -86,6 +89,7 @@ TileMap.new(path)
 | `tile_at(x, y, layer: 0)` | そのタイル座標のタイル番号。範囲外や空なら `nil` |
 | `walkable?(x, y)` | そこが `walkable_tiles` に入っているか。範囲外は `false` |
 | `event_at(x, y)` | タイル座標 (x, y) のイベント Hash を返す。なければ `nil` |
+| `set_tile(x, y, id, layer: 0)` | そのマスのタイルを変える。`nil` で空にする。`TileRing` で出しているときは `ring.invalidate(x, y)` も呼ぶ **(3.6.0 から)** |
 
 | 属性 | 内容 |
 |---|---|

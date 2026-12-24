@@ -49,7 +49,7 @@ SpriteImage.new(gfx,
 | `set_target` | 以降の `@gfx.fill_rect` などをこの画像に描画 |
 | `reset_target` | 描画先を画面キャンバスに戻す |
 | `draw { |gfx| ... }` | ブロック内のみこの画像を描画先にする糖衣 |
-| `load_bmp(path)` | 絵を画像へ読み込み。PNG か RGB332 の BMP で、先頭のバイトで見分けます（グラフィックス側でデコード、高速）。PNG は開発中の版から |
+| `load_bmp(path)` | 絵を画像へ読み込み。PNG か RGB332 の BMP で、先頭のバイトで見分けます（グラフィックス側でデコード、高速）。PNG は 3.1.0 から |
 | `destroy` | リソース解放 |
 
 | 属性 | 内容 |
@@ -91,7 +91,7 @@ img.load_bmp("#{CACHE}/bird_body.png")
 ファイルは PNG か 8 ビットの BMP です。PNG の色は、赤・緑・青の上位 3/3/2 ビットを残して
 RGB332 になります。アルファは透明になりません。透明にするのは画像の `transparent_color` です。
 BMP の並んでいるバイトはパレットの番号ではなく RGB332 の色そのものです。同梱の素材は小さな
-パレットの PNG です (開発中の版。3.0.0 は BMP だけを読みます)。1 枚の絵として描くものは
+パレットの PNG です (3.1.0 から。3.0.0 は BMP だけを読みます)。1 枚の絵として描くものは
 もう 1 つの入口 [`FmrbGfx#create_image`](fmrb_gfx.md#画像) を使います。
 [画像・アイコンファイル](../file_formats/image_formats.md) も参照してください。
 
@@ -101,10 +101,10 @@ BMP の並んでいるバイトはパレットの番号ではなく RGB332 の�
 
 | | Modern | Retro |
 |---|---|---|
-| `SpriteImage` | 160 | 64 |
+| `SpriteImage` | 256 | 64 |
 | `SpriteInstance` | 320 | 128 |
 
-1 つの配置が持てるコマ数は 8 までです。
+1 つの配置が持てるコマ数は、Modern が 16、Retro が 8 までです。
 
 ## SpriteInstance
 
@@ -128,7 +128,18 @@ SpriteInstance.new(gfx,
 | `move(x, y)` | 位置を変更 |
 | `visible = bool` | 表示／非表示 |
 | `frame = index` | アニメーションフレーム番号 |
+| `z = 値` | 重なりの順番を変える。大きい方が前 **(3.6.0 から)** |
+| `source_rect = [x, y, w, h]` | 画像の一部だけを出す。`nil` で全体に戻す **(3.6.0 から)** |
 | `destroy` | リソース解放 |
+
+上から見た地図では、足もとの y を z にすると、手前の人が前に出ます。歩く絵を 1 枚にまとめて
+`source_rect` で切り替えれば、画像も配置も 1 つで済みます。
+
+```ruby
+hero.source_rect = [16 * step, 16 * dir, 16, 16]
+hero.z = hero.y + hero.height
+@gfx.present
+```
 
 ### サンプル: アニメーションするスプライト
 

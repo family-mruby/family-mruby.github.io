@@ -1,8 +1,8 @@
 # Default Apps
 
 Open the Launcher from the system menu (or press `L` on the desktop) and double-click an
-icon. Tabs under its title bar pick what the grid shows — All, Games, Tools, Demos,
-Languages and Store (the apps you installed) — and every tab ends with **+ Store**, which
+icon. Tabs under its title bar pick what the grid shows — Games, Tools, Langs,
+Store (the apps you installed) and others — and every tab ends with **+ Store**, which
 opens the App Store.
 
 From 3.5.2 a board's image carries a smaller set, the apps a first look needs. The apps
@@ -35,8 +35,8 @@ pressing a letter on the desktop.
 | Launcher | `L` | The app grid |
 | Shell | `S` | A command line ([its commands](shell.md)) |
 | Editor | `E` | Write, run (`F5`) and debug your code |
-| App Store | | Fetches published apps over Wi-Fi and installs them under `/app/usr` |
-| File Manager | | Browse the flash filesystem |
+| [App Store](#the-app-store) | | Fetches published apps and installs them |
+| File Manager | | Browse the flash filesystem. Copies and pastes files, and folders with everything in them (folders since 3.8.0) |
 | Log Viewer | | The system log |
 | Monitor | | Running tasks, memory and services, and the WebAssembly runtime on its WASM page |
 | HID Inspector | `I` | Works out the report layout of a misbehaving USB mouse and writes it to [`/etc/hid_devices.toml`](../file_formats/hid_devices.md) |
@@ -44,6 +44,20 @@ pressing a letter on the desktop.
 
 On Modern a service host also runs in the background, holding the resident
 [services](../file_formats/services.md). It has no window; the Monitor lists it.
+
+## The App Store
+
+The tabs at the top switch what it shows:
+
+| Tab | |
+|---|---|
+| Find | The apps and gems that can be installed |
+| Installed | What is installed |
+| Lists | The lists it reads. Add your own by URL beside the official one |
+
+Choose an app, and its description appears below with **Install**, **Update** and **Remove**. With a microSD
+card in, `to:` picks the card or the machine's own storage. Apps go to `/mnt/sd/app/usr` on the card and
+`/app/usr` on the machine. [Gems](../api/web_apps.md) install from here too.
 
 ## Ruby demos — `/app/demo`
 
@@ -145,6 +159,11 @@ Retro.
 | VideoPlay | Plays a Motion JPEG file in a window, picked with the file selector (the SD card is under `/mnt/sd`) **(App Store)** |
 | Mic Spectrum | What the microphone hears, as a bar graph. The whole chain is on the machine: the microphone samples, the FFT transforms, the graphics draw. Nothing is recorded and nothing leaves the device **(App Store)** |
 | IMU | The six-axis sensor as a bubble level, with the raw values beside it **(App Store)** |
+
+## Web apps — `/app/web`
+
+Samples of [Web apps](../api/web_apps.md) written as a `config.ru`: hello, `use` and `map`, static files and
+TODO. The launcher does not list them on Retro **(since 3.7.0)**.
 
 ## Test and diagnostic apps
 
