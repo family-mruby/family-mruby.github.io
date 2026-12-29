@@ -32,7 +32,7 @@ A top plate is not included, but you can add one by using additional spacers.
 
 A plate made with the following dimensions will match the board size and can be fastened with M3 spacers and screws.
 
-- Dimensions: 700mm x 900mm
+- Dimensions: 70mm x 90mm
 - Hole positions: 5.5mm from each corner
 
 ## Installing the RTC Power Source
