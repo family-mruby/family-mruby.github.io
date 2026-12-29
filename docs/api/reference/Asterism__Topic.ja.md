@@ -65,7 +65,7 @@ c = @said.connection
 
 <pre class="fmrb-sig"><code>key() -&gt; <a href="../String/">String</a></code></pre>
 
-流している道
+流しているパス
 
 ```ruby
 k = @said.key
@@ -89,7 +89,7 @@ e = @said.entry
 
 共有の場所か
 
-nil は自分の道、:node は端末の @shared、:global はネットワークの @shared。
+nil は自分のパス、:node は端末の @shared、:global はネットワークの @shared。
 ```ruby
 s = @said.shared
 ```

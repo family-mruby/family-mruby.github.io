@@ -12,7 +12,7 @@ NSF (ファミコンの曲) のファイルの題名などを読む
 
 曲のファイルから題名などを読む
 
-NSF の見出しだけを読む。曲は鳴らさない。読めなければ nil。
+NSF のヘッダだけを読む。曲は鳴らさない。読めなければ nil。
 ```ruby
 h = NsfHeader.parse(path)
 Log.info(h.song_name) if h

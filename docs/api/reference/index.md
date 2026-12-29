@@ -62,7 +62,7 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`FmrbMidi::MmlPlayer`](FmrbMidi__MmlPlayer.md)</span> | Plays a song written in MML | 29 |
 | <span class="fmrb-name">[`FmrbMidi::SmfPlayer`](FmrbMidi__SmfPlayer.md)</span> | Plays a song file (SMF) | 37 |
 | <span class="fmrb-name">[`MIDI`](MIDI.md)</span> | The MIDI namespace; the sender is MIDI::Device | 0 |
-| <span class="fmrb-name">[`MIDI::Device`](MIDI__Device.md)</span> | A sender for sound; send notes and tones to it | 24 |
+| <span class="fmrb-name">[`MIDI::Device`](MIDI__Device.md)</span> | Plays sound; send notes and tones to it | 24 |
 | <span class="fmrb-name">[`NsfHeader`](NsfHeader.md)</span> | Read the title of an NSF song file | 6 |
 
 ## Files and time

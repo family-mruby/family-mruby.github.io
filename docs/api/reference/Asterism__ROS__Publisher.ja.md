@@ -4,8 +4,8 @@
 
 使い方は [ネットワーク](../network.md) のページにあります。
 
-出すのは `publish` か `<<`。メッセージは型のメッセージか、欄の Hash
-(書かなかった欄は既定の値)。
+出すのは `publish` か `<<`。メッセージは型のメッセージか、フィールドの Hash
+(書かなかったフィールドは既定の値)。
 
 ## インスタンスメソッド
 
@@ -15,7 +15,7 @@
 
 メッセージを出す
 
-msg は型のメッセージか欄の Hash。送る番号と時刻と GID を付ける。閉じていると Asterism::Zenoh::ClosedError。
+msg は型のメッセージかフィールドの Hash。送る番号と時刻と GID を付ける。閉じていると Asterism::Zenoh::ClosedError。
 ```ruby
 pub.publish({ data: "hi" })
 ```

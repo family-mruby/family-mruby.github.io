@@ -40,7 +40,7 @@
 | <span class="fmrb-name">[`FmrbUI::Toggle`](FmrbUI__Toggle.md)</span> | 入切の切替 | 5 |
 | <span class="fmrb-name">[`FmrbUI::Widget`](FmrbUI__Widget.md)</span> | 部品に共通のところ | 13 |
 | <span class="fmrb-name">[`FmrbUITabs`](FmrbUITabs.md)</span> | タブの並び | 2 |
-| <span class="fmrb-name">[`FmrbVideo`](FmrbVideo.md)</span> | 流している動画の取っ手 | 9 |
+| <span class="fmrb-name">[`FmrbVideo`](FmrbVideo.md)</span> | 流している動画のハンドル | 9 |
 | <span class="fmrb-name">[`GfxBlock`](GfxBlock.md)</span> | 同じ形をくり返し描くときの下書き | 4 |
 | <span class="fmrb-name">[`P5`](P5.md)</span> | p5.js 風の書き方で絵を描く | 43 |
 | <span class="fmrb-name">[`SpriteImage`](SpriteImage.md)</span> | うごく絵の中身 | 13 |
@@ -56,11 +56,11 @@
 | <span class="fmrb-name">[`Fmrb`](Fmrb.md)</span> | Fmrb の名前空間 (Fft・Raycast) | 0 |
 | <span class="fmrb-name">[`Fmrb::Fft`](Fmrb__Fft.md)</span> | 音のスペクトルを計算する | 14 |
 | <span class="fmrb-name">[`FmrbAudio`](FmrbAudio.md)</span> | 音を鳴らす。 | 21 |
-| <span class="fmrb-name">[`FmrbMic`](FmrbMic.md)</span> | マイクの C 側の窓口 | 1 |
+| <span class="fmrb-name">[`FmrbMic`](FmrbMic.md)</span> | マイクの C 側のモジュール | 1 |
 | <span class="fmrb-name">[`FmrbMidi`](FmrbMidi.md)</span> | MIDI の入り口。 | 11 |
 | <span class="fmrb-name">[`FmrbMidi::ApuTransport`](FmrbMidi__ApuTransport.md)</span> | 内蔵音源 (APU) へ MIDI を送るトランスポート | 8 |
-| <span class="fmrb-name">[`FmrbMidi::MmlPlayer`](FmrbMidi__MmlPlayer.md)</span> | MML で書いた曲を鳴らす係 | 29 |
-| <span class="fmrb-name">[`FmrbMidi::SmfPlayer`](FmrbMidi__SmfPlayer.md)</span> | 曲のファイル (SMF) を鳴らす係 | 37 |
+| <span class="fmrb-name">[`FmrbMidi::MmlPlayer`](FmrbMidi__MmlPlayer.md)</span> | MML で書いた曲を鳴らすプレーヤー | 29 |
+| <span class="fmrb-name">[`FmrbMidi::SmfPlayer`](FmrbMidi__SmfPlayer.md)</span> | 曲のファイル (SMF) を鳴らすプレーヤー | 37 |
 | <span class="fmrb-name">[`MIDI`](MIDI.md)</span> | MIDI の名前空間。 | 0 |
 | <span class="fmrb-name">[`MIDI::Device`](MIDI__Device.md)</span> | 音を出すデバイス。 | 24 |
 | <span class="fmrb-name">[`NsfHeader`](NsfHeader.md)</span> | NSF (ファミコンの曲) のファイルの題名などを読む | 6 |
@@ -79,7 +79,7 @@
 
 | クラス / モジュール | 中身 | メソッド数 |
 |---|---|---|
-| <span class="fmrb-name">[`Digest`](Digest.md)</span> | ハッシュの入れもの (SHA-256) | 0 |
+| <span class="fmrb-name">[`Digest`](Digest.md)</span> | ハッシュのモジュール (SHA-256) | 0 |
 | <span class="fmrb-name">[`Digest::SHA256`](Digest__SHA256.md)</span> | SHA-256 を計算する | 6 |
 | <span class="fmrb-name">[`JSON`](JSON.md)</span> | JSON の読み書き | 2 |
 | <span class="fmrb-name">[`JSON::Digger`](JSON__Digger.md)</span> | 大きな JSON から一部だけ取り出す | 3 |
@@ -103,11 +103,11 @@
 | <span class="fmrb-name">[`Asterism::EncodeError`](Asterism__EncodeError.md)</span> | 送れない値を送ろうとした | 0 |
 | <span class="fmrb-name">[`Asterism::Error`](Asterism__Error.md)</span> | やり取りの失敗の元 | 1 |
 | <span class="fmrb-name">[`Asterism::Future`](Asterism__Future.md)</span> | 待たずに呼んだ呼び出しの答え | 7 |
-| <span class="fmrb-name">[`Asterism::Profile`](Asterism__Profile.md)</span> | 端末の名乗り (Profile) | 2 |
+| <span class="fmrb-name">[`Asterism::Profile`](Asterism__Profile.md)</span> | 端末のプロフィール (Profile) | 2 |
 | <span class="fmrb-name">[`Asterism::Proxy`](Asterism__Proxy.md)</span> | ほかの端末のオブジェクトの代わり | 7 |
 | <span class="fmrb-name">[`Asterism::Pubs`](Asterism__Pubs.md)</span> | トピックの宣言 (@pubs) の決まり | 7 |
-| <span class="fmrb-name">[`Asterism::ROS`](Asterism__ROS.md)</span> | ROS 2 のノードのふりをする | 4 |
-| <span class="fmrb-name">[`Asterism::ROS::Attachment`](Asterism__ROS__Attachment.md)</span> | 送り手が付ける添え物 | 7 |
+| <span class="fmrb-name">[`Asterism::ROS`](Asterism__ROS.md)</span> | ROS 2 のノードとして動く | 4 |
+| <span class="fmrb-name">[`Asterism::ROS::Attachment`](Asterism__ROS__Attachment.md)</span> | 送り手が付けるアタッチメント | 7 |
 | <span class="fmrb-name">[`Asterism::ROS::Call`](Asterism__ROS__Call.md)</span> | 出したサービスの呼び出し (client.call_async の答え) | 6 |
 | <span class="fmrb-name">[`Asterism::ROS::Client`](Asterism__ROS__Client.md)</span> | サービスの Client (node.client の答え) | 10 |
 | <span class="fmrb-name">[`Asterism::ROS::Message`](Asterism__ROS__Message.md)</span> | メッセージの土台 (生成した型の親) | 6 |
@@ -160,7 +160,7 @@
 | <span class="fmrb-name">[`Binding`](Binding.md)</span> | その場の局所変数と self をまとめたもの | 5 |
 | <span class="fmrb-name">[`Class`](Class.md)</span> | クラス自身を表す。 | 3 |
 | <span class="fmrb-name">[`Comparable`](Comparable.md)</span> | 比べられるものに混ぜる道具 | 2 |
-| <span class="fmrb-name">[`Data`](Data.md)</span> | 読むだけの欄を持つ値のクラスを作る | 5 |
+| <span class="fmrb-name">[`Data`](Data.md)</span> | 読み取り専用の値のクラスを作る | 5 |
 | <span class="fmrb-name">[`Enumerable`](Enumerable.md)</span> | each を持つものに混ぜる繰り返しの道具 | 46 |
 | <span class="fmrb-name">[`Enumerator`](Enumerator.md)</span> | くり返しを値にしたもの | 7 |
 | <span class="fmrb-name">[`Exception`](Exception.md)</span> | 例外のもとになるクラス | 8 |
@@ -168,8 +168,8 @@
 | <span class="fmrb-name">[`Fiber`](Fiber.md)</span> | 途中で止めて後で続きから動かせる処理 | 6 |
 | <span class="fmrb-name">[`Float`](Float.md)</span> | 小数 (浮動小数点数) | 35 |
 | <span class="fmrb-name">[`FrozenError`](FrozenError.md)</span> | 凍結したオブジェクトの変更 | 0 |
-| <span class="fmrb-name">[`Hash`](Hash.md)</span> | 印 (キー) で値を引く表 | 48 |
-| <span class="fmrb-name">[`IOError`](IOError.md)</span> | 入出力や機器の口が使えない | 0 |
+| <span class="fmrb-name">[`Hash`](Hash.md)</span> | キーで値を引く表 | 48 |
+| <span class="fmrb-name">[`IOError`](IOError.md)</span> | 入出力や周辺機器が使えない | 0 |
 | <span class="fmrb-name">[`IndexError`](IndexError.md)</span> | 範囲の外の位置 | 0 |
 | <span class="fmrb-name">[`Integer`](Integer.md)</span> | 整数 | 54 |
 | <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | どこからでも呼べる出力・乱数・Proc の道具 | 27 |
@@ -189,7 +189,7 @@
 | <span class="fmrb-name">[`StandardError`](StandardError.md)</span> | ふつうの例外のもと (rescue が既定で受ける) | 0 |
 | <span class="fmrb-name">[`StopIteration`](StopIteration.md)</span> | 繰り返しの終わり | 0 |
 | <span class="fmrb-name">[`String`](String.md)</span> | 文字列 (UTF-8) | 114 |
-| <span class="fmrb-name">[`Struct`](Struct.md)</span> | 名前つきの欄を持つクラスを作る | 10 |
+| <span class="fmrb-name">[`Struct`](Struct.md)</span> | 名前つきのフィールドを持つクラスを作る | 10 |
 | <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | 名前を表す Symbol (:name) | 7 |
 | <span class="fmrb-name">[`SystemStackError`](SystemStackError.md)</span> | 呼び出しが深すぎる | 0 |
 | <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | 真を表す true の型 | 3 |

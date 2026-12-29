@@ -166,7 +166,7 @@ b = a.dup
 
 <pre class="fmrb-sig"><code>equal?(untyped other) -&gt; bool</code></pre>
 
-Whether it is the very same object
+Whether it is the same object (identity)
 
 **Asks for the same object, not the same value** (unlike `==`). Two strings with
 equal contents that were built separately give false.

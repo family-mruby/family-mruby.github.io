@@ -82,7 +82,7 @@ CPU を回して待つ (ms)
 
 ms が負だと ArgumentError。戻り値は渡した ms。
 
-**ESP32 では他の仕事を止めて CPU を回す** (`ets_delay_us(1000 * ms)`)。長い待ちには使わず、`delay_ms` か `sleep_ms` を使う。Linux・ネイティブ版は `nanosleep` を 1 回呼ぶだけで、
+**ESP32 では他のタスクを止めて CPU を回す** (`ets_delay_us(1000 * ms)`)。長い待ちには使わず、`delay_ms` か `sleep_ms` を使う。Linux・ネイティブ版は `nanosleep` を 1 回呼ぶだけで、
 CPU は回さず、シグナルで割り込まれると**短く切り上がる**ことがある。
 ```ruby
 Machine.busy_wait_ms(2)
@@ -92,7 +92,7 @@ Machine.busy_wait_ms(2)
 
 <pre class="fmrb-sig"><code>sleep(<a href="../Integer/">Integer</a> sec) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-秒単位で眠る (軽いスリープ)
+秒単位で眠る (ライトスリープ)
 
 sec は秒で、**2 以上 86399 以下**。負や 86400 以上は ArgumentError。**2 未満は眠らず**、警告 ("Cannot sleep less than 2 sec") を出して戻る。眠る前にも警告を出す。戻り値は渡した sec。
 
@@ -134,7 +134,7 @@ id = Machine.unique_id
 
 生のアドレスからバイトを読む
 
-address 番地から size バイトを新しい文字列 (バイナリ) にして返す。**番地は確かめない**ので、読めない番地を渡すと本体ごと落ちる。デバッグ用。
+address のアドレスから size バイトを新しい文字列 (バイナリ) にして返す。**アドレスは検査しない**ので、読めないアドレスを渡すと本体ごと落ちる。デバッグ用。
 ```ruby
 s = Machine.read_memory(addr, 16)
 ```
@@ -206,7 +206,7 @@ Machine.reboot(1000)
 
 <pre class="fmrb-sig"><code>posix?() -&gt; bool</code></pre>
 
-Linux 系 (POSIX) の版か
+Linux 系 (POSIX) のビルドか
 
 **Linux・ネイティブ版・ブラウザ版で true、ESP32 の実機で false**
 (`RUBY_PLATFORM` が "ESP32" でなければ true)。実機にしか無い呼び出し
@@ -221,7 +221,7 @@ end
 
 <pre class="fmrb-sig"><code>wifi_available?() -&gt; bool</code></pre>
 
-Wi-Fi を使える版か
+Wi-Fi を使えるビルドか
 
 `Network::WiFi` が定義されていれば true。
 **Family mruby にはこの定義が見つからず、今は常に false** (Wi-Fi の状態は `FmrbApp` と `FmrbNet` で調べる)。
@@ -235,7 +235,7 @@ Machine.wifi_available?  #=> false
 
 USB デバイスの処理を 1 回回す
 
-**この版では中身が空** (ESP32・Linux とも何もせず nil)。
+**このビルドでは中身が空** (ESP32・Linux とも何もせず nil)。
 ```ruby
 Machine.tud_task  #=> nil
 ```
@@ -286,7 +286,7 @@ end
 
 受け取った Ctrl-C を Symbol で返す
 
-`check_signal` の例外を出さない版。Ctrl-C なら `:INT`、Ctrl-Z なら `:TSTP`、何も無ければ nil。
+`check_signal` の例外を出さない形。Ctrl-C なら `:INT`、Ctrl-Z なら `:TSTP`、何も無ければ nil。
 ```ruby
 case Machine.poll_signal
 when :INT then stop

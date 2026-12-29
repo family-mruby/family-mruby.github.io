@@ -920,7 +920,7 @@ gfx.draw_free_iram(360, 2,
 Load an image file and place it
 
 Does sync_file, create_image, draw_image, present and delete_image in one
-call -- enough when a picture just has to appear.
+call. Use it to show one picture.
 
 coord: takes [x, y] or :center; left out, it draws at the top left. Not
 something to call every frame: it builds and throws away the image each
@@ -1105,7 +1105,7 @@ w = info[:width] if info
 
 Draw a picture file, reading it in the first time
 
-Just hand the path (or put_picture's name). A picture is read into a
+Takes the path (or put_picture's name). A picture is read into a
 sprite image on the display side the first time; this FmrbGfx keeps up
 to picture_limit of them (8 unless set), letting the least recently
 drawn go first. A file written again (another size or time) is read

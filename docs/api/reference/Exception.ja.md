@@ -35,7 +35,7 @@ e.message   #=> "no map"
 
 <pre class="fmrb-sig"><code>exception(?<a href="../String/">String</a> message) -&gt; Exception</code></pre>
 
-例外そのものか、伝言を変えた写しを返す
+例外か、メッセージを変えた写しを返す
 
 ```ruby
 e2 = e.exception("again")

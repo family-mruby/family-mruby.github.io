@@ -36,7 +36,7 @@ end
 
 Call a remote method by its name
 
-Normally just write `board.post("hi")`. For names Ruby cannot write
+Normally write `board.post("hi")`. For names Ruby cannot write
 or that Object already has (class, display, ...).
 ```ruby
 v = board.asterism_call("post", "hi")

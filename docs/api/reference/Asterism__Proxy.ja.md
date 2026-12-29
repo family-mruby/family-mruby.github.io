@@ -45,7 +45,7 @@ v = board.asterism_call("post", "hi")
 
 <pre class="fmrb-sig"><code>asterism_path() -&gt; <a href="../String/">String</a></code></pre>
 
-相手の道
+相手のパス
 
 ```ruby
 node = px.asterism_path.split("/")[0]

@@ -157,7 +157,7 @@ end
 | <span class="fmrb-name">`LANGUAGE`</span> | [`String`](String.md) | UI language, "ja" or "en" |
 | <span class="fmrb-name">`OS_VERSION`</span> | [`String`](String.md) | The OS (core) version string |
 | <span class="fmrb-name">`GA_VERSION`</span> | [`String`](String.md) | The graphics-audio version string |
-| <span class="fmrb-name">`LINK_VERSION`</span> | [`Integer`](Integer.md) | Version of the link between core and graphics-audio |
+| <span class="fmrb-name">`LINK_VERSION`</span> | [`Integer`](Integer.md) | Core/graphics-audio protocol version |
 | <span class="fmrb-name">`BUILD_DATE`</span> | [`String`](String.md) | When the firmware was built |
 | <span class="fmrb-name">`IDF_VERSION`</span> | [`String`](String.md) | ESP-IDF version ("-" on linux) |
 | <span class="fmrb-name">`MAC_ADDRESS`</span> | [`String`](String.md) | BLE MAC read at start-up ("-" on linux) |
@@ -203,9 +203,9 @@ FmrbConst.bt_mac   #=> "AA:BB:CC:DD:EE:FF"
 
 <pre class="fmrb-sig"><code>os_version_label() -&gt; <a href="../String/">String</a></code></pre>
 
-OS version for display (dev mark on a trial build)
+OS version for display (with dev mark)
 
-A trial browser build says "3.5.3 (dev 1a2b3c4d)". Compare versions with `OS_VERSION`.
+A development browser build says "3.5.3 (dev 1a2b3c4d)". Compare versions with `OS_VERSION`.
 ```ruby
 FmrbConst.os_version_label   #=> "3.5.3"
 ```

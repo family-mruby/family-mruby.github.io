@@ -70,7 +70,7 @@ FmrbReceiveConf.rshell_enabled?
 
 <pre class="fmrb-sig"><code>rshell_uncertified?() -&gt; bool</code></pre>
 
-確かめない接続も受けるか
+証明書で確認しない接続も受けるか
 
 `rshell_uncertified = true` (手で書くときだけ) があれば true。sim や開発の確認用で、ふだんは tls/ のルータ (ブラウザ版は console の door) の接続でだけ受ける。
 ```ruby
@@ -83,7 +83,7 @@ FmrbReceiveConf.rshell_uncertified?
 
 app の入れ方 ("ask" か "auto")
 
-`[app]` の `install = "auto"` があれば "auto" (証明書で確かめた送り手のものは聞かずに入れる)、それ以外は "ask" (毎回持ち主に聞く)。
+`[app]` の `install = "auto"` があれば "auto" (証明書で確認した送り手のものは聞かずに入れる)、それ以外は "ask" (毎回持ち主に聞く)。
 ```ruby
 FmrbReceiveConf.install_mode   #=> "ask"
 ```
@@ -109,7 +109,7 @@ v["file"]["hand"]
 受け取りを入れる・切る
 
 書いたら true、すでにその状態なら false (書かない)。**手で書く部分が TOML でないと**
-**ArgumentError** で何も書かない (人の文章は書き換えない)。書く前に読み戻して確かめる。入れ切りの後は `tell_transfer` で転送アプリに知らせる。
+**ArgumentError** で何も書かない (人の文章は書き換えない)。書く前に読み戻して確認する。入れ切りの後は `tell_transfer` で転送アプリに知らせる。
 ```ruby
 FmrbReceiveConf.set_enabled(true)
 ```

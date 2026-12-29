@@ -10,7 +10,7 @@ vendor/asterism にある gem。アプリは FmrbAsterism::Link の conn から�
 
 | 名前 | 型 | 中身 |
 |---|---|---|
-| <span class="fmrb-name">`PROTOCOL`</span> | [`Integer`](Integer.md) | 通信の版 |
+| <span class="fmrb-name">`PROTOCOL`</span> | [`Integer`](Integer.md) | 通信プロトコルのバージョン |
 | <span class="fmrb-name">`DEFAULT_TIMEOUT`</span> | [`Float`](Float.md) | 呼び出しの待ち時間の既定 (秒) |
 | <span class="fmrb-name">`DEFAULT_TIMEOUT_MS`</span> | [`Integer`](Integer.md) | 呼び出しの待ち時間の既定 (ミリ秒) |
 | <span class="fmrb-name">`CHECK_TIMEOUT`</span> | [`Float`](Float.md) | 同じ名前の相手を探す時間 (秒) |
@@ -78,9 +78,9 @@ Asterism.poll_all
   ?icon: <a href="../String/">String</a>?
 ) -&gt; <a href="../Hash/">Hash</a></code></pre>
 
-このプログラムの端末の名乗りの既定
+プログラムの端末プロフィールの既定
 
-キーワードを渡すとその項目を変え (nil で外す。`icon: nil` は既定のアイコンも使わない)、できた名乗りを返す。渡さなければ今の既定を返す。接続している端末には変更が流れる。端末ごとの上書きは Connection#profile。項目は `kind:` (Symbol か String)、`name:`・`host:` (String)、
+キーワードを渡すとその項目を変え (nil で外す。`icon: nil` は既定のアイコンも使わない)、できたプロフィールを返す。渡さなければ今の既定を返す。接続している端末には変更が流れる。端末ごとの上書きは Connection#profile。項目は `kind:` (Symbol か String)、`name:`・`host:` (String)、
 `icon:` (PNG のバイト列)。受け付けないものは ArgumentError。
 ```ruby
 Asterism.profile_defaults(
@@ -106,10 +106,10 @@ path = Asterism.default_icon_path
   ?<a href="../String/">String</a>? node
 ) -&gt; <a href="../Array/">Array</a>[untyped]?</code></pre>
 
-値に付いた添え物を読む
+値に付いたアタッチメントを読む
 
-att は値と一緒に来た添え物のバイト列。`[番号, 接続の番号, 送り手の時刻,
-送り手]` を返す。番号が無い (添え物が無い・形が違う) と nil。送り手は place が :node か :global (共有の場所) のときだけ入る。普通は subscribe が SampleInfo にしてくれる。
+att は値と一緒に来たアタッチメントのバイト列。`[番号, 接続の番号, 送り手の時刻,
+送り手]` を返す。番号が無い (アタッチメントが無い・形が違う) と nil。送り手は place が :node か :global (共有の場所) のときだけ入る。普通は subscribe が SampleInfo にしてくれる。
 ```ruby
 seq, run, ms, from =
   Asterism.read_attachment(att)

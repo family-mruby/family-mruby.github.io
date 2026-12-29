@@ -38,7 +38,7 @@ FMSQ のデータは `load_fmsq` で読んで `play_slot`。マイクは `mic_av
 
 <pre class="fmrb-sig"><code>new(<a href="../FmrbApp/">FmrbApp</a> app) -&gt; FmrbAudio</code></pre>
 
-音の係を作る
+音を鳴らすオブジェクトを作る
 
 ```ruby
 @audio = FmrbAudio.new(self)
@@ -64,7 +64,7 @@ NSF の中の曲の番号。
 
 play の省略なしの形
 
-引数を省略できない単純な形。track は NSF の中の曲の番号 (0 から)。包みは play (track: を省くと 0)。
+引数を省略できない単純な形。track は NSF の中の曲の番号 (0 から)。ラッパーは play (track: を省くと 0)。
 ```ruby
 @audio.play_raw("/usr/share/sounds/nsf/test.nsf", 0)
 ```
@@ -165,9 +165,9 @@ return if bytes.nil?
 
 <pre class="fmrb-sig"><code>load_fmsq(<a href="../Integer/">Integer</a> slot_id, bin binary_data) -&gt; void</code></pre>
 
-曲のデータを箱に入れる
+曲のデータをスロットに入れる
 
-曲を枠に読み込む。**鳴らすのは play_slot**。
+曲をスロットに読み込む。**鳴らすのは play_slot**。
 ```ruby
 data = File.open(path, "r") { |f| f.read }
 @audio.load_fmsq(0, data)
@@ -177,7 +177,7 @@ data = File.open(path, "r") { |f| f.read }
 
 <pre class="fmrb-sig"><code>load_fmsq_file(<a href="../Integer/">Integer</a> slot_id, <a href="../String/">String</a> path) -&gt; void</code></pre>
 
-曲のファイルを箱に読み込む
+曲のファイルをスロットに読み込む
 
 ```ruby
 @audio.load_fmsq_file(0,
@@ -188,7 +188,7 @@ data = File.open(path, "r") { |f| f.read }
 
 <pre class="fmrb-sig"><code>play_slot(<a href="../Integer/">Integer</a> slot_id, ?instance: <a href="../Integer/">Integer</a>) -&gt; void</code></pre>
 
-箱に入れた曲を鳴らす
+スロットに入れた曲を鳴らす
 
 `instance:` (省略すると MAIN) は鳴らす APU で、`FmrbAudio::MAIN` か `FmrbAudio::SUB`。
 ```ruby
@@ -201,7 +201,7 @@ data = File.open(path, "r") { |f| f.read }
 
 play_slot の省略なしの形
 
-引数を省略できない単純な形。instance は鳴らす APU で、MAIN (0) か SUB (1)。長い曲は MAIN、短い効果音は SUB に置くと、効果音が曲を切らない。包みは play_slot (instance: を省くと MAIN)。
+引数を省略できない単純な形。instance は鳴らす APU で、MAIN (0) か SUB (1)。長い曲は MAIN、短い効果音は SUB に置くと、効果音が曲を切らない。ラッパーは play_slot (instance: を省くと MAIN)。
 ```ruby
 @audio.play_slot_raw(0, FmrbAudio::SUB)
 ```
@@ -271,8 +271,8 @@ ok = @audio.play_wav("/home/a.wav")
 
 note_on の省略なしの形
 
-引数を省略できない単純な形。曲の中で何度も鳴らすような、速さが要る所で使う。volume は 0〜15 (包みは 10)、duty は矩形波の幅 0〜3 (包みは 2)、
-sweep は 0 (包みと同じ)。包みは note_on。
+引数を省略できない単純な形。曲の中で何度も鳴らすような、速さが要る所で使う。volume は 0〜15 (ラッパーは 10)、duty は矩形波の幅 0〜3 (ラッパーは 2)、
+sweep は 0 (ラッパーと同じ)。ラッパーは note_on。
 ```ruby
 @audio.note_on_raw(0, 440, 10, 2, 0)
 ```

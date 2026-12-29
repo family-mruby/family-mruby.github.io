@@ -35,7 +35,7 @@ Window の大きさは `window_width`・`window_height`、色は `theme_fg` な�
 
 <pre class="fmrb-sig"><code>language() -&gt; <a href="../String/">String</a></code></pre>
 
-今の言葉 ("ja" か "en")
+今の言語 ("ja" か "en")
 
 ```ruby
 if FmrbApp.language == "ja"
@@ -60,7 +60,7 @@ text = FmrbApp.clipboard
 
 clipboard の省略なしの形
 
-引数を省略できない単純な形。limit が 0 なら全部、正なら そのバイト数までを、文字の途中で切らずに返す。包みは clipboard (limit を省くと 0)。
+引数を省略できない単純な形。limit が 0 なら全部、正なら そのバイト数までを、文字の途中で切らずに返す。ラッパーは clipboard (limit を省くと 0)。
 ```ruby
 text = FmrbApp.clipboard_raw(0)
 ```
@@ -91,10 +91,10 @@ g = FmrbApp.clipboard_gen
 
 <pre class="fmrb-sig"><code>notify(<a href="../String/">String</a> summary, <a href="../String/">String</a> body) -&gt; bool</code></pre>
 
-画面の右上に小さな知らせを出す
+画面の右上に通知を出す
 
 数秒で消える。上にアプリの名前、その下に文と本文
-(2 行まで)。知らせを出せるのは PC だけで、ほかの端末では何も出さずに false を返す。
+(2 行まで)。通知を出せるのは PC だけで、ほかの端末では何も出さずに false を返す。
 ```ruby
 FmrbApp.notify("Saved", "/home/a.txt")
 ```
@@ -105,7 +105,7 @@ FmrbApp.notify("Saved", "/home/a.txt")
 
 notify の省略なしの形
 
-引数を省略できない単純な形。包みは notify (body を省くと "")。
+引数を省略できない単純な形。ラッパーは notify (body を省くと "")。
 ```ruby
 FmrbApp.notify_raw("Saved", "")
 ```
@@ -194,7 +194,7 @@ Log.info("#{e[:name]}: #{e[:error]}") if e
 
 <pre class="fmrb-sig"><code>pool_usage() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-自分のメモリの使用率 (百分率)
+自分のメモリの使用率 (%)
 
 ```ruby
 pct = FmrbApp.pool_usage
@@ -206,7 +206,7 @@ pct = FmrbApp.pool_usage
 
 自分のメモリの使用量 (バイト)
 
-使えないときは -1。**百分率では粗すぎるとき**に使う (デスクトップの
+使えないときは -1。**1% より細かく見るとき**に使う (デスクトップの
 1536KB のプールでは 1% が 15KB)。前後で引き算すれば、その処理が出したごみの量が分かる。
 ```ruby
 before = FmrbApp.pool_used
@@ -218,7 +218,7 @@ kb = (FmrbApp.pool_used - before) / 1024
 
 <pre class="fmrb-sig"><code>sys_pool_info() -&gt; sys_pool_info</code></pre>
 
-機械全体のメモリの様子
+端末全体のメモリの様子
 
 ```ruby
 i = FmrbApp.sys_pool_info
@@ -239,7 +239,7 @@ rows = FmrbApp.config("theme")
 
 <pre class="fmrb-sig"><code>uptime_us() -&gt; int64</code></pre>
 
-電源を入れてからの時間 (百万分の一秒)
+電源を入れてからの時間 (マイクロ秒)
 
 ```ruby
 t0 = FmrbApp.uptime_us
@@ -301,7 +301,7 @@ Log.info("#{w[:pool_used]} of #{w[:pool_total]}") if w[:running] == 1
 wasm のアプリ 1 つのようす
 
 pid の wasm のアプリのようす。wasm のアプリでなければ nil。pages は線形メモリの今の大きさ、max_pages は伸ばせる上限 (64 KB のページ)、
-binary_size は .wasm の大きさ、hook_us は直近のフック (on_update など) の呼び出しにかかった時間、hook_max_us はその最長 (百万分の一秒)、calls はフックを呼んだ回数。
+binary_size は .wasm の大きさ、hook_us は直近のフック (on_update など) の呼び出しにかかった時間、hook_max_us はその最長 (マイクロ秒)、calls はフックを呼んだ回数。
 ```ruby
 s = FmrbApp.wasm_app_stats(pid)
 Log.info("#{s[:pages]}/#{s[:max_pages]} pages") if s
@@ -369,7 +369,8 @@ FmrbApp.audio_muted?
 
 消せない・名前を変えられない場所か
 
-PC 版の配布物の木と /mnt/root で true。端末・sim・ブラウザ版では常に false。削除を確かめる前に聞く用 (File Manager)。
+PC 版の配布物の木と /mnt/root で true。端末・sim・ブラウザ版では常に false。
+File Manager が削除の確認を出す前に呼ぶ。
 ```ruby
 FmrbApp.path_read_only?("/mnt/root/etc/hostname")
 ```
@@ -398,7 +399,7 @@ m["app_screen_name"] if m
 (末尾に / は付かない)。ストアのアプリは内蔵の /app/usr/<id> にも SD の
 /mnt/sd/app/usr/<id> にも入るので、自分の絵・音・続きの .rb はここから読む。分からないときは nil。3.6.0
 までのファームには無いので、
-respond_to? で確かめて使う。
+respond_to? で確認して使う。
 ```ruby
 dir = FmrbApp.app_dir
 require "#{dir}/stage"
@@ -455,7 +456,7 @@ if FmrbApp.wifi_connected?
 
 WiFi のつながり具合
 
-**Retro では nil**。Modern は WiFi の状態、Linux は母艦の網の状態を返す。
+**Retro では nil**。Modern は WiFi の状態、Linux はホスト PC のネットワークの状態を返す。
 ```ruby
 i = FmrbApp.wifi_info
 Log.info(i[:ip]) if i
@@ -530,7 +531,7 @@ FmrbApp.gc
 
 <pre class="fmrb-sig"><code>battery_level() -&gt; <a href="../Integer/">Integer</a>?</code></pre>
 
-電池の残り (百分率)
+電池の残り (%)
 
 電池の無い端末では nil。
 ```ruby
@@ -767,7 +768,7 @@ h = user_area_height
 
 <pre class="fmrb-sig"><code>platform() -&gt; (:esp32 | :linux)</code></pre>
 
-動いている機械の種類
+動いている端末の種類
 
 `:esp32` か `:linux` (Symbol) を返す。ブラウザ版も `:linux` なので、ブラウザを見分けるなら `FmrbConst::BOARD == "wasm"`。別の端末へ移ったアプリでは、移った先の値になる。
 ```ruby
@@ -855,7 +856,7 @@ right = @area_w - resize_corner - 2
 
 画面も Window もここで使える状態になっています。最初の絵と、あとで使う変数をここで用意します。
 
-ファイルにはクラスを書くだけです。末尾に起動のコードは要りません:
+ファイルにはクラスを書きます。末尾に起動のコードは要りません:
 ファイルを読み終えると、そのクラスが作られて `start` されます。
 
 ```ruby
@@ -902,7 +903,7 @@ end
 
 終わる直前に一度だけ呼ばれます。開いたファイルを閉じる、保存する、といった後始末をここに書きます。
 
-呼ばれるのは**行儀よく終わったとき**だけです。例外で落ちたアプリはここに来ません。消えて困るものは、終わりを待たずに書き出しておくこと。
+呼ばれるのは、正常に終了したときです。例外で落ちたアプリはここに来ません。消えて困るものは、終わりを待たずに書き出しておくこと。
 ```ruby
 def on_destroy
   Log.info("MyApp: bye")
@@ -915,7 +916,7 @@ end
 
 他のアプリに画面を渡すとき
 
-別のアプリが前に出たときに呼ばれます。アプリは動いたままで、画面だけが見えなくなります。**描いても誰も見ていない**ので、重い描画や音を止めるならここです。
+別のアプリが前に出たときに呼ばれます。アプリは動いたままで、画面だけが見えなくなります。描いた絵は画面に出ないので、重い描画や音を止めるならここです。
 ```ruby
 def on_suspend
   @paused = true
@@ -943,7 +944,7 @@ end
 イメージに書かれた直後
 
 アプリがイメージに書かれ、閉じる直前に呼ばれます。アプリは
-**終わったのではなく移った**ので `on_destroy` は来ません。ここでしたことはイメージに入りません。運べるのは `.app.toml` に `movable = true` と書いた、mruby で動くアプリだけです (doc/checkpoint/movable_apps.md)。
+**終わったのではなく移った**ので `on_destroy` は来ません。ここでしたことはイメージに入りません。運べるのは `.app.toml` に `movable = true` と書いた、mruby で動くアプリです (doc/checkpoint/movable_apps.md)。
 ```ruby
 def on_checkpoint
   Log.info("written to an image")
@@ -958,7 +959,7 @@ end
 
 イメージから起動したアプリで、**書かれた所から続ける直前**に呼ばれます。インスタンス変数も Task もタイマもそのまま戻っています。Window (同じ場所・大きさ・枠、フォント、`GfxBlock`) と `subscribe` した知らせは基底クラスが戻してあり、キーボードはこのアプリに来ます。**描いた絵は戻りません**:
 Window は枠だけの空の状態なので、何かあったときだけ描くアプリはここで描き直します (`on_update` で毎回全部描くアプリは何もしなくてよい)。スプライトや画像など、アプリが自分で外に作ったものもここで作り直します。ファイルを開いたままのアプリはイメージに書けません。画面の大きさが違う端末 (Retro と Modern) へ移ると、Window が画面に収まるよう縮められたり、全画面の大きさが変わったりします。そのときは
-`on_restore` の前に `on_resize` が来ます (大きさを変えたときと同じ)。移った先のビルドには、すべての端末に共通でないメソッドが無いことがあります。`respond_to?` で確認するか `rescue NoMethodError` で受けてください (端末の違いはアプリの小さな窓口のオブジェクトに集め、そこで
+`on_restore` の前に `on_resize` が来ます (大きさを変えたときと同じ)。移った先のビルドには、すべての端末に共通でないメソッドが無いことがあります。`respond_to?` で確認するか `rescue NoMethodError` で受けてください (端末の違いはアプリの 1 つのオブジェクトに集め、そこで
 `respond_to?` か `method_missing` で吸収するのがおすすめ。`Array` など組み込みのクラスに `method_missing` を足すのはおすすめしません)。着いた側は足りない名前をログと答えで教えますが、断りません。無いと続けられないメソッドは `.app.toml` に `requires = ["名前"]` と書くと、それが無いビルドへは移りません。詳しくは doc/checkpoint/movable_apps.md。
 ```ruby
 def on_restore
@@ -1158,7 +1159,7 @@ MyApp.new.start
 
 アプリを止める
 
-ループを抜けて終わる。**これを通った終わりだけが「行儀のよい終わり」**
+ループを抜けて終わる。**これを通った終わりだけが「正常終了」**
 として記録され、例外で落ちたのと区別が付く。
 ```ruby
 stop
@@ -1223,7 +1224,7 @@ Window のふちと題名を描き直す
 タイトルバーとわく、閉じるボタンを描きます。全画面のときは何もしません。
 
 **ふつうは呼ばなくてよい。** 起動したときは基底が描き、
-clear_user_area も区画を塗った後に枠を描き直します。大きさが変わったときは、on_resize で clear_user_area から描き直せば枠も付いてきます。呼ぶのは、区画の端に描いて枠の線を踏んだとき (clear_user_area を使わずに fill_rect で塗ったときなど) だけです。
+clear_user_area も区画を塗った後に枠を描き直します。大きさが変わったときは、on_resize で clear_user_area から描き直せば枠も付いてきます。呼ぶのは、区画の端に描いて枠の線を踏んだとき (clear_user_area を使わずに fill_rect で塗ったときなど) です。
 
 タイトルバーは既定のフォントで描かれますが、
 **呼ぶ前のフォント設定は戻されます**。`set_font(:ja)` を毎フレーム掛け直す必要はありません。
@@ -1239,10 +1240,10 @@ draw_window_frame
 
 枠を描き直して画面に出す (描き終わりの 1 行)
 
-`draw_window_frame` と `gfx.present` を続けて呼ぶのと同じです。描き終えたらこれ 1 行で出します。枠は起動したときに基底が描いているので、区画の中だけに描くアプリは `gfx.present` だけでも同じ絵になります。これを使うと、
+`draw_window_frame` と `gfx.present` を続けて呼ぶのと同じです。描き終えたときに呼びます。枠は起動したときに基底が描いているので、区画の中だけに描くアプリは `gfx.present` だけでも同じ絵になります。これを使うと、
 `gfx.clear` や区画の外まで描いて枠を消したときも、枠が戻ります。
 
-全画面では枠を描かずに出すだけです。FmrbUI の部品で描くアプリは
+全画面では枠を描かずに画面へ出します。FmrbUI の部品で描くアプリは
 `@ui.flush` (描いたときだけ出す) を使います。
 
 ```ruby
@@ -1277,7 +1278,7 @@ clear_user_area
 
 clear_user_area の省略なしの形
 
-引数を省略できない単純な形。color が負ならテーマの紙の色 (枠なしでは透ける色)。包みは clear_user_area (色を省くと負と同じ)。
+引数を省略できない単純な形。color が負ならテーマの紙の色 (枠なしでは透ける色)。ラッパーは clear_user_area (色を省くと負と同じ)。
 ```ruby
 clear_user_area_raw(-1)
 ```
@@ -1460,12 +1461,13 @@ ui = create_canvas_gfx(
   transparent_color: 0)
 ```
 
-**全画面のアプリ向け**です。Window のアプリで使うと、フォーカスが移ったときに Window の管理側が追いかけてくれません。
+**全画面のアプリ向け**です。Window のアプリで使うと、フォーカスが移っても
+Window の管理側はこの canvas を動かしません。
 
-画面ほどの大きい絵を毎こまずらす (流れる景色など) なら、絵を canvas に
-1 回だけ描いて `set_viewport` で動かす。毎こま draw_tile で描き直すより軽い。`set_viewport` の効かない Retro では draw_tile で描く。
+画面ほどの大きい絵を毎フレームずらす (流れる景色など) なら、絵を canvas に
+1 回だけ描いて `set_viewport` で動かす。毎フレーム draw_tile で描き直すより軽い。`set_viewport` の効かない Retro では draw_tile で描く。
 
-見せる・隠すは返った FmrbGfx の `set_visible`。包みでない形は
+見せる・隠すは返った FmrbGfx の `set_visible`。ラッパーでない形は
 `create_canvas_gfx_raw` (Lua・Python・wasm 向け)。
 
 ### FmrbApp#delete_canvas_gfx
@@ -1490,8 +1492,8 @@ delete_canvas_gfx(@layer)
 
 自分用の画面を作る (省略なしの形)
 
-包みは create_canvas_gfx (Ruby はそちらを使う)。返すのは描き手の番号で、
-Lua・Python・wasm ではそのまま FmrbGfx の受け手になる (Lua と Python の包みは FmrbGfx を返す)。transparent は bool、transparent_color は RGB332。枚数は create_canvas_gfx と同じ (Modern は 4 枚、Retro は 2 枚。超えると失敗)。Window のアプリでは、フォーカスが移っても Window の管理側が追いかけない。
+ラッパーは create_canvas_gfx (Ruby はそちらを使う)。返すのは描き手の番号で、
+Lua・Python・wasm ではそのまま FmrbGfx の受け手になる (Lua と Python のラッパーは FmrbGfx を返す)。transparent は bool、transparent_color は RGB332。枚数は create_canvas_gfx と同じ (Modern は 4 枚、Retro は 2 枚。超えると失敗)。Window のアプリでは、フォーカスが移っても Window の管理側はこの canvas を動かさない。
 ```ruby
 d = create_canvas_gfx_raw(
   192, 192, 1, false, 0)
@@ -1503,7 +1505,7 @@ d = create_canvas_gfx_raw(
 
 作った画面を片づける (省略なしの形)
 
-create_canvas_gfx_raw の番号を渡す。canvas を消し、番号も閉じる。追加の canvas でない番号は ArgumentError。包みは delete_canvas_gfx。
+create_canvas_gfx_raw の番号を渡す。canvas を消し、番号も閉じる。追加の canvas でない番号は ArgumentError。ラッパーは delete_canvas_gfx。
 ```ruby
 delete_canvas_gfx_raw(d)
 ```
@@ -1514,7 +1516,7 @@ delete_canvas_gfx_raw(d)
 
 アプリ自身の設定ファイルを読む
 
-`/home/<app_handle_name>.toml` を Hash (鍵は文字列) にして返す。
+`/home/<app_handle_name>.toml` を Hash (キーは文字列) にして返す。
 **ファイルが無いか、TOML でないときは `{}`** (後者はログに出る)。
 ```ruby
 city = app_settings["city"]
@@ -1524,10 +1526,10 @@ city = app_settings["city"]
 
 <pre class="fmrb-sig"><code>save_app_settings(<a href="../Hash/">Hash</a>[untyped, untyped] values) -&gt; <a href="../Hash/">Hash</a>[<a href="../String/">String</a>, untyped]?</code></pre>
 
-設定ファイルの鍵を書き換える
+設定ファイルのキーを書き換える
 
-values は 鍵 => 値 の Hash。**渡した鍵の行だけ**を書き換え、ほかの行はそのまま残す (ファイルが無ければ作る)。鍵は `"city"` のほか
-`"section.key"` の形も使え、値が nil なら鍵を消す。
+values は キー => 値 の Hash。**渡したキーの行だけ**を書き換え、ほかの行はそのまま残す (ファイルが無ければ作る)。キーは `"city"` のほか
+`"section.key"` の形も使え、値が nil ならキーを消す。
 
 **書いて読み直せたら、読み直した Hash** を返し、**書けなかったとき・**
 **読み直して値が違うとき・TOML でないファイルのときは nil** (その場合ファイルは触らない。理由は `FmrbToml.error`)。
@@ -1562,7 +1564,7 @@ app_handle_name   #=> "step_sensor"
 
 覚えたことを読む (再起動で消える)
 
-`/tmp/<who>.state.toml` を Hash (鍵は文字列) で返す。**再起動 (実機は電源、**
+`/tmp/<who>.state.toml` を Hash (キーは文字列) で返す。**再起動 (実機は電源、**
 **PC はプログラム、ブラウザはページ) で消える**ので、ユーザの設定は
 `app_settings` に置く。値は文字列・整数・true/false だけが残る。
 `who` (省略すると `app_handle_name`) は、1 つのアプリの中の部分が自分の名前で持つときに渡す。ファイルが無いか TOML でなければ `{}`。
@@ -1713,7 +1715,7 @@ publish("my_topic", { "n" => 1 })
 
 <pre class="fmrb-sig"><code>send_message(<a href="../Integer/">Integer</a> dest_pid, <a href="../Integer/">Integer</a> msg_type, untyped data) -&gt; bool</code></pre>
 
-他のアプリに伝言を送る
+他のアプリにメッセージを送る
 
 特定の相手 (dest_pid) に直接送る。data は MessagePack に詰められる値
 (ふつうは Hash) で、**詰めたあとの大きさが 176 バイトまで**は
@@ -1724,7 +1726,7 @@ publish("my_topic", { "n" => 1 })
 ArgumentError。送り手の pid は中身に入らないので、返事がほしいときは自分で入れる (`"re" => FmrbApp.pid`)。
 
 受け手は `"cmd"` に文字列を持つ Hash だけを読む。`resize`・`moved`・
-`suspend`・`resume`・`stop`・`quit_request` など土台が決めている cmd は土台が処理し、**それ以外の cmd は Hash のまま `on_control` に届く**
+`suspend`・`resume`・`stop`・`quit_request` など基底クラスが決めている cmd は基底クラスが処理し、**それ以外の cmd は Hash のまま `on_control` に届く**
 (定義していれば)。`"cmd"` の無い Hash や、Hash でないものは黙って捨てられる。
 ```ruby
 send_message(pid,
@@ -1751,7 +1753,7 @@ sync_file("/home/a.wav",
 
 ファイルを選ぶ Window を出してもらう
 
-ファイル選択の Window を開くよう頼む。選ばれた道は `on_control` に届く。
+ファイル選択の Window を開くよう頼む。選ばれたパスは `on_control` に届く。
 "open" か "save" を渡す。dir: で最初に開くフォルダを渡せる (無ければ有る所まで親へ戻る。省くと今までどおり)。
 ```ruby
 request_file_select("open")
@@ -1764,7 +1766,7 @@ request_file_select("save", dir: "/home/stamps")
 
 request_file_select の省略なしの形
 
-引数を省略できない単純な形。包みは request_file_select (mode を省くと "open")。
+引数を省略できない単純な形。ラッパーは request_file_select (mode を省くと "open")。
 ```ruby
 request_file_select_raw("save")
 ```
@@ -1786,7 +1788,7 @@ request_run("/app/usr/mine.app.rb")
 request_run の省略なしの形
 
 引数を省略できない単純な形。prev_pid は前に頼んで起動したアプリ
-(カーネルが先に止める)。負なら無し。包みは request_run (prev_pid を省くと無し)。答えは on_control に run_result で届く。
+(カーネルが先に止める)。負なら無し。ラッパーは request_run (prev_pid を省くと無し)。答えは on_control に run_result で届く。
 ```ruby
 request_run_raw("/app/usr/mine.app.rb", -1)
 ```
@@ -1798,7 +1800,7 @@ request_run_raw("/app/usr/mine.app.rb", -1)
 自分をイメージに書いて閉じる
 
 自分を止めてイメージ (`/tmp/<名前>.ckpt`) に書き、閉じるよう頼みます。書くのはメッセージ待ちの後の区切りなので、
-**`on_event` や `on_update` の中から頼んでよい**です。書けたら `on_checkpoint` の後に閉じ、
+**`on_event` や `on_update` の中から頼めます**。書けたら `on_checkpoint` の後に閉じ、
 `restart: true` を渡すとすぐにイメージから起動し直します (`on_restore`)。断られたら
 `on_checkpoint_refused` が来ます。頼めたら nil、頼めないときは理由の文字列を返します。
 ```ruby
@@ -1823,9 +1825,9 @@ Log.warn(why) if why
 
 <pre class="fmrb-sig"><code>idle_gc=(bool enable) -&gt; void</code></pre>
 
-ひまな時に片づけをするようにする
+待っている間に GC を進めるようにする
 
-拍を崩したくないアプリ (曲を鳴らす・動かし続ける) で `true` にする。回収が**待っている間に小分けで**進み、途中で 100 ms 以上止まることが減る。**世代別の回収が切れ、戻らない**。1 回の小分けが終わるまではメッセージが待たされる。使えない環境ではログに出て、何も変えずに
+一定の間隔で動くアプリ (曲を鳴らす・動かし続ける) で `true` にする。回収が**待っている間に小分けで**進み、途中で 100 ms 以上止まることが減る。**世代別の回収が切れ、戻らない**。1 回の小分けが終わるまではメッセージが待たされる。使えない環境ではログに出て、何も変えずに
 `idle_gc` が false のままになる。
 ```ruby
 def on_create
@@ -1837,7 +1839,7 @@ end
 
 <pre class="fmrb-sig"><code>idle_gc() -&gt; bool</code></pre>
 
-ひまな時に片づけをするか
+待っている間に GC を進めるか
 
 暇なときに GC を回す設定が入っているかどうか。
 ```ruby

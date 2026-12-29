@@ -42,7 +42,7 @@ n = @sub.received
 
 <pre class="fmrb-sig"><code>path() -&gt; <a href="../String/">String</a></code></pre>
 
-受けている道
+受けているパス
 
 ```ruby
 p = @sub.path

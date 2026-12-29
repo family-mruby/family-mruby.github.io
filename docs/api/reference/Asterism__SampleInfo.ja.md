@@ -74,7 +74,7 @@ s = info.seq
 
 <pre class="fmrb-sig"><code>key() -&gt; <a href="../String/">String</a></code></pre>
 
-値が届いた道
+値が届いたパス
 
 ```ruby
 k = info.key
@@ -84,7 +84,7 @@ k = info.key
 
 <pre class="fmrb-sig"><code>path() -&gt; <a href="../String/">String</a></code></pre>
 
-値が届いた道 (asterism/ の下)
+値が届いたパス (asterism/ の下)
 
 ```ruby
 p = info.path

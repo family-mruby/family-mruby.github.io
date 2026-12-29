@@ -1,6 +1,6 @@
 # FmrbMidi::MmlPlayer
 
-MML で書いた曲を鳴らす係
+MML で書いた曲を鳴らすプレーヤー
 
 使い方は [MIDI](../midi.md) のページにあります。
 
@@ -12,7 +12,7 @@ tick を毎回呼んで進める。
 
 <pre class="fmrb-sig"><code>new(<a href="../MIDI__Device/">MIDI::Device</a> device) -&gt; MmlPlayer</code></pre>
 
-MML を鳴らす係を作る
+MML を鳴らすプレーヤーを作る
 
 ```ruby
 @mml = FmrbMidi::MmlPlayer.new(@midi)
@@ -51,7 +51,7 @@ MML の文を読み込む
 
 曲のファイル (.mml) を読み込む
 
-**読めなければ false**、理由は `error`。行ごとの書式で、`#` で始まる行は注釈。`bpm 120`・`loop on`・`velocity 80`・`voice triangle`・`duty 1`・
+**読めなければ false**、理由は `error`。行ごとの書式で、`#` で始まる行はコメント。`bpm 120`・`loop on`・`velocity 80`・`voice triangle`・`duty 1`・
 `volume 100`・`program 24` は設定で、それ以降のパートに効く。それ以外の行は MML のパートで、順に channel 0, 1, ... に載る。
 `voice` `duty` `volume` `program` は**読み込むときにデバイスへ送られる**ので、
 `device=` で先にデバイスを決めておく。
@@ -66,7 +66,7 @@ MML の文を読み込む
 
 曲の文字列 (ファイルの書式) を読み込む
 
-`load_file` の、メモリにある文字列版。書式と失敗のしかた (false と
+`load_file` の、メモリにある文字列を渡す形。書式と失敗のしかた (false と
 `error`) は同じ。パートが 1 つも無いと "no parts in the file"。
 ```ruby
 @mml.load_text("bpm 90\no4 l4 cdef")
@@ -291,7 +291,7 @@ dev = @mml.device
 
 <pre class="fmrb-sig"><code>sent_count() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-送った出来事の数
+送ったイベントの数
 
 ```ruby
 n = @mml.sent_count

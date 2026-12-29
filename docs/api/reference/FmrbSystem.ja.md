@@ -35,9 +35,9 @@ FmrbSystem.set_wallclock(2026, 9, 1,
 
 <pre class="fmrb-sig"><code>reboot() -&gt; void</code></pre>
 
-機械を再起動する
+端末を再起動する
 
-機械ごと再起動する。**戻ってこない**。端末専用。
+端末全体を再起動する。**戻ってこない**。端末専用。
 ```ruby
 FmrbSystem.reboot
 ```
@@ -284,9 +284,9 @@ FmrbSystem.linux_open(id, path)
 
 <pre class="fmrb-sig"><code>wifi_networks(bool scan) -&gt; <a href="../String/">String</a></code></pre>
 
-Wi-Fi の網の一覧
+Wi-Fi ネットワークの一覧
 
-Wi-Fi の画面の文。Family mruby が網を選ばない所 (sim・ブラウザ版) では
+Wi-Fi の画面の文。Family mruby がネットワークを選ばない所 (sim・ブラウザ版) では
 "" 。true を渡すと探し直しも頼む。
 ```ruby
 FmrbSystem.wifi_networks(true)
@@ -296,7 +296,7 @@ FmrbSystem.wifi_networks(true)
 
 <pre class="fmrb-sig"><code>wifi_connect(<a href="../String/">String</a> ssid, <a href="../String/">String</a> password) -&gt; bool</code></pre>
 
-Wi-Fi の網につなぐ
+Wi-Fi ネットワークにつなぐ
 
 ```ruby
 FmrbSystem.wifi_connect("home",
@@ -307,7 +307,7 @@ FmrbSystem.wifi_connect("home",
 
 <pre class="fmrb-sig"><code>wifi_disconnect() -&gt; bool</code></pre>
 
-Wi-Fi の網から離れる
+Wi-Fi ネットワークから切断する
 
 ```ruby
 FmrbSystem.wifi_disconnect
@@ -317,7 +317,7 @@ FmrbSystem.wifi_disconnect
 
 <pre class="fmrb-sig"><code>wifi_forget(<a href="../String/">String</a> ssid) -&gt; bool</code></pre>
 
-覚えた Wi-Fi の網を忘れる
+保存した Wi-Fi ネットワークを消す
 
 ```ruby
 FmrbSystem.wifi_forget("home")
@@ -359,19 +359,19 @@ FmrbSystem.bt_connect(addr, true)
 
 <pre class="fmrb-sig"><code>notices_gen() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-PC の知らせが変わった回数
+PC の通知が変わった回数
 
-知らせの無い端末では -1。
+通知の無い端末では -1。
 ```ruby
 g = FmrbSystem.notices_gen
-# 知らせの無い端末では -1
+# 通知の無い端末では -1
 ```
 
 ### FmrbSystem.notices
 
 <pre class="fmrb-sig"><code>notices() -&gt; <a href="../String/">String</a></code></pre>
 
-PC の知らせの一覧
+PC の通知の一覧
 
 1 行に 1 つ "id\t種類\tアプリ\t文\t本文"。無い端末では "" 。
 ```ruby
@@ -383,7 +383,7 @@ lines = text.split("\n")
 
 <pre class="fmrb-sig"><code>notice_dismiss(<a href="../Integer/">Integer</a> id) -&gt; void</code></pre>
 
-PC の知らせを消す
+PC の通知を消す
 
 ```ruby
 FmrbSystem.notice_dismiss(id)
@@ -393,12 +393,12 @@ FmrbSystem.notice_dismiss(id)
 
 <pre class="fmrb-sig"><code>wl_window() -&gt; (<a href="../String/">String</a> | bool | nil)</code></pre>
 
-代役の Linux の Window の題
+代役の Linux の Window のタイトル
 
-Linux の Window があれば題、閉じたら false、代役でなければ nil。ネイティブ版にだけある。
+Linux の Window があればタイトル、閉じたら false、代役でなければ nil。ネイティブ版にだけある。
 ```ruby
 st = FmrbSystem.wl_window
-# 題。閉じたら false、
+# タイトル。閉じたら false、
 # 代役でなければ nil
 ```
 

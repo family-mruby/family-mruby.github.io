@@ -1,6 +1,6 @@
 # Digest
 
-ハッシュの入れもの (SHA-256)
+ハッシュのモジュール (SHA-256)
 
 入るのはブラウザ版 (wasm) だけ。実機・Linux sim・ネイティブ版では `Digest` が無く、先に `Object.const_defined?(:Digest)` で調べる。
 

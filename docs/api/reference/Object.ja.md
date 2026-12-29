@@ -77,7 +77,7 @@ end
 
 <pre class="fmrb-sig"><code>attr_accessor(*<a href="../Symbol/">Symbol</a> names) -&gt; nil</code></pre>
 
-読み書きの入口を作る
+読み書き用のメソッドを作る
 
 **読みと書きの両方**ができるようになる。クラスの中に書く。
 ```ruby
@@ -90,7 +90,7 @@ end
 
 <pre class="fmrb-sig"><code>attr_reader(*<a href="../Symbol/">Symbol</a> names) -&gt; nil</code></pre>
 
-読みの入口を作る
+読み取り用のメソッドを作る
 
 **読みだけ**。
 ```ruby
@@ -113,7 +113,7 @@ attr_writer :speed
 
 ブロックが渡されたかどうか
 
-`yield` の前に確かめる。
+`yield` の前に確認する。
 ```ruby
 yield(v) if block_given?
 ```
@@ -176,7 +176,7 @@ a.equal?(b)
 
 アプリを終える
 
-**アプリを終える**。Window の後始末は入れ物がやる。
+**アプリを終える**。Window の後始末は本体が行う。
 ```ruby
 exit
 ```
@@ -316,7 +316,7 @@ x.kind_of?(Numeric)
 
 ずっとくり返す
 
-**アプリの中で回しっぱなしにしない**。入れ物が入力を配れなくなる。
+**アプリの中で回しっぱなしにしない**。本体が入力を配れなくなる。
 ```ruby
 loop do
   break if done?
@@ -405,9 +405,9 @@ end
 
 <pre class="fmrb-sig"><code>relinquish() -&gt; bool</code></pre>
 
-他の仕事に順番をゆずる
+他のタスクに順番をゆずる
 
-**他の仕事に順番をゆずる**。長い計算の途中に挟むと画面が固まらない。
+**他のタスクに順番をゆずる**。長い計算の途中に挟むと画面が固まらない。
 `Task.pass` と同じ (mruby/c の名前)。戻り値は true。
 ```ruby
 i = 0
@@ -424,7 +424,7 @@ end
 そのメソッドを持つか
 
 name は Symbol か String。**private かどうかは見ない** (有れば true)。メソッドが無くても、
-`respond_to_missing?` が true を返せば true (`include_all` はその呼び出しに渡るだけ)。機種やビルドで有る無しが分かれる API を確かめるのに使う。
+`respond_to_missing?` が true を返せば true (`include_all` はその呼び出しに渡るだけ)。機種やビルドで有る無しが分かれる API を確認するのに使う。
 ```ruby
 GC.respond_to?(:reset_stat)
 ```
@@ -464,7 +464,7 @@ sleep 1
 
 <pre class="fmrb-sig"><code>sleep_ms(<a href="../Integer/">Integer</a> milliseconds) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-千分の一秒だけ待つ
+ミリ秒だけ待つ
 
 **アプリの中では使わない**。`_spin` の外では時計が進まず止まったままになる。待つなら `Machine.delay_ms`。
 ```ruby

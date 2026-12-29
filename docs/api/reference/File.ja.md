@@ -167,7 +167,7 @@ File.unlink("/home/old.txt")
 
 名前を変える・移す
 
-成功すると 0。**失敗すると RuntimeError ("cannot rename 元 to 先")**。先に同じ名前のファイルがあるときの動きは、実装の rename(3) まかせ (確かめていない。先に `File.delete`
+成功すると 0。**失敗すると RuntimeError ("cannot rename 元 to 先")**。先に同じ名前のファイルがあるときの動きは、実装の rename(3) まかせ (確認していない。先に `File.delete`
 すると確実)。
 ```ruby
 File.rename("/home/a.tmp", "/home/a.txt")

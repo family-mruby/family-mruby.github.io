@@ -153,11 +153,11 @@ end
 | <span class="fmrb-name">`FONT_JA`</span> | `bool` | 日本語フォントを積んだビルドなら true |
 | <span class="fmrb-name">`HAS_WIFI`</span> | `bool` | WiFi を使える端末なら true (sim も true) |
 | <span class="fmrb-name">`LANGUAGE`</span> | [`String`](String.md) | 表示の言語 ("ja" か "en") |
-| <span class="fmrb-name">`OS_VERSION`</span> | [`String`](String.md) | OS (core) の版の文字列 |
-| <span class="fmrb-name">`GA_VERSION`</span> | [`String`](String.md) | graphics-audio の版の文字列 |
-| <span class="fmrb-name">`LINK_VERSION`</span> | [`Integer`](Integer.md) | core と graphics-audio をつなぐ線の版 |
+| <span class="fmrb-name">`OS_VERSION`</span> | [`String`](String.md) | OS (core) のバージョンの文字列 |
+| <span class="fmrb-name">`GA_VERSION`</span> | [`String`](String.md) | graphics-audio のバージョンの文字列 |
+| <span class="fmrb-name">`LINK_VERSION`</span> | [`Integer`](Integer.md) | core と graphics-audio の通信プロトコルのバージョン |
 | <span class="fmrb-name">`BUILD_DATE`</span> | [`String`](String.md) | ファームを作った日時 |
-| <span class="fmrb-name">`IDF_VERSION`</span> | [`String`](String.md) | ESP-IDF の版 (linux では "-") |
+| <span class="fmrb-name">`IDF_VERSION`</span> | [`String`](String.md) | ESP-IDF のバージョン (linux では "-") |
 | <span class="fmrb-name">`MAC_ADDRESS`</span> | [`String`](String.md) | 起動時の BLE の MAC (linux では "-") |
 | <span class="fmrb-name">`CHIP_MODEL`</span> | [`String`](String.md) | チップの名前 (linux では "linux") |
 | <span class="fmrb-name">`CHIP_REVISION`</span> | [`String`](String.md) | チップのリビジョン ("v0.2" の形。linux では "-") |
@@ -200,9 +200,9 @@ FmrbConst.bt_mac   #=> "AA:BB:CC:DD:EE:FF"
 
 <pre class="fmrb-sig"><code>os_version_label() -&gt; <a href="../String/">String</a></code></pre>
 
-表示用の OS の版 (試し版は dev 付き)
+表示用の OS のバージョン (開発版は dev 付き)
 
-試し版のブラウザ版では "3.5.3 (dev 1a2b3c4d)"。版の比べには `OS_VERSION` を使う。
+開発版のブラウザ版では "3.5.3 (dev 1a2b3c4d)"。バージョンの比較には `OS_VERSION` を使う。
 ```ruby
 FmrbConst.os_version_label   #=> "3.5.3"
 ```

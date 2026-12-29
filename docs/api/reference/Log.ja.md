@@ -5,7 +5,7 @@
 使い方は [ログ](../log.md) のページにあります。
 
 Log はクラスごと本体との境界に載る (%a{fmrb.boundary}、doc/app_boundary)。
-info などは包みで、隣に省略なしの _raw の形がある (mruby の包みは C で、前に書いたタグを 1 つめに受ける形 `Log.info("TAG", msg)` も読む)。
+info などはラッパーで、隣に省略なしの _raw の形がある (mruby のラッパーは C で、前に書いたタグを 1 つめに受ける形 `Log.info("TAG", msg)` も読む)。
 
 ## クラスメソッド
 
@@ -26,7 +26,7 @@ Log.debug("x = #{x}")
 
 debug の省略なしの形
 
-細かい様子 (D) の 1 行を書く。包みは debug。
+細かい様子 (D) の 1 行を書く。ラッパーは debug。
 ```ruby
 Log.debug_raw("ready")
 ```
@@ -48,7 +48,7 @@ Log.info("saved #{path}")
 
 info の省略なしの形
 
-ふつうの知らせ (I) の 1 行を書く。包みは info。
+ふつうの知らせ (I) の 1 行を書く。ラッパーは info。
 ```ruby
 Log.info_raw("ready")
 ```
@@ -70,7 +70,7 @@ Log.warn("x = #{x}")
 
 warn の省略なしの形
 
-注意 (W) の 1 行を書く。包みは warn。
+注意 (W) の 1 行を書く。ラッパーは warn。
 ```ruby
 Log.warn_raw("ready")
 ```
@@ -92,7 +92,7 @@ Log.error("x = #{x}")
 
 error の省略なしの形
 
-エラー (E) の 1 行を書く。包みは error。
+エラー (E) の 1 行を書く。ラッパーは error。
 ```ruby
 Log.error_raw("ready")
 ```

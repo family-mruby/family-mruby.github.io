@@ -7,7 +7,7 @@ How to use it: [Network](../network.md).
 Per sender and per path it remembers the last connection number and value
 number, and counts what was missed (lost) and the sender's restarts (restarted).
 Each Subscription holds one, and it decides SampleInfo's lost and restarted.
-For code that receives values itself (an ordinary app only needs subscribe).
+For code that receives values itself (not needed by an app that uses subscribe).
 
 ## Class methods
 

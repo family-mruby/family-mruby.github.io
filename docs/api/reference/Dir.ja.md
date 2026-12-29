@@ -68,7 +68,7 @@ Dir.exists?("/home")
 ディレクトリを作る
 
 成功すると 0。**もうあるときも、間のディレクトリが無いときも RuntimeError** (メッセージはパス。1 段ずつ作る。先に `Dir.exist?` で確認する)。`mode` (省略すると 0777) は
-LittleFS では意味を持たない。/tmp はファイルを入れるだけの場所で、ディレクトリは作れない設計 (実機の /tmp。`Dir.mkdir` が sim で断るかは確かめていない)。
+LittleFS では意味を持たない。/tmp はファイルを入れるだけの場所で、ディレクトリは作れない設計 (実機の /tmp。`Dir.mkdir` が sim で断るかは確認していない)。
 ```ruby
 Dir.mkdir("/home/notes") unless Dir.exist?("/home/notes")
 ```

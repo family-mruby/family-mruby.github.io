@@ -8,9 +8,9 @@
 
 <pre class="fmrb-sig"><code>add(<a href="../Hash/">Hash</a> table) -&gt; void</code></pre>
 
-言葉の表を足す
+言語の表を足す
 
-アプリごとに自分の表を足す。**表にない印は消さない**ので、デスクトップの表と並んで残る。**同じ言葉の同じ印は、後から足した方に置きかわる**。
+アプリごとに自分の表を足す。**表にないキーは消さない**ので、デスクトップの表と並んで残る。**同じ言語の同じキーは、後から足した方に置きかわる**。
 ```ruby
 FmrbI18n.add(
   "en" => { save: "Save" },
@@ -21,9 +21,9 @@ FmrbI18n.add(
 
 <pre class="fmrb-sig"><code>lang() -&gt; <a href="../String/">String</a></code></pre>
 
-今の言葉 ("ja" か "en")
+今の言語 ("ja" か "en")
 
-アプリを別の端末へ移すと、着いた側の言葉になります。
+アプリを別の端末へ移すと、着いた側の言語になります。
 ```ruby
 if FmrbI18n.lang == "ja"
   draw_ja
@@ -34,9 +34,9 @@ end
 
 <pre class="fmrb-sig"><code>t(<a href="../Symbol/">Symbol</a> key) -&gt; <a href="../String/">String</a></code></pre>
 
-印から今の言葉の文を引く
+キーから今の言語の文を引く
 
-印が表に無ければ印の名前がそのまま返る (落ちない)。
+キーが表に無ければキーの名前がそのまま返る (落ちない)。
 ```ruby
 @ui.set_text(:save, FmrbI18n.t(:save))
 ```
@@ -68,9 +68,9 @@ s = FmrbI18n.truncate_to(name, 120)
 
 <pre class="fmrb-sig"><code>strings() -&gt; <a href="../Hash/">Hash</a>[<a href="../String/">String</a>, <a href="../Hash/">Hash</a>[untyped, <a href="../String/">String</a>]]</code></pre>
 
-言葉の表そのもの
+言語の表そのもの
 
-言語 => 印 => 文 の Hash。`add` はここに書き込む。最初に聞かれたときに
+言語 => キー => 文 の Hash。`add` はここに書き込む。最初に聞かれたときに
 `{ "en" => {}, "ja" => {} }` として作られる。
 ```ruby
 FmrbI18n.strings["ja"][:save]
@@ -80,10 +80,10 @@ FmrbI18n.strings["ja"][:save]
 
 <pre class="fmrb-sig"><code>forget() -&gt; nil</code></pre>
 
-覚えた言葉を忘れる
+覚えた言語を忘れる
 
 次の `lang` が端末の設定を読み直す。別の端末へ移されたアプリは
-**土台が自分で呼ぶ**ので、ふつうのアプリは呼ばない。常に nil を返す。
+**基底クラスが呼ぶ**ので、ふつうのアプリは呼ばない。常に nil を返す。
 ```ruby
 FmrbI18n.forget
 ```

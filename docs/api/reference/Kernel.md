@@ -48,7 +48,7 @@ Returns a `[type, string]` array, or **nil** when nothing came within
 timeout_ms (1000 when left out). task_id outside 0 to below the limit
 (9 on the devices) raises ArgumentError, and a task with no queue raises
 **RuntimeError**, not nil.
-**Passing the app's own number reads the very queue `_spin` reads.**
+**Passing the app's own number reads the same queue `_spin` reads.**
 ```ruby
 msg = Kernel.receive_message(2, 5000)
 type, data = msg if msg

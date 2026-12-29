@@ -1,6 +1,6 @@
 # FmrbMidi::SmfPlayer
 
-曲のファイル (SMF) を鳴らす係
+曲のファイル (SMF) を鳴らすプレーヤー
 
 使い方は [MIDI](../midi.md) のページにあります。
 
@@ -18,7 +18,7 @@ tick を毎回呼んで進める。
 
 <pre class="fmrb-sig"><code>new(<a href="../MIDI__Device/">MIDI::Device</a> device) -&gt; SmfPlayer</code></pre>
 
-曲を鳴らす係を作る
+曲を鳴らすプレーヤーを作る
 
 ```ruby
 @smf = FmrbMidi::SmfPlayer.new(@midi)
@@ -46,7 +46,7 @@ end
 
 曲のバイト列を読み込む
 
-`load` の、メモリにあるバイト列を渡す版。**読めなければ false**、理由は `error`。`path` (省略すると nil) は `path` メソッドが返す名前になるだけで、ファイルは読まない。`load` と同じく設定は初期値に戻る。
+`load` の、メモリにあるバイト列を渡す形。**読めなければ false**、理由は `error`。`path` (省略すると nil) は `path` メソッドが返す名前になるだけで、ファイルは読まない。`load` と同じく設定は初期値に戻る。
 ```ruby
 @smf.load_string(data, "from net")
 ```
@@ -162,7 +162,7 @@ end
 
 <pre class="fmrb-sig"><code>position_ms() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-今どこまで鳴ったか (千分の一秒)
+今どこまで鳴ったか (ミリ秒)
 
 ```ruby
 sec = @smf.position_ms / 1000
@@ -352,7 +352,7 @@ n = @smf.track_count
 
 四分音符あたりの tick の数
 
-見出しの値。読み込む前は 0。
+ヘッダの値。読み込む前は 0。
 ```ruby
 d = @smf.division
 ```
@@ -372,7 +372,7 @@ f = @smf.format
 
 <pre class="fmrb-sig"><code>late_count() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-送った出来事の数
+送ったイベントの数
 
 `timing_stats` の events。
 ```ruby

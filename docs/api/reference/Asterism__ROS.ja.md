@@ -1,10 +1,10 @@
 # Asterism::ROS
 
-ROS 2 のノードのふりをする
+ROS 2 のノードとして動く
 
 使い方は [ネットワーク](../network.md) のページにあります。
 
-ROS 2 (Jazzy・rmw_zenoh) のノードのふりをして、トピックを出す・受ける、サービスを呼ぶ・答える。Zenoh のルータ (zenohd) を ROS 2 側と共有するのが前提で、
+ROS 2 (Jazzy・rmw_zenoh) のノードとして動き、トピックを出す・受ける、サービスを呼ぶ・答える。Zenoh のルータ (zenohd) を ROS 2 側と共有するのが前提で、
 ROS 2 側は rmw_zenoh を使っていること。**Link の conn.session の上に作る**
 (`Asterism::ROS::Node.new(conn.session, "名前")`)。Asterism::Connection と同じく
 **何も裏で動かない**: Node#poll を毎回の update で呼ぶ。
@@ -58,11 +58,11 @@ Asterism::ROS.type_path << "/home/msgs"
 
 <pre class="fmrb-sig"><code>field_types(untyped type) -&gt; <a href="../Hash/">Hash</a></code></pre>
 
-型と、それを作っている型の欄の表
+型と、それを作っている型のフィールドの表
 
-`{ROS の名前 => 欄の表}` を、その型を先頭に 1 回ずつ返す。欄は
+`{ROS の名前 => フィールドの表}` を、その型を先頭に 1 回ずつ返す。フィールドは
 `[名前, 基本の型, 種類, 入れ子の型, 長さの上限, 文字列の長さの上限]`。サービスなら
-Request と Response。型は型そのものか ROS の名前。欄の表が無い型
+Request と Response。型は型そのものか ROS の名前。フィールドの表が無い型
 (手で書いた・古い生成) は Asterism::ROS::UnknownType。
 ```ruby
 t = Asterism::ROS.field_types(

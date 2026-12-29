@@ -65,7 +65,7 @@ Asterism::ROS.type_path << "/home/msgs"
 
 <pre class="fmrb-sig"><code>field_types(untyped type) -&gt; <a href="../Hash/">Hash</a></code></pre>
 
-The fields of a type and of the types it is made of
+Fields of a type and of the types in it
 
 Returns `{ROS name => field table}`, the type first, each type once.
 A field is `[name, base, kind, nested, capacity, string_capacity]`.

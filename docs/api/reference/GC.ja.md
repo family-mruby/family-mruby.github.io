@@ -2,7 +2,7 @@
 
 ガベージコレクタの操作と統計
 
-ふつうのアプリは触らなくてよい。拍を守るアプリ (演奏・アニメ) が、回収の止まる時間を避けるために使う。まとめて切り替えるなら `FmrbApp#idle_gc=` (中で `scheduler_driven`・
+ふつうのアプリは触らなくてよい。一定の間隔で動くアプリ (演奏・アニメ) が、回収の止まる時間を避けるために使う。まとめて切り替えるなら `FmrbApp#idle_gc=` (中で `scheduler_driven`・
 `debt_limit`・`step_limit`・`malloc_threshold` を合わせて設定する) を使う。
 ```ruby
 GC.start
@@ -55,13 +55,13 @@ GC.enable
 回収の状態の数を返す
 
 キーは Symbol。**どのビルドにもあるキー**: `:live` (生きているオブジェクトの数)・
-`:debt` (回収が遅れている分のオブジェクト数)・`:state` (回収の段。0 = 待ち、1 = 印を付ける、
-2 = 掃く)・`:generational` (世代別か)・`:full` (全体の回収か)・`:step_limit`・
+`:debt` (回収が遅れている分のオブジェクト数)・`:state` (回収の段。0 = 待ち、1 = マーク、
+2 = スイープ)・`:generational` (世代別か)・`:full` (全体の回収か)・`:step_limit`・
 `:malloc_increase`・`:malloc_threshold` (どちらもバイト)・`:symbol_count`・
 `:dynamic_symbol_count`。
 
 **計測用のビルドにだけあるキー**: `:total`・`:minor`・`:major` (回収の回数。`MRB_GC_STATS`)、
-`:prof_` で始まる停止時間の統計 (`FMRB_GC_PROFILE=1` で作った版だけ)。ふつうのビルドでは無いので、読むときは `GC.stat[:total] || 0` のように nil を考える。
+`:prof_` で始まる停止時間の統計 (`FMRB_GC_PROFILE=1` で作ったビルドだけ)。ふつうのビルドでは無いので、読むときは `GC.stat[:total] || 0` のように nil を考える。
 ```ruby
 live = GC.stat[:live] || 0
 ```
@@ -139,7 +139,7 @@ n = GC.step_limit
 1 段の仕事の上限を決める
 
 0 は上限なし。**負は ArgumentError** ("step_limit must be non-negative")。渡した値を返す。
-**途中で止められない 1 段の長さの上限**になるので、拍を守りたいアプリが小さくする
+**途中で止められない 1 段の長さの上限**になるので、一定の間隔で動くアプリが小さくする
 (`FmrbApp#idle_gc=` は 512 にする)。
 ```ruby
 GC.step_limit = 512
@@ -149,7 +149,7 @@ GC.step_limit = 512
 
 <pre class="fmrb-sig"><code>malloc_threshold() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-回収を始めるバイト増加の線
+回収を始めるバイト増加のしきい値
 
 0 は使わない。
 ```ruby
@@ -160,7 +160,7 @@ n = GC.malloc_threshold
 
 <pre class="fmrb-sig"><code>malloc_threshold=(<a href="../Integer/">Integer</a> bytes) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-回収を始めるバイト増加の線を決める
+回収を始めるバイト増加のしきい値を決める
 
 確保したバイトがこれだけ増えたら 1 回分の回収を進める。文字列や配列の中身のように、
 **オブジェクトの数に出ない大きな確保**を拾う。0 で使わない。**負は ArgumentError**

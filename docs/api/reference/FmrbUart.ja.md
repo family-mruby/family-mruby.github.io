@@ -5,7 +5,7 @@
 使い方は [ハードウェア制御](../peripherals.md) のページにあります。
 
 `UART` クラスの下の層。番号 (`unit`) で呼び、開いたアプリだけが使える (ほかのアプリの番号は RuntimeError)。Ruby のアプリはふつう `UART` を使う。ほかの言語 (C・Lua・
-MicroPython・wasm) はこの形がそのまま見える。読む関数は待たない。`unit_mask` でその端末が開ける番号を先に確かめられる (ブラウザ版・ネイティブ版は 0)。
+MicroPython・wasm) はこの形がそのまま見える。読む関数は待たない。`unit_mask` でその端末が開ける番号を先に調べられる (ブラウザ版・ネイティブ版は 0)。
 ```ruby
 r = FmrbUart.open(2, 47, 48, 115200,
                   8, 1, 0, 4096)
@@ -31,7 +31,7 @@ UART を開く (0 で成功、ほかは理由の番号)
 
 引数は全部要る (`parity` は 0 無し・1 偶数・2 奇数、`rx_buffer_size` は 16〜16384 の
 2 のべき乗)。ピンの片方は -1 でよい。答えの番号 (下位 8 ビット): 1 番号が無い・2 ピンが無い・
-3 ピンが両方 -1・4 TX と RX が同じ・5 速さ・6 形式・7 箱の大きさ (ここまで引数の誤り)、
+3 ピンが両方 -1・4 TX と RX が同じ・5 速さ・6 形式・7 バッファの大きさ (ここまで引数の誤り)、
 8 本体の番号・9 ほかのアプリが使用中・10 MIDI が使用中・11 システムのピン・12 入力だけの線を
 TX に・13 ピンが使用中・14 開けなかった・15 この環境に無い。ピンについての答えは次のバイトにどちらか (1 TX、2 RX) が入る (`r >> 8`)。
 ```ruby
@@ -56,7 +56,7 @@ FmrbUart.close(2)
 
 届いた分を max バイトまで読む (待たない)
 
-無ければ空の文字列。C などで呼ぶ側の箱が答えより小さいと、何も取らずに全体の長さを返し、次にその長さの箱で呼ぶと同じバイトを取る。
+無ければ空の文字列。C などで呼ぶ側のバッファが答えより小さいと、何も取らずに全体の長さを返し、次にその長さのバッファで呼ぶと同じバイトを取る。
 ```ruby
 s = FmrbUart.read(2, 64)
 ```
@@ -118,7 +118,7 @@ FmrbUart.flush(2)
 
 <pre class="fmrb-sig"><code>clear_rx(<a href="../Integer/">Integer</a> unit) -&gt; void</code></pre>
 
-受信の箱を空にする
+受信バッファを空にする
 
 ```ruby
 FmrbUart.clear_rx(2)
@@ -128,7 +128,7 @@ FmrbUart.clear_rx(2)
 
 <pre class="fmrb-sig"><code>clear_tx(<a href="../Integer/">Integer</a> unit) -&gt; void</code></pre>
 
-送信の箱を空にする (何もしない)
+送信バッファを空にする (何もしない)
 
 ```ruby
 FmrbUart.clear_tx(2)
@@ -176,7 +176,7 @@ FmrbUart.set_format(2, 8, 1, 0)
 
 <pre class="fmrb-sig"><code>dropped(<a href="../Integer/">Integer</a> unit) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-受信の箱が一杯で捨てたバイト数
+受信バッファが一杯で捨てたバイト数
 
 ```ruby
 FmrbUart.dropped(2)

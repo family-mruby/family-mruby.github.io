@@ -119,7 +119,7 @@ Foo.instance_methods(false)
 
 そのメソッドがあるか
 
-端末の Ruby に無いメソッドを、使う前に確かめるのに使える。
+端末の Ruby に無いメソッドを、使う前に確認するのに使える。
 ```ruby
 Array.method_defined?(:sum)  #=> false
 ```

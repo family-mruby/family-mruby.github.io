@@ -32,7 +32,7 @@ MIDI の入り口。音を出すデバイス・曲・MML
 
 <pre class="fmrb-sig"><code>now_us() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-今の時刻 (百万分の一秒)
+今の時刻 (マイクロ秒)
 
 音の予定を組むときの時計。**曲の時間はこれで測る** (描画の回数で数えると重いフレームで狂う)。
 ```ruby
@@ -96,8 +96,8 @@ FmrbMidi.gm_name(0)
 外の音源 (SAM2695) のデバイスを作る
 
 M5Stack Unit MIDI など。シリアルで MIDI を送る (31250 baud)。
-**つながらなければ nil** (sim では受け皿の FIFO が無いとき、実機では端末に MIDI の出口が無いときやピンが使われているとき)。
-nil のまま使うと NoMethodError なので、必ず確かめる。つなぐたびに音源へ GM System On を送り全 channel を止めるので、
+**つながらなければ nil** (sim では受ける側の FIFO が無いとき、実機では端末に MIDI の出力が無いときやピンが使われているとき)。
+nil のまま使うと NoMethodError なので、先に nil かどうかを調べる。つなぐたびに音源へ GM System On を送り全 channel を止めるので、
 **一度だけ作って持っておく**。内蔵音源のデバイス (`FmrbMidi.device`) とは別物で、`SmfPlayer#device=` で切り替える。
 `path:` (sim だけ)・`uart:`・`tx:` (実機だけ)・`rx:` (省略すると -1 =
 送るだけ)・`baud:` (省略すると 31250)。省略した分は端末の既定。
@@ -118,7 +118,7 @@ nil のまま使うと NoMethodError なので、必ず確かめる。つなぐ�
 
 シリアルの MIDI のデバイスを作る
 
-`sam2695_device` と同じで、音源のリセットを送らない版。**つながらなければ nil**。引数も同じ (`path:` `uart:` `tx:` `rx:` `baud:`、省略すると端末の既定)。
+`sam2695_device` と同じで、音源のリセットは送らない。**つながらなければ nil**。引数も同じ (`path:` `uart:` `tx:` `rx:` `baud:`、省略すると端末の既定)。
 ```ruby
 @out = FmrbMidi.serial_device
 @out.note_on(60) if @out
@@ -128,9 +128,9 @@ nil のまま使うと NoMethodError なので、必ず確かめる。つなぐ�
 
 <pre class="fmrb-sig"><code>scheduler() -&gt; untyped</code></pre>
 
-音の時間割を預かる係を返す
+音のスケジューラを返す
 
-曲の音は、時刻をつけて C の待ち行列へ渡され、タイマーがその時刻に送る。この係が**その行列**。アプリが見るのは有無だけで、中の `_` で始まるメソッドは使わない。**無ければ nil** (ホストの試験)。
+曲の音は、時刻をつけて C の待ち行列へ渡され、タイマーがその時刻に送る。返すのは**その待ち行列**。アプリが見るのは有無だけで、中の `_` で始まるメソッドは使わない。**無ければ nil** (ホストの試験)。
 ```ruby
 puts FmrbMidi.scheduler ? "yes" : "no"
 ```
@@ -153,7 +153,7 @@ end
 
 <pre class="fmrb-sig"><code>tick_delay(<a href="../Integer/">Integer</a> default_ms) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-寝てよい時間 (千分の一秒)
+寝てよい時間 (ミリ秒)
 
 渡した待ち時間と、予定した音の止め時までの短いほうを返す。
 `on_update` の戻り値にすると、短い音が長く鳴らない。返るのは ms。

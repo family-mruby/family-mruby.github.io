@@ -51,7 +51,7 @@ ms = @call.took_ms
 
 <pre class="fmrb-sig"><code>path() -&gt; <a href="../String/">String</a></code></pre>
 
-呼んだ道
+呼んだパス
 
 ```ruby
 p = @call.path

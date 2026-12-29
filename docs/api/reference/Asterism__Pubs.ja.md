@@ -62,7 +62,7 @@ Asterism::Pubs.entry(
 
 <pre class="fmrb-sig"><code>path(<a href="../String/">String</a> node, <a href="../String/">String</a> app, <a href="../String/">String</a> entry) -&gt; <a href="../String/">String</a>?</code></pre>
 
-宣言の項目から道を作る
+宣言の項目からパスを作る
 
 `path("n", "app", "imu")` は "n/app/imu"、共有はその項目がそのまま
 (端末は項目の中)。項目が正しくなければ nil。

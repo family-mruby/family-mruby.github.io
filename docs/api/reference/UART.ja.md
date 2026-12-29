@@ -16,12 +16,12 @@
 | NARYA v4 (P4-Nano) | 1・2・3・4 | 拡張のピンヘッダ |
 | AtomS3R・StickS3・StopWatch | 1・2 | Grove |
 | NARYA v3 | 2 | GROVE 2 の 47・48 |
-| Linux sim | 2 (偽物) | 47・48 など |
+| Linux sim | 2 (模擬) | 47・48 など |
 
 UART0 (コンソール) と NARYA v3 の UART1 (描画側とのリンク) は本体の物で、開くと IOError。ブラウザ版・ネイティブ版には UART が無く、開くと IOError ("not available in this environment")。ピンは GPIO と同じ表で守る: システムのピン・ほかのアプリや I2C が使っているピンは IOError。
 **シリアルの MIDI 出力と同時には使えない** (MIDI は一度開くと再起動まで UART2 と TX のピンを持つ)。アプリが終わると本体が閉じる。
 
-Linux sim の UART は偽物: 書いた物がそのまま読める (ループバック)。プロジェクトの直下に
+Linux sim の UART は模擬: 書いた物がそのまま読める (ループバック)。プロジェクトの直下に
 `uart2_in.fifo`・`uart2_out.fifo` があれば、そちらから読み、そちらへ書く。
 ```ruby
 # 番号とピンは例 (Tab5 の Grove)
@@ -38,8 +38,8 @@ line = u.gets   # 来ていなければ nil
 | <span class="fmrb-name">`PARITY_NONE`</span> | [`Integer`](Integer.md) | パリティ無し |
 | <span class="fmrb-name">`PARITY_EVEN`</span> | [`Integer`](Integer.md) | 偶数パリティ |
 | <span class="fmrb-name">`PARITY_ODD`</span> | [`Integer`](Integer.md) | 奇数パリティ |
-| <span class="fmrb-name">`FLOW_CONTROL_NONE`</span> | [`Integer`](Integer.md) | 流れの制御なし (使えるのはこれだけ) |
-| <span class="fmrb-name">`FLOW_CONTROL_RTS_CTS`</span> | [`Integer`](Integer.md) | RTS/CTS の流れの制御 (この端末では使えない) |
+| <span class="fmrb-name">`FLOW_CONTROL_NONE`</span> | [`Integer`](Integer.md) | フロー制御なし (使えるのはこれだけ) |
+| <span class="fmrb-name">`FLOW_CONTROL_RTS_CTS`</span> | [`Integer`](Integer.md) | RTS/CTS のフロー制御 (この端末では使えない) |
 | <span class="fmrb-name">`WRITE_MAX`</span> | [`Integer`](Integer.md) | 1 回の FmrbUart.write の上限 (バイト) |
 
 ## クラスメソッド
@@ -65,10 +65,10 @@ UART を開く
 `unit:` は番号 (`2`) か上流の名前 (`:ESP32_UART2`)。`txd_pin:`・`rxd_pin:` は GPIO の番号で、片方だけなら -1 (受けるだけ・送るだけ)。省略したときの値: `baudrate: 9600`、`data_bits: 8`、
 `stop_bits: 1`、`parity: PARITY_NONE`、`rx_buffer_size: 4096`。`rts_pin:`・`cts_pin:` は使わない。
 
-受けたバイトは開いている間だけ取る受信の箱 (`rx_buffer_size` バイト、16〜16384 の 2 のべき乗、
-PSRAM) に入る。箱が一杯のときに届いたバイトは捨て、`dropped` で数える。
+受けたバイトは開いている間だけ確保する受信バッファ (`rx_buffer_size` バイト、16〜16384 の 2 のべき乗、
+PSRAM) に入る。バッファが一杯のときに届いたバイトは捨て、`dropped` で数える。
 
-間違った引数は ArgumentError: 知らない名前 ("unknown unit")、その機種に無い番号・ピン、ピンが両方 -1、TX と RX が同じ、速さが 300〜5000000 の外、形式の誤り、箱の大きさ、
+間違った引数は ArgumentError: 知らない名前 ("unknown unit")、その機種に無い番号・ピン、ピンが両方 -1、TX と RX が同じ、速さが 300〜5000000 の外、形式の誤り、バッファの大きさ、
 `FLOW_CONTROL_NONE` 以外。開けないときは IOError で理由が付く: 本体の番号
 ("UART0 is used by the system")、ほかのアプリが開いている、MIDI が使っている、システムのピン、入力だけの線 (チップの割り込みの線) を TX にした、ピンが使用中、この環境に無い。同じアプリが同じ番号を開き直すと、前の物を閉じてから開く (前の物は閉じた物になり、読み書きは IOError ("closed"))。
 ```ruby
@@ -83,7 +83,7 @@ u = UART.new(unit: 2, txd_pin: 47,
 
 <pre class="fmrb-sig"><code>baudrate() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-速さ (ボー)
+ボーレート
 
 `UART.new` で頼んだ値か、`setmode` で変えた後の値。
 ```ruby
@@ -127,7 +127,7 @@ u.puts "AT"
 速さと形式をまとめて変える
 
 渡した物だけを変える。ただし形式 (`data_bits`・`stop_bits`・`parity`) は省くと
-8・1・`PARITY_NONE` に戻る (上流と同じ)。流れの制御は `FLOW_CONTROL_NONE` だけ。速さが 300〜5000000 の外なら ArgumentError。
+8・1・`PARITY_NONE` に戻る (上流と同じ)。フロー制御は `FLOW_CONTROL_NONE` だけ。速さが 300〜5000000 の外なら ArgumentError。
 ```ruby
 u.setmode(baudrate: 9600)
 ```
@@ -140,7 +140,7 @@ u.setmode(baudrate: 9600)
   <a href="../Integer/">Integer</a> cts_pin
 ) -&gt; nil</code></pre>
 
-流れの制御を決める (無しだけ)
+フロー制御を決める (無しだけ)
 
 `FLOW_CONTROL_NONE` のときだけ通る。ほかは ArgumentError。
 ```ruby
@@ -199,9 +199,9 @@ b = u.getbyte
 
 <pre class="fmrb-sig"><code>ungetbyte(<a href="../Integer/">Integer</a> byte) -&gt; nil</code></pre>
 
-1 バイトを受信の箱の先頭へ戻す
+1 バイトを受信バッファの先頭へ戻す
 
-下の 8 ビットだけを戻す。次の `getbyte`・`read` がそれを返す。箱が一杯なら IOError
+下の 8 ビットだけを戻す。次の `getbyte`・`read` がそれを返す。バッファが一杯なら IOError
 ("rx buffer is full")。nil を返す。
 ```ruby
 u.ungetbyte(0x41)
@@ -223,7 +223,7 @@ n = u.bytes_available
 
 1 行読む ("\n" まで、待たない)
 
-`"\n"` が届いていれば、それを含めた 1 行。まだなら nil (取らない)。`line_ending` によらず区切りは `"\n"`。受信の箱より長い行は返らない (箱が一杯になり、後のバイトが捨てられる)。
+`"\n"` が届いていれば、それを含めた 1 行。まだなら nil (取らない)。`line_ending` によらず区切りは `"\n"`。受信バッファより長い行は返らない (バッファが一杯になり、後のバイトが捨てられる)。
 ```ruby
 line = u.gets
 ```
@@ -265,7 +265,7 @@ u.flush
 
 <pre class="fmrb-sig"><code>clear_rx_buffer() -&gt; UART</code></pre>
 
-受信の箱を空にする
+受信バッファを空にする
 
 ```ruby
 u.clear_rx_buffer
@@ -275,9 +275,9 @@ u.clear_rx_buffer
 
 <pre class="fmrb-sig"><code>clear_tx_buffer() -&gt; UART</code></pre>
 
-送信の箱を空にする (何もしない)
+送信バッファを空にする (何もしない)
 
-一度渡したバイトは取り消せない (上流の ESP32 版と同じ)。
+一度渡したバイトは取り消せない (上流の ESP32 向けの実装と同じ)。
 ```ruby
 u.clear_tx_buffer
 ```
@@ -298,7 +298,7 @@ u.break(0.05)   # 50 ms
 
 <pre class="fmrb-sig"><code>dropped() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-受信の箱が一杯で捨てたバイト数
+受信バッファが一杯で捨てたバイト数
 
 開いてからの合計。増えるなら、もっと頻繁に読むか `rx_buffer_size` を大きくする。
 ```ruby

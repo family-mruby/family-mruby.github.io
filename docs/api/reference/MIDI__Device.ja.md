@@ -220,7 +220,7 @@ dev.reset_all_controllers(channel: 0)
 
 拍を知らせる合図を送る
 
-外の機械と拍を合わせるとき、四分音符あたり 24 回送る。
+外の機器と拍を合わせるとき、四分音符あたり 24 回送る。
 ```ruby
 dev.send_clock
 ```

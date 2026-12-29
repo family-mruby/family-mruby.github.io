@@ -128,7 +128,7 @@ end
 サービスを提供する
 
 要求が来るたびに、**Node#poll の中で**ブロックが要求 (`type::Request`)
-を受けて、答え (`type::Response` か欄の Hash) を返す。`depth:` (省略すると 8)、
+を受けて、答え (`type::Response` かフィールドの Hash) を返す。`depth:` (省略すると 8)、
 `qos:` (省略すると DEFAULT_QOS)。ブロックが無いと ArgumentError。ブロックが例外を出すとその要求には答えず、例外は poll から出る。
 ```ruby
 add = Asterism::ROS.require_type(
@@ -168,11 +168,11 @@ cli = node.client("/add", add)
 
 サービスを 1 回呼んで答えを待つ
 
-`node.call("/add", add, a: 2, b: 3)`。要求は欄をキーワードで渡すか、
+`node.call("/add", add, a: 2, b: 3)`。要求はフィールドをキーワードで渡すか、
 Hash かメッセージを位置引数か `request:` で渡す。待ち時間は `timeout:`
 (秒) か `timeout_ms:` (省略すると 2 秒)。Client はサービスの名前ごとに
 1 つ作って覚える。**答えが来るまでアプリは止まる**が、その間もこのノードのサービスには答える (subscribe と every のブロックは動かない)。時間内に答えが無ければ Asterism::ROS::TimeoutError、セッションが閉じていれば
-Asterism::Zenoh::ClosedError。要求の欄が timeout や timeout_ms という名前なら
+Asterism::Zenoh::ClosedError。要求のフィールドが timeout や timeout_ms という名前なら
 `request: { ... }` で渡す。
 ```ruby
 r = node.call("/add", add,

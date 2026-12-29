@@ -6,9 +6,9 @@
 
 `FmrbMidi.device(self)` が作る。
 
-APU の声は 4 つ (矩形波 2・三角波・ノイズ) で、1 つの声は 1 度に
+APU のボイスは 4 つ (矩形波 2・三角波・ノイズ) で、1 つのボイスは 1 度に
 1 つの音しか出せない。channel 0・1・2・9 が順に矩形波 1・2・三角波・ノイズに当たり、**ほかの channel は鳴らない** (`map_channel`・`auto_map`
-で変える)。楽器の指定・ピッチベンド・SysEx は受けて捨てる。声は SUB 側の APU を使うので、`play_slot` の SUB の効果音とぶつかる。
+で変える)。楽器の指定・ピッチベンド・SysEx は受けて捨てる。ボイスは SUB 側の APU を使うので、`play_slot` の SUB の効果音とぶつかる。
 
 ## クラスメソッド
 
@@ -33,7 +33,7 @@ apu = FmrbMidi::ApuTransport.new(audio)
 
 音を鳴らす
 
-`MIDI::Device#note_on` を通さない直接の形。channel に声が割り当ててなければ何もせず nil。同じ声に重ねると新しい音が鳴り、離すと押さえたままの前の音へ戻る。
+`MIDI::Device#note_on` を通さない直接の形。channel にボイスが割り当ててなければ何もせず nil。同じボイスに重ねると新しい音が鳴り、離すと押さえたままの前の音へ戻る。
 ```ruby
 apu.note_on(0, 60, 100)
 ```
@@ -44,7 +44,7 @@ apu.note_on(0, 60, 100)
 
 音を止める
 
-声が割り当ててない channel や、今鳴っていない音なら nil。
+ボイスが割り当ててない channel や、今鳴っていない音なら nil。
 ```ruby
 apu.note_off(0, 60)
 ```
@@ -56,7 +56,7 @@ apu.note_off(0, 60)
 同じ瞬間の音をひとまとめにし始める
 
 和音のように**同じ瞬間の複数のメッセージ**を送る前に呼び、送り終えたら
-`flush_voices`。間は声の状態だけが変わり、`flush_voices` が各声の最後の状態を 1 度だけ送る (和音の内側の音が順に鳴るのを防ぐ)。
+`flush_voices`。間はボイスの状態だけが変わり、`flush_voices` が各ボイスの最後の状態を 1 度だけ送る (和音の内側の音が順に鳴るのを防ぐ)。
 `due_us` (省略すると今) は `FmrbMidi.now_us` の時計の時刻で、その時刻に送る。**閉じ忘れると以後の音が鳴らない**ので、`FmrbMidi.tick` が毎回閉じる。すでに開いていれば何もしない。`owner` (省略すると 0) は待ち行列に入れる分に付ける持ち主の番号で、プレーヤーが自分の分だけを捨てるのに使う (プレーヤーが自分で渡す)。
 ```ruby
 apu.defer_voices
@@ -90,7 +90,7 @@ apu.flush_voices
 
 <pre class="fmrb-sig"><code>auto_map(<a href="../Hash/">Hash</a> usage) -&gt; <a href="../Array/">Array</a></code></pre>
 
-曲の使い方から声を割り当てる
+曲の使い方からボイスを割り当てる
 
 `SmfPlayer#channel_usage` の結果を渡す。channel 9 はノイズ、音符が多い上位 3 つが平均の高さの高い順に矩形波 1・2・三角波になる。
 **それまでの割り当ては全部消える**。usage が空だと全 channel が鳴らなくなる。戻りは新しい割り当て。
@@ -103,7 +103,7 @@ usage = @smf.channel_usage
 
 <pre class="fmrb-sig"><code>map_channel(<a href="../Integer/">Integer</a> channel, untyped voice) -&gt; <a href="../Integer/">Integer</a>?</code></pre>
 
-channel を声に結びつける
+channel をボイスに結びつける
 
 voice は `:pulse1` `:pulse2` `:triangle` `:noise` か 0〜3、nil ならその channel は鳴らさない。channel は 0〜15 の整数で、そうでなければ何もせず nil。その channel で鳴っていた音は止まる。
 ```ruby

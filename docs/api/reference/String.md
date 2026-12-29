@@ -1255,7 +1255,7 @@ w, h = data.unpack("nn")
 
 <pre class="fmrb-sig"><code>unpack1(String template) -&gt; untyped</code></pre>
 
-Decode just the first value
+Decode the first value
 
 ```ruby
 "\x01\x02".unpack1("n")  #=> 258

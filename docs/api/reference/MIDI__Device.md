@@ -1,6 +1,6 @@
 # MIDI::Device
 
-A sender for sound; send notes and tones to it
+Plays sound; send notes and tones to it
 
 How to use it: [MIDI](../midi.md).
 

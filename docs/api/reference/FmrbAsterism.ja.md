@@ -95,8 +95,8 @@ n = FmrbAsterism.saved_name
 
 表示の名前を保存する
 
-前後の空白を除いて config.toml の name に書き、このプログラムの名乗りの既定
-(Asterism.profile_defaults) にも入れる。nil か "" で消す。接続中なら変更がネットワークに流れる。名乗りの Hash を返す。名乗りが受け付けない名前
+前後の空白を除いて config.toml の name に書き、このプログラムのプロフィールの既定
+(Asterism.profile_defaults) にも入れる。nil か "" で消す。接続中なら変更がネットワークに流れる。プロフィールの Hash を返す。プロフィールが受け付けない名前
 (64 バイトを超える) は ArgumentError で、ファイルは変わらない。
 ```ruby
 FmrbAsterism.save_name("Rover")

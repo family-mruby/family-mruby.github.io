@@ -20,7 +20,7 @@
 `transparent_color:` の色の画素が抜ける。**0 以外の色**は、Modern の
 ESP32・Linux 版・ブラウザ版では 3.5.3 より後のファームで効き、それまでは
 0 しか抜けない (sim と Retro は前から効く)。0 以外を使うアプリは
-.app.toml の `app_min_os` を 3.5.3 より後の版にする。
+.app.toml の `app_min_os` を 3.5.3 より後のバージョンにする。
 ```ruby
 img = SpriteImage.new(gfx,
       width: 16, height: 16,
@@ -88,7 +88,7 @@ img.use_transparent?
 
 透ける色を替える
 
-これから置く・押すとき color の画素が抜ける。use に false を渡すと全部の画素を描く。前に頼んだ描画は前の色のまま。0 以外の色がスプライトで効く版は `SpriteImage.new` の説明。
+これから置く・押すとき color の画素が抜ける。use に false を渡すと全部の画素を描く。前に頼んだ描画は前の色のまま。0 以外の色がスプライトで効くファームのバージョンは `SpriteImage.new` の説明。
 ```ruby
 img.set_transparent(0xE3)
 img.set_transparent(0, false)

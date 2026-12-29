@@ -30,7 +30,7 @@ Cut a text to fit a width in pixels
 
 **A text that fits comes back unchanged.** Only when it has to be cut
 is the third argument appended as a mark ("…", ".."), with room kept
-for it; without a mark the text is just cut. The fourth argument is the
+for it; without a mark the text is cut. The fourth argument is the
 mark's width in pixels (nil measures it), the fifth the font to measure
 with (nil means the current one).
 

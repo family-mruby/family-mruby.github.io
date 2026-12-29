@@ -42,7 +42,7 @@ m = call.method
 
 <pre class="fmrb-sig"><code>verified() -&gt; (:claimed | :local)</code></pre>
 
-呼んだ人を確かめた程度
+呼んだ側の名前を確認した程度
 
 :claimed は呼んだ側が自分で名乗った名前 (名前を確かにするのはルータのアクセス制御)。:local は同じアプリの中からの呼び出し。
 ```ruby

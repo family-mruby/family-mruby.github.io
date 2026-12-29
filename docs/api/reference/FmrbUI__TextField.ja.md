@@ -22,7 +22,7 @@ s = field.field_text
 
 <pre class="fmrb-sig"><code>focused?() -&gt; bool</code></pre>
 
-焦点があるか
+フォーカスがあるか
 
 ```ruby
 draw_caret if field.focused?

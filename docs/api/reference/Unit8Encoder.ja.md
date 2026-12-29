@@ -123,7 +123,7 @@ enc.set_all_led_color(0)
 
 <pre class="fmrb-sig"><code>firmware_version() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-機器のファームの版
+機器のファームのバージョン
 
 ```ruby
 enc.firmware_version

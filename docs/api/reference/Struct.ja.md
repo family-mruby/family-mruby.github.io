@@ -1,8 +1,8 @@
 # Struct
 
-名前つきの欄を持つクラスを作る
+名前つきのフィールドを持つクラスを作る
 
-`Struct.new(:x, :y)` が新しいクラスを返す。欄は読み書きできる (読むだけなら `Data`)。ブロックを渡すとメソッドを足せる。
+`Struct.new(:x, :y)` が新しいクラスを返す。フィールドは読み書きできる (読み取り専用なら `Data`)。ブロックを渡すとメソッドを足せる。
 ```ruby
 Point = Struct.new(:x, :y)
 pt = Point.new(1, 2)
@@ -16,7 +16,7 @@ pt.to_a  #=> [2, 2]
 
 <pre class="fmrb-sig"><code>new(*<a href="../Symbol/">Symbol</a> fields, ?keyword_init: bool) ?{ () -&gt; untyped } -&gt; <a href="../Class/">Class</a></code></pre>
 
-欄の名前からクラスを作る
+フィールドの名前からクラスを作る
 
 `keyword_init: true` で `new(x: 1, y: 2)` の形にする。
 ```ruby
@@ -31,7 +31,7 @@ Cfg = Struct.new(:w, :h,
 
 <pre class="fmrb-sig"><code>members() -&gt; <a href="../Array/">Array</a>[<a href="../Symbol/">Symbol</a>]</code></pre>
 
-欄の名前の配列
+フィールドの名前の配列
 
 ```ruby
 pt.members  #=> [:x, :y]
@@ -41,7 +41,7 @@ pt.members  #=> [:x, :y]
 
 <pre class="fmrb-sig"><code>to_a() -&gt; <a href="../Array/">Array</a>[untyped]</code></pre>
 
-欄の値の配列
+フィールドの値の配列
 
 ```ruby
 x, y = pt.to_a
@@ -51,7 +51,7 @@ x, y = pt.to_a
 
 <pre class="fmrb-sig"><code>values() -&gt; <a href="../Array/">Array</a>[untyped]</code></pre>
 
-欄の値の配列 (to_a と同じ)
+フィールドの値の配列 (to_a と同じ)
 
 ```ruby
 pt.values
@@ -61,7 +61,7 @@ pt.values
 
 <pre class="fmrb-sig"><code>to_h() ?{ (<a href="../Symbol/">Symbol</a> name, untyped value) -&gt; <a href="../Array/">Array</a>[untyped] } -&gt; <a href="../Hash/">Hash</a>[<a href="../Symbol/">Symbol</a>, untyped]</code></pre>
 
-欄の名前と値のハッシュ
+フィールドの名前と値のハッシュ
 
 ```ruby
 pt.to_h  #=> {x: 1, y: 2}
@@ -71,7 +71,7 @@ pt.to_h  #=> {x: 1, y: 2}
 
 <pre class="fmrb-sig"><code>[](<a href="../Symbol/">Symbol</a> | <a href="../String/">String</a> | <a href="../Integer/">Integer</a> field) -&gt; untyped</code></pre>
 
-名前か位置で欄を読む
+名前か位置でフィールドを読む
 
 ```ruby
 pt[:x]
@@ -82,7 +82,7 @@ pt[0]
 
 <pre class="fmrb-sig"><code>[]=(<a href="../Symbol/">Symbol</a> | <a href="../String/">String</a> | <a href="../Integer/">Integer</a> field, untyped value) -&gt; untyped</code></pre>
 
-名前か位置で欄に書く
+名前か位置でフィールドに書く
 
 ```ruby
 pt[:x] = 5
@@ -92,7 +92,7 @@ pt[:x] = 5
 
 <pre class="fmrb-sig"><code>each() { (untyped value) -&gt; untyped } -&gt; self</code></pre>
 
-欄の値を順に渡す
+フィールドの値を順に渡す
 
 ```ruby
 pt.each { |v| p v }
@@ -102,7 +102,7 @@ pt.each { |v| p v }
 
 <pre class="fmrb-sig"><code>size() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-欄の数
+フィールドの数
 
 ```ruby
 pt.size  #=> 2
@@ -112,7 +112,7 @@ pt.size  #=> 2
 
 <pre class="fmrb-sig"><code>==(untyped other) -&gt; bool</code></pre>
 
-全部の欄が == か
+全部のフィールドが == か
 
 ```ruby
 Point.new(1, 2) == Point.new(1, 2)

@@ -4,7 +4,7 @@
 
 使い方は [ネットワーク](../network.md) のページにあります。
 
-型ごとに ROS_NAME・欄ごとの読み書きができる。欄は Hash か型の `new(欄: 値)` で渡せる (書かない欄は既定の値、知らない欄は ArgumentError)。パターンマッチでも読める (`case m in { x: }`)。
+型ごとに ROS_NAME・フィールドごとの読み書きができる。フィールドは Hash か型の `new(フィールド: 値)` で渡せる (書かないフィールドは既定の値、知らないフィールドは ArgumentError)。パターンマッチでも読める (`case m in { x: }`)。
 
 ## クラスメソッド
 
@@ -14,7 +14,7 @@
 
 メッセージにする
 
-nil は全部既定、Hash は欄 (キーは Symbol か String。書かない欄は既定、知らない欄は ArgumentError)、同じ型のメッセージならそのまま返す。
+nil は全部既定、Hash はフィールド (キーは Symbol か String。書かないフィールドは既定、知らないフィールドは ArgumentError)、同じ型のメッセージならそのまま返す。
 Hash でもメッセージでもなければ TypeError。生成した型 (`require_type` が返す)
 のクラスメソッド。
 ```ruby
@@ -50,7 +50,7 @@ m = t.decode(b)
 
 <pre class="fmrb-sig"><code>to_h() -&gt; <a href="../Hash/">Hash</a></code></pre>
 
-欄の Hash にする
+フィールドの Hash にする
 
 ```ruby
 h = m.to_h
@@ -71,7 +71,7 @@ case m in { data: d } then show(d) end
 
 <pre class="fmrb-sig"><code>==(untyped other) -&gt; bool</code></pre>
 
-同じ型で欄が同じか
+同じ型でフィールドが同じか
 
 ```ruby
 same = m1 == m2

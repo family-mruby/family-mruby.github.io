@@ -106,7 +106,7 @@ end
 
 list の省略なしの形 (名前を改行でつなぐ)
 
-名前を "\n" でつないだ 1 つの文字列 (最後の名前の後にも "\n")。ディレクトリの名前は後ろに "/"。読めないときは nil。包みは list (配列にする)。
+名前を "\n" でつないだ 1 つの文字列 (最後の名前の後にも "\n")。ディレクトリの名前は後ろに "/"。読めないときは nil。ラッパーは list (配列にする)。
 
 ### FmrbFile.path_read_only?
 
@@ -123,7 +123,7 @@ FmrbFile.path_read_only?("/mnt/root/etc/hostname")
 
 <pre class="fmrb-sig"><code>secret_path?(<a href="../String/">String</a> path) -&gt; bool</code></pre>
 
-遠くから読ませない鍵の場所か
+遠隔から読ませない鍵の場所か
 
 WiFi のパスワード (wifi.toml)・API の鍵 (secrets.toml) と、/home/asterism の中すべて
 (フォルダとその config.toml も) で true。WiFi の遠隔操作と BLE の設定と同じ決まりで、パスは file HAL の読み方で見る ("/flash/..." は "/" と同じ、".." を含むと true)。相対パスや "." は先に絶対パスへ直してから渡す。

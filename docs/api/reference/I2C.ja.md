@@ -4,7 +4,7 @@ I2C の機器と話す
 
 使い方は [ハードウェア制御](../peripherals.md) のページにあります。
 
-`I2C.new` で線を開き、`write` と `read` でバイトを送り受ける。7 ビットのアドレスで話す。
+`I2C.new` でバスを開き、`write` と `read` でバイトを送り受ける。7 ビットのアドレスで話す。
 **ユニットは `:ESP32_I2C0` と `:ESP32_I2C1` だけ**。ピンは `FmrbHw::PIN_I2C1_SDA`・`PIN_I2C1_SCL`
 を使う。**失敗はすべて IOError**。
 ```ruby
@@ -32,7 +32,7 @@ i2c = I2C.new(unit: :ESP32_I2C1,
   ?timeout: <a href="../Integer/">Integer</a>
 ) -&gt; I2C</code></pre>
 
-I2C の線を開く
+I2C のバスを開く
 
 `unit:` は必須 (`:ESP32_I2C0` か `:ESP32_I2C1`。文字列でもよい)。`frequency:` (省略すると 100000 Hz)、
 `sda_pin:`・`scl_pin:` (省略すると -1)、`timeout:` (省略すると 500。以後の `read`・`write` の待ちの既定、ms)。
@@ -41,7 +41,7 @@ I2C の線を開く
 知らないユニット名は "Invalid I2C unit: 名前"、**すでに別のアプリが持っている**は
 "I2C unit 名前 is in use by another app"、**画面を持つ機種で I2C1 に別のピンを渡した**は
 "I2C unit 名前 is fixed to other pins on this board (not SDA n / SCL n)"、画面の準備前は
-"I2C unit 名前 is not ready yet"、そのピンで線を始められなかったは
+"I2C unit 名前 is not ready yet"、そのピンでバスを始められなかったは
 "I2C unit 名前 did not start on SDA n / SCL n"。画面を持つ機種 (Tab5・NARYA v4・AtomS3R) の
 I2C1 は本体の配線に固定で、`FmrbHw::PIN_I2C1_SDA`・`PIN_I2C1_SCL` 以外は断られる。
 `frequency:` は開くときには調べない。ピンの台帳 (`FmrbHw.pin_status`) も見ない。
@@ -110,7 +110,7 @@ i2c.scan
 
 <pre class="fmrb-sig"><code>close() -&gt; nil</code></pre>
 
-線を手放す
+バスを手放す
 
 持っていたピンとユニットの所有を手放す (**バスそのものは閉じず残る**ので、同じアプリでも別のアプリでも、続けて `I2C.new` で開き直せる)。nil を返し、失敗しても例外にしない。
 ```ruby

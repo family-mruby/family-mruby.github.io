@@ -6,7 +6,7 @@
 
 継承元: [`FmrbUI::Widget`](FmrbUI__Widget.md)
 
-一覧のことは何も知らず、全部の数・見える数・今の位置の 3 つの整数だけで動きます。位置を持つのはアプリで、バーは写しです。`FmrbUI#scrollbar` で作り、値の出し入れは `FmrbUI#set_value` / `set_range` でもできます。
+全部の数・見える数・今の位置の 3 つの整数で動きます。位置を持つのはアプリで、バーは写しです。`FmrbUI#scrollbar` で作り、値の出し入れは `FmrbUI#set_value` / `set_range` でもできます。
 
 ## インスタンスメソッド
 

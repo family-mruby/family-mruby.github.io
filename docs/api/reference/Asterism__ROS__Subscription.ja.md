@@ -15,8 +15,8 @@ each_pending() -&gt; <a href="../Array/">Array</a>[<a href="../Array/">Array</a>
 
 溜まったメッセージを取り出す
 
-復号した `[メッセージ, 添え物]` を 1 つずつブロックに渡し、数を返す。ブロックが無ければ `[[msg, info], ...]` の Array。添え物は
-Asterism::ROS::Attachment (無ければ nil)。復号できないものは数えて
+デコードした `[メッセージ, アタッチメント]` を 1 つずつブロックに渡し、数を返す。ブロックが無ければ `[[msg, info], ...]` の Array。アタッチメントは
+Asterism::ROS::Attachment (無ければ nil)。デコードできないものは数えて
 (errors) 捨てる。
 ```ruby
 sub.each_pending do |m, info|
@@ -58,7 +58,7 @@ n = sub.dropped
 
 <pre class="fmrb-sig"><code>errors() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-復号できなかった数
+デコードできなかった数
 
 ```ruby
 n = sub.errors

@@ -23,9 +23,9 @@ link.conn で得る。
 name はオブジェクトの名前で、ほかの端末からは
 "<この端末>/<アプリ>/<name>" で呼ばれる。
 **methods: はキーワードで渡す**: 呼んでよいメソッドの名前と引数の数の Hash
-({ post: 1 }。数は呼ばれる前に確かめる、-1 は何個でも) か、名前の Array。並べたメソッドだけが呼べる。obj にそのメソッドが無いと ArgumentError。公開したメソッドは update の中で呼ばれる。メソッドが例外を出すと、呼んだ側に RemoteError で届く。
+({ post: 1 }。数は呼ばれる前に確認する、-1 は何個でも) か、名前の Array。並べたメソッドだけが呼べる。obj にそのメソッドが無いと ArgumentError。公開したメソッドは update の中で呼ばれる。メソッドが例外を出すと、呼んだ側に RemoteError で届く。
 `caller:` (省略すると渡さない) に :from のようなキーワード名を渡すと、呼ぶたびに呼んだ端末の名前がそのキーワードで公開メソッドに渡る。
-`doc:` (省略すると無し) はオブジェクトの説明 (2048 バイトまで)。戻り値は公開した道 ("node/app/name")。link_up の中で呼ぶ。
+`doc:` (省略すると無し) はオブジェクトの説明 (2048 バイトまで)。戻り値は公開したパス ("node/app/name")。link_up の中で呼ぶ。
 ```ruby
 def link_up(link)
   link.conn.expose("board", self,
@@ -99,7 +99,7 @@ list = @link.conn.apps("*/talk")
 
 <pre class="fmrb-sig"><code>path() -&gt; <a href="../String/">String</a></code></pre>
 
-この端末/アプリの道
+この端末/アプリのパス
 
 ```ruby
 me = @link.conn.path
@@ -455,10 +455,10 @@ conn.off_app_leave(h)
   ?icon: <a href="../String/">String</a>?
 ) -&gt; <a href="../Hash/">Hash</a></code></pre>
 
-この端末の名乗り (種類・名前・アイコン)
+この端末のプロフィール (種類・名前など)
 
 キーワードを渡すとその項目を変えて、全体を返す。渡さなければ今のものを返す。`kind:` (Symbol か String。nil で既定へ戻す)、`name:`・`host:`
-(String。nil で外す)、`icon:` (PNG のバイト列。nil でアイコン無し)。受け付けないものは ArgumentError。名乗りは端末のもので、同じ端末のほかの接続にも効く。変えると流れる。
+(String。nil で外す)、`icon:` (PNG のバイト列。nil でアイコン無し)。受け付けないものは ArgumentError。プロフィールは端末のもので、同じ端末のほかの接続にも効く。変えると流れる。
 ```ruby
 conn.profile(name: "Rover")
 ```
@@ -472,7 +472,7 @@ conn.profile(name: "Rover")
   ?timeout_ms: <a href="../Integer/">Integer</a>?
 ) -&gt; <a href="../Hash/">Hash</a>?</code></pre>
 
-ほかの端末の名乗りを読む
+ほかの端末のプロフィールを読む
 
 答えを待つ (既定 2 秒。`timeout:` は秒、`timeout_ms:` はミリ秒)。
 `icon: false` でアイコンのバイト列を省く (icon_hash は付く)。つながっていないと Asterism::Disconnected。自分の端末は問い合わせない。
@@ -489,9 +489,9 @@ name = p["name"] if p
   ?timeout_ms: <a href="../Integer/">Integer</a>?
 ) -&gt; <a href="../Integer/">Integer</a>?</code></pre>
 
-端末やアプリが話す通信の版
+端末やアプリのプロトコルのバージョン
 
-"端末/アプリ" を渡すとそのアプリの版 (まだ見えていなければ nil)。端末だけなら、そのアプリの版の一番低いもの。アプリが見えない端末は名乗りに聞く (答えなければ nil、版が書いてなければ 0)。自分の版は
+"端末/アプリ" を渡すとそのアプリのバージョン (まだ見えていなければ nil)。端末だけなら、そのアプリのバージョンの一番低いもの。アプリが見えない端末はプロフィールに聞く (答えなければ nil、バージョンが書いてなければ 0)。自分のバージョンは
 Asterism::PROTOCOL。
 ```ruby
 v = conn.protocol_of("n/app")
@@ -509,8 +509,8 @@ v = conn.protocol_of("n/app")
 
 name は "mygame/board.strokes" のような名前。fields は
 `[[名前, 型], ...]` で、型は名前 (組み込みの "vector3"、基本の "int"
-"float" "str" "bin" "bool" "any"、別の自分の型。末尾に "[]" で配列)。値は欄の名前をキーにした Hash で、名前は短いほど値が小さい。
-`desc:` (省略すると無し) は説明。同じ名前は置き換わる。つながりが閉じても残る。送った定義 ({"f" => ..., "d" => ...}) を返す。数を型にしたり不正な欄だと ArgumentError。publish の `type:` に名前を渡す。
+"float" "str" "bin" "bool" "any"、別の自分の型。末尾に "[]" で配列)。値はフィールドの名前をキーにした Hash で、名前は短いほど値が小さい。
+`desc:` (省略すると無し) は説明。同じ名前は置き換わる。つながりが閉じても残る。送った定義 ({"f" => ..., "d" => ...}) を返す。数を型にしたり不正なフィールドだと ArgumentError。publish の `type:` に名前を渡す。
 ```ruby
 conn.define_type("g/pt",
   [["x", "int"], ["y", "int"]])
@@ -544,7 +544,7 @@ t = @link.conn.pubs_of("n", "app")
 
 ほかのアプリの自分の型を読む
 
-`{型の名前 => {"f" => [[欄, 型], ...], "d" => 説明}}`。無ければ {}、答えが無ければ nil。待ち方は pubs_of と同じ。
+`{型の名前 => {"f" => [[フィールド, 型], ...], "d" => 説明}}`。無ければ {}、答えが無ければ nil。待ち方は pubs_of と同じ。
 ```ruby
 t = @link.conn.types_of("n", "app")
 ```
@@ -560,7 +560,7 @@ t = @link.conn.types_of("n", "app")
 共有の場所に値を出しているアプリを探す
 
 path は "@shared/<名前>" か "<端末>/@shared/<名前>" (端末は * も可)。
-`{"端末/アプリ" => 宣言}` を返す (自分も入る)。誰もいなければ {}。全アプリの名乗りに一度に問い合わせて `timeout:` (秒、既定 2 秒) まで待つ (`timeout_ms:` はミリ秒)。共有の道でなければ ArgumentError、つながっていないと Asterism::Disconnected。
+`{"端末/アプリ" => 宣言}` を返す (自分も入る)。誰もいなければ {}。全アプリのプロフィールに一度に問い合わせて `timeout:` (秒、既定 2 秒) まで待つ (`timeout_ms:` はミリ秒)。共有のパスでなければ ArgumentError、つながっていないと Asterism::Disconnected。
 ```ruby
 who = conn.publishers_of(
   "@shared/lobby")

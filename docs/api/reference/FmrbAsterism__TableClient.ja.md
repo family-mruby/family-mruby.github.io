@@ -4,7 +4,7 @@
 
 使い方は [ネットワーク](../network.md) のページにあります。
 
-ゲームホスト (アプリ名 "games") が持つ卓の一覧を探し、卓に入り (join)、見え (view) を取り、卓を出る (leave)。つなぎ直しは中の Link が行い、ホストがネットワークから消えて戻る場合も扱う。
+ゲームホスト (アプリ名 "games") が持つ卓の一覧を探し、卓に入り (join)、ビュー (view) を取り、卓を出る (leave)。つなぎ直しは中の Link が行い、ホストがネットワークから消えて戻る場合も扱う。
 
 **使い方**: on_create で作り、on_update で毎回 `update` が true の間にゲーム自分の呼び出し (`proxy`) の答えを集め、その後 `update_view` を呼ぶ。
 on_destroy で `close`。
@@ -13,18 +13,18 @@ on_destroy で `close`。
 - `table_state(path, state)` 卓の状態 (Hash) の put が来た。一覧が覚える値を返す (tables[path])
 - `table_joined(reply)` join に token が返った (token は設定済み。続けて view を取りに行く)
 - `table_refused(why)` join が断られた (why はホストの言葉)・答えが無い (why が nil)。table は nil に戻る
-- `table_view(view)` 見え (Hash) が届いた無くてよい (持っていれば呼ぶ):
+- `table_view(view)` ビュー (Hash) が届いた無くてよい (持っていれば呼ぶ):
 - `table_link_up(link)` つながるたび (購読と on_join / on_leave は設定済み)
 - `table_link_down(link)` つなぎそこなった・切れた
 - `table_watch` つながっている間の update ごと (状態を読む前)
 - `tables_changed(added)` 卓が一覧に増えた (true)・ホストの卓が消えた (false)
 - `table_host_gone` 入っている卓のホストが去った
-- `table_host_back` そのホストが戻った (見えはまた取る)
-- `table_view_failed` 見えに答えが無かった
+- `table_host_back` そのホストが戻った (ビューはまた取る)
+- `table_view_failed` ビューに答えが無かった
 - `table_dropped` ホストが自分を知らなくなった。無いと leave する
-- `table_ask_view(px, token)` 見えの問い合わせを自分で出す (px は卓の async プロキシ)。Future を返す
+- `table_ask_view(px, token)` ビューの問い合わせを自分で出す (px は卓の async プロキシ)。Future を返す
 **卓から出る・忘れるとき、入る答えを待っていると、その答えは捨てられる**
-(次の join はすぐ出る)。見えの答えは、エラーでも「ホストはいる」の印になる。
+(次の join はすぐ出る)。ビューの答えは、エラーでも「ホストはいる」の印になる。
 
 ```ruby
 def on_create
@@ -48,11 +48,11 @@ end
 |---|---|---|
 | <span class="fmrb-name">`HOST_APP`</span> | [`String`](String.md) | ゲームホストのアプリ名の既定 |
 | <span class="fmrb-name">`CALL_TIMEOUT`</span> | [`Float`](Float.md) | 呼び出しの待ち時間の既定 (秒) |
-| <span class="fmrb-name">`VIEW_EVERY_MS`</span> | [`Integer`](Integer.md) | 見えを取り直す間隔の既定 (ms) |
+| <span class="fmrb-name">`VIEW_EVERY_MS`</span> | [`Integer`](Integer.md) | ビューを取り直す間隔の既定 (ms) |
 | <span class="fmrb-name">`LIST_EVERY_MS`</span> | [`Integer`](Integer.md) | 卓の一覧を取り直す間隔の既定 (ms) |
 | <span class="fmrb-name">`RESCAN_MS`</span> | [`Integer`](Integer.md) | 端末が来たあと卓を探し続ける時間の既定 (ms) |
 | <span class="fmrb-name">`RESCAN_STEP_MS`</span> | [`Integer`](Integer.md) | その間の探す間隔の既定 (ms) |
-| <span class="fmrb-name">`HOST_GONE_VIEW_MS`</span> | [`Integer`](Integer.md) | ホストが去っている間の見えの間隔の既定 (ms) |
+| <span class="fmrb-name">`HOST_GONE_VIEW_MS`</span> | [`Integer`](Integer.md) | ホストが去っている間のビューの間隔の既定 (ms) |
 
 ## クラスメソッド
 
@@ -104,9 +104,9 @@ end
 
 <pre class="fmrb-sig"><code>update_view(?<a href="../Integer/">Integer</a> now) -&gt; void</code></pre>
 
-見えを集めて、時が来たら取りに行く
+ビューを集めて、時が来たら取りに行く
 
-ゲーム自分の答えを集めたあとに呼ぶ。届いた見えを `table_view` に渡し、入っていて前の問い合わせが無く時が来ていれば、新しく問い合わせる。卓に入っていなければ何もしない。`now` (省略すると今の ms) はテスト用。
+ゲーム自分の答えを集めたあとに呼ぶ。届いたビューを `table_view` に渡し、入っていて前の問い合わせが無く時が来ていれば、新しく問い合わせる。卓に入っていなければ何もしない。`now` (省略すると今の ms) はテスト用。
 ```ruby
 @tc.update_view
 ```
@@ -199,9 +199,9 @@ k = @tc.kind
 
 <pre class="fmrb-sig"><code>tables() -&gt; <a href="../Hash/">Hash</a></code></pre>
 
-卓の一覧 (道 => 持っている値)
+卓の一覧 (パス => 持っている値)
 
-table_state が返した値 (まだ来ていなければ blank のコピー)。道は
+table_state が返した値 (まだ来ていなければ blank のコピー)。パスは
 "<ホスト>/games/<卓>"。
 ```ruby
 st = @tc.tables[@tc.table]
@@ -211,7 +211,7 @@ st = @tc.tables[@tc.table]
 
 <pre class="fmrb-sig"><code>table_list() -&gt; <a href="../Array/">Array</a>[<a href="../String/">String</a>]</code></pre>
 
-卓の道の一覧 (並べ替え済み)
+卓のパスの一覧 (並べ替え済み)
 
 ホストが去ると、その卓は消える。
 ```ruby
@@ -222,7 +222,7 @@ st = @tc.tables[@tc.table]
 
 <pre class="fmrb-sig"><code>table() -&gt; <a href="../String/">String</a>?</code></pre>
 
-入っている (入ろうとしている) 卓の道
+入っている (入ろうとしている) 卓のパス
 
 join した時点から決まり、leave・forget・断られた・答えが無いと nil に戻る。
 ```ruby
@@ -235,7 +235,7 @@ return unless @tc.table
 
 卓での自分の印
 
-ホストが join の答えで渡す。見えや手のたびにこれを渡す。
+ホストが join の答えで渡す。ビューや手のたびにこれを渡す。
 ```ruby
 px.play(@tc.token, 3)
 ```
@@ -244,9 +244,9 @@ px.play(@tc.token, 3)
 
 <pre class="fmrb-sig"><code>want_v() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-知らされた卓の版
+知らされた卓のバージョン
 
-これが view_v より大きいと、見えを取り直す時になる。
+これが view_v より大きいと、ビューを取り直す。
 ```ruby
 stale = @tc.want_v > @tc.view_v
 ```
@@ -255,7 +255,7 @@ stale = @tc.want_v > @tc.view_v
 
 <pre class="fmrb-sig"><code>view_v() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-取れた見えの版
+取れたビューのバージョン
 
 ```ruby
 v = @tc.view_v
@@ -267,9 +267,9 @@ v = @tc.view_v
 
 卓の相手に呼び出す入口
 
-`proxy` は入っている卓、`proxy(path)` は別の道。呼び出しの待ち時間は
+`proxy` は入っている卓、`proxy(path)` は別のパス。呼び出しの待ち時間は
 call_timeout。待たずに呼ぶなら `proxy.async`。つながっていないと
-Asterism::Disconnected、道が無い (卓に入っていない) と ArgumentError。
+Asterism::Disconnected、パスが無い (卓に入っていない) と ArgumentError。
 ```ruby
 f = @tc.proxy.async.play(@tc.token, 3)
 ```
@@ -312,7 +312,7 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>ask_view() -&gt; void</code></pre>
 
-見えを今取りに行く
+ビューを今取りに行く
 
 前の問い合わせが済んでいない・卓に入っていない (token が nil) と何もしない。問い合わせが出せなければ黙ってやめる。アプリに
 `table_ask_view` があればそれが問い合わせを出す。
@@ -324,7 +324,7 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>refresh_view() -&gt; void</code></pre>
 
-見えを取り直す
+ビューを取り直す
 
 ゲーム自分の呼び出し (手を打つなど) の答えが届いたあとに呼ぶ。
 ```ruby
@@ -356,7 +356,7 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>view_every_ms() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-見えを取り直す間隔 (ms)
+ビューを取り直す間隔 (ms)
 
 取り直しはホストに「まだいる」と知らせることにもなる。
 ```ruby
@@ -367,7 +367,7 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>view_every_ms=(<a href="../Integer/">Integer</a> ms) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-見えを取り直す間隔を決める (ms)
+ビューを取り直す間隔を決める (ms)
 
 値は読み書きのどちらでも同じ単位。
 ```ruby
@@ -378,9 +378,9 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>view_min_ms() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-見えを取る最短の間隔 (ms)
+ビューを取る最短の間隔 (ms)
 
-版が上がっても、前に取ってからこの時間が経つまでは待つ。
+バージョンが上がっても、前に取ってからこの時間が経つまでは待つ。
 ```ruby
 @tc.view_min_ms = 1000
 ```
@@ -389,7 +389,7 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>view_min_ms=(<a href="../Integer/">Integer</a> ms) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-見えの最短の間隔を決める (ms)
+ビューの最短の間隔を決める (ms)
 
 値は読み書きのどちらでも同じ単位。
 ```ruby
@@ -463,9 +463,9 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>host_gone_view_ms() -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-ホストが去っている間の見えの間隔 (ms)
+ホストが不在の間のビューの間隔 (ms)
 
-ホストが戻ったと知らせが来なくても、この間隔で見えを取りに行って確かめる。
+ホストが戻ったと知らせが来なくても、この間隔でビューを取りに行って確認する。
 ```ruby
 @tc.host_gone_view_ms = 10000
 ```
@@ -474,7 +474,7 @@ show(err) if err
 
 <pre class="fmrb-sig"><code>host_gone_view_ms=(<a href="../Integer/">Integer</a> ms) -&gt; <a href="../Integer/">Integer</a></code></pre>
 
-去ったホストへの見えの間隔を決める (ms)
+去ったホストへのビューの間隔を決める (ms)
 
 値は読み書きのどちらでも同じ単位。
 ```ruby

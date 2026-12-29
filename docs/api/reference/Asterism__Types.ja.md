@@ -36,7 +36,7 @@ Asterism::Types.number(:vector3)  #=> 2
 
 受けた型の表を整える
 
-名前が String で、"f" が `[[欄, 型], ...]` の定義だけを残す (壊れたものは落とす)。Hash でなければ nil。types_of の答えはこれを通ってくる。
+名前が String で、"f" が `[[フィールド, 型], ...]` の定義だけを残す (壊れたものは落とす)。Hash でなければ nil。types_of の答えはこれを通ってくる。
 ```ruby
 t = Asterism::Types.check(raw)
 ```

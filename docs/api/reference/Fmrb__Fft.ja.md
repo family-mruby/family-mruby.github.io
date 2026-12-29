@@ -41,7 +41,7 @@ fft = Fmrb::Fft.new(size: 512, backend: :c)
 
 方式がこのビルドに入っているか
 
-`:ruby`・`:c`・`:c64` とその Q15 版はいつも true。**`:dsp` は esp-dsp のある実機のビルドだけ**、
+`:ruby`・`:c`・`:c64` とその Q15 の方式はいつも true。**`:dsp` は esp-dsp のある実機のビルドだけ**、
 `:spinel` 系は Spinel の FFT を入れたビルドだけ。知らない名前は false。
 ```ruby
 Fmrb::Fft.available?(:dsp)

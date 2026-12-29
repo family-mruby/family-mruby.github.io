@@ -1,10 +1,10 @@
 # FmrbVideo
 
-流している動画の取っ手
+流している動画のハンドル
 
 使い方は [描画](../fmrb_gfx.md) のページにあります。
 
-FmrbGfx#video_open が返す。流せる動画は 1 つなので、どの取っ手も同じ再生機を操作する。中身は FmrbGfx.video_control を呼ぶ Ruby。
+FmrbGfx#video_open が返す。流せる動画は 1 つなので、どのハンドルも同じ再生機を操作する。中身は FmrbGfx.video_control を呼ぶ Ruby。
 
 ## インスタンスメソッド
 

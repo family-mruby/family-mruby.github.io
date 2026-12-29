@@ -1,6 +1,6 @@
 # IOError
 
-入出力や機器の口が使えない
+入出力や周辺機器が使えない
 
 継承元: [`StandardError`](StandardError.md)
 
