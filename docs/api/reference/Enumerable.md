@@ -108,9 +108,11 @@ big = list.find_all { |v| v > 3 }
 
 Return the items that match with ===
 
-Select by a class or a range (there is no Regexp).
+Select by a class, a range or a `Regexp`.
 ```ruby
 [1, "a", 2].grep(Integer)  #=> [1, 2]
+["a.rb", "b.txt"].grep(/\.rb\z/)
+#=> ["a.rb"]
 ```
 
 ### Enumerable#include?

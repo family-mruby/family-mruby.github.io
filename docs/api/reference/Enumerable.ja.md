@@ -106,9 +106,11 @@ big = list.find_all { |v| v > 3 }
 
 === で一致する要素の配列を返す
 
-クラスや範囲で選ぶのに使う (Regexp は無い)。
+クラス・範囲・`Regexp` で選ぶのに使う。
 ```ruby
 [1, "a", 2].grep(Integer)  #=> [1, 2]
+["a.rb", "b.txt"].grep(/\.rb\z/)
+#=> ["a.rb"]
 ```
 
 ### Enumerable#include?

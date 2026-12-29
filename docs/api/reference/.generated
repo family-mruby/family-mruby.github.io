@@ -234,6 +234,8 @@ MIDI__Device.ja.md
 MIDI__Device.md
 Machine.ja.md
 Machine.md
+MatchData.ja.md
+MatchData.md
 Math.ja.md
 Math.md
 Math__DomainError.ja.md
@@ -274,6 +276,8 @@ Range.ja.md
 Range.md
 RangeError.ja.md
 RangeError.md
+Regexp.ja.md
+Regexp.md
 RuntimeError.ja.md
 RuntimeError.md
 ScriptError.ja.md

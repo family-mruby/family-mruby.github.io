@@ -3,8 +3,7 @@
 文字列 (UTF-8)
 
 `length` と `[]` の位置は**文字数**で、バイトではない。バイナリは `bytesize`・`getbyte`・
-`byteslice` で扱う。足すたびに新しい文字列ができるので、ループで組み立てるなら `<<`。
-**Regexp が無い**。
+`byteslice` で扱う。足すたびに新しい文字列ができるので、ループで組み立てるなら `<<`。正規表現は `Regexp` (`/.../`) を渡す。`scan`・`match`・`match?`・`=~` は、アプリが `Regexp` を初めて使ったときに加わる (`/.../` を渡せばその場で使える。先に文字列だけで呼ぶと NoMethodError)。
 
 ## インスタンスメソッド
 
@@ -164,7 +163,7 @@ end
 
 ### String#[]
 
-<pre class="fmrb-sig"><code>[](untyped index_or_range) -&gt; (String | nil)</code></pre>
+<pre class="fmrb-sig"><code>[](untyped index_or_range, ?untyped length_or_group) -&gt; (String | nil)</code></pre>
 
 その位置の文字か部分文字列を返す
 
@@ -173,11 +172,17 @@ end
 s[0]
 s[0, 3]
 s[1..2]
+"k=12"[/\d+/]          #=> "12"
+"k=12"[/(\w)=(\d+)/, 1]  #=> "k"
 ```
 
 ### String#[]=
 
-<pre class="fmrb-sig"><code>[]=(untyped index_or_range, String replacement) -&gt; String</code></pre>
+<pre class="fmrb-sig"><code>[]=(
+  untyped index_or_range,
+  untyped length_or_replacement,
+  ?String replacement
+) -&gt; String</code></pre>
 
 その位置の文字や部分文字列を置き換える
 
@@ -232,7 +237,7 @@ ASCII だけでできているか
 
 ### String#byteindex
 
-<pre class="fmrb-sig"><code>byteindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+<pre class="fmrb-sig"><code>byteindex(String | <a href="../Regexp/">Regexp</a> substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
 
 部分文字列のバイトの位置を返す
 
@@ -633,7 +638,7 @@ return if s.empty?
 
 その文字列で終わるかどうか
 
-**Regexp が無い**ので、拡張子の判定はこれで書く。
+拡張子の判定に使う。文字列だけを受ける (`Regexp` は TypeError)。
 ```ruby
 if path.end_with?(".rb")
 ```
@@ -652,28 +657,30 @@ b = data.getbyte(4)
 ### String#gsub
 
 <pre class="fmrb-sig"><code>gsub(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
 
 一致した所を全部置き換えた文字列を返す
 
-**探すのは文字列だけ** (Regexp が無い)。置き換えは文字列かブロック。置き換えの文字列の `\0` は一致した所。ハッシュは渡せない (TypeError)。
+探すのは文字列か `Regexp`。置き換えは文字列かブロック。置き換えの文字列の
+`\0` は一致した所、`\1` は 1 つめの組。`Regexp` で探すときは、一致した文字列をキーにしたハッシュも渡せる。
 ```ruby
 "a-b-c".gsub("-", "+")  #=> "a+b+c"
+"a1b22".gsub(/\d+/, "#")  #=> "a#b#"
 s.gsub("x") { |m| m.upcase }
 ```
 
 ### String#gsub!
 
 <pre class="fmrb-sig"><code>gsub!(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
 
 一致した所を全部置き換える (書き換える)
 
-置き換えが無かったときは nil。探すのは文字列だけ。
+置き換えが無かったときは nil。探すのは文字列か `Regexp`。
 ```ruby
 s.gsub!("\t", "  ")
 ```
@@ -741,7 +748,7 @@ s.next!
 
 ### String#partition
 
-<pre class="fmrb-sig"><code>partition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+<pre class="fmrb-sig"><code>partition(String | <a href="../Regexp/">Regexp</a> separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
 
 最初の区切りで 3 つに分ける
 
@@ -793,7 +800,7 @@ s.reverse!
 
 ### String#rpartition
 
-<pre class="fmrb-sig"><code>rpartition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+<pre class="fmrb-sig"><code>rpartition(String | <a href="../Regexp/">Regexp</a> separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
 
 最後の区切りで 3 つに分ける
 
@@ -839,7 +846,7 @@ if s.include?("err")
 ### String#index
 
 <pre class="fmrb-sig"><code>index(
-  String | <a href="../Integer/">Integer</a> substring_or_codepoint,
+  String | <a href="../Regexp/">Regexp</a> | <a href="../Integer/">Integer</a> substring_or_codepoint,
   ?<a href="../Integer/">Integer</a> offset
 ) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
 
@@ -849,17 +856,17 @@ if s.include?("err")
 ```ruby
 i = s.index("=")
 j = s.index(",", i + 1)
+k = s.index(/\d/)
 ```
 
 ### String#rindex
 
-<pre class="fmrb-sig"><code>rindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+<pre class="fmrb-sig"><code>rindex(String | <a href="../Regexp/">Regexp</a> substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
 
 後ろから探した位置を返す
 
 **文字の位置**で返す (日本語は 1 文字が 1)。見つからなければ **nil**。
-`offset` (省略すると末尾から) は探し始める文字の位置で、それより後ろは見ない。
-**文字列だけを受ける** (Regexp も Integer も使えない)。
+`offset` (省略すると末尾から) は探し始める文字の位置で、それより後ろは見ない。文字列か `Regexp` を受ける (Integer は使えない)。
 ```ruby
 path.rindex("/")      #=> 8
 path.rindex(".", 5)
@@ -988,7 +995,10 @@ s.rstrip!
 
 ### String#slice
 
-<pre class="fmrb-sig"><code>slice(untyped index_or_range) -&gt; (String | nil)</code></pre>
+<pre class="fmrb-sig"><code>slice(
+  untyped index_or_range,
+  ?untyped length_or_group
+) -&gt; (String | nil)</code></pre>
 
 その位置の文字か部分文字列を返す
 
@@ -999,7 +1009,10 @@ s.slice(0, 3)
 
 ### String#slice!
 
-<pre class="fmrb-sig"><code>slice!(untyped index_or_range, ?<a href="../Integer/">Integer</a> length) -&gt; (String | nil)</code></pre>
+<pre class="fmrb-sig"><code>slice!(
+  untyped index_or_range,
+  ?untyped length_or_group
+) -&gt; (String | nil)</code></pre>
 
 切り出して、その分を除く
 
@@ -1011,15 +1024,67 @@ s.slice!(1)  #=> "b"  (s は "ac")
 
 ### String#split
 
-<pre class="fmrb-sig"><code>split(?String separator, ?<a href="../Integer/">Integer</a> limit) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+<pre class="fmrb-sig"><code>split(?String | <a href="../Regexp/">Regexp</a> separator, ?<a href="../Integer/">Integer</a> limit) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
 
 区切り文字で分けて配列にする
 
 **引数なしだと空白で分ける**。3 つめの引数で分ける回数を抑えられる
-(値を含む設定行を読むときに効く)。
+(値を含む設定行を読むときに効く)。区切りは `Regexp` でもよい。
 ```ruby
 "a,b,c".split(",")
+"a, b;c".split(/[,;] */)
 "k=a=b".split("=", 2)
+```
+
+### String#scan
+
+<pre class="fmrb-sig"><code>scan(String | <a href="../Regexp/">Regexp</a> pattern) ?{ (untyped match) -&gt; untyped } -&gt; untyped</code></pre>
+
+正規表現に一致した所を全部集める
+
+組 `( )` があると、組の配列の配列になる。ブロックを渡すと一致ごとに呼び、自分を返す。
+```ruby
+"a1b22".scan(/\d+/)  #=> ["1", "22"]
+"a=1,b=2".scan(/(\w)=(\d)/)
+#=> [["a", "1"], ["b", "2"]]
+```
+
+### String#match
+
+<pre class="fmrb-sig"><code>match(String | <a href="../Regexp/">Regexp</a> pattern, ?<a href="../Integer/">Integer</a> position) -&gt; (<a href="../MatchData/">MatchData</a> | nil)</code></pre>
+
+正規表現に一致した所を返す
+
+一致しなければ **nil**。2 つめで探し始める文字の位置を指せる。文字列を渡すと、正規表現として読む (`"a.c"` は `/a.c/`)。
+```ruby
+m = "k=12".match(/(\w+)=(\d+)/)
+if m
+  key = m[1]
+end
+```
+
+### String#match?
+
+<pre class="fmrb-sig"><code>match?(String | <a href="../Regexp/">Regexp</a> pattern, ?<a href="../Integer/">Integer</a> position) -&gt; bool</code></pre>
+
+正規表現に一致するか
+
+`match` と違い、`$~` や `Regexp.last_match` を変えない。
+```ruby
+if name.match?(/\.rb\z/)
+```
+
+### String#=~
+
+<pre class="fmrb-sig"><code>=~(<a href="../Regexp/">Regexp</a> pattern) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+正規表現に一致した位置を返す
+
+文字の位置。一致しなければ **nil**。右は `Regexp` だけ (文字列は TypeError)。
+```ruby
+if line =~ /^(\w+):/
+  key = $1
+end
 ```
 
 ### String#squeeze
@@ -1044,7 +1109,7 @@ s.squeeze!(" ")
 
 ### String#start_with?
 
-<pre class="fmrb-sig"><code>start_with?(String prefix) -&gt; bool</code></pre>
+<pre class="fmrb-sig"><code>start_with?(String | <a href="../Regexp/">Regexp</a> prefix) -&gt; bool</code></pre>
 
 その文字列で始まるかどうか
 
@@ -1077,22 +1142,23 @@ s.strip!
 ### String#sub
 
 <pre class="fmrb-sig"><code>sub(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
 
 最初に一致した所を置き換えた文字列を返す
 
-探すのは文字列だけ (Regexp が無い)。置き換えは文字列かブロック。
+探すのは文字列か `Regexp`。置き換えは文字列かブロック (`gsub` と同じ)。
 ```ruby
 "a-b-c".sub("-", "+")  #=> "a+b-c"
+"a1b2".sub(/\d/, "#")  #=> "a#b2"
 ```
 
 ### String#sub!
 
 <pre class="fmrb-sig"><code>sub!(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
 
 最初に一致した所を置き換える (書き換える)

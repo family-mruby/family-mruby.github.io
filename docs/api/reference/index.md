@@ -147,6 +147,9 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`Machine`](Machine.md)</span> | Time, waiting, and telling platforms apart | 24 |
 | <span class="fmrb-name">[`Math`](Math.md)</span> | Trigonometric, exponential and logarithmic functions | 26 |
 | <span class="fmrb-name">[`Math::DomainError`](Math__DomainError.md)</span> | Raised for an argument outside the domain | 0 |
+| <span class="fmrb-name">[`NativeLib`](NativeLib.md)</span> | A C library that was added later | 4 |
+| <span class="fmrb-name">[`NativeLib::Error`](NativeLib__Error.md)</span> | A failure that the library reported | 0 |
+| <span class="fmrb-name">[`NativeLib::LoadError`](NativeLib__LoadError.md)</span> | A library that cannot be opened | 0 |
 | <span class="fmrb-name">[`RNG`](RNG.md)</span> | The source of random numbers | 3 |
 | <span class="fmrb-name">[`Random`](Random.md)</span> | A sequence of random numbers that can be seeded | 8 |
 | <span class="fmrb-name">[`UART`](UART.md)</span> | Talk to a device over a serial line (UART) | 22 |
@@ -174,6 +177,7 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`Integer`](Integer.md)</span> | An integer | 54 |
 | <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | Output, random numbers, Proc helpers | 27 |
 | <span class="fmrb-name">[`KeyError`](KeyError.md)</span> | A missing key (Hash#fetch) | 0 |
+| <span class="fmrb-name">[`MatchData`](MatchData.md)</span> | The result of a match | 16 |
 | <span class="fmrb-name">[`Module`](Module.md)</span> | Operations on classes and modules | 14 |
 | <span class="fmrb-name">[`NameError`](NameError.md)</span> | An unknown constant or variable | 0 |
 | <span class="fmrb-name">[`NilClass`](NilClass.md)</span> | The type of nil, meaning no value | 11 |
@@ -184,25 +188,18 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`Proc`](Proc.md)</span> | A block held as a value | 4 |
 | <span class="fmrb-name">[`Range`](Range.md)</span> | A range such as 1..3 or 1...3 | 13 |
 | <span class="fmrb-name">[`RangeError`](RangeError.md)</span> | A number out of range | 0 |
+| <span class="fmrb-name">[`Regexp`](Regexp.md)</span> | A regular expression | 15 |
 | <span class="fmrb-name">[`RuntimeError`](RuntimeError.md)</span> | What raise makes when no class is given | 0 |
 | <span class="fmrb-name">[`ScriptError`](ScriptError.md)</span> | Program errors | 0 |
 | <span class="fmrb-name">[`StandardError`](StandardError.md)</span> | Ordinary errors (what a bare rescue catches) | 0 |
 | <span class="fmrb-name">[`StopIteration`](StopIteration.md)</span> | The end of an iteration | 0 |
-| <span class="fmrb-name">[`String`](String.md)</span> | A string (UTF-8) | 114 |
+| <span class="fmrb-name">[`String`](String.md)</span> | A string (UTF-8) | 118 |
 | <span class="fmrb-name">[`Struct`](Struct.md)</span> | Build a class with named fields | 10 |
 | <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | A Symbol such as :name | 7 |
 | <span class="fmrb-name">[`SystemStackError`](SystemStackError.md)</span> | Calls nested too deep | 0 |
 | <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | The type of true | 3 |
 | <span class="fmrb-name">[`TypeError`](TypeError.md)</span> | A value of the wrong type | 0 |
 | <span class="fmrb-name">[`ZeroDivisionError`](ZeroDivisionError.md)</span> | Integer division by zero | 0 |
-
-## Other
-
-| Class / module | What it is | Methods |
-|---|---|---|
-| <span class="fmrb-name">[`NativeLib`](NativeLib.md)</span> | A C library that was added later | 4 |
-| <span class="fmrb-name">[`NativeLib::Error`](NativeLib__Error.md)</span> | A failure that the library reported | 0 |
-| <span class="fmrb-name">[`NativeLib::LoadError`](NativeLib__LoadError.md)</span> | A library that cannot be opened | 0 |
 
 ---
 

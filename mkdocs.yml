@@ -111,7 +111,6 @@ plugins:
             Data: データ
             Machine and devices: 本体と機器
             Ruby core: Ruby の基本クラス
-            Other: その他
             # END class reference names
 
 nav:
@@ -271,6 +270,9 @@ nav:
               - "Machine": api/reference/Machine.md
               - "Math": api/reference/Math.md
               - "Math::DomainError": api/reference/Math__DomainError.md
+              - "NativeLib": api/reference/NativeLib.md
+              - "NativeLib::Error": api/reference/NativeLib__Error.md
+              - "NativeLib::LoadError": api/reference/NativeLib__LoadError.md
               - "RNG": api/reference/RNG.md
               - "Random": api/reference/Random.md
               - "UART": api/reference/UART.md
@@ -294,6 +296,7 @@ nav:
               - "Integer": api/reference/Integer.md
               - "Kernel": api/reference/Kernel.md
               - "KeyError": api/reference/KeyError.md
+              - "MatchData": api/reference/MatchData.md
               - "Module": api/reference/Module.md
               - "NameError": api/reference/NameError.md
               - "NilClass": api/reference/NilClass.md
@@ -304,6 +307,7 @@ nav:
               - "Proc": api/reference/Proc.md
               - "Range": api/reference/Range.md
               - "RangeError": api/reference/RangeError.md
+              - "Regexp": api/reference/Regexp.md
               - "RuntimeError": api/reference/RuntimeError.md
               - "ScriptError": api/reference/ScriptError.md
               - "StandardError": api/reference/StandardError.md
@@ -315,10 +319,6 @@ nav:
               - "TrueClass": api/reference/TrueClass.md
               - "TypeError": api/reference/TypeError.md
               - "ZeroDivisionError": api/reference/ZeroDivisionError.md
-          - Other:
-              - "NativeLib": api/reference/NativeLib.md
-              - "NativeLib::Error": api/reference/NativeLib__Error.md
-              - "NativeLib::LoadError": api/reference/NativeLib__LoadError.md
       # END class reference
   - Settings & File Formats:
       - System Config (system_conf.toml / wifi.toml): file_formats/system_conf.md

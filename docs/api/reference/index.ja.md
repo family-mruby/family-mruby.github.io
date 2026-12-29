@@ -147,6 +147,9 @@
 | <span class="fmrb-name">[`Machine`](Machine.md)</span> | 時刻と待ち、機種の判別 | 24 |
 | <span class="fmrb-name">[`Math`](Math.md)</span> | 三角関数・指数・対数などの数学関数 | 26 |
 | <span class="fmrb-name">[`Math::DomainError`](Math__DomainError.md)</span> | 定義域の外の値を渡したときの例外 | 0 |
+| <span class="fmrb-name">[`NativeLib`](NativeLib.md)</span> | 後から入れた C のライブラリ | 4 |
+| <span class="fmrb-name">[`NativeLib::Error`](NativeLib__Error.md)</span> | ライブラリが返した失敗 | 0 |
+| <span class="fmrb-name">[`NativeLib::LoadError`](NativeLib__LoadError.md)</span> | ライブラリを開けない | 0 |
 | <span class="fmrb-name">[`RNG`](RNG.md)</span> | 乱数の元 | 3 |
 | <span class="fmrb-name">[`Random`](Random.md)</span> | 種を与えられる乱数の並び | 8 |
 | <span class="fmrb-name">[`UART`](UART.md)</span> | シリアル (UART) で外の機器とやりとりする | 22 |
@@ -174,6 +177,7 @@
 | <span class="fmrb-name">[`Integer`](Integer.md)</span> | 整数 | 54 |
 | <span class="fmrb-name">[`Kernel`](Kernel.md)</span> | どこからでも呼べる出力・乱数・Proc の道具 | 27 |
 | <span class="fmrb-name">[`KeyError`](KeyError.md)</span> | 無いキー (Hash#fetch) | 0 |
+| <span class="fmrb-name">[`MatchData`](MatchData.md)</span> | 正規表現が一致した結果 | 16 |
 | <span class="fmrb-name">[`Module`](Module.md)</span> | クラスとモジュールの操作 | 14 |
 | <span class="fmrb-name">[`NameError`](NameError.md)</span> | 無い名前の定数・変数 | 0 |
 | <span class="fmrb-name">[`NilClass`](NilClass.md)</span> | nil の型。 | 11 |
@@ -184,25 +188,18 @@
 | <span class="fmrb-name">[`Proc`](Proc.md)</span> | ブロックを値にしたもの | 4 |
 | <span class="fmrb-name">[`Range`](Range.md)</span> | 範囲 (1..3 や 1...3) | 13 |
 | <span class="fmrb-name">[`RangeError`](RangeError.md)</span> | 範囲の外の数 | 0 |
+| <span class="fmrb-name">[`Regexp`](Regexp.md)</span> | 正規表現 | 15 |
 | <span class="fmrb-name">[`RuntimeError`](RuntimeError.md)</span> | クラスを指定しない raise の例外 | 0 |
 | <span class="fmrb-name">[`ScriptError`](ScriptError.md)</span> | プログラムそのものの誤り (rescue の既定では受からない) | 0 |
 | <span class="fmrb-name">[`StandardError`](StandardError.md)</span> | ふつうの例外のもと (rescue が既定で受ける) | 0 |
 | <span class="fmrb-name">[`StopIteration`](StopIteration.md)</span> | 繰り返しの終わり | 0 |
-| <span class="fmrb-name">[`String`](String.md)</span> | 文字列 (UTF-8) | 114 |
+| <span class="fmrb-name">[`String`](String.md)</span> | 文字列 (UTF-8) | 118 |
 | <span class="fmrb-name">[`Struct`](Struct.md)</span> | 名前つきのフィールドを持つクラスを作る | 10 |
 | <span class="fmrb-name">[`Symbol`](Symbol.md)</span> | 名前を表す Symbol (:name) | 7 |
 | <span class="fmrb-name">[`SystemStackError`](SystemStackError.md)</span> | 呼び出しが深すぎる | 0 |
 | <span class="fmrb-name">[`TrueClass`](TrueClass.md)</span> | 真を表す true の型 | 3 |
 | <span class="fmrb-name">[`TypeError`](TypeError.md)</span> | 型が合わない | 0 |
 | <span class="fmrb-name">[`ZeroDivisionError`](ZeroDivisionError.md)</span> | 整数の 0 での割り算 | 0 |
-
-## その他
-
-| クラス / モジュール | 中身 | メソッド数 |
-|---|---|---|
-| <span class="fmrb-name">[`NativeLib`](NativeLib.md)</span> | 後から入れた C のライブラリ | 4 |
-| <span class="fmrb-name">[`NativeLib::Error`](NativeLib__Error.md)</span> | ライブラリが返した失敗 | 0 |
-| <span class="fmrb-name">[`NativeLib::LoadError`](NativeLib__LoadError.md)</span> | ライブラリを開けない | 0 |
 
 ---
 

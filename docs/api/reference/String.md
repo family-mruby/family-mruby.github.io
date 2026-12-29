@@ -5,7 +5,9 @@ A string (UTF-8)
 Positions in `length` and `[]` count **characters**, not bytes; use
 `bytesize`, `getbyte` and `byteslice` for binary data. `+` makes a new
 string each time, so build in a loop with `<<`.
-**There is no Regexp** here.
+Pass a `Regexp` (`/.../`) for a pattern. `scan`, `match`, `match?` and `=~`
+are added when the app first uses a `Regexp` (passing `/.../` is enough;
+called with a String before that they raise NoMethodError).
 
 ## Instance methods
 
@@ -166,7 +168,7 @@ Check if lexicographically greater than or equal
 
 ### String#[]
 
-<pre class="fmrb-sig"><code>[](untyped index_or_range) -&gt; (String | nil)</code></pre>
+<pre class="fmrb-sig"><code>[](untyped index_or_range, ?untyped length_or_group) -&gt; (String | nil)</code></pre>
 
 Get character or substring at specified position
 
@@ -176,11 +178,17 @@ nil.
 s[0]
 s[0, 3]
 s[1..2]
+"k=12"[/\d+/]          #=> "12"
+"k=12"[/(\w)=(\d+)/, 1]  #=> "k"
 ```
 
 ### String#[]=
 
-<pre class="fmrb-sig"><code>[]=(untyped index_or_range, String replacement) -&gt; String</code></pre>
+<pre class="fmrb-sig"><code>[]=(
+  untyped index_or_range,
+  untyped length_or_replacement,
+  ?String replacement
+) -&gt; String</code></pre>
 
 Replace the character or substring there
 
@@ -235,7 +243,7 @@ Whether it lies between two values
 
 ### String#byteindex
 
-<pre class="fmrb-sig"><code>byteindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+<pre class="fmrb-sig"><code>byteindex(String | <a href="../Regexp/">Regexp</a> substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
 
 Return the byte position of a substring
 
@@ -641,7 +649,7 @@ return if s.empty?
 
 Check if ends with specified string
 
-**There is no Regexp here**, so this is how you check a file extension.
+Used to check a file extension. Strings only (a `Regexp` is a TypeError).
 ```ruby
 if path.end_with?(".rb")
 ```
@@ -660,28 +668,31 @@ b = data.getbyte(4)
 ### String#gsub
 
 <pre class="fmrb-sig"><code>gsub(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
 
 Return it with every match replaced
 
-**The pattern is a String** (there is no Regexp). Replace with a string or a block; `\0` in the string is the match. A Hash is refused (TypeError).
+The pattern is a String or a `Regexp`. Replace with a string or a block; in
+the string `\0` is the match and `\1` the first group. With a `Regexp` a
+Hash keyed by the matched text works too.
 ```ruby
 "a-b-c".gsub("-", "+")  #=> "a+b+c"
+"a1b22".gsub(/\d+/, "#")  #=> "a#b#"
 s.gsub("x") { |m| m.upcase }
 ```
 
 ### String#gsub!
 
 <pre class="fmrb-sig"><code>gsub!(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
 
 Replace every match in place
 
-nil when nothing was replaced. The pattern is a String.
+nil when nothing was replaced. The pattern is a String or a `Regexp`.
 ```ruby
 s.gsub!("\t", "  ")
 ```
@@ -749,7 +760,7 @@ Read it as an octal number
 
 ### String#partition
 
-<pre class="fmrb-sig"><code>partition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+<pre class="fmrb-sig"><code>partition(String | <a href="../Regexp/">Regexp</a> separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
 
 Split in three at the first separator
 
@@ -801,7 +812,7 @@ s.reverse!
 
 ### String#rpartition
 
-<pre class="fmrb-sig"><code>rpartition(String separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+<pre class="fmrb-sig"><code>rpartition(String | <a href="../Regexp/">Regexp</a> separator) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
 
 Split in three at the last separator
 
@@ -848,7 +859,7 @@ if s.include?("err")
 ### String#index
 
 <pre class="fmrb-sig"><code>index(
-  String | <a href="../Integer/">Integer</a> substring_or_codepoint,
+  String | <a href="../Regexp/">Regexp</a> | <a href="../Integer/">Integer</a> substring_or_codepoint,
   ?<a href="../Integer/">Integer</a> offset
 ) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
 
@@ -858,17 +869,18 @@ Return first position of specified string
 ```ruby
 i = s.index("=")
 j = s.index(",", i + 1)
+k = s.index(/\d/)
 ```
 
 ### String#rindex
 
-<pre class="fmrb-sig"><code>rindex(String substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+<pre class="fmrb-sig"><code>rindex(String | <a href="../Regexp/">Regexp</a> substring, ?<a href="../Integer/">Integer</a> offset) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
 
 Return the last position of a substring
 
 Returns the **character** position (a Japanese character counts as 1), or **nil**
 when it is not found. `offset` (the end of the string when left out) is where the
-search starts; nothing after it is looked at. **Strings only** (no Regexp, no
+search starts; nothing after it is looked at. Takes a String or a `Regexp` (no
 Integer).
 ```ruby
 path.rindex("/")      #=> 8
@@ -999,7 +1011,10 @@ s.rstrip!
 
 ### String#slice
 
-<pre class="fmrb-sig"><code>slice(untyped index_or_range) -&gt; (String | nil)</code></pre>
+<pre class="fmrb-sig"><code>slice(
+  untyped index_or_range,
+  ?untyped length_or_group
+) -&gt; (String | nil)</code></pre>
 
 Get character or substring at specified position
 
@@ -1010,7 +1025,10 @@ s.slice(0, 3)
 
 ### String#slice!
 
-<pre class="fmrb-sig"><code>slice!(untyped index_or_range, ?<a href="../Integer/">Integer</a> length) -&gt; (String | nil)</code></pre>
+<pre class="fmrb-sig"><code>slice!(
+  untyped index_or_range,
+  ?untyped length_or_group
+) -&gt; (String | nil)</code></pre>
 
 Cut a part out and remove it
 
@@ -1022,15 +1040,71 @@ s.slice!(1)  #=> "b"
 
 ### String#split
 
-<pre class="fmrb-sig"><code>split(?String separator, ?<a href="../Integer/">Integer</a> limit) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
+<pre class="fmrb-sig"><code>split(?String | <a href="../Regexp/">Regexp</a> separator, ?<a href="../Integer/">Integer</a> limit) -&gt; <a href="../Array/">Array</a>[String]</code></pre>
 
 Split by delimiter and return array
 
 **With no argument it splits on whitespace.** A limit keeps the rest
-together -- what you want for a `key=value` line.
+together -- what you want for a `key=value` line. The separator can be a
+`Regexp`.
 ```ruby
 "a,b,c".split(",")
+"a, b;c".split(/[,;] */)
 "k=a=b".split("=", 2)
+```
+
+### String#scan
+
+<pre class="fmrb-sig"><code>scan(String | <a href="../Regexp/">Regexp</a> pattern) ?{ (untyped match) -&gt; untyped } -&gt; untyped</code></pre>
+
+Collect every match of a pattern
+
+With groups `( )` it is an array of arrays of the groups. With a block it calls
+the block for each match and returns the receiver.
+```ruby
+"a1b22".scan(/\d+/)  #=> ["1", "22"]
+"a=1,b=2".scan(/(\w)=(\d)/)
+#=> [["a", "1"], ["b", "2"]]
+```
+
+### String#match
+
+<pre class="fmrb-sig"><code>match(String | <a href="../Regexp/">Regexp</a> pattern, ?<a href="../Integer/">Integer</a> position) -&gt; (<a href="../MatchData/">MatchData</a> | nil)</code></pre>
+
+Return the match of a pattern
+
+**nil** when it does not match. The second argument is the character position
+to start from. A String is read as a pattern (`"a.c"` is `/a.c/`).
+```ruby
+m = "k=12".match(/(\w+)=(\d+)/)
+if m
+  key = m[1]
+end
+```
+
+### String#match?
+
+<pre class="fmrb-sig"><code>match?(String | <a href="../Regexp/">Regexp</a> pattern, ?<a href="../Integer/">Integer</a> position) -&gt; bool</code></pre>
+
+Whether it matches a pattern
+
+Unlike `match`, it does not change `$~` or `Regexp.last_match`.
+```ruby
+if name.match?(/\.rb\z/)
+```
+
+### String#=~
+
+<pre class="fmrb-sig"><code>=~(<a href="../Regexp/">Regexp</a> pattern) -&gt; (<a href="../Integer/">Integer</a> | nil)</code></pre>
+
+Return where a pattern matches
+
+The character position, or **nil**. The right side is a `Regexp` (a String is a
+TypeError).
+```ruby
+if line =~ /^(\w+):/
+  key = $1
+end
 ```
 
 ### String#squeeze
@@ -1055,7 +1129,7 @@ s.squeeze!(" ")
 
 ### String#start_with?
 
-<pre class="fmrb-sig"><code>start_with?(String prefix) -&gt; bool</code></pre>
+<pre class="fmrb-sig"><code>start_with?(String | <a href="../Regexp/">Regexp</a> prefix) -&gt; bool</code></pre>
 
 Check if starts with specified string
 
@@ -1088,22 +1162,23 @@ s.strip!
 ### String#sub
 
 <pre class="fmrb-sig"><code>sub(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; String</code></pre>
 
 Return it with the first match replaced
 
-The pattern is a String (there is no Regexp). Replace with a string or a block.
+The pattern is a String or a `Regexp`. Replace with a string or a block (as in `gsub`).
 ```ruby
 "a-b-c".sub("-", "+")  #=> "a+b-c"
+"a1b2".sub(/\d/, "#")  #=> "a#b2"
 ```
 
 ### String#sub!
 
 <pre class="fmrb-sig"><code>sub!(
-  String pattern,
-  ?String replacement
+  String | <a href="../Regexp/">Regexp</a> pattern,
+  ?String | <a href="../Hash/">Hash</a>[String, String] replacement
 ) ?{ (String match) -&gt; untyped } -&gt; (String | nil)</code></pre>
 
 Replace the first match in place
