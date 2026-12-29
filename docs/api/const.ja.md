@@ -10,7 +10,7 @@
 |---|---|
 | `FmrbConst::PLATFORM` | `"linux"` または `"esp32"` |
 | `FmrbConst::BOARD` | `"tab5"` / `"naryav4"` / `"atom_display"` / `"atoms3r"` / `"sticks3"` / `"narya_v3"` / `"linux"` (シミュレータと Linux 版。区別は `FmrbConst::NATIVE`) / `"wasm"` (スタジオ)。`PLATFORM` や `CHIP_MODEL` より細かく、基板ごとの配線を選ぶのに使います |
-| `FmrbConst::HW_FAMILY` | `"modern"`・`"retro"`・`"mini"` (1 つのアプリだけを動かす小型機。AtomS3R と StickS3)。3 つの中で一番粗い区別で、機能が片方の系統にしか無いときはこれを見ます |
+| `FmrbConst::HW_FAMILY` | `"modern"`・`"retro"`・`"mini"` (1 つのアプリだけを動かす小型機。AtomS3R と StickS3)。機種の系統で機能の有無を分けるときに使います |
 | `FmrbConst::OS_VERSION` | OS バージョン文字列 |
 | `FmrbConst::GA_VERSION` | fmruby-graphics-audio 側のバージョン |
 | `FmrbConst::LINK_VERSION` | UART リンクプロトコルバージョン |
@@ -51,7 +51,7 @@
 | `PROC_STATE_INIT` | 1 | 確保して VM を作った直後。まだ動き出していません。カーネルはこの時点で起動を知らせるので、ウィンドウはもう出ています |
 | `PROC_STATE_RUNNING` | 2 | 動いている |
 | `PROC_STATE_SUSPENDED` | 3 | 一時停止中。`Ctrl` + `Tab` で退避した全画面アプリがこれで、タスクバーからは戻せます |
-| `PROC_STATE_STOPPING` | 4 | 停止を頼まれ、後始末の途中 |
+| `PROC_STATE_STOPPING` | 4 | 停止の要求を受けて、終了処理の途中 |
 
 ### メッセージング
 
@@ -73,18 +73,18 @@
 | `APP_CTRL_SUSPEND` | 3 | 一時停止する |
 | `APP_CTRL_RESUME` | 4 | 再開する |
 
-普通のアプリがこれを自分で送ることはあまりありません。`request_run` や
-`request_fullscreen` など [`FmrbApp`](fmrb_app.md) 側のメソッドが組み立ててくれます。
+通常は直接送らず、`request_run` や
+`request_fullscreen` など [`FmrbApp`](fmrb_app.md) のメソッドを使います。
 
 ### 状態表示 LED
 
-基板の LED が何を出しているかです。設定するのはカーネルで、これはその模様の名前です。
+基板の LED の点灯パターンを表す定数です。LED はカーネルが制御します。
 
 | 定数 | 値 | 意味 |
 |---|---|---|
 | `LED_ERR_NONE` | 0 | 異常なし |
 | `LED_ERR_FATAL` | 1 | 赤の点灯。システムが停止しました |
-| `LED_ERR_VERSION_MISMATCH` | 2 | 赤が 3 回速く光って間が空く。2 つのチップの版が食い違っています (Retro) |
+| `LED_ERR_VERSION_MISMATCH` | 2 | 赤が 3 回速く光って間が空く。2 つのチップのバージョンが一致していません (Retro) |
 
 ### テーマ色（システム共通の配色）
 
@@ -143,7 +143,7 @@ Meta (Windows / Command) キーのマスクはありません。ファームウ�
 `KEY_RMETA` の普通のキーイベントとして届きます。
 
 !!! tip "`ev_ctrl?(ev)` / `ev_shift?(ev)` / `ev_alt?(ev)`"
-    `FmrbApp` のヘルパでも判定できます。MOD_* を直接使うのは特殊なケースだけで、通常はこちらを使ってください。
+    `FmrbApp` のヘルパでも判定できます。通常はこちらを使ってください。
 
 ### 入力デバイス: ゲームパッド (`GP_*`)
 
@@ -242,7 +242,7 @@ end
 | 定数 | 値 | 意味 |
 |---|---|---|
 | `FmrbHw::PIN_UNUSED` | 0 | 空き |
-| `FmrbHw::PIN_SYSTEM_EXCLUSIVE` | 1 | システムが確保していて、使えることはありません (USB、PSRAM、表示の線など) |
+| `FmrbHw::PIN_SYSTEM_EXCLUSIVE` | 1 | システムが確保していて、アプリからは使えません (USB、PSRAM、表示の線など) |
 | `FmrbHw::PIN_USER_GPIO` | 2 | アプリが GPIO として確保 |
 | `FmrbHw::PIN_USER_I2C` | 3 | `I2C` が確保 |
 | `FmrbHw::PIN_USER_RMT` | 4 | `RMT` が確保 |
@@ -251,7 +251,7 @@ end
 | `FmrbHw::PIN_USER_UART` | 7 | UART が確保 |
 
 システム自身が使う I2C のピンにも名前が付いているので、基板ごとの番号を書かずに同じ
-バスへ乗れます (ESP32 のみ)。
+バスを使えます (ESP32 のみ)。
 
 | 定数 | |
 |---|---|

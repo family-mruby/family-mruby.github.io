@@ -212,13 +212,13 @@ player.load("/usr/share/sounds/midi/song.mid")
 player.play
 ```
 
-`/usr/share/sounds/midi` に著作権の切れた曲が 7 つ入っています。SMF Player
+`/usr/share/sounds/midi` に著作権の保護期間が終わった曲が 7 つ入っています。SMF Player
 (`/app/tool/smf_player.app.rb`) が一覧から選んで鳴らします。
 
 ### 内蔵音源で鳴らす場合
 
-APU は矩形波 2・三角波 1・雑音 1 の 4 声で、MIDI の 16 チャンネルには足りません。一般的な
-MIDI ファイルを内蔵音源で鳴らすと、原理的に音が落ちます。音数の多い曲ほど顕著です。外部の
+APU は矩形波 2・三角波 1・雑音 1 の 4 声で、MIDI の 16 チャンネルより少ないです。一般的な
+MIDI ファイルを内蔵音源で鳴らすと、同時に鳴らせない音は省かれます。音数の多い曲ほど多く省かれます。外部の
 GM 音源にはこの制約がありません。[MIDI](../api/midi.md) を参照してください。
 
 ### FMSQ に変換する
@@ -230,8 +230,8 @@ GM 音源にはこの制約がありません。[MIDI](../api/midi.md) を参照
 ruby tools/midi/smf2fmsq.rb input.mid -o out.fmsq
 ```
 
-APU の状態を丸ごと運ぶレジスタ書き込みだけを出力するので、どちらの FMSQ 再生系でも同じに
-鳴ります。4 声への圧縮は同じように起こります。
+APU のレジスタへの書き込みだけを出力するので、どちらの FMSQ 再生系でも同じ音になります。
+音は 4 声に収まるように省かれます。
 
 ## WAV / MP3
 

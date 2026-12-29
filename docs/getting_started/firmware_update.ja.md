@@ -4,7 +4,7 @@
 
 書き込みツール: [https://family-mruby.github.io/family-mruby-installer/](https://family-mruby.github.io/family-mruby-installer/)
 
-その版で何が変わったか、2 つのチップとも書き込む必要があるかは
+各バージョンの変更点と、2 つのチップとも書き込む必要があるかどうかは
 [リリースノート](../releases.md) にあります。
 
 ## 必要なもの
@@ -16,15 +16,15 @@
 
 ## 書き込むチップの数
 
-ここが機種で違い、間違えやすいところです。
+書き込むチップの数は機種によって違います。
 
 | 機種 | 書き込むチップ | ツール上のボタン |
 |---|---|---|
 | **Modern** (M5Stack Tab5) | 1 つ (ESP32-P4) | `Connect & Flash Tab5 firmware` |
 | **Retro** (narya-board) | 2 つ (ESP32-S3 と ESP32-WROVER を別々に) | `Connect & Flash fmruby-core` と `Connect & Flash fmruby-graphics-audio` |
 
-書き込む前にチップの種別 (ESP32-P4 / ESP32-S3 / ESP32) を確認するので、ボタンを押し
-間違えても、壊れるのではなくエラーになります。
+書き込む前にチップの種別 (ESP32-P4 / ESP32-S3 / ESP32) を確認します。違うボタンを
+押した場合はエラーになり、書き込みません。
 
 !!! warning "書き込むと実機のファイルは置き換わります"
     書き込むイメージにはファイル領域が含まれます。実機に置いた自作アプリや、実機上で
@@ -43,8 +43,8 @@
 6. 完了を待って、再起動させる
 
 Tab5 は USB-Serial-JTAG でつながるので、ボタンを押しながら挿す必要はありません。
-書き込み後に書き込みモードのまま止まったとき — シリアルログに `waiting for download` が
-出ているとき — だけ、リセットを 1 回押してください。
+書き込み後に書き込みモードのまま止まった場合 (シリアルログに `waiting for download` が
+出ている場合) は、リセットを 1 回押してください。
 
 ## Retro (narya-board)
 
@@ -88,9 +88,9 @@ Tab5 は USB-Serial-JTAG でつながるので、ボタンを押しながら挿�
 ### 書き込んだのに画面が出ない
 
 **Modern**: リセットを 1 回押してください。ログが `boot:0x204 (DOWNLOAD...)` と
-`waiting for download` で止まっていたら、書き込みモードに留まっているだけなので、
+`waiting for download` で止まっている場合は、書き込みモードに留まっています。
 リセットで通常起動します。
 
 **Retro**: 2 つのチップのバージョンが揃っているか確認してください。古い `fmruby-core` と
-新しい `fmruby-graphics-audio` (またはその逆) では起動しません。同じ版を両方に
+新しい `fmruby-graphics-audio` (またはその逆) では起動しません。同じバージョンを両方に
 書き込んでください。

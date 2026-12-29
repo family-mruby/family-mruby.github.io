@@ -1,6 +1,6 @@
 # シミュレータ (実機なしで試す)
 
-端末を持っていなくても、Docker と PC のブラウザだけで Family mruby を試せます。
+端末が無くても、Docker と PC のブラウザで Family mruby を動かせます。
 
 ## 必要なもの
 
@@ -17,7 +17,7 @@ docker run --rm -p 6080:6080 ghcr.io/family-mruby/fmruby-desktop:latest
 
 [http://localhost:6080/vnc.html](http://localhost:6080/vnc.html)
 
-VNC ビューア (noVNC) に Family mruby のデスクトップが表示され、そのままマウスとキーボードで操作できます。
+VNC ビューア (noVNC) に Family mruby のデスクトップが表示され、マウスとキーボードで操作できます。
 
 ## 動作確認済みの環境
 
@@ -27,7 +27,7 @@ VNC ビューア (noVNC) に Family mruby のデスクトップが表示され�
 | Windows (WSL2) | 確認済み |
 | macOS (Apple Silicon) | ARM64 のイメージあり、未確認 |
 
-ARM64 のイメージも公開しているので Mac でも動くはずですが、まだ確認していません。
+ARM64 のイメージも公開していますが、Mac での動作は確認していません。
 
 ## 制限
 
@@ -53,5 +53,5 @@ Docker を起動したコンソールで `Ctrl+C` を押すか、別のターミ
 ## 関連
 
 - [開発ツール](index.md) — 開発ツールの一覧と、それぞれが使える機種
-- [Family mruby スタジオ](../getting_started/studio.md) — インストールなしで、ブラウザだけで動かす
+- [Family mruby スタジオ](../getting_started/studio.md) — インストールなしで、ブラウザで動かす
 - [Linux 版](../getting_started/linux.md) — Linux の PC で 1 つのプログラムとして動かす

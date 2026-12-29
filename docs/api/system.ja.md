@@ -32,7 +32,7 @@ end
 | `Machine.sleep(sec)` | 指定秒数スリープ。2 秒以上 86400 秒未満 |
 | `Machine.deep_sleep(sec)` | ディープスリープ（未実装） |
 
-!!! warning "`sleep_ms` の落とし穴"
+!!! warning "`sleep_ms` が止まる場合"
     Kernel の `sleep` / `sleep_ms` は `_spin` の外（独立タスク中）では tick が進まず止まる ことがあります。短時間の待機は `Machine.delay_ms` を使ってください。詳細は [制約事項](../limitations.md) を参照。
 
 ### 時計

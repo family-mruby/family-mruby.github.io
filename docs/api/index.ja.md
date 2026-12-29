@@ -1,16 +1,16 @@
 # API リファレンス 一覧
 
-Family mruby が提供する Ruby 公開 API をすべて一覧します。各 API 名から詳細ページへ飛べます。
+Family mruby が提供する Ruby 公開 API をすべて一覧します。各 API 名から詳細ページを開けます。
 
 !!! note "この文書の読み方"
-    API は両機種で同じです。片方向けに書いたアプリは、もう片方でもそのまま動きます。
+    API は両機種で同じです。片方で書いたアプリは、もう片方でも動きます。
 
-    この文書で「グラフィックス側」と書いているのは、描画命令を実際の絵に変える部分のことです。
-    **Retro** ではそれが UART の先にある別のチップで、Modern ではコードが動いているのと
-    同じ ESP32-P4 です。呼び方は同じで、違うのは費用だけです (Modern のほうが安く済みます)。
+    この文書の「グラフィックス側」は、描画命令を絵に変える部分を指します。
+    **Retro** では UART の先にある別のチップ、Modern ではアプリが動いているのと
+    同じ ESP32-P4 です。呼び出し方は同じで、呼び出しにかかる時間は Modern の方が短くなります。
 
-    片方の機種にしか無いものもいくつかあります (Retro の NTSC 出力調整、Modern のタッチ)。
-    それぞれの箇所にアノテーションを付けてあります。一覧は
+    片方の機種だけにあるもの (Retro の NTSC 出力調整、Modern のタッチ) には、
+    それぞれの箇所に機種名を書いています。一覧は
     [機種の選択](../getting_started/choose_hardware.md) を参照してください。
 
 ## 早見表
@@ -72,7 +72,7 @@ Family mruby が提供する Ruby 公開 API をすべて一覧します。各 A
 | `on_event(ev)` | キーボード／マウス／ゲームパッド／HID 受信時 |
 | `on_suspend` / `on_resume` | フルスクリーンアプリへの入替時 |
 | `on_destroy` | 終了時に1回呼ばれる |
-| `on_checkpoint` / `on_restore` / `on_checkpoint_refused(reason)` | 運べるアプリがイメージに書かれた・イメージから続ける・断られた |
+| `on_checkpoint` / `on_restore` / `on_checkpoint_refused(reason)` | 移動できるアプリがイメージに書かれた・イメージから続ける・移動を断られた |
 | `start` / `stop` / `destroy` | 実行制御 |
 | `subscribe(topic)` / `unsubscribe(topic)` / `publish(topic, data)` | Pub/Sub |
 | `send_message(dest_pid, msg_type, data)` | 直接メッセージ送信 |

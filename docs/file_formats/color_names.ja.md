@@ -1,19 +1,17 @@
 # 色の名前
 
 出せる色は 256 色です。赤 3 ビット、緑 3 ビット、青 2 ビットを 1 バイトに詰めた
-形 (RGB332) で、色を指定するところではこのバイトをそのまま書けます (`0x1F` など)。ただ、
-ほとんどの色には名前も付いています。人が編集するファイルを人が読める状態に保つのは、
-名前の方です。
+形 (RGB332) で、色を指定するところではこのバイトをそのまま書けます (`0x1F` など)。
+色の名前でも指定できます。名前で書くと、設定ファイルが読みやすくなります。
 
 名前は web のもので、本体が出せる 256 色に対応づけてあります。対応づけると重なる名前が
 出るので (3-3-2 の格子では ivory と snow を区別できません)、一覧は 2 つに分かれています。
 異なる色に 1 つずつ付いた 78 個と、すでに一覧にある色に重なる 23 個です。どちらも受け付け
-ますが、選択画面が示すのも、ファイルに書かれるのも 78 個の方です。
+ます。選択画面に表示し、ファイルに書き込むのは 78 個の方です。
 
 ## 78 個
 
-見本の色は、本体が展開したとおりの色です。ここで大まかに見える色は、画面でも同じように
-見えます。
+見本の色は、本体が RGB332 から展開した色です。画面でも同じ色になります。
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.4rem .8rem;margin:1rem 0">
 <div style="display:flex;align-items:center;gap:.5rem"><span style="width:20px;height:20px;flex:none;border-radius:3px;border:1px solid rgba(128,128,128,.6);background:#000000"></span><span><code>black</code><br><small>0x00</small></span></div>
@@ -96,10 +94,10 @@
 <div style="display:flex;align-items:center;gap:.5rem"><span style="width:20px;height:20px;flex:none;border-radius:3px;border:1px solid rgba(128,128,128,.6);background:#244855"></span><span><code>darkslategray</code><br><small>0x29</small></span></div>
 </div>
 
-## これも受け付けます
+## 別名
 
-ファイルに書いても、シェルで打っても通ります。解決する先は右の色です。名前を聞き返すと、
-そちらの名前が返ります。
+ファイルにも、シェルのコマンドにも書けます。右の列の色として扱われ、色から名前を求めると
+右の列の名前が返ります。
 
 | 受け付ける名前 | 同じ色になるもの | |
 |---|---|---|
@@ -140,7 +138,7 @@
 
 | メソッド | |
 |---|---|
-| `FmrbColors.by_name("skyblue")` | 値。こちらの名前でなければ `nil` |
+| `FmrbColors.by_name("skyblue")` | 値。一覧に無い名前なら `nil` |
 | `FmrbColors.to_color(str)` | 同じですが、`"0x1F"` や `"31"` も受け付けます |
 | `FmrbColors.to_text(value)` | その名前。無ければ `"0x1F"` の形。ファイルに書かれるのはこれです |
 | `FmrbColors.name_of(value)` | その名前、無ければ `nil` |
@@ -148,8 +146,8 @@
 | `FmrbColors.shade(色, avoid = nil)` | 一段暗い色。暗くすると `avoid` や元の色と同じになるときは明るい方へ。エディタの 2 本のバーはこれで作っています |
 | `FmrbColors.section("editor")` | 利用者の配色ファイルのその節を Hash で |
 
-こちらの名前でないものは、色ではなく `nil` になります。これは意図的です。配色ファイルの
-打ち間違いで、アプリが真っ黒に塗られるのではなく、テーマの色がそのまま残ります。
+一覧に無い名前は `nil` になります。このため、配色ファイルに打ち間違いがあると、
+テーマの色が使われます。
 
 ## 関連
 

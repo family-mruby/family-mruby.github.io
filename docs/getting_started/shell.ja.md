@@ -35,7 +35,7 @@ Shell は Family mruby のコマンドラインです。ランチャー、デス
 | コマンド | 内容 | 例 |
 |---|---|---|
 | `edit [-f] <file>` | ファイルをエディタで開きます。無ければ作ります。`-f` で全画面 | `edit -f /home/hello.rb` |
-| `create_app <name>` | すぐ編集できるアプリのひな型 `/app/usr/<name>.app.rb` と `.app.toml` を作ります ([Hello World](hello_world.md#ショートカット-create_app-でひな型を生成する) を参照) | `create_app my_clock` |
+| `create_app <name>` | アプリのひな型 `/app/usr/<name>.app.rb` と `.app.toml` を作ります ([Hello World](hello_world.md#ショートカット-create_app-でひな型を生成する) を参照) | `create_app my_clock` |
 | `run <script> [args] [&]` | スクリプトを実行します。アプリはアプリとして起動し、普通の `.rb` は Shell の中で動いて出力を Shell に出します。`&` を付けるとバックグラウンドのジョブになります | `run /home/fib.rb 20` |
 | `run <script> > <file>` | 出力をファイルに書きます (`>>` で追記、`<` でファイルを入力に渡す) | `run report.rb > /home/out.txt` |
 | `open <file>` | ファイルの種類に [関連付け](../file_formats/associations.md) られたアプリで開きます | `open /usr/share/samples/slides/demo.md` |
@@ -45,13 +45,13 @@ Shell は Family mruby のコマンドラインです。ランチャー、デス
 
 | コマンド | 内容 | 例 |
 |---|---|---|
-| `ps` | 動いているタスク (PID、種類、エンジン、状態、名前)、バックグラウンドのジョブ、サービスを一覧します。ENGINE の欄は各アプリを動かしているもの (`mruby`・`lua`・`basic`・`python`・`wasm`・`native`) です (ENGINE は 3.1.0 からから) | `ps` |
+| `ps` | 動いているタスク (PID、種類、エンジン、状態、名前)、バックグラウンドのジョブ、サービスを一覧します。ENGINE の欄は各アプリを動かしているもの (`mruby`・`lua`・`basic`・`python`・`wasm`・`native`) です (ENGINE は 3.1.0 から) | `ps` |
 | `kill <pid>` | ユーザのアプリを終了させます (PID は `ps` で) | `kill 12` |
 | `kill <service>` | [サービス](../file_formats/services.md) をこのセッションの間だけ止めます | `kill hourly_chime` |
 | `kill_job <id>` | バックグラウンドのジョブを止めます (`ps` の JOB の番号) | `kill_job 1` |
 | `svc list` | バックグラウンドのサービスを一覧します | `svc list` |
 | `svc start` / `svc stop <name>` | サービスをこのセッションの間だけ起動・停止します | `svc start timesync` |
-| `svc enable` / `svc disable <name>` | 同じことをして、再起動の後も覚えておきます | `svc disable hourly_chime` |
+| `svc enable` / `svc disable <name>` | サービスを起動・停止し、再起動の後もその状態を保ちます | `svc disable hourly_chime` |
 
 ## gem
 
@@ -80,7 +80,7 @@ Shell は Family mruby のコマンドラインです。ランチャー、デス
 | `areceive on\|off` | 受け取りを始める・やめます **(3.1.0 から)** | `areceive on` |
 | `areceive allow\|deny <file\|checkpoint> <node>` | ある端末にファイルを送ること (`file`) やアプリを移すこと (`checkpoint`) を許す・取り消します。`*` はネットワークの全員です **(3.1.0 から)** | `areceive allow file fmruby-aaaaaa` |
 
-アプリを移せるのは、同じ版の端末どうしです。
+アプリを移せるのは、同じバージョンのファームウェアの端末どうしです。
 
 ### 受け取る相手: `receive.toml`
 
@@ -106,8 +106,8 @@ from = ["*"]            # "*": ネットワークの全員
 書き換えません。2 つのスイッチのどちらかが on なら、起動時に転送のアプリが立ち上がります。
 
 **(3.1.0 から)** `enabled` と `send_enabled` のスイッチ、`/etc` の写し、`[file]` の一覧、受け取りの
-アプリは新しいものです。3.0.0 は `/home/asterism/receive.toml` だけを、それも
-`[checkpoint] from` の一覧だけを読みます。
+アプリは新しいものです。3.0.0 は `/home/asterism/receive.toml` の
+`[checkpoint] from` の一覧を読み、ほかの項目は読みません。
 
 ## Linux のコマンド (Linux 版だけ)
 

@@ -1,7 +1,7 @@
 # gem と Web アプリ
 
 Modern の端末・Linux 版・[スタジオ](../getting_started/studio.md)では、CRuby 向けに書かれた
-Ruby だけの gem を入れて使えます。rack や Sinatra で書いた Web アプリも動きます **(3.7.0 から)**。
+Ruby だけの gem (C の拡張を含まないもの) を入れて使えます。rack や Sinatra で書いた Web アプリも動きます **(3.7.0 から)**。
 Retro・StickS3・AtomS3R では使えません。
 
 ## gem を入れる
@@ -35,7 +35,7 @@ app_gems = ["sinatra"]
 ## スレッド
 
 `Thread`・`Mutex`・`Queue`・`Monitor` が使えます。スレッドはアプリのタスクの上で順番に動くので、
-受信用のスレッドを持つ mqtt のような gem もそのまま動きます。スタジオにはスレッドがありません。
+受信用のスレッドを持つ mqtt のような gem も動きます。スタジオにはスレッドがありません。
 
 ## Web アプリ
 

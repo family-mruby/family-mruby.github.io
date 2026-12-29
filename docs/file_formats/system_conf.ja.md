@@ -1,21 +1,21 @@
 # システム設定 (`/etc/system_conf.toml`, `/etc/wifi.toml`)
 
-`/etc` にある 2 つのファイルが、システムの起動と挙動を決めています。どちらも TOML で、
-実機のフラッシュにあり、実機のエディタで編集できます。
+システムの起動と動作は、`/etc` にある 2 つのファイルで設定します。どちらも TOML で、
+実機のエディタで編集できます。
 
 | ファイル | 内容 |
 |---|---|
 | `/etc/system_conf.toml` | 画面、入力、配色、自動起動、キー割り当て、リモートデスクトップ |
-| `/etc/wifi.toml` | 接続先の名前と合言葉 |
+| `/etc/wifi.toml` | 接続先の名前とパスワード |
 
 !!! warning "書き込むと置き換わります"
-    ファームウェアを書き込むと、`/etc` を含めたフラッシュ全体が書き換わります。手を入れた
-    ものは先に退避してください ([コンソール](../tools/console.md) を参照)。
+    ファームウェアを書き込むと、`/etc` を含めたフラッシュ全体が書き換わります。変更した
+    ファイルは先に退避してください ([コンソール](../tools/console.md) を参照)。
 
 ## 編集のしかた
 
-Config ダイアログから。システムメニューの Config には、実際によく変える設定が
-並んでいます (下記)。書き戻しは行単位なので、コメントやそれ以外の設定はそのまま残ります。
+Config ダイアログから。システムメニューの Config で、よく使う設定を変えられます
+(下記)。書き戻しは行単位なので、コメントやそれ以外の設定はそのまま残ります。
 実機では Save & Reboot も出ます。起動時にしか効かない設定があるためです。
 
 エディタから。ダイアログに無い項目は、Editor でファイルを開いて書き換え、保存して
@@ -37,9 +37,9 @@ Config ダイアログから。システムメニューの Config には、実�
 (Modern、内蔵の液晶)、`sdl2` (Linux のシミュレータ)、`spi_direct`、`atom_display`、
 `headless` のいずれかです。
 
-!!! warning "ここの綴り間違いは黙って通ります"
-    知らない `display_mode` は、何も言わずに `ntsc_ipc` として扱われます。Modern の基板が
-    起動ログで `ntsc_ipc` と言っていたら、値の綴りが違っています。
+!!! warning "綴りの間違いはエラーになりません"
+    知らない `display_mode` は、エラーを出さずに `ntsc_ipc` として扱われます。Modern の基板の
+    起動ログに `ntsc_ipc` と出ている場合は、値の綴りを確認してください。
 
 ### 入力
 
@@ -57,11 +57,11 @@ Config ダイアログから。システムメニューの Config には、実�
 | `timezone` | string | | POSIX の時間帯。`JST-9`、`UTC`、`EST5` など |
 | `uart_log` | string | `"auto"` | シリアルに出すログ。`"all"` は全部、`"warn"` は警告とエラーだけ、`"auto"` はリリースのファームなら `"warn"`、それ以外は `"all"`。ログビューアの内容は変わりません **(3.8.0 から)** |
 | `uart_stats` | bool | `false` | タスクとメモリの表などの統計を、定期的にシリアルへ出す **(3.8.0 から)**。`debug_mode` の代わりで、古い `debug_mode` の行は無視されます |
-| `max_apps` | int | (ビルドの上限) | 本体が配るアプリ枠の数。ファームウェアが持つ数を超える値は、拒否ではなく上限に丸められます |
+| `max_apps` | int | (ビルドの上限) | 同時に動かせるアプリの数。ファームウェアが持つ数を超える値は、拒否ではなく上限に丸められます |
 | `ble_auto_start` | bool | `true` | 起動時に BLE を立ち上げる。機種によって意味が違います (下記) |
 | `wifi_auto_start` | bool | `false` | 起動時に WiFi を立ち上げる |
-| `app_spawn_margin_kb` | int | `30` | アプリを起動するときにシステム側へ残す内蔵 RAM (KB)。ここを食う起動は断られます。実機のみ |
-| `boot_splash` | bool | `true` | 電源投入時のロゴと和音。`false` で両方とばし、約 1.2 秒短くなります (3.0.0 では 2.7 秒) |
+| `app_spawn_margin_kb` | int | `30` | アプリを起動するときにシステム側へ残す内蔵 RAM (KB)。起動するとこの値を下回る場合は、起動しません。実機のみ |
+| `boot_splash` | bool | `true` | 電源投入時のロゴと起動音。`false` で両方を省き、約 1.2 秒短くなります (3.0.0 では 2.7 秒) |
 | `startup_app` | string | `""` | デスクトップが出たらすぐ開くアプリをパスで指定 (`/app/game/blockgame.app.rb`)。空なら通常のデスクトップ |
 | `boot_mode` | string | `"desktop"` | `"app"` にすると、デスクトップを出さずに `startup_app` だけを全画面で動かす |
 | `startup_app_retries` | int | `3` | `boot_mode = "app"` のアプリが落ちたとき、起動し直す回数。使い切ると理由を画面に出して止まる |
@@ -69,17 +69,17 @@ Config ダイアログから。システムメニューの Config には、実�
 | `audio_level_min` / `audio_level_max` | float | `-50.0` / `0.0` | 音量の範囲 (dB)。Tab5 の下限の既定は -16.7 |
 | `kanji_convert` | bool | `true` | かな入力での漢字変換。辞書のファイルがあるときだけ働く |
 | `kanji_dict` | string | （なし） | 辞書のパス。省略すると `/sd/dict/fmrb_kanji_4m.dic`、無ければ `/sd/dict/fmrb_kanji.dic` |
-| `wallpaper` | string | `""` | デスクトップの絵。空ならテーマ任せ、`"none"` なら単色、パスを書くとそれが優先されます。`/home/backgrounds` に置いた `.png` は Config の一覧に出ます |
+| `wallpaper` | string | `""` | デスクトップの絵。空ならテーマの壁紙、`"none"` なら単色、パスを書くとそれが優先されます。`/home/backgrounds` に置いた `.png` は Config の一覧に出ます |
 
-!!! note "Retro ではこの 2 つがぶつかります"
-    ESP32-S3 の無線は 1 系統です。`ble_auto_start` が true なら、`wifi_auto_start` が何で
-    あろうと WiFi は起動しません。Modern の ESP32-C6 は両方を同時に動かせます。
+!!! note "Retro ではこの 2 つを同時に使えません"
+    ESP32-S3 の無線は 1 系統です。`ble_auto_start` が true の場合は、`wifi_auto_start` の値に
+    関係なく WiFi は起動しません。Modern の ESP32-C6 は両方を同時に動かせます。
     [WiFi につなぐ](../getting_started/wifi.md) を参照してください。
 
 !!! note "`ble_auto_start = false` の意味は機種によって違います"
-    Retro では BLE がまったく起動しなくなり、あとからデスクトップのメニューで起動できます。
-    Modern では無線が C6 側にあるため、false は「何も告知せず、誰も接続できない」だけで、
-    C6 との接続自体は上がります (WiFi がそれを必要とするため)。C6 ごと落とすなら
+    Retro では BLE が起動しません。あとからデスクトップのメニューで起動できます。
+    Modern では BLE のアドバタイズを行わず、接続を受け付けません。無線は C6 側にあり、
+    WiFi でも使うので、C6 との接続は行います。C6 との接続も行わない場合は
     `wifi_auto_start` も false にします。どちらも次の起動から効きます。
 
 ### `[theme]`
@@ -102,8 +102,7 @@ dir_color  = 0x03
 Config ダイアログには `light` / `dark` / `cyberpunk` の 3 つの見本があり、選んで保存すると
 この 9 項目に展開されます。それ以外の配色にしたいときは手で書きます。
 
-アプリからは同じ値が `FmrbConst::THEME_*` で読めるので、行儀のよいアプリはシステムの配色に
-従います。[定数・システム情報](../api/const.md) を参照してください。
+アプリからは同じ値を `FmrbConst::THEME_*` で読めます。システムの配色に合わせる場合に使います。[定数・システム情報](../api/const.md) を参照してください。
 
 ### `[[shortcuts]]`
 
@@ -138,8 +137,8 @@ dir = "debug"
 
 ### `[[sync_files]]`
 
-起動時に core からグラフィックス側へ複製するファイルです。向こう側に置かないと使えない
-素材のために使います。
+起動時に core からグラフィックス側へ複製するファイルです。グラフィックス側に置く必要がある
+素材に使います。
 
 ```toml
 [[sync_files]]
@@ -147,7 +146,7 @@ src  = "/usr/share/sounds/nsf/test.nsf"
 dest = "/flash/data/test.nsf"
 ```
 
-複製先の内容が既に一致していれば飛ばすので、普段の起動では時間を食いません。
+複製先の内容が既に一致していれば複製しません。
 
 ### `[remote_desktop]`
 
@@ -179,14 +178,13 @@ hostname = "fmruby"
 |---|---|
 | `enable` | `false` にすると、設定は残したまま接続しません |
 | `ssid` / `password` | 接続先。2.4GHz 帯のみ |
-| `hostname` | mDNS の名前。書かなければ WiFi の MAC の下 3 バイトから `fmruby-XXXXXX.local` を自分で名乗るので、2 台あっても区別できます。どの実機も `fmruby.local` にも答えます |
+| `hostname` | mDNS の名前。書かなければ WiFi の MAC の下 3 バイトから `fmruby-XXXXXX.local` になり、2 台以上あっても区別できます。どの実機も `fmruby.local` にも応答します |
 
-公開しているファームウェアにこのファイルは入っていません。誰でも入手できるビルドに
-合言葉を焼き込むわけにいかないためです。実機で一度だけ作ってください。手順は
+公開しているファームウェアにこのファイルは入っていません。実機で作ってください。手順は
 [WiFi につなぐ](../getting_started/wifi.md) にあります。
 
 !!! note "リポジトリにも入っていません"
-    `flash/etc/wifi.toml` は `.gitignore` に入れてあるので、合言葉がコミットに残ることは
+    `flash/etc/wifi.toml` は `.gitignore` に入れてあるので、パスワードがコミットに入ることは
     ありません。自分でファームウェアをビルドする場合は `config/wifi_p4.toml` に置けば、
     ビルドがイメージに取り込みます。
 

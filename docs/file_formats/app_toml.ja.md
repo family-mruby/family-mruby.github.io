@@ -24,8 +24,8 @@ my_clock.app.toml
 
 
 !!! note "`.toml` が要るのはどの場合か"
-    ファイルを直接起動するとき — ファイル管理から実体をダブルクリックするとき — は同名の
-    `.app.toml` が必要です。無いと起動が断られ、理由がデスクトップに出ます。エディタの `F5`
+    ファイルを直接起動するとき (File Manager で本体のファイルをダブルクリックするとき) は同名の
+    `.app.toml` が必要です。無い場合は起動せず、理由がデスクトップに出ます。エディタの `F5`
     やシェルからは `.toml` が無くても動き、その場合はファイル名がアプリ名になります。
 
 | 言語 | 拡張子 |
@@ -57,21 +57,21 @@ my_clock.app.toml
 | `rack` / `rack_port` | string / integer | 任意 | （なし） / `8080` | [Web アプリ](../api/web_apps.md)の `config.ru` と、待ち受けるポート **(3.7.0 から)** |
 | `app_gems` | array | 任意 | （なし） | アプリが使う [gem](../api/web_apps.md)。ストアが一緒に入れる **(3.7.0 から)** |
 | `app_category` | string | 任意 | （置き場所で決まる） | [ランチャーのタブ](#ランチャーのタブ) **(3.5.3 から)** |
-| `app_min_os` | string | 任意 | （なし） | 動く一番古いバージョン (`"3.8.0"`)。古い端末では App Store が入れない |
+| `app_min_os` | string | 任意 | （なし） | 動作する最小のバージョン (`"3.8.0"`)。古い端末では App Store が入れない |
 | `launcher_visible` | bool / string | 任意 | `true` | `false` または `0` でランチャーから非表示 |
-| `rounded_corners` | bool / string | 任意 | `true` | `false` でウィンドウ角の透過処理を無効化（fps を稼ぎたいときの最適化） |
+| `rounded_corners` | bool / string | 任意 | `true` | `false` でウィンドウ角の透過処理を無効化（fps を上げるための最適化） |
 | `app_screen_name_<lang>` | string | 任意 | （なし） | 言語別の表示名。例: `app_screen_name_ja`。システムの言語と一致するときに使われ、無ければ `app_screen_name` |
 | `task_stack_kb` | integer | 任意 | 16 | アプリのタスクが使う C スタックの KB 数。スタック保護の例外が出るときだけ上げます。16〜64 に収められます |
 | `fullscreen_switchable` | integer (0/1) | 任意 | `0` | 全画面アプリを `Ctrl` + `Tab` で退避・復帰させてよいなら `1`（`on_resume` で描画面を作り直す必要があります） |
-| `fullscreen_hires` | bool | 任意 | `false` | 全画面の間だけ 640x360 で動かしてよい (Modern とブラウザ版)。大きさは `on_resize` で届く |
+| `fullscreen_hires` | bool | 任意 | `false` | `true` にすると、全画面の間は 640x360 で動く (Modern とブラウザ版)。大きさは `on_resize` で届く |
 | `fullscreen_any_size` | bool | 任意 | `false` | 全画面でどの大きさにも合わせて描けるアプリ。640x360 の画面でも 426x240 に切り替えない (Modern) |
 | `window_frame` | string | 任意 | `"normal"` | `"none"` で枠・タイトルバー・閉じるボタンの無いウィンドウ ([後述](#枠なしのウィンドウ)) |
 | `window_drag` | string | 任意 | `"title"` (枠つき)、`"anywhere"` (枠なし) | ウィンドウをどこで掴んで動かすか: `"title"`・`"anywhere"`・`"none"` |
 | `single_instance` | bool | 任意 | `false` | 同じファイルの 2 つ目の起動を断る |
-| `exclusive_group` | string | 任意 | （なし） | 同じ名前 (15 バイトまで) を書いたアプリが動いている間は起動を断る。1 つしかない資源を取り合うアプリ向け |
-| `movable` | bool | 任意 | `false` | イメージに書いて別の端末へ運んでよい ([動いているアプリを運ぶ](../api/fmrb_app.md#動いているアプリを運ぶ)) |
+| `exclusive_group` | string | 任意 | （なし） | 同じ名前 (15 バイトまで) を書いたアプリが動いている間は起動を断る。同時に 1 つのアプリしか使えない資源を使うアプリ向け |
+| `movable` | bool | 任意 | `false` | `true` にすると、イメージに書いて別の端末へ移せる ([動いているアプリを運ぶ](../api/fmrb_app.md#動いているアプリを運ぶ)) |
 | `native` | string | 任意 | （なし） | `"off"` で、[`# @native`](../api/native.md) の印を付けたメソッドも Ruby のまま動かす (Modern) **(3.8.0 から)** |
-| `requires` | array | 任意 | （なし） | 運べるアプリが無いと続けられないメソッドの名前。それが無いビルドへは移らない |
+| `requires` | array | 任意 | （なし） | `movable` のアプリが必要とするメソッドの名前。そのメソッドが無いビルドの端末へは移せない |
 | `screens` / `needs_pointer` | array / bool | 任意 | （なし） | Linux 版のキーボード専用のデスクトップ (320x170) 向け。描ける画面の形 (`["426x240", "320x170"]`) と、マウスなしで使えるなら `needs_pointer = false`。最初の `[表]` より前に書く |
 | `icon` | string | 任意 | (拡張子別の既定) | アイコンファイルパス（`.icon` 形式） |
 
@@ -134,9 +134,9 @@ end
 class HelloApp < FmrbApp
 ```
 
-- 両方あるときはキーごとに合わせ、**両方にあるキーは `.app.toml` が勝ちます**。コメントに
+- 両方あるときはキーごとに合わせ、**両方にあるキーは `.app.toml` の値を使います**。コメントに
   既定を書き、`.app.toml` で一部だけ上書きできます。
-- この形で読むのは `.rb` だけです (`.lua`・`.bas`・`.py` はコメントの記号が違うため)。
+- この形は `.rb` で使えます。`.lua`・`.bas`・`.py` では、コメントの記号が違うため使えません。
 - コメントだけの `.app.rb` もランチャーに出ます。
 - App Store で配るアプリには `.app.toml` が要ります (`app_id` など導入のためのキーはそこから読まれます)。
 - Ruby からは `FmrbApp.app_meta(path)` で、合わせた記述を文字列の Hash として読めます。
@@ -148,7 +148,7 @@ window_frame = "none"
 ```
 
 アバターやマスコットのための、枠・タイトルバー・閉じるボタンの無いウィンドウです。アプリの
-描画領域はウィンドウ全体で、地は透けるので、アプリが描いた所だけが見えます。ウィンドウはどこを
+描画領域はウィンドウ全体で、背景は透明です。アプリが描いた部分が表示されます。ウィンドウはどこを
 掴んでも動かせ (`window_drag = "anywhere"`、ここでの既定)、動かさずに離せばクリック、動かさずに
 1 秒押し続けると長押しです。右クリックと長押しは `on_frameless_right_click(ev)` を呼び、既定では
 ウィンドウのメニュー (送る・読み直し・閉じる) が出ます。Ctrl+Q でも閉じられます。
@@ -216,7 +216,7 @@ launcher_visible = false
 resizable = 1
 ```
 
-`1` でリサイズ可能。基底クラスは `on_resize(w, h)` を呼んでくれるので、サブクラスでオーバーライドして再描画してください。
+`1` でリサイズ可能。基底クラスは `on_resize(w, h)` を呼ぶので、サブクラスでオーバーライドして再描画してください。
 
 ## アプリの配置先
 

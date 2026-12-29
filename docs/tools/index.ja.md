@@ -20,11 +20,11 @@ Family mruby の端末を外から扱うためのツールです。画面を PC 
   [Family mruby スタジオ](../getting_started/studio.md) を指します。
 - **リリースのビルド** (Web インストーラで書き込むもの) では、端末の持ち主が Config の遠隔操作を
   オンにして PC を登録するまで、WiFi のツールは使えません。[接続できる相手](remote_desktop.md#接続できる相手)
-  を参照してください。ヘッドレスの端末には Config が無いので、WiFi のツールが使えるのは開発の
-  ビルドだけです。
+  を参照してください。ヘッドレスの端末には Config が無いので、リリースのビルドでは WiFi のツールを
+  使えません。
 - **エディタのデバッガ** は、Web インストーラで書き込むエディタ (Spinel でビルドしたもの) には
   入っていません。[デバッグ](debugging.md) を参照してください。
-- **Retro は無線が 1 系統** なので、WiFi と BLE はどちらか一方だけです。Modern は両方を同時に
+- **Retro は無線が 1 系統** なので、WiFi と BLE はどちらか一方を使います。Modern は両方を同時に
   使えます。
 - **ヘッドレスの端末** は、セットアップモードのときだけ BLE を動かします。WiFi や Asterism の
   設定はこのときに書き込みます。
@@ -38,6 +38,6 @@ BLE と TCP のサービスは、どれもパスワードを求めません。�
 |---|---|---|
 | [シミュレータ](simulator.md) | システム全体を Docker のコンテナで動かし、ブラウザの VNC ビューアで表示する | Docker が動く PC |
 | [Family mruby スタジオ](../getting_started/studio.md) | WebAssembly にコンパイルしたファームウェアを、ブラウザのタブで動かす | 新しい Chrome か Firefox |
-| [Linux 版](../getting_started/linux.md) | Linux の PC で 1 つのプログラムとして、またはデスクトップそのものとして動かす | Linux の PC |
+| [Linux 版](../getting_started/linux.md) | Linux の PC で 1 つのプログラムとして、またはデスクトップ環境として動かす | Linux の PC |
 
 スタジオと Linux 版の説明は [基本的な使い方](../getting_started/choose_hardware.md#ほかの動かし方) にあります。

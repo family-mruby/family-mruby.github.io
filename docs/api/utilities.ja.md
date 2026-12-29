@@ -61,8 +61,8 @@ restored = MessagePack.unpack(data)
 Log.info("score = #{restored["score"]}")
 ```
 
-!!! tip "JSON より効率的"
-    数値や Boolean を多く含むデータでは MessagePack のほうが省サイズかつパース速度も速いです。Family mruby は picoruby に JSON ライブラリを同梱していないため、構造データの保存形式として MessagePack が標準です。
+!!! tip "JSON との比較"
+    数値や Boolean を多く含むデータでは、MessagePack の方がサイズが小さく、パースも速くなります。Family mruby は picoruby に JSON ライブラリを同梱していないため、構造データの保存形式として MessagePack が標準です。
 
 ## BMP332
 
@@ -101,8 +101,8 @@ Log.info("size: #{bmp[:width]}x#{bmp[:height]}")
 
 ## Fmrb::Fft
 
-高速フーリエ変換です。使う実装は実行時に選べます。もともとはマイクの音を見るアプリの
-ために作ったものですが、標本を周波数に変えたいものなら何にでも使えます。
+高速フーリエ変換です。使う実装は実行時に選べます。標本の列を周波数ごとの大きさに
+変換します。
 
 ```ruby
 fft = Fmrb::Fft.new(size: 512, backend: :c)
@@ -113,7 +113,7 @@ fft.close
 ```
 
 `size` は 64 から 1024 までの 2 のべき乗です。`samples` は int16 を `size` 個並べた
-バイト列で、`FmrbAudio#mic_read` が返す形そのままです。
+バイト列で、`FmrbAudio#mic_read` の戻り値をそのまま渡せます。
 
 | メソッド | |
 |---|---|
@@ -128,9 +128,9 @@ fft.close
 | `Fmrb::Fft.available?(backend)` / `.q15?(backend)` | このビルドに入っているか、固定小数点で計算するか |
 
 実装は `:ruby`、`:c`、`:c64`、`:dsp`、`:spinel` と、固定小数点の `:ruby_q15`、`:c_q15`、
-`:spinel_q15` です。どれが入っているかはビルド次第なので、決め打ちせず `available?` で
-尋ねてください。固定小数点のものは仕組み上、浮動小数点のものと数カウント違います。
-2 つの系統をまたいで結果を比べるときは、その分を見込む必要があります。
+`:spinel_q15` です。入っている実装はビルドによって違うので、`available?` で
+確認してください。固定小数点の実装の結果は、浮動小数点の実装と数カウント違います。
+2 つの系統の結果を比べるときは、この差を考慮してください。
 
 ## 関連
 

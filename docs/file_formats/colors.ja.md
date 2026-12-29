@@ -1,9 +1,9 @@
 # 配色 (`/home/colors.toml`)
 
 システム全体の見た目は
-[`/etc/system_conf.toml` の `[theme]`](system_conf.md#theme) が決めていて、アプリの色は
-すべてそこから来ます。このファイルは、そこにアプリ 1 つだけ異を唱えるための場所です。
-ビルドし直す必要も、テーマ変更のような再起動も要りません。
+[`/etc/system_conf.toml` の `[theme]`](system_conf.md#theme) で決まり、アプリも
+その色を使います。このファイルでは、アプリごとに違う色を指定できます。
+ビルドと再起動は不要です。
 
 ```toml
 [editor]
@@ -14,14 +14,13 @@ text = 0xFC
 bg = "black"
 ```
 
-ファイルが無い、節が無い、キーが無い — どれも「テーマに従う」という意味です。つまり
-このファイルには、意図して変えたものだけが残ります。行を消せば元に戻ります。
+ファイル、節、キーが無い場合は、テーマの色を使います。行を消すとテーマの色に戻ります。
 
 値は色の名前か数値です。数値は RGB332 で、`system_conf.toml` と同じ書き方です。
 
-置き場所が `/home` なのは、これがあなたのものだからです。ファームウェアが持ってくるものがここに
-書かれることはありませんし、[Studio](../getting_started/studio.md) では再読み込みしても
-残り、書き出すアーカイブにも一緒に入ります。
+`/home` は利用者のファイルを置く場所で、ファームウェアに付属するファイルは
+書き込まれません。[Studio](../getting_started/studio.md) では再読み込みしても
+残り、書き出すアーカイブにも入ります。
 
 ## シェルから
 
@@ -39,7 +38,7 @@ color reset              テーマに戻す
 
 <div align="center">
   <img src="/images/colors_shell.png" width="620" alt="midnightblue の地に lightgreen の文字で描かれたシェルと、そうした 2 行の color コマンド">
-  <br><em>シェルで 2 行打つだけです。次に起動しても残ります</em>
+  <br><em>シェルで 2 つのコマンドを実行したところ。設定は次に起動しても残ります</em>
 </div>
 
 ## エディタから
@@ -60,8 +59,8 @@ color reset              テーマに戻す
 | 問題表示 | `problem_bg`, `problem_text` |
 | 構文の色分け | `syntax_keyword`, `syntax_string`, `syntax_comment`, `syntax_number`, `syntax_symbol`, `syntax_constant`, `syntax_variable`, `syntax_method` |
 
-`menu_key_alt` は `menu_key` と同じ役目を明るいパネルの上で果たす色です。白地に黄色は
-読めないので、キー一覧だけ別の色を使います。
+`menu_key_alt` は、明るいパネルの上で `menu_key` の代わりに使う色です。黄色の文字は白地では
+読みにくいので、キー一覧では別の色を使います。
 
 ## 色の名前
 

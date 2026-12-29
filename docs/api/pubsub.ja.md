@@ -33,7 +33,7 @@ end
 | `"data"` | publish 側が渡したペイロード（Hash 等） |
 
 !!! note
-    `subscribe`、`publish`、`unsubscribe`、`send_message` の中身は `send_message(PROC_ID_KERNEL, MSG_TYPE_APP_CONTROL, ...)` でカーネルにコマンドを送る糖衣です。`on_control` はカーネルからのアプリ制御メッセージ全般を受ける入口で、Pub/Sub もそこを経由します。
+    `subscribe`、`publish`、`unsubscribe`、`send_message` の中身は `send_message(PROC_ID_KERNEL, MSG_TYPE_APP_CONTROL, ...)` でカーネルにコマンドを送ります。`on_control` は、Pub/Sub を含む、カーネルからのアプリ制御メッセージ全般を受け取ります。
 
 ## サンプル
 
@@ -125,11 +125,11 @@ end
 | `data` に渡せる型 | `Hash`、`Array`、`Integer`、`Float`、`String`、`Boolean`、`nil` |
 | 送信タイムアウト | カーネル内部で 5 秒 |
 
-176 バイトを超えるデータを送りたい場合は、ファイルに書いてからファイルパスだけを `publish` する、もしくは複数メッセージに分割します。
+176 バイトを超えるデータを送りたい場合は、ファイルに書いてファイルパスを `publish` する、もしくは複数メッセージに分割します。
 
 ## HID イベントとの違い
 
-キーボード／マウス／ゲームパッドの入力は `on_event(ev)` に直接届きます（カーネルが `MSG_TYPE_HID_EVENT` でルーティング）。Pub/Sub と混同しないでください。
+キーボード／マウス／ゲームパッドの入力は `on_event(ev)` に直接届きます（カーネルが `MSG_TYPE_HID_EVENT` でルーティング）。Pub/Sub とは受け取るメソッドが違います。
 
 | 仕組み | 受信ハンドラ | 用途 |
 |---|---|---|

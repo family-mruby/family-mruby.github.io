@@ -10,7 +10,7 @@ Family mruby は、RubyとC言語で実装された、Rubyで書かれたアプ�
 
 パソコンを利用せずとも、それ単体で、キーボードとマウス、ディスプレイをつないで、プログラミングを楽しめる環境を目指しています。
 
-マイコン向けに作っていますが、同じシステムがブラウザのタブ ([スタジオ](getting_started/studio.md)) と、Linux のパソコンの 1 つのプログラム ([Linux 版](getting_started/linux.md)) でも動きます。ボードが無くても、**[ブラウザですぐに試せます](https://family-mruby.github.io/studio/)**。
+マイコン向けに作っていますが、同じシステムがブラウザのタブ ([スタジオ](getting_started/studio.md)) と、Linux のパソコンの 1 つのプログラム ([Linux 版](getting_started/linux.md)) でも動きます。ボードが無くても、[ブラウザで試せます](https://family-mruby.github.io/studio/)。
 
 <div align="center">
   <img src="/images/photo_editor_run.jpg" width="620" alt="flappy.app.rb を開いたエディタと、そこから起動したゲームが隣のウィンドウで動いている">
@@ -52,7 +52,7 @@ FreeRTOSのタスク機能を利用して、Rubyアプリを同時に動かす�
 | その他 | WiFi経由のリモートデスクトップ | RCA 映像出力、GROVE x2、RTC |
 
 NTSC出力を持つNarya v3基板で動いていた Family mrubyは Retro と呼ぶことにしました。
-Modern は、より高解像度のデジタルディスプレイを前提として、より本格的に開発環境として使うことを想定したバリエーションとして定義しています。
+Modern は、高解像度のデジタルディスプレイを使い、開発環境としての利用を想定した構成です。
 今は M5Stack Tab5 と M5Stack CoreP4X で使えます。HDMI 出力の専用基板 NARYA v4 も開発中です。
 
 [機種の選択](getting_started/choose_hardware.md) に詳細を記載しています。画面の無い小型機 (M5Stack StickS3、AtomS3R) は、端末どうしが Ruby のオブジェクトを
@@ -60,8 +60,8 @@ Modern は、より高解像度のデジタルディスプレイを前提とし�
 ほかの端末に加わります。
 
 <div align="center">
-  <img src="/images/photo_two_machines.jpg" width="700" alt="左が Retro、右が Modern。同じOSが動いいます">
-  <br><em>左が Retro (Narya v3基板 をモニタにつないできる)、右が Modern (M5Stack Tab5)</em>
+  <img src="/images/photo_two_machines.jpg" width="700" alt="左が Retro、右が Modern。同じOSが動いています">
+  <br><em>左が Retro (Narya v3基板 をモニタにつないでいる)、右が Modern (M5Stack Tab5)</em>
 </div>
 
 <div align="center">

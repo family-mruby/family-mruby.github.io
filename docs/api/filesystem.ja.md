@@ -12,10 +12,10 @@
 | `/...`（`/app`, `/home`, `/usr` 等） | 内蔵 flash（LittleFS） | システムファイル、ユーザーアプリ、永続データ |
 | `/mnt/sd/...` | SD カード（FAT32） | 大容量データ、音楽、画像 |
 
-## `/home` はあなたのもの
+## 利用者のファイルを置く `/home`
 
-`/home` は空の状態から始まり、ファームウェアが持ってくるものがここに書かれることはありません。
-ファームウェアに付いてくるものは、すべてこの外にあります。
+`/home` は出荷時には空で、ファームウェアに付属するファイルは入りません。
+付属するファイルは、次の場所にあります。
 
 | パス | |
 |---|---|
@@ -28,20 +28,19 @@
 | `/etc` | ファームウェアに付いてくる設定 |
 | `/var/cache` | システムが自分で作り直すキャッシュ |
 
-サンプルで遊ぶときは `/home` に写して、写した方を編集してください。やり直したくなったとき、
-元のものがそのまま残っています。
+サンプルを変更するときは `/home` にコピーして、コピーした方を編集してください。元のファイルは
+変わりません。
 
-自分の設定も同じ分け方です。システムのものは `/etc` にあり、あなたのものは `/home` に
-並びます (`/home/colors.toml`、`/home/services.toml`、`/home/associations.toml`)。
-付いてきた設定を書き換えるのではなく、上書きする形で勝ちます。
+設定も同じ分け方です。システムの設定は `/etc` に、利用者の設定は `/home` に
+あります (`/home/colors.toml`、`/home/services.toml`、`/home/associations.toml`)。
+同じ項目があれば `/home` の設定が優先されます。
 
-`/home` の中でシステムが見るのは 1 か所だけです。`/home/backgrounds` に置いた `.png` は、
-`/usr/share/backgrounds` のものと並んで Config の壁紙の一覧に出ます。それ以外の場所を
-システムが走査することはありません。
+`/home/backgrounds` に置いた `.png` は、
+`/usr/share/backgrounds` のものと並んで Config の壁紙の一覧に出ます。
 
-!!! warning "書き込み直しは話が別です"
-    ここに書いたのは、動作中の本体の話です。ブラウザからファームウェアを書き込むと、
-    `/home` を含めてファイルシステム全体が置き換わります。大事なものは先に取り出して
+!!! warning "ファームウェアを書き込むと `/home` も消えます"
+    ブラウザからファームウェアを書き込むと、
+    `/home` を含めてファイルシステム全体が置き換わります。必要なファイルは先に取り出して
     ください。[ファームウェア更新](../getting_started/firmware_update.md) を参照。
 
 ## File クラス
@@ -139,7 +138,7 @@ list_files("/usr/share/sounds/nsf")
 
 **(3.1.0 から)** パスを渡してファイル全体を一度に読み書きする関数のモジュールです。開く・閉じるは
 ありません。アプリを書けるどの言語 (Ruby、Lua、MicroPython、[WebAssembly](../languages/wasm.md)) でも
-同じなので、言語をまたいで読まれるアプリのファイルの扱いに向いています。`File` は今までどおりです。
+同じ名前で使えます。
 
 | メソッド | 返り値 |
 |---|---|
@@ -152,7 +151,7 @@ list_files("/usr/share/sounds/nsf")
 | `FmrbFile.mkdir(path)` | 作れたか、既にあれば `true` |
 | `FmrbFile.list(dir)` | ディレクトリの中の名前の配列。ディレクトリの名前は `/` で終わります。読めなければ `nil` |
 | `FmrbFile.free_bytes(path)` | `path` があるファイルシステムの空き (`/tmp` なら RAM のファイルシステムの残り)。分からなければ `nil` |
-| `FmrbFile.path_read_only?(path)` | Linux 版の読み取り専用の場所だけ `true`。基板・シミュレータ・Studio では常に `false` |
+| `FmrbFile.path_read_only?(path)` | Linux 版の読み取り専用の場所なら `true`。基板・シミュレータ・Studio では常に `false` |
 
 ```ruby
 FmrbFile.write("/home/memo.txt", "hello\n")

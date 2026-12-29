@@ -99,10 +99,10 @@ end
 ## 注意事項
 
 !!! warning "ログ出力のオーバーヘッド"
-    `on_update` のように高頻度で呼ばれる場所での `Log.debug` は CPU・UART 帯域を消費します。本番では `LEVEL_INFO` 以上に絞るのがおすすめです。
+    `on_update` のように高頻度で呼ばれる場所での `Log.debug` は CPU・UART 帯域を消費します。公開するアプリでは `LEVEL_INFO` 以上に絞ってください。
 
 !!! note
-    `puts` / `print` （Kernel）はコンソール（UART）出力に行きます。長期的には `Log` 経由で書くほうが、レベル制御やタグ付け、バッファ参照が効きます。
+    `puts` / `print` （Kernel）はコンソール（UART）出力に行きます。レベル制御、タグ付け、バッファ参照を使うには `Log` を使ってください。
 
 ## 関連
 

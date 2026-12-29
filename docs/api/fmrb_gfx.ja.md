@@ -7,9 +7,9 @@
 
 ## 座標系
 
-アプリが描いてよい描画領域の左上が原点 (0, 0)、X が右方向、Y が下方向の座標系です。枠のあるウィンドウでは枠の内側 (タイトルバーの下)、枠なし (`window_frame = "none"`) ではウィンドウの左上、全画面では画面の左上です。どの形でも同じコードが同じ所に描き、描画領域の大きさは `@user_area_width` × `@user_area_height` です。マウスのイベント (`ev[:x]`、`ev[:y]`)、スプライト、[UI 部品](ui.md) も同じ原点です。
+アプリが描いてよい描画領域の左上が原点 (0, 0)、X が右方向、Y が下方向の座標系です。枠のあるウィンドウでは枠の内側 (タイトルバーの下)、枠なし (`window_frame = "none"`) ではウィンドウの左上、全画面では画面の左上です。どの形でも同じコードで描けます。描画領域の大きさは `@user_area_width` × `@user_area_height` です。マウスのイベント (`ev[:x]`、`ev[:y]`)、スプライト、[UI 部品](ui.md) も同じ原点です。
 
-描画領域の外 (枠の上や自前のタイトル) に描くときは、同じキャンバスに描く 2 つめの `FmrbGfx` である `window_gfx` を使います。こちらはウィンドウの左上が (0, 0) です。`clear` は今もキャンバス全体を塗るので、描画領域を消すときは `clear_user_area` を使います。
+描画領域の外 (枠の上や自前のタイトル) に描くときは、同じキャンバスに描く 2 つめの `FmrbGfx` である `window_gfx` を使います。こちらはウィンドウの左上が (0, 0) です。`clear` はキャンバス全体を塗るので、描画領域を消すときは `clear_user_area` を使います。
 
 ウィンドウ毎に座標系を持ちます。イメージは以下を参照してください。
 
@@ -99,7 +99,7 @@ FmrbGfx.hsv_to_rgb(120, 255, 255) # → [r, g, b] (各 0..255)
 | `draw_mesh(mesh, cam, x, y, z, yaw:, pitch:, roll:, scale:, color:)` | 3D の形を置いて、回して、カメラから見た線で描く |
 | `draw_lines3d(coords, cam, colors)` | `[x0, y0, z0, x1, y1, z1, ...]` の 3D の線をまとめて引く。地面の格子などに |
 
-形は `FmrbGfx::Mesh` (点と線の表)、見る位置は `FmrbGfx::Camera3D` で、どちらも 1 回だけ作って使い回します。
+形は `FmrbGfx::Mesh` (点と線の表)、見る位置は `FmrbGfx::Camera3D` で、どちらも 1 回作って使い回します。
 角度は 1 周が 1024 です。1 回に引ける本数の上限は `FmrbGfx.draw_lines_max` で、Modern とブラウザ版は 4096、
 Retro は 1024 です。
 
@@ -152,15 +152,14 @@ end
 
 ### 幅に収める
 
-今のフォントでピクセル単位に測るので、ASCII でも日本語でも、どの画面でも同じ呼び方で
-使えます。状態は持ちません。
+今のフォントでピクセル単位に測ります。ASCII と日本語の両方に使えます。状態は持ちません。
 
 | メソッド | 用途 |
 |---|---|
 | `fit_text(str, width [, mark, mark_width, font])` | 収まる文字列はそのまま返ります。収まらなければ `width` で切り、`mark` (`"…"`、`".."`) を渡していれば末尾に付けます |
 | `wrap_text(str, width)` | 1 行か 2 行の配列を返します。残りが 1 行に収まれば最後の空白で、そうでなければ幅で折り、2 行目がまだ長ければ `…` で詰めます |
 | `draw_text_lines(x, y, str, width, color, line_h)` | `wrap_text` の行を `line_h` 間隔で描き、最後の行の下の y を返します |
-| `draw_button(x, y, w, h, label, fill, fg [, radius])` | 角の丸いボタンの絵。`fill` で塗り、`label` を `fg` で中央に描きます。絵だけなので、クリックは [`FmrbUI::HitAreas`](ui.md#画面をまるごと描くときのクリック範囲-fmrbuihitareas) と組み合わせます |
+| `draw_button(x, y, w, h, label, fill, fg [, radius])` | 角の丸いボタンの絵。`fill` で塗り、`label` を `fg` で中央に描きます。クリックの判定は含まないので、[`FmrbUI::HitAreas`](ui.md#画面をまるごと描くときのクリック範囲-fmrbuihitareas) と組み合わせます |
 
 ```ruby
 @gfx.draw_text(x, y, @gfx.fit_text(title, 100, "…"), theme_fg)
@@ -169,7 +168,7 @@ end
 
 ## 日本語テキスト・フォント切替
 
-`set_font(family, size)` で日本語フォントに切り替えると、UTF-8 文字列をそのまま描画できます。
+`set_font(family, size)` で日本語フォントに切り替えると、UTF-8 文字列を描画できます。
 
 ```ruby
 # 既定の ASCII フォント（Font0、6x8）
@@ -197,8 +196,8 @@ end
 
 ### `set_font` は選んだものを返します
 
-すべての字を機種が持っているとは限りません。`set_font` は持っているものの中から近いものを
-選び (無い大きさは 12 に、無い太字は通常の字に落ちます)、実際に選んだ組を
+入っているフォントは機種によって違います。`set_font` は、入っているものの中から近いものを
+選び (無い大きさは 12 に、無い太字は通常の字になります)、実際に選んだ組を
 `[family, size]` (または `[:default]`) で返します。
 
 ```ruby
@@ -206,8 +205,8 @@ got = @gfx.set_font(:ja_bold, 12)
 bold_by_hand = (got[0] != :ja_bold)   # 必要なら 1 画素ずらして 2 回描く
 ```
 
-この戻り値は `text_width` と `font_height` が測る対象でもあるので、そこから組んだ配置は
-字の少ない機種でも崩れません。
+`text_width` と `font_height` も、実際に選ばれたフォントで測ります。この値で配置を計算すると、
+フォントの少ない機種でも崩れません。
 
 ### ハイブリッド描画 (`mixed: true`)
 
@@ -221,14 +220,14 @@ ASCII と日本語が混ざった文字列を 1 回の `draw_text` で描けま�
 コード例や英日混在の UI 文字列に便利です。
 
 `draw_text_mixed(x, y, str, color, bg_color = nil)` は同じものの位置引数版です。
-キーワード引数は呼ぶたびに Hash を作るので、確保をしてはいけない再描画の経路では使えません。
-こちらは作りません。
+キーワード引数は呼ぶたびに Hash を作ります。メモリの確保を避けたい再描画の処理では、
+こちらを使ってください。
 
 !!! tip "ウィンドウ枠の描画はフォントを保存・復元"
     基底クラスの枠の描画 (`clear_user_area`、`draw_window_frame`) はタイトルバーを必ず既定の 6x8 で描いてから 呼び出し前のフォント設定を復元 します。アプリ側で毎フレーム `set_font` を再指定する必要はありません。
 
 !!! note "JA フォントの読み込みコスト"
-    `set_font(:ja, ...)` 初回は グラフィックス側でフォントデータを準備するため数十 ms 程度かかります。`on_create` 内で一度だけ呼ぶのが理想です。
+    `set_font(:ja, ...)` 初回は グラフィックス側でフォントデータを準備するため数十 ms 程度かかります。`on_create` の中で呼んでおくと、描画中に待ちが発生しません。
 
 ### サンプル（日本語）
 
@@ -244,12 +243,12 @@ class HelloJaApp < FmrbApp
 end
 ```
 
-PicoRuby デモ (`/app/demo/picoruby.app.rb`) の Fonts のページで、既定のフォント、日本語の 8・12・16 画素、混在描画、拡大まで一通り切り替えられます。
+PicoRuby デモ (`/app/demo/picoruby.app.rb`) の Fonts のページで、既定のフォント、日本語の 8・12・16 画素、混在描画、拡大を切り替えて確認できます。
 
 ## 画像
 
-画像を解いて持っているのは描画側で、描画側は自分のファイルシステムしか読めません。だから
-画面に出すまでは 3 段になります。読める場所にファイルを置き、そこから画像を作り、描きます。
+画像の展開と保持は描画側で行い、描画側が読めるのは自分のファイルシステムのファイルです。このため、
+画面に出す手順は 3 段階です。描画側が読める場所にファイルを置き、そこから画像を作り、描きます。
 
 ```ruby
 @gfx.sync_file("/usr/share/backgrounds/bg_426x240.png")
@@ -266,7 +265,7 @@ img = @gfx.create_image("/usr/share/backgrounds/bg_426x240.png")
 
 | メソッド | 戻り値 / 用途 |
 |---|---|
-| `sync_file(path, dest: nil)` | 描画側の複製をこちらと一致させます。違うときだけ転送します (大きさと CRC32 で判定)。素材にはこれを使ってください。`file_status[:exists]` で判定すると、書き換えた素材が永久に古いままになります |
+| `sync_file(path, dest: nil)` | 描画側の複製をこちらと一致させます。違うときだけ転送します (大きさと CRC32 で判定)。素材にはこれを使ってください。`file_status[:exists]` で判定すると、素材を書き換えても転送されません |
 | `transfer_file(path, dest: nil)` | 無条件に転送します |
 | `file_status(path)` | 描画側での `{exists:, size:}` |
 | `create_image(path)` | `{id:, width:, height:}`、または `nil`。PNG、200KB 程度まで |
@@ -275,16 +274,16 @@ img = @gfx.create_image("/usr/share/backgrounds/bg_426x240.png")
 | `delete_image(id)` | 解放 |
 | `load_image(path, coord: nil)` | 転送・作成・描画・present・解放を 1 回で。`coord:` は `[x, y]` か `:center` |
 
-!!! note "入口が 2 つ"
-    `create_image` が受けるのは PNG で、1 枚の絵として描くためのものです。スプライトやタイルの
-    素材はもう 1 つの入口 [`SpriteImage#load_bmp`](sprite.md#spriteimage) で読みます。3.1.0 からは
-    こちらは RGB332 の BMP に加えて PNG も読めます。BMP を `create_image` に渡しても例外にはならず、
+!!! note "`create_image` と `SpriteImage#load_bmp`"
+    `create_image` は PNG を読み、1 枚の絵として描くためのものです。スプライトやタイルの
+    素材は [`SpriteImage#load_bmp`](sprite.md#spriteimage) で読みます。3.1.0 からは、
+    `load_bmp` は RGB332 の BMP に加えて PNG も読めます。BMP を `create_image` に渡しても例外にはならず、
     画面と同じ大きさの空の画像ができて何も出ません。
     [画像・アイコンファイル](../file_formats/image_formats.md) を参照してください。
 
 ### `draw_tile` の使いどころ
 
-`SpriteInstance` を作らずに SpriteImage の一部だけ をキャンバスに直接スタンプできます。タイルシート画像から 16x16 のセルを 1 マスずつ並べていく BG 描画に向いています。`use_transparent: true` で作った SpriteImage の透過色は尊重されるので、上下レイヤを重ねた地図描画もできます。
+`SpriteInstance` を作らずに SpriteImage の一部をキャンバスに直接スタンプできます。タイルシート画像から 16x16 のセルを 1 マスずつ並べていく BG 描画に向いています。`use_transparent: true` で作った SpriteImage の透過色は描かれないので、上下レイヤを重ねた地図描画もできます。
 
 ```ruby
 sheet = SpriteImage.new(@gfx, width: 64, height: 32,
@@ -310,30 +309,30 @@ sheet.load_bmp("/usr/share/sprites/test/tilesheet.bmp")
 ## canvas を読み返す
 
 `get_pixel(x, y)` は RGB332 のバイトを 1 つ返します。canvas の外なら `0` です。描画側への
-同期的な往復なので、ループの中で 1 画素ずつ呼ぶようなものではありません。
+往復を待つので、ループの中で 1 画素ずつ呼ぶと時間がかかります。
 
 ## ハードウェアスクロール (Modern のみ)
 
 `set_viewport(src_x, src_y, w, h)` は、アプリが描いている canvas より大きな絵の上を、
-描き直さずにウィンドウだけ動かして見せます。canvas は輪として扱われ (元の四角は canvas の端で
-回り込みます)、表示範囲より少し大きい canvas があれば、動いた分だけ新しく見えるタイルを
-描き足すことで、いくらでも大きな世界を流せます。`clear_viewport` で元に戻し、canvas 全体を
+描き直さずに表示範囲を動かします。表示範囲は canvas の端で反対側に
+回り込みます。表示範囲より少し大きい canvas を用意し、動いた分だけ新しく見えるタイルを
+描き足すと、canvas より広いマップをスクロールできます。`clear_viewport` で、canvas 全体を
 合成する状態に戻します。Retro 側はどちらの命令も無視するので、
 `FmrbConst::CHIP_MODEL == "ESP32-P4"` で分けてください。
 
-## スプライトを四角の中に閉じ込める
+## スプライトの表示範囲を制限する
 
 
-スプライトは canvas に描いた絵の上に重ねて合成されるので、何もしないと、同じ canvas に
-描いたウィンドウのわくやタイトルバーの上にもはみ出します。
+スプライトは canvas に描いた絵の上に重ねて合成されます。範囲を指定しないと、同じ canvas に
+描いたウィンドウの枠やタイトルバーの上にも表示されます。
 
 | メソッド | 用途 |
 |---|---|
-| `set_sprite_clip(x, y, w, h)` | この canvas のスプライトをその四角の中だけに出す |
+| `set_sprite_clip(x, y, w, h)` | この canvas のスプライトをその四角の中だけに表示する |
 | `clear_sprite_clip` | canvas 全体に戻す |
 
 四角の座標は `SpriteInstance#move` と同じもので、canvas の内側に丸められます。ウィンドウのアプリは
-起動時にウィンドウの中身の範囲が入っているので、さらに狭めたいときだけ呼びます。
+起動時にウィンドウの中身の範囲が設定されています。さらに狭めたいときに呼びます。
 
 ```ruby
 # 上 10px を点数の帯にして、スプライトはその下だけに出す
@@ -344,8 +343,8 @@ sheet.load_bmp("/usr/share/sprites/test/tilesheet.bmp")
 ## 画面をファイルに書き出す
 
 `export_frame(path)` は、直前の `present` が画面に出した絵をファイルに書きます。書き込み先は
-表示側のファイルシステムです。この呼び出し自体は present しません。`present` を送ってから
-呼べば、順番は保たれます。
+表示側のファイルシステムです。この呼び出し自体は present しません。`present` の後に
+呼んでください。
 
 ```ruby
 @gfx.present
@@ -354,7 +353,7 @@ sheet.load_bmp("/usr/share/sprites/test/tilesheet.bmp")
 
 | 機種 | |
 |---|---|
-| Modern | JPEG。SoC の符号化回路が書きます。書き込み先は両側が共有するファイルシステムなので、`File.exist?` で完了が分かります |
+| Modern | JPEG。SoC のハードウェアエンコーダで作ります。書き込み先は両側が共有するファイルシステムなので、`File.exist?` で完了が分かります |
 | シミュレータ | BMP。表示側だけが見えるところに書くので、アプリからは見えません |
 | Retro | 非対応。ログにその旨を出します |
 
@@ -379,10 +378,10 @@ end
 | `width` / `height` | ファイルから分かった絵の大きさ |
 | `play` / `pause` / `stop` / `rewind` | 再生の操作 |
 | `status` | `0` 停止、`1` 再生中、`2` 一時停止、`3` 終了 |
-| `playing?` / `finished?` | よく聞く 2 つの状態 |
+| `playing?` / `finished?` | 再生中か / 終了したか |
 
 canvas の他の場所に描いた絵はそのまま残ります。再生中は絵の四角の中には描かないでください。
-同時に動かせる再生は 1 本です。
+同時に再生できる動画は 1 本です。
 
 ## 合成領域の指定 (`set_composite_regions`)
 
@@ -398,7 +397,7 @@ canvas の他の場所に描いた絵はそのまま残ります。再生中は�
 
 キャンバスの どの矩形をどう合成するか（透過モード / 不透明モード）を指定するパフォーマンス用 API。丸角ウィンドウなど、角だけ透過させて中央を高速 memcpy パスで合成したいときに使います。最大 8 領域。`nil` か `[]` を渡すとクリア。
 
-通常は `.toml` の `rounded_corners` フラグ（[アプリ設定 ▸ rounded_corners](../file_formats/app_toml.md)）でシステム側が設定するので、ユーザーアプリで直接触る機会は少ないです。
+通常は `.toml` の `rounded_corners` フラグ（[アプリ設定 ▸ rounded_corners](../file_formats/app_toml.md)）でシステム側が設定します。
 
 ## NTSC 出力調整（Retro のみ）
 
