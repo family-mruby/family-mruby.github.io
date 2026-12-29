@@ -239,11 +239,10 @@ by itself.
 | `on_quit_request` | Called on `Ctrl` + `Q` instead of stopping the app outright. The default is to close; override it to ask first when there is unsaved work |
 | `request_early_update` | End the current wait now, so the loop reaches `on_update` without waiting out the timeout the app asked for |
 
-`request_early_update` is what lets an idle app sleep for a long time at all: without a way
-out, "sleep until the next deadline" has to be capped at whatever the app might later be
-asked to do in a hurry, which is a poll by another name. It only means anything from inside
-a callback — `on_control`, `on_event` — because from `on_update` the next sleep is about to
-be recomputed anyway.
+With `request_early_update`, an idle app can return a long wait from `on_update` and still
+respond when something arrives. Call it from inside
+a callback — `on_control`, `on_event`. In `on_update` it has no effect, because the next wait is
+set by the return value.
 
 ## Colours from the theme
 

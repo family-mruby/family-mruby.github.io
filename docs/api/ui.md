@@ -1,7 +1,7 @@
 # UI Widgets (`FmrbUI`)
 
-A small widget set for apps that draw their own window. Apps used to build their own button
-tables, hit tests and pressed-state drawing; this holds one copy of that.
+A set of widgets for apps that draw their own window. It draws buttons and other controls,
+tests clicks against them and shows the pressed state.
 
 ```ruby
 def on_create
@@ -27,15 +27,14 @@ end
   <br><em>The Kamon demo's panel: labels, two groups of toggles, and steppers with a unit</em>
 </div>
 
-## Two rules it is built around
+## Design
 
-Nothing is allocated in the steady state. Widgets are made in `on_create`; the event and
-redraw paths allocate nothing at all.
+Widgets are made in `on_create`. The event and redraw paths allocate no memory.
 
-Nothing is drawn per frame. Each widget carries a dirty flag, and `flush` draws only those —
-calling `present` once, and not at all when nothing was dirty.
+Nothing is drawn per frame. Each widget carries a dirty flag, and `flush` draws the changed
+widgets and calls `present` once. When nothing changed it draws nothing.
 
-## The box
+## Creating a `FmrbUI`
 
 `FmrbUI.new(app, bg: …, text_size: 1, bg_painter: nil)`
 
@@ -46,11 +45,11 @@ Pass the app itself. The canvas is read from it, and widget coordinates are thos
 |---|---|
 | `bg:` | The colour a widget paints inside itself — a Label's box, a Stepper's value field, a Scrollbar's track. Defaults to the window background |
 | `text_size:` | The default scale for the widgets made from here on. A widget can override it with its own `text_size:` |
-| `bg_painter:` | Who repaints the ground where a widget used to be |
+| `bg_painter:` | The object that repaints the background where a widget used to be |
 
-Left out, the hole a hidden widget leaves is filled with `bg:`, which is right while the
-ground is one colour. Where the ground is a picture — a wallpaper, a border, a rounded
-corner — pass an object answering `paint_bg_rect(gfx, x, y, w, h)`, usually `self`:
+Without it, the area of a hidden widget is filled with `bg:`. Where the background is not one
+colour — a wallpaper, a border, a rounded corner — pass an object with a
+`paint_bg_rect(gfx, x, y, w, h)` method, usually `self`:
 
 ```ruby
 @ui = FmrbUI.new(self, bg_painter: self)
@@ -60,8 +59,8 @@ def paint_bg_rect(gfx, x, y, w, h)
 end
 ```
 
-That method draws the rectangle and nothing else: no `present`, no allocation, and it puts
-back any text size or font it changed. The name is fixed.
+`paint_bg_rect` should only draw the background: do not call `present` or allocate memory in it, and
+restore any text size or font it changes. The method name is fixed.
 
 ## The widgets
 
@@ -76,8 +75,8 @@ back any text size or font it changed. The name is fixed.
 | `text_field(id, x, y, w, h, text = "", max: 32)` | One line of text input |
 | `tabs(id, x, y, w, h, labels, selected: 0)` | Tabs. `handle` returns the id only when the choice changes, and `value(id)` is its index **(since 3.7.0)** |
 
-`accent:` paints a button in a given RGB332 colour instead of the theme's. Reserve it for
-the few controls whose colour carries meaning — a confirm dialog's Yes, a transport's Stop.
+`accent:` paints a button in a given RGB332 colour instead of the theme's. Use it for
+controls whose colour carries meaning — a confirm dialog's Yes, a transport's Stop.
 On a Toggle it is the on colour.
 
 A Stepper can be given a unit right after it is made: `@size.suffix = "%"` shows `70%`.
@@ -114,24 +113,24 @@ Call `flush` after drawing your own picture, so `present` happens once.
 | `focus(id)` | Give a widget the focus |
 | `invalidate_all` | Mark every widget for redraw |
 
-## What an author has to know
+## Notes
 
-1. Do not draw every frame. Nothing is drawn from `on_update`
-2. No blocks. Dispatch on the id `handle` returns — a widget stores no callback
-3. Coordinates are relative to the user area. Getting this wrong is not silent: a widget
-   placed outside the window is reported when it is created
-4. Hide a widget before the flush that is meant to take it off screen
+1. Widgets are not drawn from `on_update`. They are drawn when `flush` is called
+2. Widgets take no callbacks. Dispatch on the id `handle` returns
+3. Coordinates are relative to the user area. A widget placed outside the window is reported
+   when it is created
+4. To take a widget off the screen, call `set_visible(id, false)` before `flush`
 5. `bg:` is the colour a widget paints inside itself, not the colour of what is behind it
-6. Only if you pass a `bg_painter`: `paint_bg_rect` draws that rectangle and nothing else
+6. If you pass a `bg_painter`, `paint_bg_rect` should draw only the given rectangle
 
-Wiping the user area is not on this list: [`clear_user_area`](fmrb_app.md#window-operations)
-redraws the window frame and marks the widgets itself.
+To clear the user area, use [`clear_user_area`](fmrb_app.md#window-operations). It
+redraws the window frame and marks the widgets for redrawing.
 
 ## Click targets for a screen drawn whole (`FmrbUI::HitAreas`)
 
-A game table or any screen that redraws everything each time does not need widgets — only
-to know what was clicked. `FmrbUI::HitAreas` keeps that list and draws nothing; the button
-picture is [`FmrbGfx#draw_button`](fmrb_gfx.md#fitting-text-into-a-width). Do not mix it with
+For a game or any app that redraws the whole screen each time, `FmrbUI::HitAreas` tells what
+was clicked. It keeps a list of click targets and draws nothing; draw the buttons with
+[`FmrbGfx#draw_button`](fmrb_gfx.md#fitting-text-into-a-width). Do not use it together with
 the widgets above.
 
 ```ruby
@@ -153,11 +152,11 @@ end
 | `clear` | Empty the list, before drawing |
 | `add(id, x, y, w, h [, data])` | Add a target. It lasts until the next `clear` |
 | `at(x, y)` | `[id, x, y, w, h, data]` of the target at the point, or `nil`. Where targets overlap, the one added first wins |
-| `id_at(x, y)` | Just the id, or `nil` |
+| `id_at(x, y)` | The id of the target at the point, or `nil` |
 
 ## Related
 
-- [FmrbApp](fmrb_app.md) — the app the box is attached to
+- [FmrbApp](fmrb_app.md) — the base class of the app that uses the widgets
 - [Colours](../file_formats/colors.md) — where a widget's colours come from
 - [Drawing](fmrb_gfx.md)
 

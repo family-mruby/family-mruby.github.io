@@ -17,9 +17,9 @@ hello.app.toml     # Configuration file
 
 Place both files under `/app/<directory-of-your-choice>/`, then rescan from the launcher ([described below](#reflecting-changes-in-the-launcher)) or restart the board, and the app icon will appear.
 
-## Step 1: A minimal app that just displays text
+## Step 1: A minimal app that displays text
 
-Let's write an app that simply draws "Hello, Family mruby!" on the screen.
+This app draws "Hello, Family mruby!" on the screen.
 
 !!! warning "This sample does not allow closing the window"
     `@gfx.clear` fills the entire canvas including the title bar. The title bar and close button drawn by the `FmrbApp` base class at startup are overwritten and disappear, so the close button is no longer visible on screen. To exit, reset the board once.

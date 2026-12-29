@@ -37,9 +37,9 @@ ruby scripts/check_links.rb site
 ```
 
 Walks the built site and resolves every internal link: the page it names, and the heading
-it points at. The second kind is what rots silently — mkdocs reports a missing page, but
-not a `#...` that matches no id, and the Japanese pages acquire those easily because their
-anchors are the Japanese headings (an English anchor copied across matches nothing).
+it points at. mkdocs reports a missing page, but
+not a `#...` that matches no id. On the Japanese pages the
+anchors are the Japanese headings, so an English anchor copied across matches nothing.
 
 It exits non-zero on a broken link, and runs in two places already: at the end of
 `build.sh`, and in the deploy workflow between the build and `gh-deploy`, so a broken link
@@ -65,7 +65,7 @@ a page is right not to list — parser helpers, widget internals, the class meth
 desktop and the monitor use — is named in the script with a reason, so anything it prints
 is either a real gap or a name to add to that list.
 
-It is deliberately not in the deploy workflow. The site can legitimately describe an API
+It is not in the deploy workflow. The site can legitimately describe an API
 that is on `fmruby-core`'s `develop` and not yet on `main`, and telling that from a gap
 needs a person. Run it while writing, and before a release.
 

@@ -1,7 +1,7 @@
 # File Associations (`associations.toml`)
 
 One table decides which app opens which file. The file manager's double click, the shell's
-`open`, and any app that hands a file on all ask the same table, so they cannot drift apart.
+`open`, and any app that hands a file on all use the same table.
 
 ## The file
 
@@ -27,18 +27,18 @@ One line per extension, written without the dot, and one of three answers:
 | `edit` | It opens in the editor |
 | `/app/…` | That app is spawned and handed the file |
 
-An extension with no entry gets `edit` — showing a file is a better answer to "I do not
-know" than doing nothing. A directory is never opened this way.
+A file whose extension has no entry opens in the editor (`edit`). Directories are not opened
+this way.
 
 ## Two layers
 
 | File | |
 |---|---|
 | `/etc/associations.toml` | Ships with the firmware |
-| `/home/associations.toml` | Yours. It wins, per extension |
+| `/home/associations.toml` | Yours. It takes precedence, per extension |
 
 So to send `.md` to the editor instead of the presentation tool, `/home/associations.toml`
-needs one line and nothing else:
+needs one line:
 
 ```toml
 md = "edit"
@@ -49,8 +49,8 @@ next time that app is started.
 
 ## Receiving a file
 
-An app that is handed a file gets it exactly as it gets a file from the file selector, so an
-app that already handles that needs nothing new to be worth associating with an extension.
+An app that is handed a file gets it the same way as from the file selector, so an
+app that already handles the file selector needs no change to be associated with an extension.
 
 ## Related
 

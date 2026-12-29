@@ -4,9 +4,8 @@ A service is a small job that stays resident: it wakes on a timer, or when somet
 published, and it has no window. The clock that sets itself from the network is one; so is
 the thing that reads a sentence out loud.
 
-They all run inside a single app, the service host. A dozen small resident jobs therefore
-cost one task and one VM instead of a dozen — which is why they exist as services and not as
-apps you leave running.
+They all run inside a single app, the service host, so any number of services use
+one task and one VM.
 
 !!! note "Modern only"
     The service host is not carried in the Retro firmware. On Retro nothing here applies,
@@ -19,7 +18,7 @@ apps you leave running.
 | `clock` | Keeps the time of day |
 | `hourly_chime` | Rings a note on the hour. Point it at a WAV and it rings that instead |
 | `net` | Watches the network and publishes `net/state`. The address goes into the log the moment there is one |
-| `timesync` | Sets the clock from an NTP server once the machine is on the network, so Set Clock stops being a chore after every power cut |
+| `timesync` | Sets the clock from an NTP server once the machine is on the network, so you do not have to use Set Clock after a power cut |
 | `tts` | Says things out loud. Anything that publishes to `tts/say` is read aloud |
 
 [Studio](../getting_started/studio.md) carries the first two; a browser tab has no clock to
@@ -108,7 +107,7 @@ rewritten. `ps` in the shell lists the services alongside the apps, and so does 
 The `tts` service turns a published sentence into speech. A sentence said once is cached as
 a WAV under `/tmp`, which is in PSRAM rather than on the flash — speech is a couple of
 hundred kilobytes a go, and the flash is small and wears out. It plays from the cache
-afterwards with no network at all, until the next reboot empties it.
+afterwards without the network, until the next reboot empties it.
 
 Two ways to synthesise:
 
@@ -140,8 +139,8 @@ asks. `secrets.toml` is kept like the Wi-Fi password: never served over HTTP, an
 BLE only while **BLE Setup** is open on the machine. The key is still plain text on the
 flash, and only where it came from goes into the log, never the key itself.
 
-To run with no network, leave the `server` line where it is and simply let it be
-unreachable: a miss then costs one refused connection and a log line, and everything already
+To run with no network, leave the `server` line as it is. A sentence that is not
+cached then fails with a refused connection and a log line, and everything already
 said still plays. Deleting the line changes the cache key, and the machine stops finding its
 own cache.
 

@@ -1,8 +1,8 @@
 # Colours (`/home/colors.toml`)
 
 [`[theme]` in `/etc/system_conf.toml`](system_conf.md#theme) sets the look of the whole
-machine, and every app takes its defaults from there. This file is the one place to
-disagree with it for a single app — with no rebuild, and without the reboot a theme change
+machine, and every app takes its defaults from there. This file overrides the colours of a
+single app. It needs no rebuild, and no reboot, which a theme change
 needs.
 
 ```toml
@@ -15,7 +15,7 @@ bg = "black"
 ```
 
 A missing file, a missing section and a missing key all mean "use the theme", so the file
-only ever holds what somebody deliberately changed. Deleting a line is how you go back.
+holds only the colours you changed. Delete a line to go back to the theme.
 
 A value is either a colour name or a number. The number is RGB332, written the same way as
 in `system_conf.toml`.

@@ -1,11 +1,11 @@
 # Connecting to Wi-Fi
 
-Both machines can join a network. What it gets you:
+Both machines can join a network. With Wi-Fi you can use:
 
 - **[Remote desktop](../tools/remote_desktop.md)** — the device's screen in a browser on your PC,
   driven by your PC's keyboard and mouse. Modern only
 - **[Networking from your apps](../api/network.md)** — `Net::HTTP`, WebSocket and TLS
-- **mDNS** — the device answers to a name, so you do not have to hunt for its address
+- **mDNS** — reach the device by name instead of its IP address
 
 Only 2.4 GHz networks are supported.
 
@@ -129,11 +129,11 @@ On Retro, if BLE started at boot, Wi-Fi will not start — the log says so. To u
 there, open Config in the system menu, set `ble_auto_start` to off, and reboot. You can
 still start BLE by hand later from the system menu when you need the console.
 
-`wifi_auto_start` in the same dialog controls whether Wi-Fi comes up at boot at all.
+`wifi_auto_start` in the same dialog controls whether Wi-Fi comes up at boot.
 
 ## When it does not connect
 
-- Check `enable = true` is actually in the file
+- Check `enable = true` is in the file
 - Check the SSID for typos — it is case-sensitive
 - **2.4 GHz only.** A 5 GHz-only network will never appear
 - On Retro, check BLE is not holding the radio (above)

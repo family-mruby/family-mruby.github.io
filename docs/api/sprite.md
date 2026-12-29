@@ -47,7 +47,7 @@ SpriteImage.new(gfx,
 |---|---|
 | `set_target` | Subsequent `@gfx.fill_rect` etc. draw into this image |
 | `reset_target` | Restore the drawing target to the screen canvas |
-| `draw { |gfx| ... }` | Syntactic sugar that makes this image the drawing target only within the block |
+| `draw { |gfx| ... }` | Makes this image the drawing target within the block |
 | `load_bmp(path)` | Load a picture into the image: a PNG or an RGB332 BMP, told apart by its first bytes (decoded on the graphics side, fast). PNG since 3.1.0 |
 | `destroy` | Release resources |
 
@@ -69,9 +69,9 @@ end
 
 ### Loading artwork
 
-`load_bmp` is decoded on the graphics side, which reads its own filesystem — so the file has
-to be put there first. `sync_file` does that, and skips the copy when the bytes already
-match, so it is cheap to call on every start:
+`load_bmp` is decoded on the graphics side, which reads its own filesystem, so send the file
+there first with `sync_file`. It skips the copy when the bytes already
+match, so you can call it on every start:
 
 ```ruby
 SRC   = "/usr/share/sprites/flappy"
@@ -91,13 +91,13 @@ The file is a PNG or an 8-bit BMP. A PNG's colours become RGB332 by keeping the 
 3/3/2 bits of red, green and blue, and its alpha is not transparency — the image's
 `transparent_color` is. A BMP's bytes are RGB332 colour values, not palette indices. The
 bundled artwork is small palette PNGs (since 3.1.0; 3.0.0 reads BMP only).
-A whole picture to draw once goes through the other door,
+To draw a whole picture once, use
 [`FmrbGfx#create_image`](fmrb_gfx.md#images). See
 [Image & Icon Files](../file_formats/image_formats.md).
 
 ## How many there can be
 
-Images and instances are the machine's, not the app's: every app draws from the same pool.
+The limits on images and instances are for the whole machine, shared by all apps.
 
 | | Modern | Retro |
 |---|---|---|
@@ -181,7 +181,7 @@ How it works:
 2. The drawing command sequence is compiled and cached on the graphics side
 3. On `draw(kwargs)` calls, only the changed register values are sent for re-execution
 
-This is far more bandwidth-efficient than sending dozens of drawing commands every frame (`FmrbApp` itself uses this for drawing window frames).
+This sends less data than sending dozens of drawing commands every frame (`FmrbApp` itself uses this for drawing window frames).
 
 ### Constraints
 
@@ -242,7 +242,7 @@ end
 
 !!! tip "When to use GfxBlock"
     - You draw shapes with the same structure every frame (HUDs, bars, frames, etc.)
-    - Only coordinates or colors change, while the instruction sequence stays fixed
+    - Coordinates or colors change, while the instruction sequence stays fixed
     - You want to send many drawing commands in a single `present`
 
     For UI with changing shapes or many conditional branches, use regular `FmrbGfx` methods instead.

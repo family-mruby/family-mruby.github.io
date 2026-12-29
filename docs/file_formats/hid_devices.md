@@ -74,12 +74,12 @@ Field tables take:
 | `relative` | `true` for a mouse reporting movement, `false` for a touchpad or tablet reporting a position |
 
 **Offsets are in bits, not bytes.** A 12-bit axis starting halfway through byte 2 is
-`offset = 20`, and that is exactly the case the generic path gets wrong.
+`offset = 20`. The generic path reads such an axis wrongly.
 
 ### The wheel
 
-The wheel is opt-in, per device. Leave `wheel` out and the mouse behaves exactly as it
-always has, even if its descriptor has one; write it and the notches go to the focused
+The wheel is opt-in, per device. Without `wheel`, the wheel is not used
+even if the mouse's descriptor has one; write it and the notches go to the focused
 window.
 
 ```toml
@@ -96,7 +96,7 @@ usb_task: Mouse VID=0x.... PID=0x.... reports a wheel (offset=24 size=8);
 
 One notch is `1`, and turning the wheel away from you is positive.
 
-A Boot Interface mouse answers with three bytes — buttons, X, Y — and its wheel is simply
+A Boot Interface mouse answers with three bytes — buttons, X, Y — and its wheel is
 not among them, so no offset can reach it. `protocol = "report"` asks that one device for
 its own format instead, which is where its wheel lives. Only a device named here is asked;
 every other mouse keeps the boot path it has always taken. Use the HID Inspector to read
@@ -144,8 +144,8 @@ the `GP_*` constants name them. See
 - Blocks are matched by `vid` and `pid` only. A device that reports a different pid in a
   different mode needs an entry per mode
 - The shipped file contains working entries for a Logitech Unifying receiver, a Logickeyboard
-  TITAN touchpad, a Sipeed NanoKVM-USB and a HORI PAD 3 TURBO. They are worth reading as
-  examples even if you own none of them
+  TITAN touchpad, a Sipeed NanoKVM-USB and a HORI PAD 3 TURBO. You can use them as
+  examples
 - Flashing firmware replaces this file along with the rest of `/etc`, so keep a copy of
   entries you worked out
 

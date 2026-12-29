@@ -208,7 +208,7 @@ each runs one app on its own small screen and joins an
 
 The app they start is Welcome: the version, the Wi-Fi state, the address and what to do
 next. Wi-Fi is set from the [Family mruby Console](tools/console.md) over BLE:
-hold the button while powering on to enter setup mode (a board with no Wi-Fi settings at all
+hold the button while powering on to enter setup mode (a board with no Wi-Fi settings
 starts in it by itself). After that, apps are sent and started over Wi-Fi, the same
 file and app endpoints as on the other boards. Limits are in
 [Limitations](limitations.md#headless-boards-m5stack-sticks3-atoms3r).
@@ -227,7 +227,7 @@ and the API are the same as on the Tab5. The installer has it from the release a
 | Radio | Wi-Fi and BLE need the ESP32-C6 add-on (sold separately), the same coprocessor as on the Tab5 |
 | Audio | Built-in speaker |
 | USB | The USB-A host port (keyboard, mouse, hub). Of the two USB-C ports, the one for power and flashing is used; the USB-C host port is not (only one USB host port can be driven at a time) |
-| Storage | 16 MB of flash as on the Tab5, and the microSD slot (SPI) as `/mnt/sd`. The slot is powered with the display, so the card appears a moment after the display comes up, not at the very start of the boot |
+| Storage | 16 MB of flash as on the Tab5, and the microSD slot (SPI) as `/mnt/sd`. The slot is powered with the display, so the card appears a moment after the display comes up, not at the start of the boot |
 | Not used | Wired LAN, camera, infrared |
 
 `FmrbConst::BOARD` reads `"corep4x"` on it.

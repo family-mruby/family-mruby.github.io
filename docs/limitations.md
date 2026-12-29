@@ -11,7 +11,7 @@ writes, since 3.1.0): it stays closed until the owner opens it and pairs a PC.
 |---|---|
 | **Remote desktop** | Release builds: closed until the owner turns on **Remote control** in Config, and then open only to paired PCs, which send a token. The traffic is plain HTTP, so the screen, the input and the token itself can be read on the network. Development builds: no authentication; anyone on the same network can watch the screen and send keyboard and mouse input. → [Remote Desktop](tools/remote_desktop.md#who-can-connect) |
 | **The file and app endpoints beside it** | Behind the same switch. Release builds write only under `/home`, `/app` and `/mnt/sd`, and never serve keys or passwords. Development builds have no authentication and reach every path. Anyone let in can list, read, write and delete files, and start or stop apps |
-| **BLE console and debug service** | Starts at boot by default on Retro and on Modern (Tab5, NARYA v4); turn it off with the BLE Auto Start setting (`ble_auto_start`). The headless AtomS3R and StickS3 run it only in setup mode. While it runs it uses no pairing, no bonding and no encryption (deliberately, because pairing breaks Web Bluetooth on Windows): anyone in radio range can connect, look at running apps and their variables, start or stop them, read the log, and read and write ordinary files. It cannot be stopped without a reboot |
+| **BLE console and debug service** | Starts at boot by default on Retro and on Modern (Tab5, NARYA v4); turn it off with the BLE Auto Start setting (`ble_auto_start`). The headless AtomS3R and StickS3 run it only in setup mode. While it runs it uses no pairing, no bonding and no encryption (pairing breaks Web Bluetooth on Windows): anyone in radio range can connect, look at running apps and their variables, start or stop them, read the log, and read and write ordinary files. It cannot be stopped without a reboot |
 | **Remote debugger over TCP** | Linux builds only. No authentication. The simulator listens on all interfaces; the Linux program's package has it off, and listens only on 127.0.0.1 when it is turned on |
 | **Wi-Fi credentials** | Stored in plain text on the device, in `/home/wifi.toml` (what the Wi-Fi page writes) or `/etc/wifi.toml`. Release builds do not serve them over HTTP. Development builds do: the file endpoints reach every path, keys and passwords included, so that `/home` can be backed up and restored over Wi-Fi. Over BLE they are readable only while BLE Setup is open on the machine |
 | **Service keys** | An API key for the speech service sits in plain text in `/home/secrets.toml`, kept like the Wi-Fi password: on development builds the file endpoints serve it over HTTP too, as they serve the rest of `/home` |
@@ -77,8 +77,8 @@ Prefer `Machine.delay_ms`, which is FreeRTOS `vTaskDelay` underneath:
 Machine.delay_ms(500)
 ```
 
-Better still, do not block at all: return the number of milliseconds until you want to be
-called again from `on_update`, and let the message pump do the waiting. An app that blocks
+To wait without blocking, return the number of milliseconds until the next call from
+`on_update`, and the message loop does the waiting. An app that blocks
 processes no events while it does.
 
 !!! note "This was worse before 2.0"
@@ -110,7 +110,7 @@ Most limits apply to both machines. These do not.
 | | |
 |---|---|
 | microSD | Read and written through the P4's SDMMC host, at `/mnt/sd` (also `/sd`). There is no card-detect line, so a card is assumed to be in |
-| Video out | The built-in panel is the only output. No composite video |
+| Video out | The built-in panel. No composite video |
 | GROVE | One port, not two |
 | Battery-backed clock | Present (RX8130). The `timesync` [service](file_formats/services.md) sets it from the network once the machine is online; **Set Clock** is the manual way |
 
@@ -125,7 +125,7 @@ Most limits apply to both machines. These do not.
 | Remote desktop | Not available |
 | Firmware | Two chips to flash, and both must be on the same version or the system will not boot |
 | Resident services | Not carried in the Retro firmware. The clock, network and speech services are Modern only |
-| WAV playback | `play_wav` returns `false`. The audio is at the far end of a serial link, and shipping a clip across it before a note could sound is too slow to be worth it |
+| WAV playback | `play_wav` returns `false`. The audio runs on the WROVER at the other end of a serial link, and sending a clip across it takes too long |
 | Mouse wheel | The same per-device rule as Modern |
 
 ### Headless boards (M5Stack StickS3, AtomS3R)
@@ -133,7 +133,7 @@ Most limits apply to both machines. These do not.
 | | |
 |---|---|
 | Desktop | None. The board runs the one app named in `startup_app` (Welcome, as shipped) on its small screen (StickS3 240 x 135, AtomS3R 128 x 128) |
-| Setting up Wi-Fi | Over BLE from the [Family mruby Console](tools/console.md): power on with the button held to enter setup mode. With no Wi-Fi settings at all the board starts in setup mode by itself. BLE runs only in setup mode |
+| Setting up Wi-Fi | Over BLE from the [Family mruby Console](tools/console.md): power on with the button held to enter setup mode. With no Wi-Fi settings the board starts in setup mode by itself. BLE runs only in setup mode |
 | Apps at a time | Three, as on Retro (see [Heap Size](#heap-size)) |
 
 ### Studio (the browser build)

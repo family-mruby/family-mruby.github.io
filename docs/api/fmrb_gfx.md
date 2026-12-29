@@ -199,7 +199,7 @@ By switching to a Japanese font with `set_font(family, size)`, you can draw UTF-
 
 A machine does not have to carry every font. `set_font` picks the nearest thing it has —
 a size it does not carry falls back to 12, and a bold it does not carry to the regular cut
-— and returns what it actually selected, as `[family, size]` (or `[:default]`).
+— and returns what it selected, as `[family, size]` (or `[:default]`).
 
 ```ruby
 got = @gfx.set_font(:ja_bold, 12)
@@ -380,7 +380,7 @@ end
 | `width` / `height` | The picture size the file turned out to have |
 | `play` / `pause` / `stop` / `rewind` | Transport |
 | `status` | `0` idle, `1` playing, `2` paused, `3` finished |
-| `playing?` / `finished?` | The two states worth asking about |
+| `playing?` / `finished?` | Whether it is playing / has finished |
 
 Whatever the app drew elsewhere on the canvas stays; do not draw inside the picture
 rectangle while it plays. One player exists at a time.

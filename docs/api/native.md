@@ -1,7 +1,7 @@
 # Numeric code as machine code (`# @native`)
 
 On the Modern machines (ESP32-P4), methods you mark are turned into machine code by the machine itself
-when the app starts **(since 3.8.0)**. There is no C compiler and no PC involved. The marks are
+when the app starts **(since 3.8.0)**. No C compiler or PC is needed. The marks are
 comments, so the same file runs as ordinary Ruby on Retro, in the simulator, in the browser and on Linux.
 
 ```ruby

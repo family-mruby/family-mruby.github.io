@@ -225,7 +225,7 @@ Apps written for 3.0.0 need small changes:
 - `ls` and the file lists mark folders on the ESP32 machines.
 - The F1 help jumps to a nested class's method, and String's class page is back.
 - The transfer app (receiving and sending files, moving apps, the remote shell) is built into
-  the firmware and needs far less memory and stack.
+  the firmware and needs less memory and stack.
 
 ### Updating
 
@@ -314,15 +314,15 @@ Applies to Modern, Retro, the simulator and Studio.
   their colours from the system theme, and any of them can be overridden by name in
   `/home/colors.toml`. The shell has a `color` command that writes it for you.
   → [Colours](file_formats/colors.md)
-- **One table decides which app opens a file.** A `.md` opens as a presentation, a `.nsf` in
+- **File associations.** One table decides which app opens a file: a `.md` opens as a presentation, a `.nsf` in
   the music player, a `.rb` runs. → [File Associations](file_formats/associations.md)
 - **New apps.** PicoRabbit presents a slide deck written in Markdown, Robo Explorer is a maze
-  you solve by writing the robot's brain, and Modern gains a video player, a microphone
+  you solve by writing a program for the robot, and Modern gains a video player, a microphone
   spectrum and a readout of its motion sensor. → [Default Apps](getting_started/default_apps.md)
 - **Japanese in the editor.** Kana input with `Ctrl` + `Space`, kanji on screen, and an editor
   that takes the whole screen.
-- **Help on every method.** `F1` in the editor answers for all 577 of them, in two layers.
-- **UI widgets.** Buttons, lists, checkboxes and the rest, for apps that want them.
+- **Help on every method.** `F1` in the editor shows help for all 577 methods, in two steps.
+- **UI widgets.** Apps can use buttons, lists, checkboxes and other widgets.
   → [UI Widgets](api/ui.md)
 - **`FmrbNet.request`.** Fetch something without stopping the app, with the same code on a
   board and in the browser. → [Network](api/network.md#fetching-without-stopping-fmrbnetrequest)
@@ -345,7 +345,7 @@ Applies to Modern, Retro, the simulator and Studio.
   → [FmrbApp](api/fmrb_app.md#what-the-app-can-read)
 - The theme presets are `light`, `dark` and `cyberpunk`. `classic` is gone; what it named is
   `light`.
-- The falling-block sample is BlockGame. Only the name changed.
+- The falling-block sample was renamed to BlockGame.
 - `flappy.rb` is `flappy.app.rb`, like every other app.
 - Studio no longer offers colours on the page. Pick a theme in Config, inside the machine.
 - Modern's app pool is 1024 KB, and 2048 KB with `large_memory = 1`. Retro is unchanged.
@@ -356,7 +356,7 @@ Applies to Modern, Retro, the simulator and Studio.
 ### Updating
 
 !!! warning "Retro has to be flashed on both chips"
-    The protocol between the two chips went from 4 to 5, and the check is strict: a 2.0.x
+    The protocol between the two chips went from 4 to 5: a 2.0.x
     `fmruby-graphics-audio` against a 2.1.0 `fmruby-core` does not boot. Flash both from the
     [installer](https://family-mruby.github.io/family-mruby-installer/).
     → [Firmware Update](getting_started/firmware_update.md)

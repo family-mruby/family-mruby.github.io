@@ -78,8 +78,8 @@ The Linux simulator has no such limit and shows `---KB`.
 ### Kana input
 
 `A` when you are typing ASCII, `あ` for hiragana, `ア` for katakana. Click it to step
-through the three. It is there from boot, in every language, because on a keyboard with no
-half-width/full-width key — or with no keyboard at all — that click is the way in.
+through the three. It is shown from boot, in every language, so you can switch with a click when the keyboard has no
+half-width/full-width key or no keyboard is connected.
 `Ctrl` + `Space` does the same thing from the keyboard.
 
 **Kanji conversion.** On a board with the kanji dictionary on its SD card
@@ -191,11 +191,10 @@ the files with the keys and the Wi-Fi passwords. The details are on the machine,
 Power-on shows the logo the way an old CRT television comes on — a thin line of light in
 the middle of the black that stretches sideways and opens up and down into the picture —
 over a short chord that rises a fifth and rings, and then the desktop comes up. The whole of
-it takes about 1.2 seconds (it took 2.7 in 3.0.0). That ceremony is `boot_splash` in
+it takes about 1.2 seconds (it took 2.7 in 3.0.0). The setting is `boot_splash` in
 [`/etc/system_conf.toml`](../file_formats/system_conf.md); setting it to `false` skips both
-and saves that time, which is worth having on a
-machine built to run one thing. Nothing else changes — the cursor, the status LED and the
-startup app all happen either way.
+and saves that time. The cursor, the status LED and the
+startup app work the same either way.
 
 `startup_app` beside it names one app to open as soon as the desktop is ready, by the same
 path the launcher uses. Empty means the ordinary desktop. A fullscreen app named there
@@ -251,7 +250,7 @@ Delete, which asks before it deletes and names any installed app that needs it.
 A click is decided on release, with a small movement tolerance, so a slightly shaky press
 does not turn into a drag.
 
-Some apps have no frame at all (an avatar on the desktop, for instance). Drag them from
+Some apps have no frame (an avatar on the desktop, for instance). Drag them from
 anywhere; a right-click or a one-second press opens the same window menu.
 
 ## Scrolling
@@ -292,8 +291,8 @@ With no app focused and no dialog open, a single letter starts an app:
 | `I` | HID Inspector — see [HID Device Config](../file_formats/hid_devices.md) |
 
 That list is the `[[shortcuts]]` section of `/etc/system_conf.toml`. Add your own by naming
-the app's path. The Shortcuts entry in the system menu shows the list a machine actually
-has, read from its own configuration.
+the app's path. The Shortcuts entry in the system menu shows the list read from the
+machine's own configuration.
 
 The menu bar answers to the keyboard too:
 

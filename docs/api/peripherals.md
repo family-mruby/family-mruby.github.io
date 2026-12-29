@@ -17,7 +17,7 @@ APIs for operating hardware peripherals from Ruby.
                end
     ```
 
-    Some pins are held by the system and cannot be acquired at all — see
+    Some pins are held by the system and cannot be used by apps — see
     [Hardware](../hardware.md) for the reserved list on each machine.
 
 ## GPIO
@@ -194,9 +194,9 @@ A WS2812B matrix sample is available in `/app/demo/led_matrix.app.rb`.
 
 ![An 8x8 WS2812B matrix driven from the device, with the source open in the editor](../images/photo_led_matrix.jpg)
 
-The app draws the same pattern on screen as it sends to the panel, so you can see what it
-intends to do even with nothing wired up. Note the `LED_PIN` branch on `FmrbConst::BOARD`
-near the top of the source — the GROVE pins differ between the machines.
+The app draws the same pattern on screen as it sends to the panel, so you can check it
+without a panel connected. The GROVE pins differ between the machines, so the source sets
+`LED_PIN` by `FmrbConst::BOARD` near the top.
 
 ## Real-Time Clock (RX8900 / RX8130)
 
@@ -246,16 +246,16 @@ class ClockSyncApp < FmrbApp
 end
 ```
 
-!!! note "You usually do not need this"
+!!! note "Reading and setting the time does not need this class"
     The system syncs from the RTC at boot, and `FmrbApp.wallclock` /
     `FmrbSystem.set_wallclock` go through the system clock (POSIX epoch), which also writes
-    back to the RTC. Reach for the driver classes only when you want the chip's own
+    back to the RTC. Use the driver classes for the chip's own
     features — the low-voltage flag, or the RX8900's temperature sensor.
 
 ## Six-Axis Sensor (BMI270, Modern only)
 
-Modern carries a BMI270 accelerometer and gyroscope on its internal I2C bus, which the
-display driver serialises — so an ordinary `I2C` instance is all it takes.
+Modern carries a BMI270 accelerometer and gyroscope on its internal I2C bus. The
+display driver serialises access to the bus, so an ordinary `I2C` instance works.
 
 ```ruby
 i2c = I2C.new(unit: :ESP32_I2C1,
@@ -280,13 +280,13 @@ end
 | `read_temperature` | Degrees Celsius |
 | `address` / `error` | The address it found, and why the last step failed |
 
-The bundled IMU app (`/app/modern/imu.app.rb`) is the worked example: it keeps drawing with
-a synthetic tilt on a board without the part, and says so on its status line.
+The bundled IMU app (`/app/modern/imu.app.rb`) is an example. On a board without the part it draws with
+a synthetic tilt and says so on its status line.
 
 ## UART (serial)
 
 Apps can exchange text and bytes with a serial device wired to the board's pins (a LoRa radio, a GPS, another
-microcontroller ...). To just try it, open **Serial Terminal** from the menu, pick the unit, the pins and the speed,
+microcontroller ...). To try it without writing code, open **Serial Terminal** from the menu, pick the unit, the pins and the speed,
 press Open, then type a line in the box at the bottom and press Enter to send it. What arrives is listed in the
 middle. (Family mruby 3.1.0 or later.)
 

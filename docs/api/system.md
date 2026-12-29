@@ -32,7 +32,7 @@ Provides clock, delay, system reset, memory information, and more.
 | `Machine.sleep(sec)` | Sleep for the specified number of seconds. Between 2 and 86400 seconds |
 | `Machine.deep_sleep(sec)` | Deep sleep (not implemented) |
 
-!!! warning "`sleep_ms` pitfall"
+!!! warning "When `sleep_ms` stalls"
     Kernel's `sleep` / `sleep_ms` may stall when used outside `_spin` (in an independent task) because tick does not advance. Use `Machine.delay_ms` for short waits. See [Limitations](../limitations.md) for details.
 
 ### Clock

@@ -96,8 +96,7 @@ self.gfx.draw_text(4, 20, "mixed 日本語", FmrbGfx.BLACK, mixed=True)
 
 ## Limitations
 
-MicroPython's design pushes back in a few places, and these are worth knowing before you
-start:
+Python apps have these limitations:
 
 One Python app at a time. MicroPython keeps its entire VM state in globals, so unlike mruby
 and Lua it cannot be instantiated twice. Starting a second one is refused at spawn with
@@ -128,7 +127,7 @@ No REPL and no threads. Creating tasks is the system's job, not a guest VM's; us
 generator for concurrency inside an app.
 
 256 KB of heap per app, fixed. Running out raises `MemoryError`, and an uncaught one ends
-the app with a traceback in the log, exactly as running out of memory does in Ruby.
+the app with a traceback in the log, as running out of memory does in Ruby.
 
 A force-stop skips `on_destroy`. Stopping an app that is inside a long Python loop unwinds
 the bytecode, so neither `destroy` nor `on_destroy` runs. Resources are reclaimed by the C

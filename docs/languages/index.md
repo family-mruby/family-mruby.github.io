@@ -1,9 +1,9 @@
 # Other Languages
 
-Ruby is the language Family mruby is built around, but it is not the only one that runs on
-it. There are four: Ruby, MicroPython, BASIC and Lua.
+Ruby is the main language of Family mruby. MicroPython, BASIC and Lua apps run on it too, and so
+do WebAssembly apps on some machines.
 
-They are not modes you switch into. A `.py` file and a `.bas` file sit in the launcher next
+There is no mode to switch. `.py` and `.bas` files are listed in the launcher next
 to the Ruby apps, start the same way, and run at the same time as each other.
 
 <div align="center">

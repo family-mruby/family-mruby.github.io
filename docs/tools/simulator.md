@@ -1,6 +1,6 @@
 # Simulator (Try without hardware)
 
-You can try Family mruby with just Docker and a PC browser, even if you don't have the board.
+You can try Family mruby without a board, using Docker and a PC browser.
 
 ## Requirements
 

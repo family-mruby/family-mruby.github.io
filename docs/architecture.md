@@ -31,8 +31,8 @@ grows a page at a time (1 MB; 1.5 MB on 64-bit Linux), up to 6 pages by default.
 64-bit, so the same script takes about one and a half times the room there; the larger page makes them about
 as tight as Modern.
 
-A separate pool is not just tidiness: memory fragmentation stays inside the app that caused
-it, and when an app dies its whole pool is reclaimed at once.
+With separate pools, memory fragmentation stays inside the app that caused
+it, and when an app ends its whole pool is reclaimed at once.
 
 On Modern and the Linux and browser builds a pool is a set of pages from one shared area. When an app ends
 its pages go back there for the next one. Two `large_memory` apps run at a time on Modern, so an app that
@@ -60,7 +60,7 @@ The apps you write still run on the PicoRuby VM. Only the system's own Ruby is c
 
 ## Two hardware shapes
 
-The same OS runs on two very different arrangements. The headless boards (StickS3,
+The same OS runs on two arrangements. The headless boards (StickS3,
 AtomS3R) are the Retro arrangement's ESP32-S3 on its own, with a small LCD of their own and
 no desktop; the NARYA v4 board under development is the Modern arrangement on an
 ESP32-P4 module with HDMI out.

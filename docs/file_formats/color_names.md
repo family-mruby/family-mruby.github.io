@@ -148,8 +148,8 @@ colour beside it. Ask for the name back and you get that one.
 | `FmrbColors.shade(colour, avoid = nil)` | A step darker, or lighter when darker would land on `avoid` or on the colour itself. The editor's bars are made this way |
 | `FmrbColors.section("editor")` | That section of the user's colours file, as a Hash |
 
-A name that is not one of ours gives `nil` rather than a colour. That is deliberate: a typo
-in a colours file leaves the theme colour in place instead of painting the app black.
+An unknown name gives `nil`, so a typo
+in a colours file leaves the theme colour in place.
 
 ## Related
 

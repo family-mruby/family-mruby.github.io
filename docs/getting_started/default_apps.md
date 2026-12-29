@@ -136,8 +136,7 @@ timing benchmarks, an NTSC colour chart, a network check, SD card and tile-map c
 are hidden from the launcher on every machine. `/app/debug` is in the simulator, Studio and
 the Linux program; the board images leave it out, and the regression tools send what they need
 over Wi-Fi. Run one from the editor or the shell when a device misbehaves. `/app/test` is in the simulator, the
-development browser build and a checkout of the repository only: no board image carries it any
-more, and the release images and the public browser build leave it out. The regression
+development browser build and a checkout of the repository only: the board images, the release images and the public browser build leave it out. The regression
 tools send the test apps they need to a board over Wi-Fi and take them away afterwards.
 
 ## Machine-specific apps

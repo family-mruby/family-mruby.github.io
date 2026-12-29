@@ -33,7 +33,7 @@ end
 | `"data"` | Payload passed by the publisher (Hash, etc.) |
 
 !!! note
-    `subscribe`, `publish`, `unsubscribe`, and `send_message` are syntactic sugar that send commands to the kernel via `send_message(PROC_ID_KERNEL, MSG_TYPE_APP_CONTROL, ...)`. `on_control` is the entry point for all app control messages from the kernel, and Pub/Sub messages are routed through it.
+    `subscribe`, `publish`, `unsubscribe`, and `send_message` send commands to the kernel via `send_message(PROC_ID_KERNEL, MSG_TYPE_APP_CONTROL, ...)`. `on_control` receives all app control messages from the kernel, including Pub/Sub messages.
 
 ## Examples
 
@@ -125,11 +125,11 @@ Recommended naming conventions:
 | Types accepted for `data` | `Hash`, `Array`, `Integer`, `Float`, `String`, `Boolean`, `nil` |
 | Send timeout | 5 seconds (kernel internal) |
 
-To send data larger than 176 bytes, write it to a file and `publish` only the file path, or split the data into multiple messages.
+To send data larger than 176 bytes, write it to a file and `publish` the file path, or split the data into multiple messages.
 
 ## Difference from HID Events
 
-Keyboard / mouse / gamepad input is delivered directly to `on_event(ev)` (routed by the kernel via `MSG_TYPE_HID_EVENT`). Do not confuse this with Pub/Sub.
+Keyboard / mouse / gamepad input is delivered directly to `on_event(ev)` (routed by the kernel via `MSG_TYPE_HID_EVENT`). Pub/Sub messages arrive in a different method.
 
 | Mechanism | Receive Handler | Use Case |
 |---|---|---|

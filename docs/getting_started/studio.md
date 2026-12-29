@@ -13,7 +13,7 @@ chord.
 
 [https://family-mruby.github.io/studio/](/studio/)
 
-On your very first visit the page reloads itself once (it installs a small
+On your first visit the page reloads itself once (it installs a small
 service worker that provides the isolation WebAssembly threads need). That is
 normal.
 
@@ -62,8 +62,8 @@ games to play this way.
 
 What you write is kept. `/home` — the programs you save, your colours, your
 service list — and `/app/usr`, where installed apps live, stay in this
-browser between visits, and so do your settings. None of it goes anywhere
-else: it never leaves the machine you are reading this on.
+browser between visits, and so do your settings. None of it is sent
+anywhere from the PC you are using.
 
 Everything outside those two is built fresh every time. Files written
 anywhere else, and `/tmp` above all, are gone on the next reload. If you open
@@ -79,7 +79,7 @@ The panel under the screen is how files come and go:
 | Backup — Restore | Puts that file back, here or in another browser |
 | Backup — Erase | Clears both stores and puts every setting back to its default |
 
-Downloading is worth doing for anything you care about: a private window
+Download a backup of anything you want to keep: a private window
 keeps nothing, and a browser may reclaim the space after a long absence.
 
 A dropped folder is installed as an app when it holds an `*.app.toml`;

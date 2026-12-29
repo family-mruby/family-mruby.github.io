@@ -1,6 +1,6 @@
 # Tile Maps (TileSheet / TileMap)
 
-A library for easily writing tile-based map rendering. Suitable for RPG-style grid worlds, tiled backgrounds, stage-based puzzles, and more.
+A library for drawing tile-based maps. Suitable for RPG-style grid worlds, tiled backgrounds, stage-based puzzles, and more.
 
 | Class | Role |
 |---|---|
@@ -72,10 +72,9 @@ side. Two formats are accepted, and which one it is decided by the first four by
 | `.map.bin` | The packed form. One byte per tile, read straight out of the file |
 | `.json` | The `fmrb_map` v1 JSON below |
 
-Prefer the packed form on the device. Loading a map used to mean parsing JSON, which for a
-large one took the best part of a minute; the packed form is read rather than parsed, and
-the same map arrives in milliseconds. The JSON stays readable and diffable, so it is the
-form to keep in a repository — export the packed one beside it.
+Use the packed form on the device. Parsing the JSON of a large map takes close to a minute;
+the packed form needs no parsing, and the same map loads in tens of milliseconds. The JSON
+is readable and diffable, so you can keep it in a repository and export the packed form from it.
 
 `TileMap.from_bytes(data)` makes one from a String with either format instead of a file
 **(since 3.6.0)**.
@@ -153,9 +152,9 @@ Tile sheets and maps can be created with web tools (bundled in `fmruby-core/tool
 
 Start with `ruby web_server.rb` and access `http://localhost:8080` (same server as the [Console](../tools/console.md)).
 
-## Example: Simple RPG
+## Example: RPG
 
-A complete RPG demo is available in `/app/game/rpg_demo/`. In fullscreen:
+An RPG demo is available in `/app/game/rpg_demo/`. In fullscreen:
 
 - Left 176x176 (11x11 tiles): Field drawn with `TileMap` + `TileSheet`
 - Right 128x240: Panel displaying player coordinates / last event

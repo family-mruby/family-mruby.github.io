@@ -28,9 +28,9 @@ actual machine run, and take screenshots without pointing a camera at a panel.
 
 There is nothing to install on the PC.
 
-Your input goes into the device through its normal input path, so it is indistinguishable
-from touching the hardware — the global shortcuts (`Ctrl` + `Q`, `Ctrl` + `Tab`) work
-exactly as they do on the device, and your mouse wheel scrolls whatever has the keyboard.
+Your input goes through the same input path as the device's own keyboard and mouse. The
+global shortcuts (`Ctrl` + `Q`, `Ctrl` + `Tab`) work as they do on the device, and your mouse
+wheel scrolls the window that has the keyboard.
 
 !!! warning "One user at a time"
     Whoever is holding the device and whoever is in the browser are driving the same cursor.
@@ -81,9 +81,9 @@ new number. The device keeps up to four PCs, and a fifth replaces the one paired
 
 !!! danger "The traffic is plain HTTP"
     The screen, the input, the files and the token itself travel unencrypted, so anyone who
-    can watch the network can read them. On a development build there is not even a token:
+    can watch the network can read them. A development build uses no token:
     any device on the same network can open the address, watch the screen, send input, read
-    and write files, and start or stop apps — nothing distinguishes them from you.
+    and write files, and start or stop apps.
 
     Use this only on a network you trust, never forward a port to the device from the
     internet, and turn the remote control off (release builds), set `enable = false` below,
@@ -140,7 +140,7 @@ network.
 ## Fullscreen
 
 The viewer has a fullscreen mode that fills your monitor at the source aspect ratio. The
-device sends exactly the same stream; only the viewer changes.
+stream from the device does not change.
 
 ## Files, and apps, over Wi-Fi
 
@@ -169,7 +169,7 @@ What the file endpoints reach depends on the build:
 A path with `..` in it is refused in both. `pull` and `push` skip a file whose size already
 matches on the other side; `--force` copies everything.
 
-On a development build that makes `/home` easy to keep across a re-flash:
+On a development build you can keep `/home` across a re-flash this way:
 
 ```
 ruby tools/fmrb_rd_fs.rb <ip> backup ./home-backup     # /home, keys and all
@@ -231,13 +231,13 @@ the machine to a crawl.
 ## On Retro
 
 Retro has no remote desktop: the S3 has no video encoder, and the picture leaves the board
-as composite video. What it does have is the other half — the app and file endpoints above
-answer on Retro too, once its Wi-Fi is up. `/app/launch`, `/app/kill`, `/app/list` and the
-whole of `/fs` behave exactly as they do on Modern, so a program can go onto the board and
+as composite video. The app and file endpoints above
+work on Retro too, once its Wi-Fi is up. `/app/launch`, `/app/kill`, `/app/list` and the
+whole of `/fs` behave as they do on Modern, so a program can go onto the board and
 start there without a cable; `/stream`, `/ws` and `/ws_video` are not there.
 
 The same rules apply by build: a release build is closed until Config's Remote control row
-allows it and the PC is paired, exactly as on Modern, and a development build asks for
+allows it and the PC is paired, as on Modern, and a development build asks for
 nothing. On a board with one radio, remember that Wi-Fi and BLE are a choice — see
 [Connecting to Wi-Fi](../getting_started/wifi.md).
 

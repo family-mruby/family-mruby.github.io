@@ -1,7 +1,7 @@
 # Choose your hardware
 
-Family mruby runs on two machines. They share the same OS, the same API and the same apps —
-what differs is how the picture gets out, how you hold the thing, and what it is for.
+Family mruby runs on two machines. They share the same OS, the same API and the same apps, and
+differ in the video output, the shape and the intended use.
 
 ## Modern — M5Stack Tab5
 
@@ -14,8 +14,8 @@ A stock [M5Stack Tab5](https://docs.m5stack.com/en/core/Tab5). No modification a
 soldering: flash it from your browser and it boots into the desktop.
 
 One ESP32-P4 runs everything — the OS, the graphics, the sound, the input — with an
-ESP32-C6 alongside it for Wi-Fi and BLE. The screen is in the lid, so it is the whole
-computer in one hand.
+ESP32-C6 alongside it for Wi-Fi and BLE. The screen is built in, so you can carry and use it
+in one hand.
 
 **Pick Modern if you want to** write code, carry it around, use touch, put it on a network,
 or drive the device from your PC's browser over Wi-Fi.
@@ -30,8 +30,8 @@ or drive the device from your PC's browser over Wi-Fi.
 
 A dedicated board, on sale at [BOOTH](https://booth.pm/ja/items/8128031), with the design
 files published so you can build your own. An ESP32-S3 runs the OS and hands the picture and
-the sound to a second ESP32 that generates real NTSC composite video — the signal a CRT
-television actually wants — and NES-style APU audio.
+the sound to a second ESP32 that generates NTSC composite video for a CRT
+television, and NES-style APU audio.
 
 **Pick Retro if you want to** put the output on a CRT, work in the 320x240 / 256-colour
 world the sound chip was designed for, or wire things to the GROVE ports and the
@@ -68,8 +68,7 @@ battery-backed clock.
 - The bundled apps, including the games and demos.
 - MicroPython (`.py`), BASIC (`.bas`) and Lua apps.
 - The Ruby networking API, and MIDI output.
-- The [simulator](../tools/simulator.md), which runs the whole system on Linux with no hardware
-  at all.
+- The [simulator](../tools/simulator.md), which runs the whole system on Linux without a board.
 
 ## Other ways to run it
 
@@ -81,10 +80,10 @@ battery-backed clock.
 
 ## What is different in your code
 
-Almost nothing — but two things are worth knowing:
+The same code runs on both, with two differences:
 
-**Screen size.** Modern gives you 426 x 240, Retro 320 x 240. Lay out from the drawable area
-your app is actually given rather than from a hardcoded number, and the same code fills both
+**Screen size.** Modern gives you 426 x 240, Retro 320 x 240. Lay out from the size of the drawable
+area rather than from a hardcoded number, and the same code fits both
 screens:
 
 ```ruby

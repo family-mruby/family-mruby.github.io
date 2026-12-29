@@ -37,7 +37,7 @@ app_screen_name_ja = "マイゲーム"
 The launcher builds its list when the desktop starts, so right-click inside the launcher
 to rescan after adding a file.
 
-A `.bas` without a `.toml` still runs from `F5` or from the shell; it just uses the filename
+A `.bas` without a `.toml` still runs from `F5` or from the shell, with the filename
 as its name.
 
 ## The screen
@@ -61,8 +61,8 @@ demo, which is a BASIC program launched as an ordinary app.
 ## Compatibility
 
 Every known difference from Family BASIC V3 is written down and classified — resolved,
-deliberate difference, waiting on measured data, or out of scope. Some deliberate choices
-worth knowing:
+deliberate difference, waiting on measured data, or out of scope. The main intentional
+differences:
 
 - `IF expr THEN stmt` skips the `:` statements after it when the condition is false (the
   Microsoft-family behaviour)

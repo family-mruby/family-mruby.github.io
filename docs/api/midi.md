@@ -1,8 +1,7 @@
 # MIDI (MIDI::Device / FmrbMidi)
 
-New in 2.0. Family mruby plays the part of the instrument's controller: it sends MIDI,
-and something makes the sound. That something can be the machine's own APU sound chip, or an
-external synth on the GROVE port — and because both sit behind the same `MIDI::Device`, the
+New in 2.0. Family mruby sends MIDI to play a sound source: the machine's own APU, or an
+external synth on the GROVE port. Both are used through `MIDI::Device`, so the
 same app code drives either one.
 
 Works on both machines.
@@ -16,7 +15,7 @@ device.note_off(1, 60)
 The layer is imported from the [Midori](https://github.com/picoruby) MIDI gems, so the
 `MIDI::Device` API is the one those gems define.
 
-## Two places the sound can come out
+## Two sound sources
 
 ### The built-in APU
 
@@ -31,8 +30,8 @@ end
 ```
 
 Notes are mapped onto the NES-style APU's channels. It is 4 voices — two square waves, a
-triangle and a noise channel — so a chord uses them up quickly, and the mapping decides
-which MIDI channel lands on which voice.
+triangle and a noise channel — so up to four notes sound at once. The mapping decides
+which MIDI channel plays on which voice.
 
 ### An external instrument, over the GROVE port
 
@@ -88,7 +87,7 @@ end
 note left sounding).
 
 Bundled songs live in `/usr/share/sounds/midi`. The SMF Player app
-(`/app/tool/smf_player.app.rb`) is a full file-picking player you can read or just use.
+(`/app/tool/smf_player.app.rb`) lets you pick a file and play it, and its source is an example of this API.
 
 ## MML
 
@@ -107,8 +106,7 @@ two voices can land on the same instant.
 
 ### A tune in a file
 
-`load_file(path)` reads a tune that lives beside the app's other assets instead of inside
-the program that plays it. `load_text(text)` takes the same thing as a string. Both return
+`load_file(path)` reads a tune from a file. `load_text(text)` takes the same thing as a string. Both return
 `true`, or `false` with `#error` saying what was wrong.
 
 ```
@@ -123,14 +121,14 @@ program 24       instrument for an external MIDI instrument (GM)
 o5 l4 cegegegc   a part. Each one goes on its own channel, in order
 ```
 
-The four sound settings say what plays a part, which the dialect itself cannot express.
+The four sound settings (voice, duty, volume, program) choose the sound that plays a part.
 They are sent to the device as the tune is loaded — the voice as a channel mapping, the
-rest as control and program changes — and a device with no use for one ignores it. Leave
-them out and the machine's own defaults stand.
+rest as control and program changes — and a device that does not support one ignores it. Without
+them the machine's defaults are used.
 
-The timing does not come from your update loop. The player hands the C layer commands
-stamped with the microsecond they are due, and a timer sends them at that microsecond
-without entering the VM, so the beat holds steady even when the app is busy.
+The timing is separate from the app's update loop. The player hands the C layer commands
+stamped with the time they are due, in microseconds, and the C layer sends them at that time
+without entering the VM. The tempo does not change when the app is busy.
 
 The MML demo (`/app/demo/mml.app.rb`) plays the same tune on the APU or on an external
 instrument, switchable at runtime.
@@ -149,15 +147,14 @@ port emits, with arrival times:
 note on ch1 C4 vel=100 [90 3C 64]
 ```
 
-Because it timestamps arrivals, it measures tempo and note spacing more precisely than
-listening does. It can also drive a software synth on your PC so you can hear the output
-without any hardware.
+The arrival times let you measure tempo and note spacing. It can also drive a software synth
+on your PC, so you can hear the output without an external instrument.
 
 ## Costs
 
-Sending a note allocates nothing on the serial path, which is what lets a song play without
-the garbage collector interrupting it. Keep it that way in your own code: build the strings
-and arrays you need once, at load time, not inside the note loop.
+Sending a note on the serial path allocates no memory, so it does not trigger the garbage
+collector during a song. In your own code, build the strings
+and arrays you need at load time, not inside the note loop.
 
 ## Related
 

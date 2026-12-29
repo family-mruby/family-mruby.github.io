@@ -89,14 +89,14 @@ The headless boards (AtomS3R, StickS3) run BLE only in setup mode, which is how 
 and Asterism settings get onto them. The simulator, the Linux program and the browser version
 have no BLE, so the console does not reach them.
 
-If the device does not appear in the browser's dialog at all, BLE may not be running. Check
+If the device does not appear in the browser's dialog, BLE may not be running. Check
 `ble_auto_start` in Config, or start it by hand from the system menu (Retro only).
 
 ## Notes
 
 ### Large Files
 
-Communication speed is not very fast, so large files will take time to transfer.
+The connection is slow, so large files take time to transfer.
 
 ### Simultaneous Connections
 

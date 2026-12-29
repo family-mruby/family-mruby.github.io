@@ -48,10 +48,10 @@ the whole machine: starting another replaces it.
 
 !!! note "Modern only"
     `play_wav` returns `false` on Retro without sending anything, so an app can call it
-    unconditionally and fall back on the answer — which is what the hourly chime does: a
-    recording if it can, its note if it cannot. Retro's audio lives on the WROVER at the
-    far end of a serial link, and shipping a clip across it before a note could sound is
-    too slow to be worth it.
+    without checking the machine and use another sound when it returns `false`. The hourly
+    chime plays a recording where it can and a note where it cannot. Retro's audio runs on
+    the WROVER at the other end of a serial link, and sending the WAV data for each playback
+    takes too long, so it is not supported.
 
 ### The microphone (Modern only)
 
@@ -62,8 +62,8 @@ the whole machine: starting another replaces it.
 | `mic_enable(on = true)` | Start or stop sampling |
 | `mic_read(count, timeout_ms = 200)` | `count` 16-bit samples as a byte String, or `nil` if they did not arrive |
 
-Nothing is recorded and nothing leaves the device; the samples are handed to the app and
-that is all. The bundled Mic Spectrum app is the worked example.
+The samples are handed to the app; they are not stored or sent anywhere. The bundled
+Mic Spectrum app is an example.
 
 ### FMSQ Sequences
 
@@ -140,9 +140,9 @@ Calling `play(path, track:)` with different track numbers simultaneously enables
 @audio.main_volume = 30   # percent, 100 to start with
 ```
 
-Only the music changes — what `play` and `play_slot` play on the MAIN sound chip. Sound
-effects (SUB), WAVs and the machine's volume stay where they are, and it goes back to 100
-when the app closes. The mahjong table uses it for a BGM that sits under the effects.
+This changes the volume of the music — what `play` and `play_slot` play on the MAIN sound chip. Sound
+effects (SUB), WAVs and the machine's volume do not change, and it goes back to 100
+when the app closes. Use it to keep a BGM quieter than the sound effects.
 
 ## NSF File Playback
 
@@ -170,7 +170,7 @@ it ended: `NSF_END_SILENCE`, `NSF_END_LOOP` or `NSF_END_LIMIT`.
 
 ## Cleanup
 
-To stop any playing audio when the app exits, it is safe to call `stop` in `on_destroy`.
+To stop any playing audio when the app exits, call `stop` in `on_destroy`.
 
 ```ruby
 def on_destroy

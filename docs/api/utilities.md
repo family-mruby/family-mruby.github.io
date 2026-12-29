@@ -61,7 +61,7 @@ restored = MessagePack.unpack(data)
 Log.info("score = #{restored["score"]}")
 ```
 
-!!! tip "More efficient than JSON"
+!!! tip "Compared with JSON"
     For data with many numbers and booleans, MessagePack produces smaller output and parses faster. Since Family mruby does not bundle a JSON library with picoruby, MessagePack is the standard format for saving structured data.
 
 ## BMP332
@@ -101,8 +101,8 @@ For detailed specifications, see [Image & Icon Files](../file_formats/image_form
 
 ## Fmrb::Fft
 
-A fast Fourier transform, with the engine chosen at run time. The microphone spectrum app
-is what it was built for; anything that has to turn samples into frequencies can use it.
+A fast Fourier transform, with the engine chosen at run time. It turns samples into the
+magnitude of each frequency.
 
 ```ruby
 fft = Fmrb::Fft.new(size: 512, backend: :c)
@@ -128,9 +128,9 @@ String — the shape `FmrbAudio#mic_read` returns.
 | `Fmrb::Fft.available?(backend)` / `.q15?(backend)` | Whether this build has it, and whether it computes in fixed point |
 
 The backends are `:ruby`, `:c`, `:c64`, `:dsp`, `:spinel` and the fixed-point `:ruby_q15`,
-`:c_q15`, `:spinel_q15`. Which exist depends on the build, so ask `available?` rather than
-assuming. The fixed-point ones differ from the floating ones by a few counts by
-construction — comparing results across the two families needs that allowance.
+`:c_q15`, `:spinel_q15`. Which exist depends on the build, so check with `available?`.
+The results of the fixed-point ones differ from the floating-point ones by a few counts; allow
+for that when comparing the two.
 
 ## Related
 

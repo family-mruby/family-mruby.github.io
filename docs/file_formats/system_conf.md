@@ -14,8 +14,8 @@ device's flash, and both can be edited with the on-device editor.
 
 ## Editing
 
-**From the Config dialog.** The system menu → Config covers the settings people actually
-change (below), and writes them back line by line, so your comments and everything else in
+**From the Config dialog.** The system menu → Config covers the commonly changed settings
+(below), and writes them back line by line, so your comments and everything else in
 the file survive. On hardware it also offers Save & Reboot, because several of these only
 take effect at startup.
 
@@ -73,8 +73,8 @@ take effect at startup.
 | `wallpaper` | string | `""` | Desktop picture. Empty means whatever the theme says, `"none"` leaves a plain colour, and a path wins over both. Any `.png` in `/home/backgrounds` shows up in Config's list |
 
 !!! note "On Retro these two conflict"
-    The ESP32-S3 has one radio. If `ble_auto_start` is true, Wi-Fi will not start no matter
-    what `wifi_auto_start` says. Modern's ESP32-C6 runs both. See
+    The ESP32-S3 has one radio. If `ble_auto_start` is true, Wi-Fi will not start whatever
+    `wifi_auto_start` says. Modern's ESP32-C6 runs both. See
     [Connecting to Wi-Fi](../getting_started/wifi.md).
 
 !!! note "`ble_auto_start = false` does something different on each machine"

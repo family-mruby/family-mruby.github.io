@@ -6,11 +6,11 @@ completion, hover, diagnostics and F1 help:
 - `ti.js` / `ti.wasm` — picoruby-ti compiled with emscripten
 - `help.json` — the long-form F1 help, generated from the same `sig/*.rbs`
 
-They are **generated artifacts, committed here on purpose**. fmruby-core keeps
+They are generated artifacts that are committed here. fmruby-core keeps
 them gitignored (its policy: the source of truth is `sig/` plus the engine), so
 they are not on GitHub for `scripts/sync-console.sh` to fetch alongside the rest
-of `tool/web`. Committing the built output in this site repo is what lets the
-published console load its type support.
+of `tool/web`. The published console loads its type support from the built output
+committed in this repo.
 
 ## Rebuilding (after `sig/*.rbs` changes upstream)
 

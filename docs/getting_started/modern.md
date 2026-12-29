@@ -16,11 +16,11 @@ build — flashing happens from your browser and takes a couple of minutes.
 - A PC with Chrome, Edge or Opera — flashing uses Web Serial, which Firefox and Safari do
   not implement
 
-That is the whole list. The Tab5 has the screen, the speaker and the battery built in.
+The Tab5 has the screen, the speaker and the battery built in.
 
-### To actually type
+### Keyboard
 
-You need a keyboard, and there are two ways to get one:
+To type, you need a keyboard. There are two ways to connect one:
 
 - **A USB keyboard** in the Tab5's USB-A port, plus a USB hub if you want a mouse as well.
   Not every keyboard or hub is recognised — check [Verified

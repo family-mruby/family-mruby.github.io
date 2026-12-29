@@ -14,8 +14,7 @@ Paths visible to users follow a Unix-style single namespace. Apps can pass root-
 
 ## `/home` is yours
 
-`/home` starts empty, and nothing the machine ships with is ever written into it.
-Everything that comes with the firmware lives outside it:
+`/home` starts empty. The files that come with the firmware are outside it:
 
 | Path | |
 |---|---|
