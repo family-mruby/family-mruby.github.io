@@ -104,7 +104,7 @@ Family mruby が提供する Ruby 公開 API をすべて一覧します。各 A
 | `draw_triangle` / `fill_triangle(x0,y0,x1,y1,x2,y2,color)` | 三角形 |
 | `draw_arc` / `fill_arc(x, y, r0, r1, ang0, ang1, color)` | 円弧 |
 | `draw_lines(coords, colors)` | 線をまとめて引く |
-| `draw_mesh` / `draw_lines3d` | [3D の線](fmrb_gfx.md#線をまとめて引く3d-の線) |
+| `draw_mesh` / `draw_lines3d` | [3D の線](fmrb_gfx.md#線をまとめて引く3d-の形) |
 | `blend_rect(x, y, w, h, color, mode:)` | 半透明矩形 (mode: 0=ADD, 1=XOR) |
 | `set_text_size(size)` | テキストサイズ (1〜4) |
 | `draw_text(x, y, text, color [, bg_color])` | 文字描画 |

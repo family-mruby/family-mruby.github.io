@@ -5,7 +5,8 @@
 使い方は [描画](../fmrb_gfx.md) のページにあります。
 
 カメラは +z の向きを見る (x が右、y が上)。点 (x, y, z) は
-`(cx + x * focal / z, cy - y * focal / z)` に映る (カメラから見た座標で)。角度は 1 周 1024 で、回す順は roll・pitch・yaw。値は全部整数 (Float は丸める)。FmrbGfx#draw_mesh・FmrbGfx#draw_lines3d に渡す。
+`(cx + x * focal / z, cy - y * focal / z)` に映る (カメラから見た座標で)。角度は 1 周 1024 で、回す順は roll・pitch・yaw。値は全部整数 (Float は丸める)。FmrbGfx#draw_mesh・FmrbGfx#fill_mesh・
+FmrbGfx#draw_lines3d に渡す。
 
 ## クラスメソッド
 
@@ -76,6 +77,17 @@ fog_far にかけて fog_color (背景の色にする) へ fog_steps 段で近�
 pos = @cam.project(0, 0, 300)
 @gfx.draw_text(pos[0], pos[1],
   "A", FmrbGfx::WHITE) if pos
+```
+
+### FmrbGfx::Camera3D#depth
+
+<pre class="fmrb-sig"><code>depth(<a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y, <a href="../Integer/">Integer</a> z) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+3D の点の奥行き
+
+カメラの見る向きに測った距離 (整数)。後ろの点は負。fill_mesh を遠い形から順に呼ぶときに使う。描かない。
+```ruby
+@cam.depth(0, 0, 300)  #=> 300
 ```
 
 ### FmrbGfx::Camera3D#x
@@ -381,4 +393,4 @@ fog_steps を変える
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

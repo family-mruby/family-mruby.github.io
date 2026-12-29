@@ -164,7 +164,7 @@ FmrbSystem.revoke_remote_access
 
 Bluetooth をはじめる
 
-BLE を手で起動する。Retro 用。
+BLE を手で起動する。起動したあとに始められない機種では false。
 ```ruby
 ok = FmrbSystem.ble_start
 ```
@@ -210,6 +210,14 @@ left = FmrbSystem.ble_settings_left
 FmrbSystem.rd_stream_state > 0
 # 誰かが見ている
 ```
+
+### FmrbSystem.camera_in_use?
+
+<pre class="fmrb-sig"><code>camera_in_use?() -&gt; bool</code></pre>
+
+アプリがカメラを使用中か
+
+カメラの無い機種では、いつも false。
 
 ### FmrbSystem.power_actions
 
@@ -322,6 +330,113 @@ FmrbSystem.wifi_disconnect
 ```ruby
 FmrbSystem.wifi_forget("home")
 ```
+
+### FmrbSystem.wifi_power_save?
+
+<pre class="fmrb-sig"><code>wifi_power_save?() -&gt; bool</code></pre>
+
+Wi-Fi の省電力が入か
+
+```ruby
+FmrbSystem.wifi_power_save?
+```
+
+### FmrbSystem.set_wifi_power_save
+
+<pre class="fmrb-sig"><code>set_wifi_power_save(bool on) -&gt; bool</code></pre>
+
+Wi-Fi の省電力の入・切
+
+切ると端末への通信がすぐ届き、電力は増える。設定ファイルには書かない (再起動で元に戻る)。
+```ruby
+FmrbSystem.set_wifi_power_save(false)
+```
+
+### FmrbSystem.ble_auto_start?
+
+<pre class="fmrb-sig"><code>ble_auto_start?() -&gt; bool</code></pre>
+
+起動時に Bluetooth をはじめる設定か
+
+```ruby
+FmrbSystem.ble_auto_start?
+```
+
+### FmrbSystem.set_ble_auto_start
+
+<pre class="fmrb-sig"><code>set_ble_auto_start(bool on) -&gt; bool</code></pre>
+
+Bluetooth の入・切
+
+すぐに効く機種では true。false の機種では何も変わらず、設定ファイルの値が次の起動から効く。設定ファイルには書かない。
+```ruby
+FmrbSystem.set_ble_auto_start(false)
+```
+
+### FmrbSystem.c6_state
+
+<pre class="fmrb-sig"><code>c6_state() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+無線チップ (C6) の状態
+
+Modern だけ。-1 C6 が無い、0 まだ分からない、1 使える、2 古い、3 新しい、
+4 バージョンが分からない、5 分からず WiFi もつながらない、6 応答なし。
+
+### FmrbSystem.c6_version
+
+<pre class="fmrb-sig"><code>c6_version() -&gt; <a href="../String/">String</a></code></pre>
+
+C6 のバージョン
+
+Modern だけ。分からないときは "" 。
+
+### FmrbSystem.c6_line
+
+<pre class="fmrb-sig"><code>c6_line() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+合う C6 の最初の数字
+
+Modern だけ。1 か 2 。C6 が無ければ 0 。
+
+### FmrbSystem.c6_notice
+
+<pre class="fmrb-sig"><code>c6_notice() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+C6 について知らせる状態
+
+デスクトップが使う。起動ごとに 1 回だけ c6_state の値を返し、あとは 0 。
+
+### FmrbSystem.c6_update_file
+
+<pre class="fmrb-sig"><code>c6_update_file() -&gt; <a href="../String/">String</a></code></pre>
+
+C6 の更新に使えるファイル
+
+デスクトップが使う。更新できるファイルのバージョン。無ければ "" 。
+
+### FmrbSystem.c6_update_start
+
+<pre class="fmrb-sig"><code>c6_update_start(<a href="../String/">String</a> version) -&gt; bool</code></pre>
+
+C6 の更新を始める
+
+デスクトップだけ。利用者が画面で「更新」を選んだときに呼ぶ。ほかのアプリからは何も起きず false 。
+
+### FmrbSystem.c6_update_status
+
+<pre class="fmrb-sig"><code>c6_update_status() -&gt; <a href="../String/">String</a></code></pre>
+
+C6 の更新の進み具合
+
+デスクトップが使う。「状態 百分率 理由の番号」。
+
+### FmrbSystem.c6_update_done
+
+<pre class="fmrb-sig"><code>c6_update_done() -&gt; <a href="../String/">String</a></code></pre>
+
+直前に送った C6 のバージョン
+
+デスクトップが使う。更新の後の起動で 1 回だけ、送ったバージョンを返す。あとは "" 。
 
 ### FmrbSystem.bt_devices
 
@@ -486,4 +601,4 @@ FmrbSystem.crt_set(true, 55, 30,
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

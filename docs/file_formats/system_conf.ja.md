@@ -58,7 +58,9 @@ Config ダイアログから。システムメニューの Config で、よく�
 | `uart_log` | string | `"auto"` | シリアルに出すログ。`"all"` は全部、`"warn"` は警告とエラーだけ、`"auto"` はリリースのファームなら `"warn"`、それ以外は `"all"`。ログビューアの内容は変わりません **(3.8.0 から)** |
 | `uart_stats` | bool | `false` | タスクとメモリの表などの統計を、定期的にシリアルへ出す **(3.8.0 から)**。`debug_mode` の代わりで、古い `debug_mode` の行は無視されます |
 | `max_apps` | int | (ビルドの上限) | 同時に動かせるアプリの数。ファームウェアが持つ数を超える値は、拒否ではなく上限に丸められます |
-| `ble_auto_start` | bool | `true` | 起動時に BLE を立ち上げる。機種によって意味が違います (下記) |
+| `ble_auto_start` | bool | `true` (Tab5 は `false`) | 起動時に BLE を立ち上げる。機種によって意味が違います (下記) |
+| `wifi_power_save` | bool | `true` | WiFi の省電力。`false` にすると応答が速くなり、消費電力は増えます。Config で変えるとすぐに効きます。P4-Nano と CoreP4X の既定は `false` **(3.9.0 から)** |
+| `partial_present` | bool | `true` | 画面の変わった部分だけを描く。`false` にすると毎回全体を描きます **(3.9.0 から)** |
 | `wifi_auto_start` | bool | `false` | 起動時に WiFi を立ち上げる |
 | `app_spawn_margin_kb` | int | `30` | アプリを起動するときにシステム側へ残す内蔵 RAM (KB)。起動するとこの値を下回る場合は、起動しません。実機のみ |
 | `boot_splash` | bool | `true` | 電源投入時のロゴと起動音。`false` で両方を省き、約 1.2 秒短くなります (3.0.0 では 2.7 秒) |
@@ -80,7 +82,8 @@ Config ダイアログから。システムメニューの Config で、よく�
     Retro では BLE が起動しません。あとからデスクトップのメニューで起動できます。
     Modern では BLE のアドバタイズを行わず、接続を受け付けません。無線は C6 側にあり、
     WiFi でも使うので、C6 との接続は行います。C6 との接続も行わない場合は
-    `wifi_auto_start` も false にします。どちらも次の起動から効きます。
+    `wifi_auto_start` も false にします。Tab5 と CoreP4X では、Config の BLE Auto Start を変えるとすぐに
+    効きます **(3.9.0 から)**。ほかの機種では次の起動から効きます。
 
 ### `[theme]`
 

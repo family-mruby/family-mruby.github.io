@@ -111,6 +111,7 @@ plugins:
             Data: データ
             Machine and devices: 本体と機器
             Ruby core: Ruby の基本クラス
+            Other: その他
             # END class reference names
 
 nav:
@@ -314,6 +315,10 @@ nav:
               - "TrueClass": api/reference/TrueClass.md
               - "TypeError": api/reference/TypeError.md
               - "ZeroDivisionError": api/reference/ZeroDivisionError.md
+          - Other:
+              - "NativeLib": api/reference/NativeLib.md
+              - "NativeLib::Error": api/reference/NativeLib__Error.md
+              - "NativeLib::LoadError": api/reference/NativeLib__LoadError.md
       # END class reference
   - Settings & File Formats:
       - System Config (system_conf.toml / wifi.toml): file_formats/system_conf.md

@@ -4815,7 +4815,7 @@ class MmlDemoApp < FmrbApp
   def open_file
     @status = "pick a .mml file"
     draw
-    request_file_select("open")
+    request_file_select("open", types: ["mml"])
   end
 
   # Load and play a file. The device is chosen first because load_file sends
@@ -7019,7 +7019,7 @@ class DrawingBoardApp < FmrbApp
   REASONS = {
     "token" => "ボードの人ではない", "not owner" => "主だけができる", "nothing" => "取り消す線が無い",
     "colour" => "色が違う", "width" => "太さが違う", "points" => "点が違う", "full" => "ボードが満員",
-    "identity" => "この部屋での名乗りが合わない (部屋のリンクを開き直す)"
+    "identity" => "この部屋の登録名と合わない (部屋のリンクを開き直す)"
   }
 
   def on_create
@@ -7125,7 +7125,7 @@ class DrawingBoardApp < FmrbApp
     @loading = false
     @out = []
     @dirty = true if @tc.table.nil?
-    @note = "網から切れた: つなぎ直し中" if @tc.table
+    @note = "通信が切れた: つなぎ直し中" if @tc.table
     @panel_dirty = true
   end
 
@@ -8057,7 +8057,7 @@ class DrawingBoardApp < FmrbApp
   def net_line
     net = @tc.net
     return "つないでいます: #{@tc.link.router}" if net == :connecting
-    return "網から切れた: つなぎ直し中" if net == :down || @tc.reconnecting?
+    return "通信が切れた: つなぎ直し中" if net == :down || @tc.reconnecting?
     "#{@id} (#{@tc.link.router})"
   end
 
@@ -9949,7 +9949,7 @@ class MahjongApp < FmrbApp
   def setup_strings
     @str = {
       mj_title: "ヒデ雀", mj_connecting: "つないでいます", mj_searching: "ゲームホストを探しています (games/mahjong*)",
-      mj_joining: "卓に入っています", mj_full: "卓が満員", mj_lost: "網から切れた: つなぎ直し中",
+      mj_joining: "卓に入っています", mj_full: "卓が満員", mj_lost: "通信が切れた: つなぎ直し中",
       mj_host_away: "ホストが答えない: 待っています",
       mj_host_left: "ホストとのつながりが切れた", mj_retro: "この卓は Modern とブラウザ版で動きます",
       mj_left: "残り", mj_riichi: "リーチ", mj_tsumo: "ツモ", mj_ron: "ロン", mj_pon: "ポン", mj_chi: "チー",
@@ -9984,7 +9984,7 @@ class MahjongApp < FmrbApp
       "not owner" => "卓の主だけができる", "seats" => "4 席がそろっていない", "no human" => "人が 1 人もいない",
       "no change" => "変わらない", "full" => "卓が満員", "spectators" => "観戦の人数が上限",
       "value" => "選べない値", "no rule" => "その項目は無い", "no ai" => "その AI は今は出せない (鍵か 1 日の上限)",
-      "identity" => "この部屋での名乗りが合わない (部屋のリンクを開き直す)",
+      "identity" => "この部屋の登録名と合わない (部屋のリンクを開き直す)",
       "human" => "人が座っている (観戦対局は 4 席とも CPU か AI)", "ai limit" => "観戦対局の AI は Claude 1 席・Jev 4 席まで"
     }
     setup_rule_strings
@@ -16576,7 +16576,7 @@ class OthelloTableApp < FmrbApp
     "not waiting" => "対局中は席を変えられない", "taken" => "その席は埋まっている", "no seat" => "その席は無い",
     "not owner" => "卓の主だけができる", "seats" => "2 席がそろっていない", "no human" => "人が 1 人もいない",
     "no change" => "変わらない", "full" => "卓が満員", "spectators" => "観戦の人数が上限",
-    "identity" => "この部屋での名乗りが合わない (部屋のリンクを開き直す)",
+    "identity" => "この部屋の登録名と合わない (部屋のリンクを開き直す)",
     "no ai" => "その AI は今は選べない"
   }
 
@@ -16985,7 +16985,7 @@ class OthelloTableApp < FmrbApp
   def net_line
     net = @tc.net
     return "つないでいます: #{@tc.link.router}" if net == :connecting
-    return "網から切れた: つなぎ直し中" if net == :down || @tc.reconnecting?
+    return "通信が切れた: つなぎ直し中" if net == :down || @tc.reconnecting?
     "#{@id} (#{@tc.link.router})"
   end
 
@@ -18071,8 +18071,8 @@ R で最初から、S で操縦役の `think` に任せる。ロボットを賢�
 
 ## my_pilot に書くこと
 
-あなたが書くのはこのファイルだけ。ロボットについて知れるのは state だけ、
-できるのは命令を返すことだけ。
+書くのはこのファイル。ロボットの様子は state で受け取り、
+動きは命令で返す。
 
 state (キーは文字列):
 
@@ -18101,7 +18101,7 @@ state (キーは文字列):
 
 見本の `think` は右手法: 右手を壁に当てて歩き続けると、この迷路の通路は
 いつか全部回れる。まず右を向いてみて、前が塞がっていれば左へ回り直し、
-空いたら進む。鍵を持っていない間は、扉も壁とみなすのがコツ。
+空いたら進む。鍵を持っていない間は、扉も壁とみなす。
 
 App Store でアプリを更新すると、見本の `my_pilot` に戻る。自分で書いたものは
 更新の前に `/home` へ写しておく。
@@ -21780,7 +21780,7 @@ class AiHelperApp < FmrbApp
     @next_scan = now + SCAN_MS
     found = @link.conn.each(HELPER)
     if found.empty?
-      set_status("AI ホストが見つかりません。親の PC で AI ホストが動いているか確かめてください。")
+      set_status("AI ホストが見つかりません。親の PC で AI ホストが動いているか確認してください。")
       return
     end
     @ai_path = found[0].asterism_path
@@ -21802,7 +21802,7 @@ class AiHelperApp < FmrbApp
     end
     Log.info("ai_helper: #{@ai_path} left")
     forget_ai
-    set_status("AI ホストが見つかりません。親の PC で AI ホストが動いているか確かめてください。")
+    set_status("AI ホストが見つかりません。親の PC で AI ホストが動いているか確認してください。")
     false
   rescue ::Asterism::Error
     false
@@ -21854,7 +21854,7 @@ class AiHelperApp < FmrbApp
     if had
       set_status("AI ホストから返事がありません。つながったら答えを受け取りに行きます。")
     else
-      set_status("AI ホストから返事がありません。親の PC で AI ホストが動いているか確かめてください。")
+      set_status("AI ホストから返事がありません。親の PC で AI ホストが動いているか確認してください。")
     end
   end
 
@@ -22306,7 +22306,7 @@ class AiHelperApp < FmrbApp
     return if Machine.board_millis < @ed_deadline
     Log.info("ai_helper: no #{@ed_wait} answer from the editor")
     @ed_wait = nil
-    editor_gave_up("エディタから返事がありません。エディタが動いているか確かめてください。")
+    editor_gave_up("エディタから返事がありません。エディタが動いているか確認してください。")
   end
 
   def on_control(msg)
@@ -23144,7 +23144,13 @@ class AiHelperApp < FmrbApp
     out
   end
 
-  def text_px(s)
+  # A word of the menus: they are in the small font the system's menus have.
+  def menu_px(s)
+    text_px(s, 8)
+  end
+
+  # wide: the width of a character that is not ASCII
+  def text_px(s, wide = 12)
     n = s.bytesize
     i = 0
     px = 0
@@ -23153,7 +23159,7 @@ class AiHelperApp < FmrbApp
       if b < 0x80
         px += 6
       elsif b >= 0xC0
-        px += 12
+        px += wide
       end
       i += 1
     end
@@ -23325,7 +23331,7 @@ class AiHelperApp < FmrbApp
         i += 1
         next
       end
-      w = text_px(label) + 10
+      w = menu_px(label) + 10
       w += 8 if id == :edit
       on = (id == :m_ask && @mode == "ask") || (id == :m_hint && @mode == "hint") ||
            (id == :m_make && @mode == "make") || (id == :edit && @menu_open)
@@ -23335,10 +23341,10 @@ class AiHelperApp < FmrbApp
         @gfx.fill_rect(x, 1, w, MENU_H - 2, @bar_fg)
         fg = @bar_bg
       end
-      @gfx.draw_text(x + 5, 2, label, fg)
+      @gfx.draw_text_mixed(x + 5, 4, label, fg)
       if id == :edit
         @edit_x = x
-        ax = x + 5 + text_px(label) + 2
+        ax = x + 5 + menu_px(label) + 2
         @gfx.fill_triangle(ax, 6, ax + 6, 6, ax + 3, 9, fg)
       end
       @hits.add(id, x, 0, w, MENU_H)
@@ -23352,7 +23358,7 @@ class AiHelperApp < FmrbApp
     w = 0
     i = 0
     while i < EDIT_ITEMS.size
-      tw = text_px(EDIT_ITEMS[i][1])
+      tw = menu_px(EDIT_ITEMS[i][1])
       w = tw if tw > w
       i += 1
     end
@@ -23369,7 +23375,7 @@ class AiHelperApp < FmrbApp
     @gfx.draw_rect(b[0], b[1], b[2], b[3], theme_border)
     i = 0
     while i < EDIT_ITEMS.size
-      @gfx.draw_text(b[0] + 7, b[1] + 3 + i * ITEM_H, EDIT_ITEMS[i][1], theme_fg)
+      @gfx.draw_text_mixed(b[0] + 7, b[1] + 5 + i * ITEM_H, EDIT_ITEMS[i][1], theme_fg)
       if i > 0
         ly = b[1] + 1 + i * ITEM_H
         @gfx.draw_line(b[0] + 3, ly, b[0] + b[2] - 4, ly, theme_border)
@@ -26255,7 +26261,7 @@ class VideoPlayApp < FmrbApp
     if hit == BTN_OPEN
       @message = "pick a file (SD is under /mnt/sd)"
       draw_status
-      request_file_select("open")
+      request_file_select("open", types: ["mjpg", "mjpeg"])
       return
     end
 
@@ -28917,6 +28923,8 @@ class ImageViewerApp < FmrbApp
     @hits.add(:next, @next_x, 0, 16, BAR_H)
   end
 
+  # The width of a word of the bar (bar_word): the menus' small font, 6 pixels
+  # for ASCII and 8 for the rest.
   def text_px(s)
     n = s.bytesize
     i = 0
@@ -28926,7 +28934,7 @@ class ImageViewerApp < FmrbApp
       if b < 0x80
         px += 6
       elsif b >= 0xC0
-        px += 12
+        px += 8
       end
       i += 1
     end
@@ -28953,7 +28961,7 @@ class ImageViewerApp < FmrbApp
   end
 
   def bar_word(x, label, on)
-    @gfx.draw_text(x + 5, 2, label, on ? @bar_fg : @bar_dim)
+    @gfx.draw_text_mixed(x + 5, 4, label, on ? @bar_fg : @bar_dim)
   end
 
   def draw_picture
@@ -28986,8 +28994,8 @@ class ImageViewerApp < FmrbApp
   def act(id)
     case id
     when :open
-      dir = @path ? File.dirname(@path) : "/home"
-      request_file_select("open", dir: dir)
+      dir = @path ? File.dirname(@path) : ""
+      request_file_select("open", dir: dir, types: ["png", "bmp"])
     when :edit then open_in_editor
     when :prev then step_picture(-1)
     when :next then step_picture(1)
@@ -29573,7 +29581,7 @@ class NsfPlayerApp < FmrbApp
     when :track  then change_track(@ui.value(:track) - 1)
     when :play   then toggle_play
     when :repeat then cycle_repeat
-    when :folder then request_file_select("open")
+    when :folder then request_file_select("open", types: ["nsf"])
     when :sb     then @scroll = @ui.value(:sb); draw_ui
     else
       @ui.flush
@@ -31863,7 +31871,8 @@ class SpriteEditorApp < FmrbApp
     end
     @select_for = what
     @after_save = nil
-    request_file_select(what == :open ? "open" : "save", dir: STAMP_DIR)
+    name = what == :open || @path.nil? ? "" : File.basename(@path)
+    request_file_select(what == :open ? "open" : "save", dir: STAMP_DIR, types: ["png", "bmp"], name: name)
   end
 
   def save_to(path)
@@ -32456,11 +32465,11 @@ class SpriteEditorApp < FmrbApp
     @hits.clear
     x = 2
     @file_x = x
-    w = text_px(@w[:file]) + 10
+    w = menu_px(@w[:file]) + 10
     @hits.add(:m_file, x, 0, w, MENU_H)
     x += w + 2
     @edit_x = x
-    w = text_px(@w[:edit]) + 10
+    w = menu_px(@w[:edit]) + 10
     @hits.add(:m_edit, x, 0, w, MENU_H)
     i = 0
     while i < TOOLS.size
@@ -32567,7 +32576,13 @@ class SpriteEditorApp < FmrbApp
     (n + @list_cols - 1) / @list_cols
   end
 
-  def text_px(s)
+  # A word of the menus: they are in the small font the system's menus have.
+  def menu_px(s)
+    text_px(s, 8)
+  end
+
+  # wide: the width of a character that is not ASCII
+  def text_px(s, wide = 12)
     n = s.bytesize
     i = 0
     px = 0
@@ -32576,7 +32591,7 @@ class SpriteEditorApp < FmrbApp
       if b < 0x80
         px += 6
       elsif b >= 0xC0
-        px += 12
+        px += wide
       end
       i += 1
     end
@@ -32610,13 +32625,13 @@ class SpriteEditorApp < FmrbApp
   end
 
   def menu_word(id, x, label, on)
-    w = text_px(label) + 10
+    w = menu_px(label) + 10
     fg = @bar_fg
     if on
       @gfx.fill_rect(x, 1, w, MENU_H - 2, @bar_fg)
       fg = @bar_bg
     end
-    @gfx.draw_text(x + 5, 2, label, fg)
+    @gfx.draw_text_mixed(x + 5, 4, label, fg)
   end
 
   def menu_list
@@ -32628,9 +32643,9 @@ class SpriteEditorApp < FmrbApp
     w = 0
     i = 0
     while i < items.size
-      tw = text_px(@w[items[i]])
+      tw = menu_px(@w[items[i]])
       hk = HOTKEYS[items[i]]
-      tw += 12 + text_px(hk) if hk
+      tw += 12 + menu_px(hk) if hk
       w = tw if tw > w
       i += 1
     end
@@ -32648,10 +32663,10 @@ class SpriteEditorApp < FmrbApp
     @gfx.draw_rect(b[0], b[1], b[2], b[3], theme_border)
     i = 0
     while i < items.size
-      y = b[1] + 3 + i * ITEM_H
-      @gfx.draw_text(b[0] + 7, y, @w[items[i]], theme_fg)
+      y = b[1] + 5 + i * ITEM_H
+      @gfx.draw_text_mixed(b[0] + 7, y, @w[items[i]], theme_fg)
       hk = HOTKEYS[items[i]]
-      @gfx.draw_text(b[0] + b[2] - 7 - text_px(hk), y, hk, theme_border) if hk
+      @gfx.draw_text_mixed(b[0] + b[2] - 7 - menu_px(hk), y, hk, theme_border) if hk
       if i > 0
         ly = b[1] + 1 + i * ITEM_H
         @gfx.draw_line(b[0] + 3, ly, b[0] + b[2] - 4, ly, theme_border)
@@ -34753,149 +34768,152 @@ dir = "retro"
 [[launcher_exclude]]
 dir = "web"
 Array	0	14504
-Asterism__ROS	14504	2552
-Asterism__ROS__Node	17056	6540
-Asterism__ROS__Publisher	23596	1182
-Asterism__ROS__Subscription	24778	2163
-Asterism__ROS__Service	26941	1266
-Asterism__ROS__Client	28207	2043
-Asterism__ROS__Call	30250	1083
-Asterism__ROS__Timer	31333	509
-Asterism__ROS__Attachment	31842	1320
-Asterism__ROS__Message	33162	1588
-Binding	34750	777
-Class	35527	513
-Module	36040	3101
-Object	39141	8073
-Comparable	47214	497
-Data	47711	875
-Digest	48586	164
-Digest__SHA256	48750	1029
-Dir	49779	6183
-Enumerable	55962	8213
-Enumerator	64175	1511
-Exception	65686	1326
-StandardError	67012	113
-RuntimeError	67125	55
-TypeError	67180	66
-NoMethodError	67246	56
-IOError	67302	229
-ZeroDivisionError	67531	78
-FrozenError	67609	96
-NotImplementedError	67705	91
-NoMemoryError	67796	83
-SystemStackError	67879	101
-FalseClass	67980	439
-Fiber	68419	1498
-Float	69917	4583
-FmrbApp	74500	44206
-FmrbAssoc	118706	2583
-FmrbAsterism	121289	3652
-FmrbAsterism__Settings	124941	1100
-FmrbAsterism__Link	126041	3905
-Asterism	129946	3307
-Asterism__Connection	133253	14980
-Asterism__Proxy	148233	1922
-Asterism__AsyncProxy	150155	320
-Asterism__Future	150475	1413
-Asterism__Topic	151888	2152
-Asterism__Subscription	154040	1030
-Asterism__SampleInfo	155070	2330
-Asterism__CurrentCall	157400	684
-Asterism__Error	158084	190
-Asterism__RemoteError	158274	966
-Asterism__TimeoutError	159240	60
-Asterism__EncodeError	159300	59
-Asterism__Credentials	159359	2842
-Asterism__Types	162201	686
-Asterism__Pubs	162887	2334
-Asterism__Sequences	165221	1482
-Asterism__Status	166703	748
-Asterism__Profile	167451	915
-Asterism__SharedSession	168366	362
-FmrbAudio	168728	6018
-FmrbMic	174746	295
-NsfHeader	175041	701
-FmrbConst	175742	1038
-Fmrb	176780	105
-Fmrb__Fft	176885	4881
-FmrbFile	181766	2991
-File	184757	7763
-FmrbText	192520	1692
-FmrbGfx	194212	43391
-FmrbGfx__Mesh	237603	1597
-FmrbGfx__Camera3D	239200	4984
-FmrbVideo	244184	1109
-FmrbHw	245293	1484
-FmrbReceiveConf	246777	6689
-Unit8Encoder	253466	2562
-FmrbMidi	256028	4035
-FmrbMidi__SmfPlayer	260063	8682
-FmrbMidi__MmlPlayer	268745	6244
-FmrbMidi__ApuTransport	274989	3404
-MIDI	278393	112
-MIDI__Device	278505	5298
-FmrbI18n	283803	2379
-Log	286182	1515
-FmrbToml	287697	3217
-FmrbToml__Raw	290914	344
-FmrbColors	291258	3395
-FmrbNet	294653	2372
-FmrbNet__Request	297025	1412
-P5	298437	8146
-BMP332	306583	3238
-Fmrb__Raycast	309821	4636
-SpriteImage	314457	3626
-SpriteInstance	318083	3177
-FmrbHitMask	321260	994
-GfxBlock	322254	800
-FmrbSystem	323054	9358
-FmrbAsterism__TableClient	332412	10732
-TileSheet	343144	2046
-TileMap	345190	4107
-TileRing	349297	2135
-FmrbUI	351432	11674
-FmrbUI__Widget	363106	1958
-FmrbUI__Label	365064	83
-FmrbUI__Button	365147	88
-FmrbUI__Toggle	365235	605
-FmrbUI__TextField	365840	505
-FmrbUITabs	366345	264
-FmrbUI__Enum	366609	133
-FmrbUI__Stepper	366742	1198
-FmrbUI__Scrollbar	367940	1567
-FmrbUI__HitAreas	369507	1495
-GC	371002	6037
-GPIO	377039	5152
-GPIO__Error	382191	637
-Hash	382828	7744
-I2C	390572	3552
-Integer	394124	7439
-IO	401563	2799
-JSON	404362	1605
-JSON__JSONError	405967	193
-JSON__ParserError	406160	115
-JSON__GeneratorError	406275	210
-JSON__DiggerError	406485	144
-JSON__Digger	406629	1388
-Kernel	408017	7445
-Machine	415462	8652
-Math	424114	3861
-Math__DomainError	427975	107
-MessagePack	428082	1333
-NilClass	429415	1347
-Proc	430762	696
-Random	431458	1276
-Range	432734	1904
-RNG	434638	908
-String	435546	19677
-Struct	455223	1530
-Symbol	456753	990
-Time	457743	7051
-TrueClass	464794	338
-UART	465132	7884
-FmrbUart	473016	4094
-Untyped	477110	381
+Asterism__ROS	14504	2540
+Asterism__ROS__Node	17044	6540
+Asterism__ROS__Publisher	23584	1182
+Asterism__ROS__Subscription	24766	2163
+Asterism__ROS__Service	26929	1266
+Asterism__ROS__Client	28195	2043
+Asterism__ROS__Call	30238	1083
+Asterism__ROS__Timer	31321	509
+Asterism__ROS__Attachment	31830	1320
+Asterism__ROS__Message	33150	1588
+Binding	34738	777
+Class	35515	513
+Module	36028	3101
+Object	39129	8079
+Comparable	47208	497
+Data	47705	875
+Digest	48580	164
+Digest__SHA256	48744	1029
+Dir	49773	6183
+Enumerable	55956	8213
+Enumerator	64169	1511
+Exception	65680	1326
+StandardError	67006	113
+RuntimeError	67119	55
+TypeError	67174	66
+NoMethodError	67240	56
+IOError	67296	229
+ZeroDivisionError	67525	78
+FrozenError	67603	96
+NotImplementedError	67699	91
+NoMemoryError	67790	83
+SystemStackError	67873	101
+FalseClass	67974	439
+Fiber	68413	1498
+Float	69911	4583
+FmrbApp	74494	45876
+FmrbAssoc	120370	2583
+FmrbAsterism	122953	3652
+FmrbAsterism__Settings	126605	1100
+FmrbAsterism__Link	127705	3905
+Asterism	131610	3307
+Asterism__Connection	134917	14980
+Asterism__Proxy	149897	1917
+Asterism__AsyncProxy	151814	320
+Asterism__Future	152134	1413
+Asterism__Topic	153547	2152
+Asterism__Subscription	155699	1030
+Asterism__SampleInfo	156729	2330
+Asterism__CurrentCall	159059	684
+Asterism__Error	159743	190
+Asterism__RemoteError	159933	966
+Asterism__TimeoutError	160899	60
+Asterism__EncodeError	160959	59
+Asterism__Credentials	161018	2842
+Asterism__Types	163860	686
+Asterism__Pubs	164546	2334
+Asterism__Sequences	166880	1486
+Asterism__Status	168366	748
+Asterism__Profile	169114	915
+Asterism__SharedSession	170029	362
+FmrbAudio	170391	6018
+FmrbMic	176409	295
+NsfHeader	176704	701
+FmrbConst	177405	1032
+Fmrb	178437	105
+Fmrb__Fft	178542	4881
+FmrbFile	183423	2991
+File	186414	7763
+FmrbText	194177	1687
+FmrbGfx	195864	47721
+FmrbGfx__Mesh	243585	1850
+FmrbGfx__Camera3D	245435	5294
+FmrbVideo	250729	1109
+FmrbHw	251838	1484
+FmrbReceiveConf	253322	6689
+Unit8Encoder	260011	2562
+FmrbMidi	262573	4035
+FmrbMidi__SmfPlayer	266608	8682
+FmrbMidi__MmlPlayer	275290	6244
+FmrbMidi__ApuTransport	281534	3404
+MIDI	284938	112
+MIDI__Device	285050	5298
+FmrbI18n	290348	2379
+Log	292727	1515
+FmrbToml	294242	3217
+FmrbToml__Raw	297459	344
+FmrbColors	297803	3395
+FmrbNet	301198	2820
+FmrbNet__Request	304018	1412
+P5	305430	8131
+BMP332	313561	3238
+Fmrb__Raycast	316799	4636
+SpriteImage	321435	3626
+SpriteInstance	325061	3177
+FmrbHitMask	328238	994
+GfxBlock	329232	800
+FmrbSystem	330032	11655
+FmrbAsterism__TableClient	341687	10732
+TileSheet	352419	2046
+TileMap	354465	4107
+TileRing	358572	2136
+FmrbUI	360708	12034
+FmrbUI__Widget	372742	1958
+FmrbUI__Label	374700	83
+FmrbUI__Button	374783	88
+FmrbUI__Toggle	374871	605
+FmrbUI__TextField	375476	505
+FmrbUITabs	375981	264
+FmrbUI__Enum	376245	133
+FmrbUI__Stepper	376378	1198
+FmrbUI__Scrollbar	377576	1567
+FmrbUI__HitAreas	379143	1495
+GC	380638	6037
+GPIO	386675	5152
+GPIO__Error	391827	637
+Hash	392464	7744
+I2C	400208	3552
+Integer	403760	7439
+IO	411199	2799
+JSON	413998	1605
+JSON__JSONError	415603	193
+JSON__ParserError	415796	115
+JSON__GeneratorError	415911	210
+JSON__DiggerError	416121	144
+JSON__Digger	416265	1388
+Kernel	417653	7445
+Machine	425098	8652
+Math	433750	3861
+Math__DomainError	437611	107
+MessagePack	437718	1333
+NativeLib	439051	1855
+NativeLib__LoadError	440906	249
+NativeLib__Error	441155	248
+NilClass	441403	1347
+Proc	442750	696
+Random	443446	1276
+Range	444722	1904
+RNG	446626	908
+String	447534	19672
+Struct	467206	1530
+Symbol	468736	990
+Time	469726	7051
+TrueClass	476777	338
+UART	477115	7958
+FmrbUart	485073	4094
+Untyped	489167	381
 # Array
 
 Includes `Enumerable`. Here `a[i], a[j] = a[j], a[i]` does not work (swap
@@ -35885,7 +35903,7 @@ pub << { data: "hi" }
 
 field_types(untyped type) -> Hash
 
-The fields of a type and of the types it is made of
+Fields of a type and of the types in it
 
 Returns `{ROS name => field table}`, the type first, each type once.
 A field is `[name, base, kind, nested, capacity, string_capacity]`.
@@ -37213,7 +37231,7 @@ b = a.dup
 
 equal?(untyped other) -> bool
 
-Whether it is the very same object
+Whether it is the same object (identity)
 
 **Asks for the same object, not the same value** (unlike `==`). Two strings with
 equal contents that were built separately give false.
@@ -40004,15 +40022,17 @@ last_error() -> Hash?
 
 The error of the app that failed last
 
-The name and the error text of the last app that failed, as a Hash
-`{name:, error:}`. It is filled when a Ruby app ends on an exception,
+The name, the error text and the place of the last app that failed, as a
+Hash `{name:, error:, path:, line:}`. It is filled when a Ruby app ends on an exception,
 does not compile, is refused at start or cannot be restored from an
 image, and when a second Python app is started.
 **There is one for all apps**: the next app that fails replaces it. It is never cleared, and is
 nil until some app has failed since boot. `name` is the app's name (up to
 31 bytes); `error` is the exception's text followed by the backtrace, one
-line each, if there is one (1023 bytes in all at most). Tell whether it is
-your own by `name`.
+line each, if there is one (1023 bytes in all at most). `path` and `line`
+are the file and the line to look at: the first backtrace line in the
+app's own folder, else the first one; `""` and 0 when unknown. Tell
+whether it is your own by `name`.
 ```ruby
 e = FmrbApp.last_error
 Log.info("#{e[:name]}: #{e[:error]}") if e
@@ -40182,6 +40202,30 @@ The simple form. The wrapper is notify (body left out is "").
 FmrbApp.notify_raw("Saved", "")
 ```
 
+# FmrbApp#on_blur
+
+on_blur() -> void
+
+Called when keys go to another app
+
+Called when the keyboard and the controllers go to another app or to the
+desktop. The window stays on the screen and the app keeps running.
+
+**Take every key, button and stick that was held as let go.** When it is
+let go later, no `:key_up` comes here. An app that moves something while
+a key is held stops it here. A stick may still be tilted when the focus
+comes back.
+
+An app that is put behind from the full screen gets it before it is
+stopped. That waits for 0.1 s at most: what is not done by then goes on
+when the app does. An app that ends does not get it (`on_destroy`).
+```ruby
+def on_blur
+  @held = {}
+  stop_moving
+end
+```
+
 # FmrbApp#on_checkpoint
 
 on_checkpoint() -> void
@@ -40288,6 +40332,23 @@ class MyApp < FmrbApp
     when 0x50 then @x -= 4  # left
     end
   end
+end
+```
+
+# FmrbApp#on_focus
+
+on_focus() -> void
+
+Called when keys begin to come to this app
+
+Called when the keyboard and the controllers come to this app: a click
+on its window, Ctrl+Tab, its launch. The first one, at the launch, comes
+after `on_create`. A key pressed during the launch may reach
+`on_event` before it. An app without a screen, or in another language
+than Ruby, does not get it.
+```ruby
+def on_focus
+  @active = true
 end
 ```
 
@@ -40626,17 +40687,21 @@ end
 
 # FmrbApp#request_file_select
 
-request_file_select(String mode, ?dir: String) -> void
+request_file_select(String mode, ?dir: String, ?types: Array[String], ?name: String) -> void
 
 Ask for a file chooser
 
 Asks for the file dialog; the chosen path arrives at `on_control`.
 Pass "open" or "save". dir: names the folder it opens in (one that does
 not exist gives way to its nearest parent that does; left out, the
-dialog opens where it always has).
+dialog opens in the folder this app last chose in, or in /home).
+types: lists only files with these extensions (the user can switch to
+all of them), name: is what the name field of a save dialog starts with.
+A name saved without one of the types gets the first one's extension.
 ```ruby
 request_file_select("open")
 request_file_select("save", dir: "/home/stamps")
+request_file_select("save", types: ["png", "bmp"], name: "hero.png")
 ```
 
 # FmrbApp#request_file_select_raw
@@ -42452,7 +42517,7 @@ asterism_call(String | Symbol name, *untyped args, **untyped kw) -> untyped
 
 Call a remote method by its name
 
-Normally just write `board.post("hi")`. For names Ruby cannot write
+Normally write `board.post("hi")`. For names Ruby cannot write
 or that Object already has (class, display, ...).
 ```ruby
 v = board.asterism_call("post", "hi")
@@ -43393,7 +43458,7 @@ Asterism::Pubs.place("@shared/lobby")
 Per sender and per path it remembers the last connection number and value
 number, and counts what was missed (lost) and the sender's restarts (restarted).
 Each Subscription holds one, and it decides SampleInfo's lost and restarted.
-For code that receives values itself (an ordinary app only needs subscribe).
+For code that receives values itself (not needed by an app that uses subscribe).
 
 # Asterism::Sequences#clear
 
@@ -43906,9 +43971,9 @@ FmrbConst.bt_mac   #=> "AA:BB:CC:DD:EE:FF"
 
 os_version_label() -> String
 
-OS version for display (dev mark on a trial build)
+OS version for display (with dev mark)
 
-A trial browser build says "3.5.3 (dev 1a2b3c4d)". Compare versions with `OS_VERSION`.
+A development browser build says "3.5.3 (dev 1a2b3c4d)". Compare versions with `OS_VERSION`.
 ```ruby
 FmrbConst.os_version_label   #=> "3.5.3"
 ```
@@ -44650,7 +44715,7 @@ Cut a text to fit a width in pixels
 
 **A text that fits comes back unchanged.** Only when it has to be cut
 is the third argument appended as a mark ("…", ".."), with room kept
-for it; without a mark the text is just cut. The fourth argument is the
+for it; without a mark the text is cut. The fourth argument is the
 mark's width in pixels (nil measures it), the fifth the font to measure
 with (nil means the current one).
 
@@ -45234,7 +45299,7 @@ draw_picture(String path, Integer x, Integer y) -> bool
 
 Draw a picture file, reading it in the first time
 
-Just hand the path (or put_picture's name). A picture is read into a
+Takes the path (or put_picture's name). A picture is read into a
 sprite image on the display side the first time; this FmrbGfx keeps up
 to picture_limit of them (8 unless set), letting the least recently
 drawn go first. A file written again (another size or time) is read
@@ -45491,6 +45556,81 @@ gfx.fill_ellipse(50, 30, 30, 15,
                  FmrbGfx::CYAN)
 ```
 
+# FmrbGfx#fill_mesh
+
+fill_mesh(FmrbGfx::Mesh mesh, FmrbGfx::Camera3D cam, Integer x, Integer y, Integer z, ?yaw: Integer, ?pitch: Integer, ?roll: Integer, ?scale: Integer, ?color: Integer?, ?light: (Array[Integer] | bool)?) -> Integer
+
+Fill a 3D shape's faces, placed and turned
+
+Fills mesh's faces (Mesh.new's faces:), put as draw_mesh puts it (x, y, z,
+yaw, pitch, roll, scale). Returns how many triangles it sent. The
+calculation is the firmware's integer C: the same pixels on every
+machine.
+
+- A face is a flat convex polygon. Those turned away are not filled. They
+  are cut at the near and far planes; faces off the area, and a shape
+  wholly off it, are not sent
+- The faces of one shape are filled from the farthest to the nearest. The
+  order of the shapes is yours: call it for the farthest first, as the
+  camera's depth tells
+- The color is color when given, else the Mesh's face_colors:, else the
+  Mesh's one color (white when it has one a line)
+- light is where the light comes from, `[x, y, z]` (a direction in the
+  world, of any length). A face turned to it has its own color, and the
+  farther it is turned away the darker it is. Two more numbers say how
+  much is left on one turned straight away (0-256) and how many steps
+  there are (1-64): `[x, y, z, 32, 16]`. Left out it is
+  `[-1, 3, -2, 32, 16]` (from the upper left, on your side). false: no
+  shading
+- The camera's fog comes after the light, by the face's depth (the middle
+  of its points')
+- A Mesh without faces: raises ArgumentError
+```ruby
+far = shapes.sort_by { |s|
+  -@cam.depth(s.x, s.y, s.z) }
+far.each { |s| @gfx.fill_mesh(
+  s.mesh, @cam, s.x, s.y, s.z) }
+```
+
+# FmrbGfx#fill_mesh_raw
+
+fill_mesh_raw(bin cam, bin points, bin faces, bin colors, bin cull, bin pose, bin light) -> Integer
+
+What fill_mesh sends, its numbers packed
+
+cam, points, cull and pose as for draw_mesh_raw (cull not empty). faces
+is each face's point count, then its point numbers (uint16); colors one
+byte or one a face; light 5 int32 (x y z dark steps; empty for the
+default, x y z 0 for no shading). Use fill_mesh.
+
+# FmrbGfx#fill_meshes
+
+fill_meshes(Array[Array[untyped]] shapes, FmrbGfx::Camera3D cam, ?light: (Array[Integer] | bool)?) -> Integer
+
+Fill many 3D shapes in one order
+
+shapes is an Array of `[mesh, x, y, z, yaw, pitch, roll, scale, color]`, one
+a shape; from yaw on they can be left out (they mean what they do in
+fill_mesh). Which faces are filled, how they are cut, their colors, light
+and the fog are fill_mesh's too. The order differs: **the faces of all
+the shapes are put in one order, the farthest face first**. For bent tubes,
+joined parts and other shapes that no order of whole shapes gets right.
+Returns how many triangles it sent.
+
+- How deep a face is, is the middle of its points. A large face close to a
+  small one can come out wrong: cut long faces in pieces, and fill a wide
+  one like the ground before, on its own
+- Faces as deep as each other: in the order given
+- 1024 shapes at most. A Mesh without faces, or an Array too short: raises
+  ArgumentError
+- Keep the Arrays and change the numbers in them, and a frame makes nothing
+  new
+```ruby
+@arm = [[@base, 0, 0, 0],
+        [@link, 0, 50, 0, 0, @up, 0]]
+@gfx.fill_meshes(@arm, @cam)
+```
+
 # FmrbGfx#fill_rect
 
 fill_rect(Integer x, Integer y, Integer w, Integer h, Integer color) -> FmrbGfx
@@ -45542,6 +45682,39 @@ gfx.fill_triangle(50, 10, 20, 50,
                   FmrbGfx::GREEN)
 ```
 
+# FmrbGfx#fill_triangles
+
+fill_triangles(Array[Integer] coords, Integer | Array[Integer] colors) -> Integer
+
+Fill many triangles in one call
+
+coords is an Array of Integers, `[x0, y0, x1, y1, x2, y2, ...]` (six a
+triangle). colors is one color for all, or an Array with one a triangle
+(as long as the triangles). Returns how many it filled. They are filled
+in this order, with the pixels of one fill_triangle each; it is faster,
+without the cost of one call a triangle.
+
+The most in one call is FmrbGfx.draw_lines_max (4096 on Modern, 1024 on
+Retro and Mini). Past it, with a coords length that is not a multiple of
+6, or with a color count that is not the triangle count, it raises
+ArgumentError.
+```ruby
+n = @gfx.fill_triangles(
+  [0, 0, 60, 0, 0, 60,
+   60, 0, 60, 60, 0, 60],
+  [FmrbGfx::RED, FmrbGfx::BLUE])
+```
+
+# FmrbGfx#fill_triangles_raw
+
+fill_triangles_raw(bin coords, bin colors) -> Integer
+
+What fill_triangles sends, packed
+
+coords holds six int16 a triangle (little-endian); colors is one byte
+(every triangle's color) or a byte a triangle. Returns how many it filled.
+Use fill_triangles.
+
 # FmrbGfx#font_height
 
 font_height() -> Integer
@@ -45591,7 +45764,7 @@ load_image(String path) -> void
 Load an image file and place it
 
 Does sync_file, create_image, draw_image, present and delete_image in one
-call -- enough when a picture just has to appear.
+call. Use it to show one picture.
 
 coord: takes [x, y] or :center; left out, it draws at the top left. Not
 something to call every frame: it builds and throws away the image each
@@ -46259,8 +46432,8 @@ gfx.write_sprite_image(img.id, 0, 0,
 
 Checked once when made and copied into the packed form the firmware's C
 reads (in the app's VM); its bounding sphere and its faces' planes are
-worked out then, once. Make it once, not every frame. Drawn with
-FmrbGfx#draw_mesh.
+worked out then, once. Make it once, not every frame. Drawn as
+lines with FmrbGfx#draw_mesh, filled with FmrbGfx#fill_mesh.
 
 # FmrbGfx::Mesh#face_count
 
@@ -46284,7 +46457,7 @@ sq.line_count  #=> 3
 
 # FmrbGfx::Mesh.new
 
-new(Array[Integer] points, Array[Integer] edges, ?(Integer | Array[Integer])? color, ?faces: Array[Array[Integer]]?) -> FmrbGfx::Mesh
+new(Array[Integer] points, Array[Integer] edges, ?(Integer | Array[Integer])? color, ?faces: Array[Array[Integer]]?, ?face_colors: (Integer | Array[Integer])?) -> FmrbGfx::Mesh
 
 Make a shape from points and lines
 
@@ -46299,7 +46472,9 @@ their points going counter-clockwise on the screen when the face is
 seen from its front. With them, a line only on faces turned away is not
 drawn (a line between two faces when both are, a line on one face when
 that one is). A line on no face is always drawn. The most faces is
-FmrbGfx.draw_lines_max too.
+FmrbGfx.draw_lines_max too. FmrbGfx#fill_mesh fills these faces, with
+face_colors: (one color, or an Array with one a face; color when left
+out). For a shape that is only filled, edges can be `[]`.
 ```ruby
 sq = FmrbGfx::Mesh.new(
   [0, 0, 0, 40, 0, 0, 40, 40, 0],
@@ -46321,8 +46496,8 @@ sq.point_count  #=> 3
 The camera looks down +z, x to the right and y up; a point (x, y, z), as
 the camera sees it, is at `(cx + x * focal / z, cy - y * focal / z)`.
 Angles are 1024 a turn, turned roll, then pitch, then yaw. Every value is
-an integer (a Float is rounded). Give it to FmrbGfx#draw_mesh and
-FmrbGfx#draw_lines3d.
+an integer (a Float is rounded). Give it to FmrbGfx#draw_mesh,
+FmrbGfx#fill_mesh and FmrbGfx#draw_lines3d.
 
 # FmrbGfx::Camera3D#cx
 
@@ -46362,6 +46537,19 @@ Set cy
 
 ```ruby
 @cam.cy = 10
+```
+
+# FmrbGfx::Camera3D#depth
+
+depth(Integer x, Integer y, Integer z) -> Integer
+
+How deep a 3D point is
+
+The distance along the way the camera looks (an integer), negative
+behind it. For calling fill_mesh for the farthest shape first. Draws
+nothing.
+```ruby
+@cam.depth(0, 0, 300)  #=> 300
 ```
 
 # FmrbGfx::Camera3D#far
@@ -49098,7 +49286,7 @@ FmrbNet.ip_address   #=> "0.0.0.0" and the like
 
 # FmrbNet.request
 
-request(String url) -> FmrbNet::Request
+request(String url) ?{ (String piece) -> untyped } -> FmrbNet::Request
 
 Start fetching a URL
 
@@ -49110,8 +49298,14 @@ stays false for a while and the screen keeps moving. **A real board, the Linux s
 **native build finish inside `request`, so the app's task stops until the server answers**
 (`done?` is true from the start). It is a Net::HTTP GET only, and a failure goes
 into `error`, not an exception.
+
+**Take a body that may be large with a block**: the body of a 2xx answer is handed over as
+it arrives (`body` stays nil). The String is emptied when the block returns, so write out
+what is needed there. Returning false stops the fetch (not a failure). When the answer is
+cut short, the reason is in `error` after the pieces that came.
 ```ruby
 @req = FmrbNet.request("https://example.org/a")
+@req = FmrbNet.request("https://example.org/big") { |piece| @file.write(piece) }
 ```
 
 # FmrbNet.ssid
@@ -49228,7 +49422,7 @@ The URL asked for
 ```
 # P5
 
-Make it with `@p5 = P5.new(@gfx)`. It only wraps an FmrbGfx, so you can
+Make it with `@p5 = P5.new(@gfx)`. It wraps an FmrbGfx, so you can
 draw on the same canvas with both. Pick colours with `fill` and `stroke`,
 draw shapes with `rect`, `circle`, `line`, `text` and so on, then show
 them with `present`. `background` fills the canvas; `no_fill` leaves
@@ -49349,7 +49543,7 @@ curve(Integer x1, Integer y1, Integer x2, Integer y2, Integer x3, Integer y3, In
 Draw a curve through points
 
 Only the stretch between the middle two points is drawn; the outer two
-just shape the bend.
+shape the bend.
 ```ruby
 @p5.curve(0, 60, 10, 60,
           90, 60, 100, 60)
@@ -49450,7 +49644,7 @@ new(FmrbGfx gfx) -> P5
 
 Make the p5-style drawing tools
 
-It only wraps an `FmrbGfx`, so you can draw on the same canvas with both.
+It wraps an `FmrbGfx`, so you can draw on the same canvas with both.
 ```ruby
 @p5 = P5.new(@gfx)
 ```
@@ -50532,6 +50726,16 @@ Drops the save that was waiting.
 FmrbSystem.audio_conf_saved
 ```
 
+# FmrbSystem.ble_auto_start?
+
+ble_auto_start?() -> bool
+
+Whether Bluetooth starts at boot
+
+```ruby
+FmrbSystem.ble_auto_start?
+```
+
 # FmrbSystem.ble_settings_left
 
 ble_settings_left() -> Integer
@@ -50564,7 +50768,7 @@ ble_start() -> bool
 
 Start Bluetooth
 
-Starts BLE by hand. For Retro.
+Starts BLE by hand. false on a board that only starts it at boot.
 ```ruby
 ok = FmrbSystem.ble_start
 ```
@@ -50610,6 +50814,82 @@ Turn Bluetooth on or off
 ```ruby
 FmrbSystem.bt_power(true)
 ```
+
+# FmrbSystem.c6_line
+
+c6_line() -> Integer
+
+The major version a C6 must have
+
+Modern only. 1 or 2, 0 without a C6.
+
+# FmrbSystem.c6_notice
+
+c6_notice() -> Integer
+
+The C6 state to tell the user
+
+For the desktop: a c6_state value once per boot, 0 otherwise.
+
+# FmrbSystem.c6_state
+
+c6_state() -> Integer
+
+State of the wireless chip (C6)
+
+Modern only. -1 no C6, 0 not known yet, 1 usable, 2 too old, 3 too new,
+4 version unknown, 5 unknown and WiFi fails, 6 no answer.
+
+# FmrbSystem.c6_update_done
+
+c6_update_done() -> String
+
+The version sent to the C6 last
+
+For the desktop: once in the boot after an update, the version that was
+sent, "" otherwise.
+
+# FmrbSystem.c6_update_file
+
+c6_update_file() -> String
+
+The file the C6 can be updated with
+
+For the desktop: the version of the file it can be updated with, "" for
+none.
+
+# FmrbSystem.c6_update_start
+
+c6_update_start(String version) -> bool
+
+Starts the update of the C6
+
+The desktop only, after the user said yes. From any other app nothing
+happens and it answers false.
+
+# FmrbSystem.c6_update_status
+
+c6_update_status() -> String
+
+How the update of the C6 is getting on
+
+For the desktop: "state percent reason-number".
+
+# FmrbSystem.c6_version
+
+c6_version() -> String
+
+The C6's version
+
+Modern only. "" when it is not known.
+
+# FmrbSystem.camera_in_use?
+
+camera_in_use?() -> bool
+
+Whether an app is using the camera
+
+Always false on a machine without a camera.
 
 # FmrbSystem.crt_set
 
@@ -50864,6 +51144,19 @@ at this volume. Saved, so it survives a reboot.
 FmrbSystem.set_audio_volume(5)
 ```
 
+# FmrbSystem.set_ble_auto_start
+
+set_ble_auto_start(bool on) -> bool
+
+Turn Bluetooth on or off
+
+true where it takes effect at once. Where it answers false nothing
+changes: the settings file counts from the next boot. Not written to
+the file.
+```ruby
+FmrbSystem.set_ble_auto_start(false)
+```
+
 # FmrbSystem.set_remote_access
 
 set_remote_access(bool on) -> void
@@ -50901,6 +51194,18 @@ Takes **local time** and returns the same moment in UTC.
 ```ruby
 FmrbSystem.set_wallclock(2026, 9, 1,
                          12, 0, 0)
+```
+
+# FmrbSystem.set_wifi_power_save
+
+set_wifi_power_save(bool on) -> bool
+
+Turn Wi-Fi power save on or off
+
+Off: what is sent to the board arrives at once, for more power.
+Not written to the settings file (a restart brings the old one back).
+```ruby
+FmrbSystem.set_wifi_power_save(false)
 ```
 
 # FmrbSystem.settings_page
@@ -50959,6 +51264,16 @@ The Wi-Fi page's text; "" where Family mruby does not choose the
 network (the simulation, the browser). true also asks for a scan.
 ```ruby
 FmrbSystem.wifi_networks(true)
+```
+
+# FmrbSystem.wifi_power_save?
+
+wifi_power_save?() -> bool
+
+Whether Wi-Fi power save is on
+
+```ruby
+FmrbSystem.wifi_power_save?
 ```
 
 # FmrbSystem.wl_close
@@ -51836,7 +52151,7 @@ ensure_view(Integer view_x, Integer view_y, Integer view_w, Integer view_h) -> b
 Stamp the columns that came into sight
 
 **Call it every frame after moving.** It stamps only the columns that
-have just come into sight, so a small step costs nothing. true when it
+have just come into sight, so a small step stamps nothing. true when it
 drew something, and then the ring's canvas must be presented or nothing
 reaches the screen.
 ```ruby
@@ -52127,6 +52442,22 @@ The chosen string
 What the Enum is showing. Its index is read with value.
 ```ruby
 name = @ui.option_text(:mode)
+```
+
+# FmrbUI#paint
+
+paint() -> bool
+
+Draw changed widgets without showing them
+
+Draws the same widgets as flush but does not call present; returns true
+when anything was drawn. Use it when your own picture is drawn after the
+widgets and both should appear at once. Call present yourself at the end.
+```ruby
+clear_user_area
+@ui.paint
+draw_picture
+@gfx.present
 ```
 
 # FmrbUI#scrollbar
@@ -55002,7 +55333,7 @@ Returns a `[type, string]` array, or **nil** when nothing came within
 timeout_ms (1000 when left out). task_id outside 0 to below the limit
 (9 on the devices) raises ArgumentError, and a task with no queue raises
 **RuntimeError**, not nil.
-**Passing the app's own number reads the very queue `_spin` reads.**
+**Passing the app's own number reads the same queue `_spin` reads.**
 ```ruby
 msg = Kernel.receive_message(2, 5000)
 type, data = msg if msg
@@ -55780,6 +56111,100 @@ an ext type or an integer of 2^63 and over raise RuntimeError ("Failed to unpack
 A bin value comes back as a String with the binary flag.
 ```ruby
 v = MessagePack.unpack(bin)
+```
+# NativeLib
+
+Opens and calls a C library that a PC made into machine code (`.fnl`),
+with no change of the firmware. It is meant for the Ruby inside a gem (as
+in `quirc`). tools/native_lib/fnl.rb makes the file, sdk/c/fmrb_nlib.h says
+how the C is written.
+
+The apps that open the same library share one copy of its code. What the
+library allocates comes from the pool of the app that opened it, and goes
+back with `close` or when the app ends.
+
+**It is machine code: only put files there that you trust.** A wrong
+library can stop the whole machine. Not in the browser build
+(`NativeLib::LoadError`).
+```ruby
+lib = NativeLib.open(
+  "/home/lib/ruby/gems/x-1/native")
+lib.call(:add, 1, 2)
+lib.close
+```
+
+# NativeLib#call
+
+call(Symbol name, *untyped args) -> untyped
+
+Call a function of the library
+
+Up to 8 arguments. The function decides what it takes and gives
+(Integer, Float, String, nil, or a number that stands for a thing of the
+library). A wrong count or an unknown function is an ArgumentError, a
+wrong type a TypeError, a failure of the library `NativeLib::Error`. The
+app waits until it returns.
+```ruby
+lib.call(:add, 40, 2)  # => 42
+```
+
+# NativeLib#close
+
+close() -> nil
+
+Close it and give its memory back
+
+Without it, the collector does this once the object is unused, and the
+system when the app ends. Calling it twice is fine.
+```ruby
+lib.close
+```
+
+# NativeLib.cpu
+
+cpu() -> String?
+
+The name of this machine's CPU
+
+It names the file that is opened. nil in the browser build, which cannot
+run machine code.
+```ruby
+NativeLib.cpu  # => "esp32p4"
+```
+
+# NativeLib.open
+
+open(String dir) -> NativeLib
+
+Open the file for this machine
+
+Takes the one for the CPU out of `esp32p4.fnl`, `esp32s3.fnl` and
+`x86_64.fnl`. `NativeLib::LoadError` when it cannot be opened.
+```ruby
+dir = File.dirname(__dir__)
+lib = NativeLib.open("#{dir}/native")
+```
+# NativeLib::LoadError
+
+`message` has the reason: no file, made for another CPU or version,
+broken, not enough PSRAM, not in this build, or a movable app.
+```ruby
+begin
+  NativeLib.open(dir)
+rescue NativeLib::LoadError => e
+  puts e.message
+end
+```
+# NativeLib::Error
+
+`message` is the library's text (such as "no memory"). A `call` after
+`close`, and one with too little stack, raise it too.
+```ruby
+begin
+  lib.call(:decode, gray, 320, 240)
+rescue NativeLib::Error => e
+  puts e.message
+end
 ```
 # NilClass
 
@@ -57440,7 +57865,7 @@ w, h = data.unpack("nn")
 
 unpack1(String template) -> untyped
 
-Decode just the first value
+Decode the first value
 
 ```ruby
 "\x01\x02".unpack1("n")  #=> 258
@@ -58270,6 +58695,7 @@ The units (`unit:`) and the pins depend on the board (a unit is the number of
 | Tab5 | 1, 2, 3, 4 | the Grove port, G53 and G54 |
 | NARYA v4 (P4-Nano) | 1, 2, 3, 4 | the expansion header |
 | AtomS3R, StickS3, StopWatch | 1, 2 | Grove |
+| StackChan | 2 (1 is the servos') | PORT.A, 2 and 1; PORT.C, 17 and 18 |
 | NARYA v3 | 2 | GROVE 2, 47 and 48 |
 | Linux sim | 2 (a stand-in) | 47, 48 and others |
 
@@ -59178,6 +59604,8 @@ on_update	FmrbApp
 on_destroy	FmrbApp
 on_suspend	FmrbApp
 on_resume	FmrbApp
+on_focus	FmrbApp
+on_blur	FmrbApp
 on_checkpoint	FmrbApp
 on_restore	FmrbApp
 on_checkpoint_refused	FmrbApp
@@ -59604,9 +60032,14 @@ get_pixel	FmrbGfx
 draw_line	FmrbGfx
 draw_lines	FmrbGfx
 draw_lines_raw	FmrbGfx
+fill_triangles	FmrbGfx
+fill_triangles_raw	FmrbGfx
 draw_mesh	FmrbGfx
+fill_mesh	FmrbGfx
+fill_meshes	FmrbGfx
 draw_lines3d	FmrbGfx
 draw_mesh_raw	FmrbGfx
+fill_mesh_raw	FmrbGfx
 draw_lines3d_raw	FmrbGfx
 draw_thick_line	FmrbGfx
 draw_rect	FmrbGfx
@@ -59705,6 +60138,7 @@ new	FmrbGfx__Camera3D
 move_to	FmrbGfx__Camera3D
 turn_to	FmrbGfx__Camera3D
 project	FmrbGfx__Camera3D
+depth	FmrbGfx__Camera3D
 x	FmrbGfx__Camera3D
 x=	FmrbGfx__Camera3D
 y	FmrbGfx__Camera3D
@@ -60087,6 +60521,7 @@ ble_state	FmrbSystem
 ble_settings_window	FmrbSystem
 ble_settings_left	FmrbSystem
 rd_stream_state	FmrbSystem
+camera_in_use?	FmrbSystem
 power_actions	FmrbSystem
 power	FmrbSystem
 linux_apps	FmrbSystem
@@ -60097,6 +60532,18 @@ wifi_networks	FmrbSystem
 wifi_connect	FmrbSystem
 wifi_disconnect	FmrbSystem
 wifi_forget	FmrbSystem
+wifi_power_save?	FmrbSystem
+set_wifi_power_save	FmrbSystem
+ble_auto_start?	FmrbSystem
+set_ble_auto_start	FmrbSystem
+c6_state	FmrbSystem
+c6_version	FmrbSystem
+c6_line	FmrbSystem
+c6_notice	FmrbSystem
+c6_update_file	FmrbSystem
+c6_update_start	FmrbSystem
+c6_update_status	FmrbSystem
+c6_update_done	FmrbSystem
 bt_devices	FmrbSystem
 bt_power	FmrbSystem
 bt_connect	FmrbSystem
@@ -60201,6 +60648,7 @@ focus	FmrbUI
 focused	FmrbUI
 handle	FmrbUI
 flush	FmrbUI
+paint	FmrbUI
 invalidate_all	FmrbUI
 find	FmrbUI
 move	FmrbUI
@@ -60519,6 +60967,13 @@ pack	MessagePack
 unpack	MessagePack
 dump	MessagePack
 load	MessagePack
+NativeLib	NativeLib
+cpu	NativeLib
+open	NativeLib
+call	NativeLib
+close	NativeLib
+NativeLib::LoadError	NativeLib__LoadError
+NativeLib::Error	NativeLib__Error
 NilClass	NilClass
 !	NilClass
 &	NilClass
@@ -60846,150 +61301,153 @@ to_i	Untyped
 to_int	Untyped
 to_f	Untyped
 to_s	Untyped
-Array	0	15465
-Asterism__ROS	15465	2720
-Asterism__ROS__Node	18185	7080
-Asterism__ROS__Publisher	25265	1144
-Asterism__ROS__Subscription	26409	2312
-Asterism__ROS__Service	28721	1261
-Asterism__ROS__Client	29982	2075
-Asterism__ROS__Call	32057	976
-Asterism__ROS__Timer	33033	490
-Asterism__ROS__Attachment	33523	1259
-Asterism__ROS__Message	34782	1540
-Binding	36322	781
-Class	37103	557
-Module	37660	3281
-Object	40941	8755
-Comparable	49696	511
-Data	50207	945
-Digest	51152	178
-Digest__SHA256	51330	1122
-Dir	52452	6676
-Enumerable	59128	8670
-Enumerator	67798	1605
-Exception	69403	1418
-StandardError	70821	126
-RuntimeError	70947	52
-TypeError	70999	67
-NoMethodError	71066	78
-IOError	71144	252
-ZeroDivisionError	71396	93
-FrozenError	71489	128
-NotImplementedError	71617	97
-NoMemoryError	71714	108
-SystemStackError	71822	89
-FalseClass	71911	449
-Fiber	72360	1693
-Float	74053	4715
-FmrbApp	78768	49866
-FmrbAssoc	128634	2972
-FmrbAsterism	131606	3871
-FmrbAsterism__Settings	135477	1031
-FmrbAsterism__Link	136508	4681
-Asterism	141189	3483
-Asterism__Connection	144672	16915
-Asterism__Proxy	161587	2008
-Asterism__AsyncProxy	163595	329
-Asterism__Future	163924	1310
-Asterism__Topic	165234	2099
-Asterism__Subscription	167333	919
-Asterism__SampleInfo	168252	2263
-Asterism__CurrentCall	170515	745
-Asterism__Error	171260	192
-Asterism__RemoteError	171452	913
-Asterism__TimeoutError	172365	57
-Asterism__EncodeError	172422	50
-Asterism__Credentials	172472	2908
-Asterism__Types	175380	642
-Asterism__Pubs	176022	2411
-Asterism__Sequences	178433	1572
-Asterism__Status	180005	784
-Asterism__Profile	180789	1004
-Asterism__SharedSession	181793	381
-FmrbAudio	182174	6535
-FmrbMic	188709	295
-NsfHeader	189004	726
-FmrbConst	189730	1209
-Fmrb	190939	119
-Fmrb__Fft	191058	5297
-FmrbFile	196355	3261
-File	199616	8607
-FmrbText	208223	1686
-FmrbGfx	209909	46316
-FmrbGfx__Mesh	256225	1733
-FmrbGfx__Camera3D	257958	5235
-FmrbVideo	263193	1149
-FmrbHw	264342	1661
-FmrbReceiveConf	266003	7239
-Unit8Encoder	273242	2772
-FmrbMidi	276014	4365
-FmrbMidi__SmfPlayer	280379	9626
-FmrbMidi__MmlPlayer	290005	6852
-FmrbMidi__ApuTransport	296857	3728
-MIDI	300585	118
-MIDI__Device	300703	5682
-FmrbI18n	306385	2526
-Log	308911	1534
-FmrbToml	310445	3371
-FmrbToml__Raw	313816	360
-FmrbColors	314176	3562
-FmrbNet	317738	2554
-FmrbNet__Request	320292	1516
-P5	321808	8762
-BMP332	330570	3409
-Fmrb__Raycast	333979	4925
-SpriteImage	338904	3808
-SpriteInstance	342712	3364
-FmrbHitMask	346076	1050
-GfxBlock	347126	849
-FmrbSystem	347975	10103
-FmrbAsterism__TableClient	358078	11669
-TileSheet	369747	2267
-TileMap	372014	4391
-TileRing	376405	2302
-FmrbUI	378707	13867
-FmrbUI__Widget	392574	2050
-FmrbUI__Label	394624	87
-FmrbUI__Button	394711	89
-FmrbUI__Toggle	394800	658
-FmrbUI__TextField	395458	533
-FmrbUITabs	395991	313
-FmrbUI__Enum	396304	153
-FmrbUI__Stepper	396457	1239
-FmrbUI__Scrollbar	397696	1704
-FmrbUI__HitAreas	399400	1575
-GC	400975	6621
-GPIO	407596	5601
-GPIO__Error	413197	611
-Hash	413808	8338
-I2C	422146	3899
-Integer	426045	7854
-IO	433899	3030
-JSON	436929	1818
-JSON__JSONError	438747	218
-JSON__ParserError	438965	123
-JSON__GeneratorError	439088	236
-JSON__DiggerError	439324	158
-JSON__Digger	439482	1496
-Kernel	440978	7852
-Machine	448830	9550
-Math	458380	3916
-Math__DomainError	462296	121
-MessagePack	462417	1431
-NilClass	463848	1445
-Proc	465293	770
-Random	466063	1282
-Range	467345	2085
-RNG	469430	1036
-String	470466	21404
-Struct	491870	1570
-Symbol	493440	1050
-Time	494490	7046
-TrueClass	501536	361
-UART	501897	8350
-FmrbUart	510247	4349
-Untyped	514596	385
+Array	0	15471
+Asterism__ROS	15471	2765
+Asterism__ROS__Node	18236	7116
+Asterism__ROS__Publisher	25352	1180
+Asterism__ROS__Subscription	26532	2354
+Asterism__ROS__Service	28886	1285
+Asterism__ROS__Client	30171	2075
+Asterism__ROS__Call	32246	976
+Asterism__ROS__Timer	33222	490
+Asterism__ROS__Attachment	33712	1259
+Asterism__ROS__Message	34971	1660
+Binding	36631	781
+Class	37412	557
+Module	37969	3281
+Object	41250	8773
+Comparable	50023	511
+Data	50534	1017
+Digest	51551	178
+Digest__SHA256	51729	1122
+Dir	52851	6676
+Enumerable	59527	8670
+Enumerator	68197	1605
+Exception	69802	1418
+StandardError	71220	126
+RuntimeError	71346	52
+TypeError	71398	67
+NoMethodError	71465	78
+IOError	71543	252
+ZeroDivisionError	71795	93
+FrozenError	71888	128
+NotImplementedError	72016	97
+NoMemoryError	72113	108
+SystemStackError	72221	89
+FalseClass	72310	449
+Fiber	72759	1693
+Float	74452	4715
+FmrbApp	79167	52062
+FmrbAssoc	131229	2972
+FmrbAsterism	134201	3898
+FmrbAsterism__Settings	138099	1031
+FmrbAsterism__Link	139130	4681
+Asterism	143811	3528
+Asterism__Connection	147339	17059
+Asterism__Proxy	164398	2011
+Asterism__AsyncProxy	166409	329
+Asterism__Future	166738	1313
+Asterism__Topic	168051	2105
+Asterism__Subscription	170156	922
+Asterism__SampleInfo	171078	2269
+Asterism__CurrentCall	173347	754
+Asterism__Error	174101	192
+Asterism__RemoteError	174293	913
+Asterism__TimeoutError	175206	57
+Asterism__EncodeError	175263	50
+Asterism__Credentials	175313	2908
+Asterism__Types	178221	654
+Asterism__Pubs	178875	2414
+Asterism__Sequences	181289	1592
+Asterism__Status	182881	784
+Asterism__Profile	183665	1031
+Asterism__SharedSession	184696	381
+FmrbAudio	185077	6631
+FmrbMic	191708	295
+NsfHeader	192003	726
+FmrbConst	192729	1233
+Fmrb	193962	119
+Fmrb__Fft	194081	5303
+FmrbFile	199384	3267
+File	202651	8607
+FmrbText	211258	1686
+FmrbGfx	212944	50979
+FmrbGfx__Mesh	263923	1984
+FmrbGfx__Camera3D	265907	5551
+FmrbVideo	271458	1152
+FmrbHw	272610	1661
+FmrbReceiveConf	274271	7251
+Unit8Encoder	281522	2784
+FmrbMidi	284306	4373
+FmrbMidi__SmfPlayer	288679	9635
+FmrbMidi__MmlPlayer	298314	6882
+FmrbMidi__ApuTransport	305196	3788
+MIDI	308984	111
+MIDI__Device	309095	5682
+FmrbI18n	314777	2544
+Log	317321	1570
+FmrbToml	318891	3371
+FmrbToml__Raw	322262	360
+FmrbColors	322622	3562
+FmrbNet	326184	3058
+FmrbNet__Request	329242	1516
+P5	330758	8784
+BMP332	339542	3409
+Fmrb__Raycast	342951	4925
+SpriteImage	347876	3847
+SpriteInstance	351723	3364
+FmrbHitMask	355087	1050
+GfxBlock	356137	843
+FmrbSystem	356980	12792
+FmrbAsterism__TableClient	369772	11765
+TileSheet	381537	2267
+TileMap	383804	4391
+TileRing	388195	2302
+FmrbUI	390497	14381
+FmrbUI__Widget	404878	2050
+FmrbUI__Label	406928	87
+FmrbUI__Button	407015	89
+FmrbUI__Toggle	407104	658
+FmrbUI__TextField	407762	542
+FmrbUITabs	408304	313
+FmrbUI__Enum	408617	153
+FmrbUI__Stepper	408770	1239
+FmrbUI__Scrollbar	410009	1662
+FmrbUI__HitAreas	411671	1575
+GC	413246	6663
+GPIO	419909	5595
+GPIO__Error	425504	611
+Hash	426115	8386
+I2C	434501	3911
+Integer	438412	7878
+IO	446290	3030
+JSON	449320	1818
+JSON__JSONError	451138	218
+JSON__ParserError	451356	123
+JSON__GeneratorError	451479	236
+JSON__DiggerError	451715	158
+JSON__Digger	451873	1496
+Kernel	453369	7858
+Machine	461227	9595
+Math	470822	3916
+Math__DomainError	474738	121
+MessagePack	474859	1431
+NativeLib	476290	1968
+NativeLib__LoadError	478258	320
+NativeLib__Error	478578	285
+NilClass	478863	1445
+Proc	480308	770
+Random	481078	1279
+Range	482357	2085
+RNG	484442	1036
+String	485478	21427
+Struct	506905	1708
+Symbol	508613	1062
+Time	509675	7046
+TrueClass	516721	361
+UART	517082	8515
+FmrbUart	525597	4391
+Untyped	529988	385
 # Array
 
 `Enumerable` を取り込む。この端末で `a[i], a[j] = a[j], a[i]` は動かない (入れかえは
@@ -61495,7 +61953,7 @@ a[-1]
 
 その位置に要素を入れる
 
-**a[i], a[j] = a[j], a[i] は動かない** (picoruby の既知の穴)。
+**a[i], a[j] = a[j], a[i] は動かない** (picoruby の既知の不具合)。
 入れかえは一時変数で書く。
 ```ruby
 a[0] = 1
@@ -61949,7 +62407,7 @@ values_at(*Integer indexes) -> Array[untyped]
 ```
 # Asterism::ROS
 
-ROS 2 (Jazzy・rmw_zenoh) のノードのふりをして、トピックを出す・受ける、サービスを
+ROS 2 (Jazzy・rmw_zenoh) のノードとして動き、トピックを出す・受ける、サービスを
 呼ぶ・答える。Zenoh のルータ (zenohd) を ROS 2 側と共有するのが前提で、
 ROS 2 側は rmw_zenoh を使っていること。**Link の conn.session の上に作る**
 (`Asterism::ROS::Node.new(conn.session, "名前")`)。Asterism::Connection と同じく
@@ -61973,11 +62431,11 @@ pub << { data: "hi" }
 
 field_types(untyped type) -> Hash
 
-型と、それを作っている型の欄の表
+型と、それを作っている型のフィールドの表
 
-`{ROS の名前 => 欄の表}` を、その型を先頭に 1 回ずつ返す。欄は
+`{ROS の名前 => フィールドの表}` を、その型を先頭に 1 回ずつ返す。フィールドは
 `[名前, 基本の型, 種類, 入れ子の型, 長さの上限, 文字列の長さの上限]`。サービスなら
-Request と Response。型は型そのものか ROS の名前。欄の表が無い型
+Request と Response。型は型そのものか ROS の名前。フィールドの表が無い型
 (手で書いた・古い生成) は Asterism::ROS::UnknownType。
 ```ruby
 t = Asterism::ROS.field_types(
@@ -62039,13 +62497,13 @@ call(String service, untyped type, ?untyped req, ?request: untyped, ?timeout: (I
 
 サービスを 1 回呼んで答えを待つ
 
-`node.call("/add", add, a: 2, b: 3)`。要求は欄をキーワードで渡すか、
+`node.call("/add", add, a: 2, b: 3)`。要求はフィールドをキーワードで渡すか、
 Hash かメッセージを位置引数か `request:` で渡す。待ち時間は `timeout:`
 (秒) か `timeout_ms:` (省略すると 2 秒)。Client はサービスの名前ごとに
 1 つ作って覚える。**答えが来るまでアプリは止まる**が、その間もこのノードの
 サービスには答える (subscribe と every のブロックは動かない)。
 時間内に答えが無ければ Asterism::ROS::TimeoutError、セッションが閉じていれば
-Asterism::Zenoh::ClosedError。要求の欄が timeout や timeout_ms という名前なら
+Asterism::Zenoh::ClosedError。要求のフィールドが timeout や timeout_ms という名前なら
 `request: { ... }` で渡す。
 ```ruby
 r = node.call("/add", add,
@@ -62210,7 +62668,7 @@ service(String service, untyped type, ?qos: String, ?depth: Integer) { (untyped 
 サービスを提供する
 
 要求が来るたびに、**Node#poll の中で**ブロックが要求 (`type::Request`)
-を受けて、答え (`type::Response` か欄の Hash) を返す。`depth:` (省略すると 8)、
+を受けて、答え (`type::Response` かフィールドの Hash) を返す。`depth:` (省略すると 8)、
 `qos:` (省略すると DEFAULT_QOS)。ブロックが無いと ArgumentError。
 ブロックが例外を出すとその要求には答えず、例外は poll から出る。
 ```ruby
@@ -62273,8 +62731,8 @@ id = node.zid
 ```
 # Asterism::ROS::Publisher
 
-出すのは `publish` か `<<`。メッセージは型のメッセージか、欄の Hash
-(書かなかった欄は既定の値)。
+出すのは `publish` か `<<`。メッセージは型のメッセージか、フィールドの Hash
+(書かなかったフィールドは既定の値)。
 
 # Asterism::ROS::Publisher#close
 
@@ -62313,7 +62771,7 @@ publish(untyped msg) -> nil
 
 メッセージを出す
 
-msg は型のメッセージか欄の Hash。送る番号と時刻と GID を付ける。
+msg は型のメッセージかフィールドの Hash。送る番号と時刻と GID を付ける。
 閉じていると Asterism::Zenoh::ClosedError。
 ```ruby
 pub.publish({ data: "hi" })
@@ -62390,9 +62848,9 @@ each_pending() { (Asterism::ROS::Message msg, Asterism::ROS::Attachment? info) -
 
 溜まったメッセージを取り出す
 
-復号した `[メッセージ, 添え物]` を 1 つずつブロックに渡し、数を返す。
-ブロックが無ければ `[[msg, info], ...]` の Array。添え物は
-Asterism::ROS::Attachment (無ければ nil)。復号できないものは数えて
+デコードした `[メッセージ, アタッチメント]` を 1 つずつブロックに渡し、数を返す。
+ブロックが無ければ `[[msg, info], ...]` の Array。アタッチメントは
+Asterism::ROS::Attachment (無ければ nil)。デコードできないものは数えて
 (errors) 捨てる。
 ```ruby
 sub.each_pending do |m, info|
@@ -62404,7 +62862,7 @@ end
 
 errors() -> Integer
 
-復号できなかった数
+デコードできなかった数
 
 ```ruby
 n = sub.errors
@@ -62515,8 +62973,8 @@ handle_pending() -> Integer
 
 届いている要求に答える
 
-要求を型の Request に復号して、node.service のブロックを呼び、答えを
-送る。復号できない・添え物の無い要求は数えて (errors) 答えない。
+要求を型の Request にデコードして、node.service のブロックを呼び、答えを
+送る。デコードできない・アタッチメントの無い要求は数えて (errors) 答えない。
 ブロックが例外を出した要求は答えず終わり、例外はここから出る。
 答えた数を返す。
 ```ruby
@@ -62855,8 +63313,8 @@ t = a.stamp_ns
 ```
 # Asterism::ROS::Message
 
-型ごとに ROS_NAME・欄ごとの読み書きができる。欄は Hash か型の `new(欄: 値)` で
-渡せる (書かない欄は既定の値、知らない欄は ArgumentError)。パターンマッチでも
+型ごとに ROS_NAME・フィールドごとの読み書きができる。フィールドは Hash か型の `new(フィールド: 値)` で
+渡せる (書かないフィールドは既定の値、知らないフィールドは ArgumentError)。パターンマッチでも
 読める (`case m in { x: }`)。
 
 # Asterism::ROS::Message.decode
@@ -62897,8 +63355,8 @@ from(untyped v) -> Asterism::ROS::Message
 
 メッセージにする
 
-nil は全部既定、Hash は欄 (キーは Symbol か String。書かない欄は既定、
-知らない欄は ArgumentError)、同じ型のメッセージならそのまま返す。
+nil は全部既定、Hash はフィールド (キーは Symbol か String。書かないフィールドは既定、
+知らないフィールドは ArgumentError)、同じ型のメッセージならそのまま返す。
 Hash でもメッセージでもなければ TypeError。生成した型 (`require_type` が返す)
 のクラスメソッド。
 ```ruby
@@ -62911,7 +63369,7 @@ m = t.from({ data: "hi" })
 
 ==(untyped other) -> bool
 
-同じ型で欄が同じか
+同じ型でフィールドが同じか
 
 ```ruby
 same = m1 == m2
@@ -62921,7 +63379,7 @@ same = m1 == m2
 
 to_h() -> Hash
 
-欄の Hash にする
+フィールドの Hash にする
 
 ```ruby
 h = m.to_h
@@ -63137,7 +63595,7 @@ method_defined?(Symbol | String name) -> bool
 
 そのメソッドがあるか
 
-端末の Ruby に無いメソッドを、使う前に確かめるのに使える。
+端末の Ruby に無いメソッドを、使う前に確認するのに使える。
 ```ruby
 Array.method_defined?(:sum)  #=> false
 ```
@@ -63186,7 +63644,7 @@ undef_method :old
 
 attr_accessor(*Symbol names) -> nil
 
-読み書きの入口を作る
+読み書き用のメソッドを作る
 
 **読みと書きの両方**ができるようになる。クラスの中に書く。
 ```ruby
@@ -63199,7 +63657,7 @@ end
 
 attr_reader(*Symbol names) -> nil
 
-読みの入口を作る
+読み取り用のメソッドを作る
 
 **読みだけ**。
 ```ruby
@@ -63222,7 +63680,7 @@ block_given?() -> bool
 
 ブロックが渡されたかどうか
 
-`yield` の前に確かめる。
+`yield` の前に確認する。
 ```ruby
 yield(v) if block_given?
 ```
@@ -63296,7 +63754,7 @@ exit(?Integer status) -> nil
 
 アプリを終える
 
-**アプリを終える**。Window の後始末は入れ物がやる。
+**アプリを終える**。Window の後始末は本体が行う。
 ```ruby
 exit
 ```
@@ -63470,7 +63928,7 @@ loop() { (nil value) -> untyped } -> nil
 
 ずっとくり返す
 
-**アプリの中で回しっぱなしにしない**。入れ物が入力を配れなくなる。
+**アプリの中で回しっぱなしにしない**。本体が入力を配れなくなる。
 ```ruby
 loop do
   break if done?
@@ -63604,9 +64062,9 @@ end
 
 relinquish() -> bool
 
-他の仕事に順番をゆずる
+他のタスクに順番をゆずる
 
-**他の仕事に順番をゆずる**。長い計算の途中に挟むと画面が固まらない。
+**他のタスクに順番をゆずる**。長い計算の途中に挟むと画面が固まらない。
 `Task.pass` と同じ (mruby/c の名前)。戻り値は true。
 ```ruby
 i = 0
@@ -63624,7 +64082,7 @@ respond_to?(Symbol | String name, ?bool include_all) -> bool
 
 name は Symbol か String。**private かどうかは見ない** (有れば true)。メソッドが無くても、
 `respond_to_missing?` が true を返せば true (`include_all` はその呼び出しに渡るだけ)。
-機種やビルドで有る無しが分かれる API を確かめるのに使う。
+機種やビルドで有る無しが分かれる API を確認するのに使う。
 ```ruby
 GC.respond_to?(:reset_stat)
 ```
@@ -63664,7 +64122,7 @@ sleep 1
 
 sleep_ms(Integer milliseconds) -> Integer
 
-千分の一秒だけ待つ
+ミリ秒だけ待つ
 
 **アプリの中では使わない**。`_spin` の外では時計が進まず止まったままに
 なる。待つなら `Machine.delay_ms`。
@@ -63750,7 +64208,7 @@ v = v.clamp(0..100)
 ```
 # Data
 
-`Data.define(:x, :y)` が新しいクラスを返す。欄は書きかえられないので、変えるときは
+`Data.define(:x, :y)` が新しいクラスを返す。フィールドは書きかえられないので、変えるときは
 `with` で新しい値を作る。`new` は位置でもキーワードでも渡せる。
 ```ruby
 Pt = Data.define(:x, :y)
@@ -63763,7 +64221,7 @@ a == Pt.new(1, 2)  #=> true
 
 define(*Symbol fields) ?{ () -> untyped } -> Class
 
-欄の名前からクラスを作る
+フィールドの名前からクラスを作る
 
 ```ruby
 Pt = Data.define(:x, :y)
@@ -63773,7 +64231,7 @@ Pt = Data.define(:x, :y)
 
 members() -> Array[Symbol]
 
-欄の名前の配列
+フィールドの名前の配列
 
 ```ruby
 a.members  #=> [:x, :y]
@@ -63783,7 +64241,7 @@ a.members  #=> [:x, :y]
 
 ==(untyped other) -> bool
 
-全部の欄が == か
+全部のフィールドが == か
 
 ```ruby
 a == Pt.new(x: 1, y: 2)
@@ -63793,7 +64251,7 @@ a == Pt.new(x: 1, y: 2)
 
 to_h() ?{ (Symbol name, untyped value) -> Array[untyped] } -> Hash[Symbol, untyped]
 
-欄の名前と値のハッシュ
+フィールドの名前と値のハッシュ
 
 ```ruby
 a.to_h  #=> {x: 1, y: 2}
@@ -63803,7 +64261,7 @@ a.to_h  #=> {x: 1, y: 2}
 
 with(**untyped fields) -> self
 
-一部の欄を変えた新しい値
+一部のフィールドを変えた新しい値
 
 ```ruby
 b = a.with(y: 3)
@@ -64036,7 +64494,7 @@ mkdir(String path, ?Integer mode) -> Integer
 成功すると 0。**もうあるときも、間のディレクトリが無いときも RuntimeError** (メッセージは
 パス。1 段ずつ作る。先に `Dir.exist?` で確認する)。`mode` (省略すると 0777) は
 LittleFS では意味を持たない。/tmp はファイルを入れるだけの場所で、
-ディレクトリは作れない設計 (実機の /tmp。`Dir.mkdir` が sim で断るかは確かめていない)。
+ディレクトリは作れない設計 (実機の /tmp。`Dir.mkdir` が sim で断るかは確認していない)。
 ```ruby
 Dir.mkdir("/home/notes") unless Dir.exist?("/home/notes")
 ```
@@ -65396,7 +65854,7 @@ app_dir() -> String?
 自分の絵・音・続きの .rb はここから
 読む。分からないときは nil。3.6.0
 までのファームには無いので、
-respond_to? で確かめて使う。
+respond_to? で確認して使う。
 ```ruby
 dir = FmrbApp.app_dir
 require "#{dir}/stage"
@@ -65454,7 +65912,7 @@ app_settings() -> Hash[String, untyped]
 
 アプリ自身の設定ファイルを読む
 
-`/home/<app_handle_name>.toml` を Hash (鍵は文字列) にして返す。
+`/home/<app_handle_name>.toml` を Hash (キーは文字列) にして返す。
 **ファイルが無いか、TOML でないときは `{}`** (後者はログに出る)。
 ```ruby
 city = app_settings["city"]
@@ -65476,7 +65934,7 @@ app_state(?String who) -> Hash[String, untyped]
 
 覚えたことを読む (再起動で消える)
 
-`/tmp/<who>.state.toml` を Hash (鍵は文字列) で返す。**再起動 (実機は電源、**
+`/tmp/<who>.state.toml` を Hash (キーは文字列) で返す。**再起動 (実機は電源、**
 **PC はプログラム、ブラウザはページ) で消える**ので、ユーザの設定は
 `app_settings` に置く。値は文字列・整数・true/false だけが残る。
 `who` (省略すると `app_handle_name`) は、1 つのアプリの中の部分が自分の
@@ -65529,7 +65987,7 @@ FmrbApp.battery_charging?
 
 battery_level() -> Integer?
 
-電池の残り (百分率)
+電池の残り (%)
 
 電池の無い端末では nil。
 ```ruby
@@ -65599,7 +66057,7 @@ clear_user_area_raw(Integer color) -> void
 clear_user_area の省略なしの形
 
 引数を省略できない単純な形。color が負ならテーマの紙の色 (枠なしでは
-透ける色)。包みは clear_user_area (色を省くと負と同じ)。
+透ける色)。ラッパーは clear_user_area (色を省くと負と同じ)。
 ```ruby
 clear_user_area_raw(-1)
 ```
@@ -65636,7 +66094,7 @@ clipboard_raw(Integer limit) -> String
 clipboard の省略なしの形
 
 引数を省略できない単純な形。limit が 0 なら全部、正なら そのバイト数までを、
-文字の途中で切らずに返す。包みは clipboard (limit を省くと 0)。
+文字の途中で切らずに返す。ラッパーは clipboard (limit を省くと 0)。
 ```ruby
 text = FmrbApp.clipboard_raw(0)
 ```
@@ -65707,14 +66165,14 @@ ui = create_canvas_gfx(
   transparent_color: 0)
 ```
 
-**全画面のアプリ向け**です。Window のアプリで使うと、フォーカスが移ったとき
-に Window の管理側が追いかけてくれません。
+**全画面のアプリ向け**です。Window のアプリで使うと、フォーカスが移っても
+Window の管理側はこの canvas を動かしません。
 
-画面ほどの大きい絵を毎こまずらす (流れる景色など) なら、絵を canvas に
-1 回だけ描いて `set_viewport` で動かす。毎こま draw_tile で描き直すより
+画面ほどの大きい絵を毎フレームずらす (流れる景色など) なら、絵を canvas に
+1 回だけ描いて `set_viewport` で動かす。毎フレーム draw_tile で描き直すより
 軽い。`set_viewport` の効かない Retro では draw_tile で描く。
 
-見せる・隠すは返った FmrbGfx の `set_visible`。包みでない形は
+見せる・隠すは返った FmrbGfx の `set_visible`。ラッパーでない形は
 `create_canvas_gfx_raw` (Lua・Python・wasm 向け)。
 
 # FmrbApp#create_canvas_gfx_raw
@@ -65723,11 +66181,11 @@ create_canvas_gfx_raw(Integer width, Integer height, Integer z_offset, bool tran
 
 自分用の画面を作る (省略なしの形)
 
-包みは create_canvas_gfx (Ruby はそちらを使う)。返すのは描き手の番号で、
+ラッパーは create_canvas_gfx (Ruby はそちらを使う)。返すのは描き手の番号で、
 Lua・Python・wasm ではそのまま FmrbGfx の受け手になる (Lua と Python の
-包みは FmrbGfx を返す)。transparent は bool、transparent_color は RGB332。
+ラッパーは FmrbGfx を返す)。transparent は bool、transparent_color は RGB332。
 枚数は create_canvas_gfx と同じ (Modern は 4 枚、Retro は 2 枚。超えると
-失敗)。Window のアプリでは、フォーカスが移っても Window の管理側が追いかけない。
+失敗)。Window のアプリでは、フォーカスが移っても Window の管理側はこの canvas を動かさない。
 ```ruby
 d = create_canvas_gfx_raw(
   192, 192, 1, false, 0)
@@ -65762,7 +66220,7 @@ delete_canvas_gfx_raw(Integer gfx) -> void
 作った画面を片づける (省略なしの形)
 
 create_canvas_gfx_raw の番号を渡す。canvas を消し、番号も閉じる。
-追加の canvas でない番号は ArgumentError。包みは delete_canvas_gfx。
+追加の canvas でない番号は ArgumentError。ラッパーは delete_canvas_gfx。
 ```ruby
 delete_canvas_gfx_raw(d)
 ```
@@ -65818,7 +66276,7 @@ Window のふちと題名を描き直す
 clear_user_area も区画を塗った後に枠を描き直します。大きさが変わった
 ときは、on_resize で clear_user_area から描き直せば枠も付いてきます。
 呼ぶのは、区画の端に描いて枠の線を踏んだとき (clear_user_area を
-使わずに fill_rect で塗ったときなど) だけです。
+使わずに fill_rect で塗ったときなど) です。
 
 タイトルバーは既定のフォントで描かれますが、
 **呼ぶ前のフォント設定は戻されます**。`set_font(:ja)` を毎フレーム掛け直す必要はありません。
@@ -65993,7 +66451,7 @@ m = hit_mask_from_art(
 
 idle_gc() -> bool
 
-ひまな時に片づけをするか
+待っている間に GC を進めるか
 
 暇なときに GC を回す設定が入っているかどうか。
 ```ruby
@@ -66004,9 +66462,9 @@ idle_gc   #=> false (まだ頼んでいない)
 
 idle_gc=(bool enable) -> void
 
-ひまな時に片づけをするようにする
+待っている間に GC を進めるようにする
 
-拍を崩したくないアプリ (曲を鳴らす・動かし続ける) で `true` にする。
+一定の間隔で動くアプリ (曲を鳴らす・動かし続ける) で `true` にする。
 回収が**待っている間に小分けで**進み、途中で 100 ms 以上止まることが
 減る。**世代別の回収が切れ、戻らない**。1 回の小分けが終わるまでは
 メッセージが待たされる。使えない環境ではログに出て、何も変えずに
@@ -66021,7 +66479,7 @@ end
 
 language() -> String
 
-今の言葉 ("ja" か "en")
+今の言語 ("ja" か "en")
 
 ```ruby
 if FmrbApp.language == "ja"
@@ -66033,14 +66491,15 @@ last_error() -> Hash?
 
 直前に落ちたアプリのエラー
 
-最後に失敗したアプリの名前とエラーの文を `{name:, error:}` の Hash で返す。
+最後に失敗したアプリの名前とエラーの文、起きた場所を `{name:, error:, path:, line:}` の Hash で返す。
 値が入るのは、Ruby のアプリが例外で終わったとき・コンパイルできなかったとき・
 起動を断られたとき・イメージから戻せなかったときと、Python のアプリを 2 つ目に
 起動したとき。**どのアプリのものでも 1 つだけ**で、次に失敗したアプリが上書きする。
 消えることはなく、起動してからまだどのアプリも失敗していなければ nil。
 `name` はアプリの名前 (31 バイトまで)、`error` は例外の文と、あればその後に
-1 行ずつバックトレース (合わせて 1023 バイトまで)。自分のエラーかどうかは
-`name` で見分ける。
+1 行ずつバックトレース (合わせて 1023 バイトまで)。`path` と `line` は直すファイルと
+行で、バックトレースのうちアプリのフォルダにある最初の行 (無ければ最初の行)。
+場所が分からないときは `""` と 0。自分のエラーかどうかは `name` で見分ける。
 ```ruby
 e = FmrbApp.last_error
 Log.info("#{e[:name]}: #{e[:error]}") if e
@@ -66187,10 +66646,10 @@ Log.info("#{name} started")
 
 notify(String summary, String body) -> bool
 
-画面の右上に小さな知らせを出す
+画面の右上に通知を出す
 
 数秒で消える。上にアプリの名前、その下に文と本文
-(2 行まで)。知らせを出せるのは PC だけで、
+(2 行まで)。通知を出せるのは PC だけで、
 ほかの端末では何も出さずに false を返す。
 ```ruby
 FmrbApp.notify("Saved", "/home/a.txt")
@@ -66202,9 +66661,33 @@ notify_raw(String summary, String body) -> bool
 
 notify の省略なしの形
 
-引数を省略できない単純な形。包みは notify (body を省くと "")。
+引数を省略できない単純な形。ラッパーは notify (body を省くと "")。
 ```ruby
 FmrbApp.notify_raw("Saved", "")
+```
+
+# FmrbApp#on_blur
+
+on_blur() -> void
+
+キーが届かなくなったとき
+
+キーボードとコントローラの届く先が、ほかのアプリやデスクトップに
+移ったときに呼ばれます。Window は見えたままで、アプリも動き続けます。
+
+**押されていたキー・ボタン・スティックは、離された物として扱って
+ください。** この後に離しても、`:key_up` などは届きません。
+押している間だけ何かを動かすアプリは、ここで止めます。
+スティックは、戻ったときに倒れたままのことがあります。
+
+全画面から裏に回されるアプリには、止まる前に来ます。ただし待つのは
+0.1 秒までで、終わらなければ途中で止まり、続きは動き出した後です。
+終わるアプリには来ません (`on_destroy` で片付けます)。
+```ruby
+def on_blur
+  @held = {}
+  stop_moving
+end
 ```
 
 # FmrbApp#on_checkpoint
@@ -66216,7 +66699,7 @@ on_checkpoint() -> void
 アプリがイメージに書かれ、閉じる直前に呼ばれます。アプリは
 **終わったのではなく移った**ので `on_destroy` は来ません。ここでしたことは
 イメージに入りません。運べるのは `.app.toml` に `movable = true` と
-書いた、mruby で動くアプリだけです (doc/checkpoint/movable_apps.md)。
+書いた、mruby で動くアプリです (doc/checkpoint/movable_apps.md)。
 ```ruby
 def on_checkpoint
   Log.info("written to an image")
@@ -66246,7 +66729,7 @@ on_create() -> void
 画面も Window もここで使える状態になっています。最初の絵と、あとで使う変数を
 ここで用意します。
 
-ファイルにはクラスを書くだけです。末尾に起動のコードは要りません:
+ファイルにはクラスを書きます。末尾に起動のコードは要りません:
 ファイルを読み終えると、そのクラスが作られて `start` されます。
 
 ```ruby
@@ -66268,7 +66751,7 @@ on_destroy() -> void
 終わる直前に一度だけ呼ばれます。開いたファイルを閉じる、保存する、と
 いった後始末をここに書きます。
 
-呼ばれるのは**行儀よく終わったとき**だけです。例外で落ちたアプリはここに
+呼ばれるのは、正常に終了したときです。例外で落ちたアプリはここに
 来ません。消えて困るものは、終わりを待たずに書き出しておくこと。
 ```ruby
 def on_destroy
@@ -66310,6 +66793,23 @@ class MyApp < FmrbApp
     when 0x50 then @x -= 4  # 左
     end
   end
+end
+```
+
+# FmrbApp#on_focus
+
+on_focus() -> void
+
+キーの届く先になったとき
+
+キーボードとコントローラの届く先が、このアプリに移ったときに
+呼ばれます。Window のクリック、Ctrl+Tab、起動などで移ります。
+起動したときの 1 回目は、`on_create` の後に来ます。
+起動してすぐのキーは、これより先に `on_event` に届くことがあります。
+画面のないアプリと、Ruby 以外の言語のアプリには来ません。
+```ruby
+def on_focus
+  @active = true
 end
 ```
 
@@ -66386,7 +66886,7 @@ Window は枠だけの空の状態なので、何かあったときだけ描く�
 `on_restore` の前に `on_resize` が来ます (大きさを変えたときと同じ)。
 移った先のビルドには、すべての端末に共通でないメソッドが無いことが
 あります。`respond_to?` で確認するか `rescue NoMethodError` で受けて
-ください (端末の違いはアプリの小さな窓口のオブジェクトに集め、そこで
+ください (端末の違いはアプリの 1 つのオブジェクトに集め、そこで
 `respond_to?` か `method_missing` で吸収するのがおすすめ。`Array` など
 組み込みのクラスに `method_missing` を足すのはおすすめしません)。
 着いた側は足りない名前をログと答えで教えますが、断りません。無いと
@@ -66420,7 +66920,7 @@ on_suspend() -> void
 他のアプリに画面を渡すとき
 
 別のアプリが前に出たときに呼ばれます。アプリは動いたままで、画面だけが
-見えなくなります。**描いても誰も見ていない**ので、重い描画や音を
+見えなくなります。描いた絵は画面に出ないので、重い描画や音を
 止めるならここです。
 ```ruby
 def on_suspend
@@ -66463,7 +66963,7 @@ path_read_only?(String path) -> bool
 消せない・名前を変えられない場所か
 
 PC 版の配布物の木と /mnt/root で true。端末・sim・ブラウザ版では常に false。
-削除を確かめる前に聞く用 (File Manager)。
+File Manager が削除の確認を出す前に呼ぶ。
 ```ruby
 FmrbApp.path_read_only?("/mnt/root/etc/hostname")
 ```
@@ -66483,7 +66983,7 @@ me = FmrbApp.pid
 
 platform() -> (:esp32 | :linux)
 
-動いている機械の種類
+動いている端末の種類
 
 `:esp32` か `:linux` (Symbol) を返す。ブラウザ版も `:linux` なので、
 ブラウザを見分けるなら `FmrbConst::BOARD == "wasm"`。別の端末へ移った
@@ -66496,7 +66996,7 @@ if platform == :esp32
 
 pool_usage() -> Integer
 
-自分のメモリの使用率 (百分率)
+自分のメモリの使用率 (%)
 
 ```ruby
 pct = FmrbApp.pool_usage
@@ -66508,7 +67008,7 @@ pool_used() -> Integer
 
 自分のメモリの使用量 (バイト)
 
-使えないときは -1。**百分率では粗すぎるとき**に使う (デスクトップの
+使えないときは -1。**1% より細かく見るとき**に使う (デスクトップの
 1536KB のプールでは 1% が 15KB)。前後で引き算すれば、その処理が出した
 ごみの量が分かる。
 ```ruby
@@ -66543,12 +67043,12 @@ present_window() -> void
 
 枠を描き直して画面に出す (描き終わりの 1 行)
 
-`draw_window_frame` と `gfx.present` を続けて呼ぶのと同じです。描き終えたら
-これ 1 行で出します。枠は起動したときに基底が描いているので、区画の中だけに
+`draw_window_frame` と `gfx.present` を続けて呼ぶのと同じです。描き終えたときに
+呼びます。枠は起動したときに基底が描いているので、区画の中だけに
 描くアプリは `gfx.present` だけでも同じ絵になります。これを使うと、
 `gfx.clear` や区画の外まで描いて枠を消したときも、枠が戻ります。
 
-全画面では枠を描かずに出すだけです。FmrbUI の部品で描くアプリは
+全画面では枠を描かずに画面へ出します。FmrbUI の部品で描くアプリは
 `@ui.flush` (描いたときだけ出す) を使います。
 
 ```ruby
@@ -66642,16 +67142,20 @@ end
 
 # FmrbApp#request_file_select
 
-request_file_select(String mode, ?dir: String) -> void
+request_file_select(String mode, ?dir: String, ?types: Array[String], ?name: String) -> void
 
 ファイルを選ぶ Window を出してもらう
 
-ファイル選択の Window を開くよう頼む。選ばれた道は `on_control` に届く。
+ファイル選択の Window を開くよう頼む。選ばれたパスは `on_control` に届く。
 "open" か "save" を渡す。dir: で最初に開くフォルダを渡せる (無ければ
-有る所まで親へ戻る。省くと今までどおり)。
+有る所まで親へ戻る。省くと、そのアプリが前に選んだフォルダか /home)。
+types: で並べる拡張子を絞り (画面で「すべて」に戻せる)、name: で保存の
+名前の欄に最初から入れておく名前を渡す。保存で types: のどれでもない
+名前には、types: の先頭の拡張子が付く。
 ```ruby
 request_file_select("open")
 request_file_select("save", dir: "/home/stamps")
+request_file_select("save", types: ["png", "bmp"], name: "hero.png")
 ```
 
 # FmrbApp#request_file_select_raw
@@ -66660,7 +67164,7 @@ request_file_select_raw(String mode) -> void
 
 request_file_select の省略なしの形
 
-引数を省略できない単純な形。包みは request_file_select (mode を省くと "open")。
+引数を省略できない単純な形。ラッパーは request_file_select (mode を省くと "open")。
 ```ruby
 request_file_select_raw("save")
 ```
@@ -66709,7 +67213,7 @@ request_run_raw(String path, Integer prev_pid) -> void
 request_run の省略なしの形
 
 引数を省略できない単純な形。prev_pid は前に頼んで起動したアプリ
-(カーネルが先に止める)。負なら無し。包みは request_run (prev_pid を
+(カーネルが先に止める)。負なら無し。ラッパーは request_run (prev_pid を
 省くと無し)。答えは on_control に run_result で届く。
 ```ruby
 request_run_raw("/app/usr/mine.app.rb", -1)
@@ -66775,11 +67279,11 @@ stop unless running
 
 save_app_settings(Hash[untyped, untyped] values) -> Hash[String, untyped]?
 
-設定ファイルの鍵を書き換える
+設定ファイルのキーを書き換える
 
-values は 鍵 => 値 の Hash。**渡した鍵の行だけ**を書き換え、ほかの行は
-そのまま残す (ファイルが無ければ作る)。鍵は `"city"` のほか
-`"section.key"` の形も使え、値が nil なら鍵を消す。
+values は キー => 値 の Hash。**渡したキーの行だけ**を書き換え、ほかの行は
+そのまま残す (ファイルが無ければ作る)。キーは `"city"` のほか
+`"section.key"` の形も使え、値が nil ならキーを消す。
 
 **書いて読み直せたら、読み直した Hash** を返し、**書けなかったとき・**
 **読み直して値が違うとき・TOML でないファイルのときは nil** (その場合
@@ -66816,7 +67320,7 @@ FmrbApp.script_path
 
 send_message(Integer dest_pid, Integer msg_type, untyped data) -> bool
 
-他のアプリに伝言を送る
+他のアプリにメッセージを送る
 
 特定の相手 (dest_pid) に直接送る。data は MessagePack に詰められる値
 (ふつうは Hash) で、**詰めたあとの大きさが 176 バイトまで**は
@@ -66828,8 +67332,8 @@ ArgumentError。送り手の pid は中身に入らないので、返事がほ�
 自分で入れる (`"re" => FmrbApp.pid`)。
 
 受け手は `"cmd"` に文字列を持つ Hash だけを読む。`resize`・`moved`・
-`suspend`・`resume`・`stop`・`quit_request` など土台が決めている cmd は
-土台が処理し、**それ以外の cmd は Hash のまま `on_control` に届く**
+`suspend`・`resume`・`stop`・`quit_request` など基底クラスが決めている cmd は
+基底クラスが処理し、**それ以外の cmd は Hash のまま `on_control` に届く**
 (定義していれば)。`"cmd"` の無い Hash や、Hash でないものは黙って
 捨てられる。
 ```ruby
@@ -66965,7 +67469,7 @@ stop() -> void
 
 アプリを止める
 
-ループを抜けて終わる。**これを通った終わりだけが「行儀のよい終わり」**
+ループを抜けて終わる。**これを通った終わりだけが「正常終了」**
 として記録され、例外で落ちたのと区別が付く。
 ```ruby
 stop
@@ -67000,7 +67504,7 @@ sync_file("/home/a.wav",
 
 sys_pool_info() -> sys_pool_info
 
-機械全体のメモリの様子
+端末全体のメモリの様子
 
 ```ruby
 i = FmrbApp.sys_pool_info
@@ -67098,7 +67602,7 @@ t0 = FmrbApp.uptime_ms
 
 uptime_us() -> int64
 
-電源を入れてからの時間 (百万分の一秒)
+電源を入れてからの時間 (マイクロ秒)
 
 ```ruby
 t0 = FmrbApp.uptime_us
@@ -67160,7 +67664,7 @@ wasm のアプリ 1 つのようす
 pid の wasm のアプリのようす。wasm のアプリでなければ nil。pages は
 線形メモリの今の大きさ、max_pages は伸ばせる上限 (64 KB のページ)、
 binary_size は .wasm の大きさ、hook_us は直近のフック (on_update など) の
-呼び出しにかかった時間、hook_max_us はその最長 (百万分の一秒)、calls は
+呼び出しにかかった時間、hook_max_us はその最長 (マイクロ秒)、calls は
 フックを呼んだ回数。
 ```ruby
 s = FmrbApp.wasm_app_stats(pid)
@@ -67227,7 +67731,7 @@ wifi_info() -> Hash?
 
 WiFi のつながり具合
 
-**Retro では nil**。Modern は WiFi の状態、Linux は母艦の網の状態を返す。
+**Retro では nil**。Modern は WiFi の状態、Linux はホスト PC のネットワークの状態を返す。
 ```ruby
 i = FmrbApp.wifi_info
 Log.info(i[:ip]) if i
@@ -67439,9 +67943,9 @@ save_name(String? name) -> Hash
 
 表示の名前を保存する
 
-前後の空白を除いて config.toml の name に書き、このプログラムの名乗りの既定
+前後の空白を除いて config.toml の name に書き、このプログラムのプロフィールの既定
 (Asterism.profile_defaults) にも入れる。nil か "" で消す。接続中なら変更が
-ネットワークに流れる。名乗りの Hash を返す。名乗りが受け付けない名前
+ネットワークに流れる。プロフィールの Hash を返す。プロフィールが受け付けない名前
 (64 バイトを超える) は ArgumentError で、ファイルは変わらない。
 ```ruby
 FmrbAsterism.save_name("Rover")
@@ -67857,10 +68361,10 @@ Asterism.poll_all
 
 profile_defaults(?kind: (Symbol | String)?, ?name: String?, ?host: String?, ?icon: String?) -> Hash
 
-このプログラムの端末の名乗りの既定
+プログラムの端末プロフィールの既定
 
 キーワードを渡すとその項目を変え (nil で外す。`icon: nil` は既定の
-アイコンも使わない)、できた名乗りを返す。渡さなければ今の既定を返す。
+アイコンも使わない)、できたプロフィールを返す。渡さなければ今の既定を返す。
 接続している端末には変更が流れる。端末ごとの上書きは Connection#profile。
 項目は `kind:` (Symbol か String)、`name:`・`host:` (String)、
 `icon:` (PNG のバイト列)。受け付けないものは ArgumentError。
@@ -67873,10 +68377,10 @@ Asterism.profile_defaults(
 
 read_attachment(String? att, ?Symbol? place, ?String? node) -> Array[untyped]?
 
-値に付いた添え物を読む
+値に付いたアタッチメントを読む
 
-att は値と一緒に来た添え物のバイト列。`[番号, 接続の番号, 送り手の時刻,
-送り手]` を返す。番号が無い (添え物が無い・形が違う) と nil。
+att は値と一緒に来たアタッチメントのバイト列。`[番号, 接続の番号, 送り手の時刻,
+送り手]` を返す。番号が無い (アタッチメントが無い・形が違う) と nil。
 送り手は place が :node か :global (共有の場所) のときだけ入る。
 普通は subscribe が SampleInfo にしてくれる。
 ```ruby
@@ -67970,10 +68474,10 @@ define_type(String | Symbol name, Array[Array[untyped]] fields, ?desc: String?) 
 name は "mygame/board.strokes" のような名前。fields は
 `[[名前, 型], ...]` で、型は名前 (組み込みの "vector3"、基本の "int"
 "float" "str" "bin" "bool" "any"、別の自分の型。末尾に "[]" で配列)。
-値は欄の名前をキーにした Hash で、名前は短いほど値が小さい。
+値はフィールドの名前をキーにした Hash で、名前は短いほど値が小さい。
 `desc:` (省略すると無し) は説明。同じ名前は置き換わる。つながりが
 閉じても残る。送った定義 ({"f" => ..., "d" => ...}) を返す。
-数を型にしたり不正な欄だと ArgumentError。publish の `type:` に名前を渡す。
+数を型にしたり不正なフィールドだと ArgumentError。publish の `type:` に名前を渡す。
 ```ruby
 conn.define_type("g/pt",
   [["x", "int"], ["y", "int"]])
@@ -68004,14 +68508,14 @@ expose(String name, untyped obj, methods: Array[untyped] | Hash[untyped, untyped
 name はオブジェクトの名前で、ほかの端末からは
 "<この端末>/<アプリ>/<name>" で呼ばれる。
 **methods: はキーワードで渡す**: 呼んでよいメソッドの名前と引数の数の Hash
-({ post: 1 }。数は呼ばれる前に確かめる、-1 は何個でも) か、
+({ post: 1 }。数は呼ばれる前に確認する、-1 は何個でも) か、
 名前の Array。並べたメソッドだけが呼べる。obj にそのメソッドが
 無いと ArgumentError。公開したメソッドは update の中で呼ばれる。
 メソッドが例外を出すと、呼んだ側に RemoteError で届く。
 `caller:` (省略すると渡さない) に :from のようなキーワード名を渡すと、
 呼ぶたびに呼んだ端末の名前がそのキーワードで公開メソッドに渡る。
 `doc:` (省略すると無し) はオブジェクトの説明 (2048 バイトまで)。
-戻り値は公開した道 ("node/app/name")。link_up の中で呼ぶ。
+戻り値は公開したパス ("node/app/name")。link_up の中で呼ぶ。
 ```ruby
 def link_up(link)
   link.conn.expose("board", self,
@@ -68184,7 +68688,7 @@ end
 
 path() -> String
 
-この端末/アプリの道
+この端末/アプリのパス
 
 ```ruby
 me = @link.conn.path
@@ -68209,12 +68713,12 @@ conn.poll
 
 profile(?kind: (Symbol | String)?, ?name: String?, ?host: String?, ?icon: String?) -> Hash
 
-この端末の名乗り (種類・名前・アイコン)
+この端末のプロフィール (種類・名前など)
 
 キーワードを渡すとその項目を変えて、全体を返す。渡さなければ今のものを
 返す。`kind:` (Symbol か String。nil で既定へ戻す)、`name:`・`host:`
 (String。nil で外す)、`icon:` (PNG のバイト列。nil でアイコン無し)。
-受け付けないものは ArgumentError。名乗りは端末のもので、同じ端末の
+受け付けないものは ArgumentError。プロフィールは端末のもので、同じ端末の
 ほかの接続にも効く。変えると流れる。
 ```ruby
 conn.profile(name: "Rover")
@@ -68224,7 +68728,7 @@ conn.profile(name: "Rover")
 
 profile_of(String node, ?icon: bool, ?timeout: (Integer | Float)?, ?timeout_ms: Integer?) -> Hash?
 
-ほかの端末の名乗りを読む
+ほかの端末のプロフィールを読む
 
 答えを待つ (既定 2 秒。`timeout:` は秒、`timeout_ms:` はミリ秒)。
 `icon: false` でアイコンのバイト列を省く (icon_hash は付く)。
@@ -68238,11 +68742,11 @@ name = p["name"] if p
 
 protocol_of(String node, ?timeout: (Integer | Float)?, ?timeout_ms: Integer?) -> Integer?
 
-端末やアプリが話す通信の版
+端末やアプリのプロトコルのバージョン
 
-"端末/アプリ" を渡すとそのアプリの版 (まだ見えていなければ nil)。
-端末だけなら、そのアプリの版の一番低いもの。アプリが見えない端末は名乗りに
-聞く (答えなければ nil、版が書いてなければ 0)。自分の版は
+"端末/アプリ" を渡すとそのアプリのバージョン (まだ見えていなければ nil)。
+端末だけなら、そのアプリのバージョンの一番低いもの。アプリが見えない端末はプロフィールに
+聞く (答えなければ nil、バージョンが書いてなければ 0)。自分のバージョンは
 Asterism::PROTOCOL。
 ```ruby
 v = conn.protocol_of("n/app")
@@ -68287,8 +68791,8 @@ publishers_of(String path, ?timeout: (Integer | Float)?, ?timeout_ms: Integer?) 
 
 path は "@shared/<名前>" か "<端末>/@shared/<名前>" (端末は * も可)。
 `{"端末/アプリ" => 宣言}` を返す (自分も入る)。誰もいなければ {}。
-全アプリの名乗りに一度に問い合わせて `timeout:` (秒、既定 2 秒) まで
-待つ (`timeout_ms:` はミリ秒)。共有の道でなければ ArgumentError、
+全アプリのプロフィールに一度に問い合わせて `timeout:` (秒、既定 2 秒) まで
+待つ (`timeout_ms:` はミリ秒)。共有のパスでなければ ArgumentError、
 つながっていないと Asterism::Disconnected。
 ```ruby
 who = conn.publishers_of(
@@ -68417,7 +68921,7 @@ types_of(String node, String app, ?timeout: (Integer | Float)?, ?timeout_ms: Int
 
 ほかのアプリの自分の型を読む
 
-`{型の名前 => {"f" => [[欄, 型], ...], "d" => 説明}}`。無ければ {}、
+`{型の名前 => {"f" => [[フィールド, 型], ...], "d" => 説明}}`。無ければ {}、
 答えが無ければ nil。待ち方は pubs_of と同じ。
 ```ruby
 t = @link.conn.types_of("n", "app")
@@ -68501,7 +69005,7 @@ m = board.asterism_meta
 
 asterism_path() -> String
 
-相手の道
+相手のパス
 
 ```ruby
 node = px.asterism_path.split("/")[0]
@@ -68590,7 +69094,7 @@ m = @call.method_name
 
 path() -> String
 
-呼んだ道
+呼んだパス
 
 ```ruby
 p = @call.path
@@ -68717,7 +69221,7 @@ e = @said.entry
 
 key() -> String
 
-流している道
+流しているパス
 
 ```ruby
 k = @said.key
@@ -68764,7 +69268,7 @@ shared() -> (:node | :global)?
 
 共有の場所か
 
-nil は自分の道、:node は端末の @shared、:global はネットワークの @shared。
+nil は自分のパス、:node は端末の @shared、:global はネットワークの @shared。
 ```ruby
 s = @said.shared
 ```
@@ -68838,7 +69342,7 @@ bad = @sub.malformed
 
 path() -> String
 
-受けている道
+受けているパス
 
 ```ruby
 p = @sub.path
@@ -68896,7 +69400,7 @@ end
 
 key() -> String
 
-値が届いた道
+値が届いたパス
 
 ```ruby
 k = info.key
@@ -68936,7 +69440,7 @@ n = info.node
 
 path() -> String
 
-値が届いた道 (asterism/ の下)
+値が届いたパス (asterism/ の下)
 
 ```ruby
 p = info.path
@@ -69055,7 +69559,7 @@ o = call.object
 
 verified() -> (:claimed | :local)
 
-呼んだ人を確かめた程度
+呼んだ側の名前を確認した程度
 
 :claimed は呼んだ側が自分で名乗った名前 (名前を確かにするのは
 ルータのアクセス制御)。:local は同じアプリの中からの呼び出し。
@@ -69282,7 +69786,7 @@ check(untyped h) -> Hash?
 
 受けた型の表を整える
 
-名前が String で、"f" が `[[欄, 型], ...]` の定義だけを残す (壊れた
+名前が String で、"f" が `[[フィールド, 型], ...]` の定義だけを残す (壊れた
 ものは落とす)。Hash でなければ nil。types_of の答えはこれを通ってくる。
 ```ruby
 t = Asterism::Types.check(raw)
@@ -69370,7 +69874,7 @@ n, a, d = Asterism::Pubs.parse(k, b)
 
 path(String node, String app, String entry) -> String?
 
-宣言の項目から道を作る
+宣言の項目からパスを作る
 
 `path("n", "app", "imu")` は "n/app/imu"、共有はその項目がそのまま
 (端末は項目の中)。項目が正しくなければ nil。
@@ -69394,10 +69898,10 @@ Asterism::Pubs.place("@shared/lobby")
 ```
 # Asterism::Sequences
 
-送り手ごと・道ごとに、最後の接続の番号と値の番号を覚えて、取りこぼし
+送り手ごと・パスごとに、最後の接続の番号と値の番号を覚えて、取りこぼし
 (lost) と送り手のやり直し (restarted) を数える。Subscription が 1 つずつ
 持っていて、SampleInfo の lost・restarted はこれが決める。自分で
-値を受けるときに使う (普通のアプリは subscribe だけでよい)。
+値を受けるときに使う (subscribe を使うアプリでは要らない)。
 
 # Asterism::Sequences#clear
 
@@ -69416,7 +69920,7 @@ forget(String app) -> Integer
 
 あるアプリの記憶を忘れる
 
-忘れた道の数を返す。
+忘れたパスの数を返す。
 ```ruby
 n = seqs.forget("n/app")
 ```
@@ -69427,7 +69931,7 @@ new(?Integer? max) -> Asterism::Sequences
 
 作る
 
-`max` (省略すると端末は 64、PC は 4096) を超えると、一番古く見た道を
+`max` (省略すると端末は 64、PC は 4096) を超えると、一番古く見たパスを
 忘れる (その次の値は最初のものとして数える)。
 ```ruby
 seqs = Asterism::Sequences.new(16)
@@ -69439,10 +69943,10 @@ see(String lane, Integer? run, Integer seq, ?String? app) -> Array[untyped]
 
 値を 1 つ見る
 
-lane は道 (共有の道は送り手も含めた文字列)、run は送り手の接続の
+lane はパス (共有のパスは送り手も含めた文字列)、run は送り手の接続の
 番号 (nil なら番号なし)、seq は値の番号、app は送り手の
 "端末/アプリ" (分からなければ nil)。`[取りこぼした数, 送り手がやり直したか]` を
-返す。道を初めて見るときは [0, false]。
+返す。パスを初めて見るときは [0, false]。
 ```ruby
 lost, again =
   seqs.see("k", 7, 1, "n/a")
@@ -69452,7 +69956,7 @@ lost, again =
 
 size() -> Integer
 
-覚えている道の数
+覚えているパスの数
 
 ```ruby
 n = seqs.size
@@ -69488,13 +69992,13 @@ n, a, st = Asterism::Status.parse(k, b)
 # Asterism::Profile
 
 端末が自分で言う種類・名前・場所・アイコンの決まりと、PNG のアイコンを
-調べる関数。名乗りを変えるのは Connection#profile と Asterism.profile_defaults。
+調べる関数。プロフィールを変えるのは Connection#profile と Asterism.profile_defaults。
 
 # Asterism::Profile.check
 
 check(untyped h) -> Hash?
 
-受けた名乗りを整える
+受けたプロフィールを整える
 
 正しい項目 (kind・protocol・host・name・icon・icon_hash) だけを残す。
 kind が正しくなければ nil。壊れたアイコンは hash ごと落ちる。
@@ -69509,7 +70013,7 @@ png_info(untyped bytes) -> Array[untyped]?
 
 PNG のアイコンを調べる
 
-名乗りに載せてよい PNG か見る: 8 バイトの印、8192 バイトまで、チャンクが
+プロフィールに載せてよい PNG か見る: 8 バイトの印、8192 バイトまで、チャンクが
 IHDR から IEND まで続くこと、一辺 256 画素まで。よければ
 `[幅, 高さ, icon_hash]` (icon_hash は 8 桁の 16 進)、だめなら nil。
 ```ruby
@@ -69542,9 +70046,9 @@ FMSQ のデータは `load_fmsq` で読んで `play_slot`。マイクは `mic_av
 
 load_fmsq(Integer slot_id, bin binary_data) -> void
 
-曲のデータを箱に入れる
+曲のデータをスロットに入れる
 
-曲を枠に読み込む。**鳴らすのは play_slot**。
+曲をスロットに読み込む。**鳴らすのは play_slot**。
 ```ruby
 data = File.open(path, "r") { |f| f.read }
 @audio.load_fmsq(0, data)
@@ -69554,7 +70058,7 @@ data = File.open(path, "r") { |f| f.read }
 
 load_fmsq_file(Integer slot_id, String path) -> void
 
-曲のファイルを箱に読み込む
+曲のファイルをスロットに読み込む
 
 ```ruby
 @audio.load_fmsq_file(0,
@@ -69631,7 +70135,7 @@ return if bytes.nil?
 
 new(FmrbApp app) -> FmrbAudio
 
-音の係を作る
+音を鳴らすオブジェクトを作る
 
 ```ruby
 @audio = FmrbAudio.new(self)
@@ -69667,8 +70171,8 @@ note_on_raw(Integer channel, Integer freq, Integer volume, Integer duty, Integer
 note_on の省略なしの形
 
 引数を省略できない単純な形。曲の中で何度も鳴らすような、速さが要る所で
-使う。volume は 0〜15 (包みは 10)、duty は矩形波の幅 0〜3 (包みは 2)、
-sweep は 0 (包みと同じ)。包みは note_on。
+使う。volume は 0〜15 (ラッパーは 10)、duty は矩形波の幅 0〜3 (ラッパーは 2)、
+sweep は 0 (ラッパーと同じ)。ラッパーは note_on。
 ```ruby
 @audio.note_on_raw(0, 440, 10, 2, 0)
 ```
@@ -69718,7 +70222,7 @@ play_raw(String path, Integer track) -> void
 play の省略なしの形
 
 引数を省略できない単純な形。track は NSF の中の曲の番号 (0 から)。
-包みは play (track: を省くと 0)。
+ラッパーは play (track: を省くと 0)。
 ```ruby
 @audio.play_raw("/usr/share/sounds/nsf/test.nsf", 0)
 ```
@@ -69727,7 +70231,7 @@ play の省略なしの形
 
 play_slot(Integer slot_id, ?instance: Integer) -> void
 
-箱に入れた曲を鳴らす
+スロットに入れた曲を鳴らす
 
 `instance:` (省略すると MAIN) は鳴らす APU で、`FmrbAudio::MAIN` か `FmrbAudio::SUB`。
 ```ruby
@@ -69742,7 +70246,7 @@ play_slot の省略なしの形
 
 引数を省略できない単純な形。instance は鳴らす APU で、MAIN (0) か SUB (1)。
 長い曲は MAIN、短い効果音は SUB に置くと、効果音が曲を切らない。
-包みは play_slot (instance: を省くと MAIN)。
+ラッパーは play_slot (instance: を省くと MAIN)。
 ```ruby
 @audio.play_slot_raw(0, FmrbAudio::SUB)
 ```
@@ -69832,7 +70336,7 @@ parse(String path) -> NsfHeader?
 
 曲のファイルから題名などを読む
 
-NSF の見出しだけを読む。曲は鳴らさない。読めなければ nil。
+NSF のヘッダだけを読む。曲は鳴らさない。読めなければ nil。
 ```ruby
 h = NsfHeader.parse(path)
 Log.info(h.song_name) if h
@@ -69898,9 +70402,9 @@ FmrbConst.bt_mac   #=> "AA:BB:CC:DD:EE:FF"
 
 os_version_label() -> String
 
-表示用の OS の版 (試し版は dev 付き)
+表示用の OS のバージョン (開発版は dev 付き)
 
-試し版のブラウザ版では "3.5.3 (dev 1a2b3c4d)"。版の比べには `OS_VERSION` を使う。
+開発版のブラウザ版では "3.5.3 (dev 1a2b3c4d)"。バージョンの比較には `OS_VERSION` を使う。
 ```ruby
 FmrbConst.os_version_label   #=> "3.5.3"
 ```
@@ -69924,7 +70428,7 @@ available?(Symbol backend) -> bool
 
 方式がこのビルドに入っているか
 
-`:ruby`・`:c`・`:c64` とその Q15 版はいつも true。**`:dsp` は esp-dsp のある実機のビルドだけ**、
+`:ruby`・`:c`・`:c64` とその Q15 の方式はいつも true。**`:dsp` は esp-dsp のある実機のビルドだけ**、
 `:spinel` 系は Spinel の FFT を入れたビルドだけ。知らない名前は false。
 ```ruby
 Fmrb::Fft.available?(:dsp)
@@ -70162,7 +70666,7 @@ list_raw(String dir) -> String?
 list の省略なしの形 (名前を改行でつなぐ)
 
 名前を "\n" でつないだ 1 つの文字列 (最後の名前の後にも "\n")。
-ディレクトリの名前は後ろに "/"。読めないときは nil。包みは list (配列にする)。
+ディレクトリの名前は後ろに "/"。読めないときは nil。ラッパーは list (配列にする)。
 
 # FmrbFile.mkdir
 
@@ -70201,7 +70705,7 @@ text = FmrbFile.read("/home/memo.txt")
 
 secret_path?(String path) -> bool
 
-遠くから読ませない鍵の場所か
+遠隔から読ませない鍵の場所か
 
 WiFi のパスワード (wifi.toml)・API の鍵 (secrets.toml) と、/home/asterism の中すべて
 (フォルダとその config.toml も) で true。WiFi の遠隔操作と BLE の設定と同じ決まりで、
@@ -70519,7 +71023,7 @@ rename(String old_path, String new_path) -> Integer
 名前を変える・移す
 
 成功すると 0。**失敗すると RuntimeError ("cannot rename 元 to 先")**。先に同じ名前の
-ファイルがあるときの動きは、実装の rename(3) まかせ (確かめていない。先に `File.delete`
+ファイルがあるときの動きは、実装の rename(3) まかせ (確認していない。先に `File.delete`
 すると確実)。
 ```ruby
 File.rename("/home/a.tmp", "/home/a.txt")
@@ -70799,7 +71303,7 @@ create_sprite_image(Integer width, Integer height, Integer transparent_color, bo
 スプライトの絵を作る
 
 描画側に width x height の絵を作り、番号を返す。use_transparent が真なら
-transparent_color の画素は抜ける。包みは SpriteImage.new。
+transparent_color の画素は抜ける。ラッパーは SpriteImage.new。
 絵の数は端末全体で (デスクトップとほかのアプリも合わせて) Modern 256 枚・
 Retro 64 枚まで (sim は模した機種の数)。多くの絵は 1 枚のシートにまとめて、
 set_sprite_source で矩形を選ぶとよい。
@@ -70817,7 +71321,7 @@ create_sprite_instance(Array[uint16] image_ids, Integer x, Integer y, Integer z)
 置いた絵の番号を返す。image_ids はパラパラ漫画の絵の番号で、Modern は 1〜16 枚、
 Retro は 1〜8 枚 (sim は模した機種の数。超えると ArgumentError)。座標は原点から (絵に
 描いている間も)。z が大きいほど手前 (同じ z どうしの順は決まっていない。
-後から変えるのは set_sprite_z)。包みは SpriteInstance.new。
+後から変えるのは set_sprite_z)。ラッパーは SpriteInstance.new。
 ```ruby
 sp = gfx.create_sprite_instance(
   [id1, id2], 40, 80, 0)
@@ -70830,7 +71334,7 @@ current_font() -> Array[untyped]
 今えらんでいる字の種類
 
 `set_font` が実際に選んだ `[family, size]` の配列 (`:default` は
-`[:default]`)。`FmrbGfx::FONT_METRICS` の鍵になる。
+`[:default]`)。`FmrbGfx::FONT_METRICS` のキーになる。
 ```ruby
 saved = gfx.current_font
 gfx.set_font(:ja)
@@ -70865,7 +71369,7 @@ delete_image(Integer image_id) -> FmrbGfx
 作った絵を片づける
 
 画像は描画側の資源で、数に限りがある。使い終わったら消す。アプリが
-終わるときには系がまとめて片づけるので、終了処理で消し忘れても漏れはしない。
+終わるときにはシステムがまとめて片づけるので、終了処理で消し忘れても漏れはしない。
 ```ruby
 @gfx.delete_image(@image[:id])
 ```
@@ -70886,7 +71390,7 @@ delete_sprite_image(Integer image_id) -> FmrbGfx
 
 スプライトの絵を片づける
 
-包みは SpriteImage#destroy。
+ラッパーは SpriteImage#destroy。
 ```ruby
 gfx.delete_sprite_image(id)
 ```
@@ -70897,7 +71401,7 @@ delete_sprite_instance(Integer instance_id) -> FmrbGfx
 
 置いた絵を片づける
 
-包みは SpriteInstance#destroy。
+ラッパーは SpriteInstance#destroy。
 ```ruby
 gfx.delete_sprite_instance(sp)
 ```
@@ -71031,7 +71535,7 @@ draw_image_masked_raw(Integer image_id, Integer mask_id, Integer x, Integer y) -
 
 draw_image_masked の省略なしの形
 
-置き場所をキーワードでなく位置の引数で渡す形。包みは draw_image_masked。
+置き場所をキーワードでなく位置の引数で渡す形。ラッパーは draw_image_masked。
 ```ruby
 gfx.draw_image_masked_raw(img.id,
   @mask_id, 10, 20)
@@ -71044,7 +71548,7 @@ draw_image_raw(Integer image_id, Integer x, Integer y, Float scale_x, Float scal
 draw_image の省略なしの形
 
 引数を省略できない単純な形。scale_y に 0.0 を渡すと scale_x と同じ倍率。
-包みは draw_image。
+ラッパーは draw_image。
 ```ruby
 gfx.draw_image_raw(id, 10, 20,
                    1.0, 0.0)
@@ -71115,7 +71619,7 @@ draw_lines_max() -> Integer
 
 draw_lines が 1 回で引ける線の数
 
-Modern・ブラウザ版・ネイティブ版は 4096、Retro と Mini (S3 の機械と Retro の sim) は 1024。
+Modern・ブラウザ版・ネイティブ版は 4096、Retro と Mini (S3 の端末と Retro の sim) は 1024。
 ```ruby
 FmrbGfx.draw_lines_max  #=> 4096
 ```
@@ -71173,7 +71677,7 @@ draw_picture(String path, Integer x, Integer y) -> bool
 
 絵のファイルを描く (無ければ読む)
 
-パス (か put_picture の名前) を渡すだけでよい。初めての絵は描画側の
+パス (か put_picture の名前) を渡す。初めての絵は描画側の
 スプライトの絵に読み、この FmrbGfx が picture_limit 枚 (既定 8) まで
 持つ。超えたら最近使っていないものから離す。ファイルを書き換えると
 (大きさか時刻が変わると) 次に描くときに読み直す (見に行くのは 1 秒に
@@ -71257,7 +71761,7 @@ draw_text の省略なしの形
 
 引数を省略できない単純な形。毎フレーム何度も描くような、速さが要る所で
 使う。bg_color が負なら背景は塗らない。mixed が true なら英数を 6x8、
-それ以外を misaki 8 で描く (draw_text の mixed: true)。包みは draw_text。
+それ以外を misaki 8 で描く (draw_text の mixed: true)。ラッパーは draw_text。
 ```ruby
 gfx.draw_text_raw(10, 20, "hi",
   FmrbGfx::WHITE, -1, false)
@@ -71307,7 +71811,7 @@ draw_tile_raw(Integer image_id, Integer src_x, Integer src_y, Integer w, Integer
 
 draw_tile の省略なしの形
 
-置き場所をキーワードでなく位置の引数で渡す形。包みは draw_tile。
+置き場所をキーワードでなく位置の引数で渡す形。ラッパーは draw_tile。
 ```ruby
 gfx.draw_tile_raw(sheet.id, 0, 0,
                   16, 16, 32, 16)
@@ -71322,7 +71826,7 @@ draw_tile を拡大・縮小して描く
 scale が 1〜32 なら元の 1 点を scale x scale に、-2〜-32 なら 1/|scale|
 の大きさに (升ごとに左上の 1 点。0 と -1 は 1)。範囲の外は ERR_ARG。
 描く先は clip の矩形 (原点から。clip_w か clip_h が 0 なら無し) と
-canvas で切る。透明色は draw_tile と同じに抜ける。包みは draw_tile の
+canvas で切る。透明色は draw_tile と同じに抜ける。ラッパーは draw_tile の
 scale:。
 ```ruby
 gfx.draw_tile_scaled_raw(id, 0, 0,
@@ -71419,6 +71923,69 @@ gfx.fill_ellipse(50, 30, 30, 15,
                  FmrbGfx::CYAN)
 ```
 
+# FmrbGfx#fill_mesh
+
+fill_mesh(FmrbGfx::Mesh mesh, FmrbGfx::Camera3D cam, Integer x, Integer y, Integer z, ?yaw: Integer, ?pitch: Integer, ?roll: Integer, ?scale: Integer, ?color: Integer?, ?light: (Array[Integer] | bool)?) -> Integer
+
+3D の形を置いて面を塗る
+
+mesh の面 (Mesh.new の faces:) を塗る。置き方 (x・y・z・yaw・pitch・roll・
+scale) は draw_mesh と同じ。返り値は送った三角形の数。計算は本体の C の
+整数で、どの機種でも同じ画素になる。
+
+- 面は平らな凸の多角形。裏を向いた面は塗らない。手前と奥の面で切り、
+  描く区画の外の面と、まるごと外の形は送らない
+- 1 つの形の面は、奥から手前の順に塗る。形どうしの順は決めないので、
+  カメラの depth で遠い形から順に呼ぶ
+- 色は、color を渡せばそれ、無ければ Mesh の face_colors:、それも無ければ
+  Mesh の 1 つの色 (線ごとの色のときは白)
+- light は光の来る向き `[x, y, z]` (世界の向き、長さは自由)。光の方を
+  向いた面は元の色で、背けるほど暗い。続けて、真後ろの面に残る明るさ
+  (0-256) と段の数 (1-64) を書ける: `[x, y, z, 32, 16]`。省略すると
+  `[-1, 3, -2, 32, 16]` (左上の手前から)。false なら明るさをつけない
+- カメラの霧は、面の奥行き (点の平均) で、明るさの後に効く
+- faces: の無い Mesh は ArgumentError
+```ruby
+far = shapes.sort_by { |s|
+  -@cam.depth(s.x, s.y, s.z) }
+far.each { |s| @gfx.fill_mesh(
+  s.mesh, @cam, s.x, s.y, s.z) }
+```
+
+# FmrbGfx#fill_mesh_raw
+
+fill_mesh_raw(bin cam, bin points, bin faces, bin colors, bin cull, bin pose, bin light) -> Integer
+
+fill_mesh の中身 (詰めた数のまま渡す)
+
+cam・points・cull・pose は draw_mesh_raw と同じ (cull は空にできない)。
+faces は面ごとに点の数と点の番号 (uint16)、colors は 1 バイトか面ごとに
+1 バイト、light は int32 を 5 (x y z dark steps。空なら既定、x y z が 0 なら
+明るさなし)。ふつうは fill_mesh を使う。
+
+# FmrbGfx#fill_meshes
+
+fill_meshes(Array[Array[untyped]] shapes, FmrbGfx::Camera3D cam, ?light: (Array[Integer] | bool)?) -> Integer
+
+3D の形をまとめて塗る
+
+shapes は形ごとの配列 `[mesh, x, y, z, yaw, pitch, roll, scale, color]` の
+配列。yaw からは省ける (意味は fill_mesh と同じ)。塗る面・切り方・色・
+light・霧も fill_mesh と同じで、順が違う: **全部の形の面を 1 つに
+並べ、いちばん奥の面から塗る**。曲がった筒や、つながった部品のように、
+形ごとの順では前後が決まらない物に使う。返り値は送った三角形の数。
+
+- 面 1 枚の奥行きは、点の平均。大きな面と小さな面が近いと前後が狂う
+  ことがあるので、長い面は分けておく。地面のような広い面は先に別に塗る
+- 同じ奥行きの面は、渡した順
+- 形は 1024 個まで。faces: の無い Mesh や、短すぎる配列は ArgumentError
+- 配列を使い回して中の数だけ書き換えれば、毎フレーム新しい物を作らずに済む
+```ruby
+@arm = [[@base, 0, 0, 0],
+        [@link, 0, 50, 0, 0, @up, 0]]
+@gfx.fill_meshes(@arm, @cam)
+```
+
 # FmrbGfx#fill_rect
 
 fill_rect(Integer x, Integer y, Integer w, Integer h, Integer color) -> FmrbGfx
@@ -71469,6 +72036,37 @@ gfx.fill_triangle(50, 10, 20, 50,
                   FmrbGfx::GREEN)
 ```
 
+# FmrbGfx#fill_triangles
+
+fill_triangles(Array[Integer] coords, Integer | Array[Integer] colors) -> Integer
+
+三角形をまとめて塗る
+
+coords は `[x0, y0, x1, y1, x2, y2, ...]` の整数の配列 (1 枚に 6 つ)。
+colors は全部の色 1 つか、1 枚ごとの色の配列 (枚数と同じ長さ)。
+返り値は塗った枚数。並びの順に塗り、fill_triangle を枚数だけ呼ぶのと
+同じ画素になる。1 枚ごとの手間が無いぶん速い。
+
+1 回の枚数の上限は FmrbGfx.draw_lines_max (Modern 4096、Retro と Mini
+1024)。超えたとき、coords の数が 6 の倍数でないとき、色の数が枚数と
+合わないときは ArgumentError。
+```ruby
+n = @gfx.fill_triangles(
+  [0, 0, 60, 0, 0, 60,
+   60, 0, 60, 60, 0, 60],
+  [FmrbGfx::RED, FmrbGfx::BLUE])
+```
+
+# FmrbGfx#fill_triangles_raw
+
+fill_triangles_raw(bin coords, bin colors) -> Integer
+
+fill_triangles の中身 (詰めた数のまま)
+
+coords は 1 枚ごとに int16 を 6 つ (リトルエンディアン)、colors は
+1 バイト (全部の色) か 1 枚ごとに 1 バイト。返り値は塗った枚数。ふつうは
+fill_triangles を使う。
+
 # FmrbGfx#font_height
 
 font_height() -> Integer
@@ -71517,7 +72115,7 @@ load_image(String path) -> void
 絵のファイルを読み込んで置く
 
 sync_file、create_image、draw_image、present、delete_image をまとめて行う。
-一枚絵を出すだけならこれで足りる。
+一枚の絵を画面に出すときに使う。
 
 置き場所は coord: で、[x, y] か :center。省略すると左上。毎フレーム呼ぶ
 ものではない (呼ぶたびに画像を作り直して捨てる)。
@@ -71534,7 +72132,7 @@ load_sprite_image(Integer image_id, String path) -> FmrbGfx
 
 描画側のパスを渡す (先に sync_file で送る)。展開は描画側でやる。
 PNG の透明な点 (α が 128 未満、tRNS) は透明色 0x01 になる。
-包みは SpriteImage#load_bmp。
+ラッパーは SpriteImage#load_bmp。
 ```ruby
 gfx.load_sprite_image(id,
   "/cache/app/x/bird.png")
@@ -71546,8 +72144,8 @@ move_sprite(Integer instance_id, Integer x, Integer y) -> FmrbGfx
 
 置いた絵を動かす
 
-座標は原点から。合成は次の present で走る。包みは SpriteInstance#move
-(枠なしの Window の当たりに印を付けたスプライトは、包みが当たりも動かす)。
+座標は原点から。合成は次の present で走る。ラッパーは SpriteInstance#move
+(枠なしの Window の当たりに印を付けたスプライトは、ラッパーが当たりも動かす)。
 ```ruby
 gfx.move_sprite(sp, 48, 80)
 gfx.present
@@ -71619,7 +72217,7 @@ picture_limit=(Integer n) -> Integer
 
 置き場に持つ絵の枚数を決める
 
-既定は 8。減らすと古いものから離す。描画側の絵の数は機械全体で
+既定は 8。減らすと古いものから離す。描画側の絵の数は端末全体で
 限りがある (sim・Retro は 64 枚・256 KB、P4 は 160 枚)。
 ```ruby
 gfx.picture_limit = 16
@@ -71663,7 +72261,7 @@ present_raw(Integer x, Integer y, bool positioned) -> FmrbGfx
 present の省略なしの形
 
 positioned が false なら Window の位置に出し (x, y は使わない)、true なら
-画面の (x, y) に出す。包みは present (present(x, y) で位置を渡す)。
+画面の (x, y) に出す。ラッパーは present (present(x, y) で位置を渡す)。
 ```ruby
 gfx.present_raw(0, 0, false)
 ```
@@ -71752,7 +72350,7 @@ canvas のどの矩形をどう合成するかを指定する。角の丸い Win
 透過が要るときの最適化で、中央は速い経路で送れる。最大 8 個。nil か [] で
 既定 (canvas 全体) に戻る。
 
-Window のアプリでは .app.toml の rounded_corners から系が設定するので、ふつうは
+Window のアプリでは .app.toml の rounded_corners からシステムが設定するので、ふつうは
 自分で呼ぶ必要はない。
 ```ruby
 @gfx.set_composite_regions([
@@ -71768,7 +72366,7 @@ set_composite_regions_raw(Array[composite_region] regions) -> FmrbGfx
 set_composite_regions の省略なしの形
 
 矩形ごとに src_x・src_y・dst_x・dst_y・w・h・transparent を全部書く形。
-空の配列で既定 (canvas 全体) に戻る。包みは set_composite_regions。
+空の配列で既定 (canvas 全体) に戻る。ラッパーは set_composite_regions。
 ```ruby
 gfx.set_composite_regions_raw([
   { src_x: 0, src_y: 0, dst_x: 0,
@@ -71799,7 +72397,7 @@ set_font の省略なしの形
 
 引数を省略できない単純な形。機種が持つ字への置き換えはしないので、
 無い大きさはエラーになる (:ja は 8・10・12・16、:ja_bold は 12。:default の
-size は使われない)。current_font は変わらない。包みは set_font。
+size は使われない)。current_font は変わらない。ラッパーは set_font。
 ```ruby
 gfx.set_font_raw(:ja, 12)
 ```
@@ -71853,7 +72451,7 @@ set_sprite_frame(Integer instance_id, Integer frame) -> FmrbGfx
 
 置いた絵の何枚目を見せるか
 
-0 が 1 枚目。包みは SpriteInstance#frame=。
+0 が 1 枚目。ラッパーは SpriteInstance#frame=。
 ```ruby
 gfx.set_sprite_frame(sp, 1)
 ```
@@ -71867,7 +72465,7 @@ set_sprite_image_target(Integer image_id) -> FmrbGfx
 この後の描画は、その絵の中の座標で絵に描かれる (原点は足さない)。0 で
 canvas に戻す。向け替わるのはこの canvas の描画だけで、ほかのアプリは
 その間も自分の canvas に描ける。
-包みは SpriteImage#set_target・#reset_target・#draw。
+ラッパーは SpriteImage#set_target・#reset_target・#draw。
 ```ruby
 gfx.set_sprite_image_target(id)
 gfx.fill_rect(0, 0, 16, 16, FmrbGfx::RED)
@@ -71883,7 +72481,7 @@ set_sprite_image_transparent(Integer image_id, Integer transparent_color, bool u
 これから置く・押す・型抜きで描くとき、transparent_color の画素が抜ける
 (use_transparent が偽なら全部の画素を描く)。描く命令といっしょに送る
 ので、前に頼んだ draw_tile は前の色で描かれる。
-包みは SpriteImage#set_transparent。
+ラッパーは SpriteImage#set_transparent。
 ```ruby
 gfx.set_sprite_image_transparent(
   img.id, 0xE3, true)
@@ -71898,7 +72496,7 @@ set_sprite_source(Integer instance_id, Integer x, Integer y, Integer w, Integer 
 今のこまの絵のうち (x, y, w, h) の矩形だけを、置いた位置に出す。人の 4 向き
 × 2 歩を 1 枚のシートに並べ、歩くたびに矩形を替える、という使い方。
 w か h が 0 なら絵の全体に戻る。矩形は絵の中に切る (はみ出した所は描かない)。
-透ける色は絵のまま。包みは SpriteInstance#source_rect=。
+透ける色は絵のまま。ラッパーは SpriteInstance#source_rect=。
 ```ruby
 gfx.set_sprite_source(sp,
   16, 0, 16, 16)
@@ -71910,7 +72508,7 @@ set_sprite_visible(Integer instance_id, bool visible) -> FmrbGfx
 
 置いた絵を見せるか隠すか
 
-包みは SpriteInstance#visible=。
+ラッパーは SpriteInstance#visible=。
 ```ruby
 gfx.set_sprite_visible(sp, false)
 ```
@@ -71924,7 +72522,7 @@ set_sprite_z(Integer instance_id, Integer z) -> FmrbGfx
 z が大きいほど手前 (create_sprite_instance の z と同じ)。次の present の
 合成から新しい順で重なる。同じ z どうしの順は決まっていない (重なる物には
 違う z を)。z は -32768〜32767 (外れると ArgumentError)。
-包みは SpriteInstance#z=。
+ラッパーは SpriteInstance#z=。
 ```ruby
 gfx.set_sprite_z(sp, 120)
 gfx.present
@@ -71948,10 +72546,10 @@ set_text_size(Integer size) -> FmrbGfx
 
 set_text_size_raw(Integer size) -> FmrbGfx
 
-set_text_size の包みのない形
+set_text_size のラッパーのない形
 
 倍率 (1〜4) を描画側へ送るだけで、current_text_size と text_width の
-測り方は変わらない。包みは set_text_size。
+測り方は変わらない。ラッパーは set_text_size。
 ```ruby
 gfx.set_text_size_raw(2)
 ```
@@ -71974,7 +72572,7 @@ canvas そのものを present しなくてよい。
 効くのは core が自分で描く所: Modern の ESP32、Linux 版、ブラウザ版。
 Retro の ESP32 と Linux の sim (Retro・Modern とも) の描画側はこの命令を
 無視し、canvas 全体が出る。HW_FAMILY だけでは Modern の sim が入るので、
-BOARD と NATIVE も見て分ける。sim では効かないので、輪の道は
+BOARD と NATIVE も見て分ける。sim では効かないので、この使い方は
 Linux 版かブラウザ版で試す。
 ```ruby
 @scroll =
@@ -72026,7 +72624,7 @@ sync_file_raw(String path, String dest) -> bool
 
 sync_file の省略なしの形
 
-送り先を省略できない形。包みは sync_file (dest: を省くと同じパス)。
+送り先を省略できない形。ラッパーは sync_file (dest: を省くと同じパス)。
 ```ruby
 gfx.sync_file_raw(path, path)
 ```
@@ -72067,7 +72665,7 @@ transfer_file_raw(String path, String dest) -> bool
 
 transfer_file の省略なしの形
 
-送り先を省略できない形。包みは transfer_file。
+送り先を省略できない形。ラッパーは transfer_file。
 ```ruby
 gfx.transfer_file_raw(path, path)
 ```
@@ -72079,7 +72677,7 @@ video_control(:play | :pause | :stop | :rewind action) -> video_status?
 動画を流す・止める
 
 流せる動画は 1 つ。video_open で開いた動画を操作して、そのあとのようすを返す (返事が無ければ
-nil)。:stop はファイルを閉じ、canvas には最後の絵が残る。包みは FmrbVideo の
+nil)。:stop はファイルを閉じ、canvas には最後の絵が残る。ラッパーは FmrbVideo の
 play・pause・stop・rewind。
 ```ruby
 FmrbGfx.video_control(:play)
@@ -72107,7 +72705,7 @@ video_open_raw(String path, Integer x, Integer y, Integer fps, bool loop) -> vid
 video_open の省略なしの形
 
 引数を省略できない単純な形。返すのは動画の {width:, height:} か、流せない
-ときは nil。流す・止めるは FmrbGfx.video_control。包みは video_open。
+ときは nil。流す・止めるは FmrbGfx.video_control。ラッパーは video_open。
 ```ruby
 info = gfx.video_open_raw(path,
          0, 0, 15, false)
@@ -72121,7 +72719,7 @@ video_status() -> video_status?
 
 {state:, shown:, dropped:} か、返事が無ければ nil。state は 0 止まり・
 1 再生中・2 一時停止・3 終わり。shown と dropped は出した・飛ばしたこま数。
-包みは FmrbVideo#status。
+ラッパーは FmrbVideo#status。
 ```ruby
 st = FmrbGfx.video_status
 ```
@@ -72147,16 +72745,17 @@ write_sprite_image(Integer image_id, Integer x, Integer y, Integer w, Integer h,
 pixels は w * h バイト (上の行から)。絵の (x, y) から書き、絵の外は
 捨てる。1 回 65,536 点まで (超えると ERR_ARG)。描く命令と同じ列で
 送るので、前に頼んだ draw_tile は書く前の絵で描かれる。
-包みは SpriteImage#write_pixels。
+ラッパーは SpriteImage#write_pixels。
 ```ruby
 gfx.write_sprite_image(img.id, 0, 0,
   16, 16, pixels)
 ```
 # FmrbGfx::Mesh
 
-作るときに一度だけ数を確かめて、本体の C の配列の形 (アプリの VM の中)
+作るときに一度だけ数を確認して、本体の C の配列の形 (アプリの VM の中)
 に写す。外接球 (形を囲む球) と面の向きもこのときに 1 回だけ求める。
-毎こま作り直さない。描くのは FmrbGfx#draw_mesh。
+毎フレーム作り直さない。線で描くのは FmrbGfx#draw_mesh、塗るのは
+FmrbGfx#fill_mesh。
 
 # FmrbGfx::Mesh#face_count
 
@@ -72180,7 +72779,7 @@ sq.line_count  #=> 3
 
 # FmrbGfx::Mesh.new
 
-new(Array[Integer] points, Array[Integer] edges, ?(Integer | Array[Integer])? color, ?faces: Array[Array[Integer]]?) -> FmrbGfx::Mesh
+new(Array[Integer] points, Array[Integer] edges, ?(Integer | Array[Integer])? color, ?faces: Array[Array[Integer]]?, ?face_colors: (Integer | Array[Integer])?) -> FmrbGfx::Mesh
 
 点と線から形を作る
 
@@ -72194,7 +72793,9 @@ faces: は面の表 (面ごとに 3 つ以上の点の番号の配列)。点は�
 見て画面の上で左回り (反時計回り) の順に並べる。渡すと、裏を向いた面
 だけにある線を描かない (両側に面のある線は両方が裏のとき、片側だけの
 線はその面が裏のとき)。どの面の辺でもない線はいつも描く。面の数の
-上限も FmrbGfx.draw_lines_max。
+上限も FmrbGfx.draw_lines_max。FmrbGfx#fill_mesh はこの面を塗る。色は
+face_colors: (1 つか面ごとの配列)、省略すると color。塗るだけなら edges は
+`[]` でよい。
 ```ruby
 sq = FmrbGfx::Mesh.new(
   [0, 0, 0, 40, 0, 0, 40, 40, 0],
@@ -72216,7 +72817,8 @@ sq.point_count  #=> 3
 カメラは +z の向きを見る (x が右、y が上)。点 (x, y, z) は
 `(cx + x * focal / z, cy - y * focal / z)` に映る (カメラから見た座標で)。
 角度は 1 周 1024 で、回す順は roll・pitch・yaw。値は全部整数 (Float は
-丸める)。FmrbGfx#draw_mesh・FmrbGfx#draw_lines3d に渡す。
+丸める)。FmrbGfx#draw_mesh・FmrbGfx#fill_mesh・
+FmrbGfx#draw_lines3d に渡す。
 
 # FmrbGfx::Camera3D#cx
 
@@ -72256,6 +72858,18 @@ cy を変える
 
 ```ruby
 @cam.cy = 10
+```
+
+# FmrbGfx::Camera3D#depth
+
+depth(Integer x, Integer y, Integer z) -> Integer
+
+3D の点の奥行き
+
+カメラの見る向きに測った距離 (整数)。後ろの点は負。fill_mesh を遠い形
+から順に呼ぶときに使う。描かない。
+```ruby
+@cam.depth(0, 0, 300)  #=> 300
 ```
 
 # FmrbGfx::Camera3D#far
@@ -72575,7 +73189,7 @@ z を変える
 ```
 # FmrbVideo
 
-FmrbGfx#video_open が返す。流せる動画は 1 つなので、どの取っ手も同じ再生機を操作する。
+FmrbGfx#video_open が返す。流せる動画は 1 つなので、どのハンドルも同じ再生機を操作する。
 中身は FmrbGfx.video_control を呼ぶ Ruby。
 
 # FmrbVideo#finished?
@@ -72674,7 +73288,7 @@ w = v.width
 # FmrbHw
 
 どのピンが「システム専用」で、どれをアプリの `GPIO`・`I2C`・RMT が使っているかを調べる。
-機種ごとにアプリが使えるピンは `FmrbHw.pin_available?` で確かめる。
+機種ごとにアプリが使えるピンは `FmrbHw.pin_available?` で確認する。
 **台帳に実際の印が付くのは実機だけ**。Linux sim・ネイティブ版・ブラウザ版はピンを持たず、
 台帳は全部 `PIN_UNUSED` のまま (ピンの数は 49)。
 ```ruby
@@ -72808,7 +73422,7 @@ install_mode() -> String
 
 app の入れ方 ("ask" か "auto")
 
-`[app]` の `install = "auto"` があれば "auto" (証明書で確かめた送り手のものは聞かずに入れる)、
+`[app]` の `install = "auto"` があれば "auto" (証明書で確認した送り手のものは聞かずに入れる)、
 それ以外は "ask" (毎回持ち主に聞く)。
 ```ruby
 FmrbReceiveConf.install_mode   #=> "ask"
@@ -72864,7 +73478,7 @@ FmrbReceiveConf.rshell_enabled?
 
 rshell_uncertified?() -> bool
 
-確かめない接続も受けるか
+証明書で確認しない接続も受けるか
 
 `rshell_uncertified = true` (手で書くときだけ) があれば true。sim や開発の確認用で、
 ふだんは tls/ のルータ (ブラウザ版は console の door) の接続でだけ受ける。
@@ -72903,7 +73517,7 @@ set_enabled(bool on) -> bool
 受け取りを入れる・切る
 
 書いたら true、すでにその状態なら false (書かない)。**手で書く部分が TOML でないと**
-**ArgumentError** で何も書かない (人の文章は書き換えない)。書く前に読み戻して確かめる。
+**ArgumentError** で何も書かない (人の文章は書き換えない)。書く前に読み戻して確認する。
 入れ切りの後は `tell_transfer` で転送アプリに知らせる。
 ```ruby
 FmrbReceiveConf.set_enabled(true)
@@ -72986,7 +73600,7 @@ enc.get_increment(0)
 
 firmware_version() -> Integer
 
-機器のファームの版
+機器のファームのバージョン
 
 ```ruby
 enc.firmware_version
@@ -73147,7 +73761,7 @@ FmrbMidi.gm_name(0)
 
 now_us() -> Integer
 
-今の時刻 (百万分の一秒)
+今の時刻 (マイクロ秒)
 
 音の予定を組むときの時計。**曲の時間はこれで測る** (描画の回数で
 数えると重いフレームで狂う)。
@@ -73173,9 +73787,9 @@ sam2695_device(?path: String, ?uart: Integer, ?tx: Integer, ?rx: Integer, ?baud:
 外の音源 (SAM2695) のデバイスを作る
 
 M5Stack Unit MIDI など。シリアルで MIDI を送る (31250 baud)。
-**つながらなければ nil** (sim では受け皿の FIFO が無いとき、実機では
-端末に MIDI の出口が無いときやピンが使われているとき)。
-nil のまま使うと NoMethodError なので、必ず確かめる。
+**つながらなければ nil** (sim では受ける側の FIFO が無いとき、実機では
+端末に MIDI の出力が無いときやピンが使われているとき)。
+nil のまま使うと NoMethodError なので、先に nil かどうかを調べる。
 つなぐたびに音源へ GM System On を送り全 channel を止めるので、
 **一度だけ作って持っておく**。内蔵音源のデバイス (`FmrbMidi.device`) とは
 別物で、`SmfPlayer#device=` で切り替える。
@@ -73190,10 +73804,10 @@ nil のまま使うと NoMethodError なので、必ず確かめる。
 
 scheduler() -> untyped
 
-音の時間割を預かる係を返す
+音のスケジューラを返す
 
 曲の音は、時刻をつけて C の待ち行列へ渡され、タイマーがその時刻に
-送る。この係が**その行列**。アプリが見るのは有無だけで、
+送る。返すのは**その待ち行列**。アプリが見るのは有無だけで、
 中の `_` で始まるメソッドは使わない。**無ければ nil** (ホストの試験)。
 ```ruby
 puts FmrbMidi.scheduler ? "yes" : "no"
@@ -73205,7 +73819,7 @@ serial_device(?path: String, ?uart: Integer, ?tx: Integer, ?rx: Integer, ?baud: 
 
 シリアルの MIDI のデバイスを作る
 
-`sam2695_device` と同じで、音源のリセットを送らない版。**つながらなければ nil**。
+`sam2695_device` と同じで、音源のリセットは送らない。**つながらなければ nil**。
 引数も同じ (`path:` `uart:` `tx:` `rx:` `baud:`、省略すると端末の既定)。
 ```ruby
 @out = FmrbMidi.serial_device
@@ -73232,7 +73846,7 @@ end
 
 tick_delay(Integer default_ms) -> Integer
 
-寝てよい時間 (千分の一秒)
+寝てよい時間 (ミリ秒)
 
 渡した待ち時間と、予定した音の止め時までの短いほうを返す。
 `on_update` の戻り値にすると、短い音が長く鳴らない。返るのは ms。
@@ -73333,7 +73947,7 @@ division() -> Integer
 
 四分音符あたりの tick の数
 
-見出しの値。読み込む前は 0。
+ヘッダの値。読み込む前は 0。
 ```ruby
 d = @smf.division
 ```
@@ -73400,7 +74014,7 @@ ignore_program_change=(bool value) -> void
 
 late_count() -> Integer
 
-送った出来事の数
+送ったイベントの数
 
 `timing_stats` の events。
 ```ruby
@@ -73450,7 +74064,7 @@ load_string(String data, ?String path) -> bool
 
 曲のバイト列を読み込む
 
-`load` の、メモリにあるバイト列を渡す版。**読めなければ false**、
+`load` の、メモリにあるバイト列を渡す形。**読めなければ false**、
 理由は `error`。`path` (省略すると nil) は `path` メソッドが返す名前に
 なるだけで、ファイルは読まない。`load` と同じく設定は初期値に戻る。
 ```ruby
@@ -73497,7 +74111,7 @@ lookahead_us=(Integer us) -> void
 
 new(MIDI::Device device) -> SmfPlayer
 
-曲を鳴らす係を作る
+曲を鳴らすプレーヤーを作る
 
 ```ruby
 @smf = FmrbMidi::SmfPlayer.new(@midi)
@@ -73554,7 +74168,7 @@ draw_bar if @smf.playing?
 
 position_ms() -> Integer
 
-今どこまで鳴ったか (千分の一秒)
+今どこまで鳴ったか (ミリ秒)
 
 ```ruby
 sec = @smf.position_ms / 1000
@@ -73803,7 +74417,7 @@ load_file(String path) -> bool
 曲のファイル (.mml) を読み込む
 
 **読めなければ false**、理由は `error`。行ごとの書式で、`#` で始まる行は
-注釈。`bpm 120`・`loop on`・`velocity 80`・`voice triangle`・`duty 1`・
+コメント。`bpm 120`・`loop on`・`velocity 80`・`voice triangle`・`duty 1`・
 `volume 100`・`program 24` は設定で、それ以降のパートに効く。それ以外
 の行は MML のパートで、順に channel 0, 1, ... に載る。
 `voice` `duty` `volume` `program` は**読み込むときにデバイスへ送られる**ので、
@@ -73833,7 +74447,7 @@ load_text(String text) -> bool
 
 曲の文字列 (ファイルの書式) を読み込む
 
-`load_file` の、メモリにある文字列版。書式と失敗のしかた (false と
+`load_file` の、メモリにある文字列を渡す形。書式と失敗のしかた (false と
 `error`) は同じ。パートが 1 つも無いと "no parts in the file"。
 ```ruby
 @mml.load_text("bpm 90\no4 l4 cdef")
@@ -73876,7 +74490,7 @@ true なら終わりまで来たら頭から続ける。
 
 new(MIDI::Device device) -> MmlPlayer
 
-MML を鳴らす係を作る
+MML を鳴らすプレーヤーを作る
 
 ```ruby
 @mml = FmrbMidi::MmlPlayer.new(@midi)
@@ -73935,7 +74549,7 @@ resume() -> bool
 
 sent_count() -> Integer
 
-送った出来事の数
+送ったイベントの数
 
 ```ruby
 n = @mml.sent_count
@@ -74049,11 +74663,11 @@ n = @mml.underrun_count
 
 `FmrbMidi.device(self)` が作る。
 
-APU の声は 4 つ (矩形波 2・三角波・ノイズ) で、1 つの声は 1 度に
+APU のボイスは 4 つ (矩形波 2・三角波・ノイズ) で、1 つのボイスは 1 度に
 1 つの音しか出せない。channel 0・1・2・9 が順に矩形波 1・2・三角波・
 ノイズに当たり、**ほかの channel は鳴らない** (`map_channel`・`auto_map`
 で変える)。楽器の指定・ピッチベンド・SysEx は受けて捨てる。
-声は SUB 側の APU を使うので、`play_slot` の SUB の効果音とぶつかる。
+ボイスは SUB 側の APU を使うので、`play_slot` の SUB の効果音とぶつかる。
 
 # FmrbMidi::ApuTransport#all_off
 
@@ -74070,7 +74684,7 @@ all_off() -> void
 
 auto_map(Hash usage) -> Array
 
-曲の使い方から声を割り当てる
+曲の使い方からボイスを割り当てる
 
 `SmfPlayer#channel_usage` の結果を渡す。channel 9 はノイズ、音符が
 多い上位 3 つが平均の高さの高い順に矩形波 1・2・三角波になる。
@@ -74088,7 +74702,7 @@ defer_voices(?Integer due_us, ?Integer owner) -> void
 同じ瞬間の音をひとまとめにし始める
 
 和音のように**同じ瞬間の複数のメッセージ**を送る前に呼び、送り終えたら
-`flush_voices`。間は声の状態だけが変わり、`flush_voices` が各声の最後の
+`flush_voices`。間はボイスの状態だけが変わり、`flush_voices` が各ボイスの最後の
 状態を 1 度だけ送る (和音の内側の音が順に鳴るのを防ぐ)。
 `due_us` (省略すると今) は `FmrbMidi.now_us` の時計の時刻で、その
 時刻に送る。**閉じ忘れると以後の音が鳴らない**ので、`FmrbMidi.tick` が
@@ -74116,7 +74730,7 @@ apu.flush_voices
 
 map_channel(Integer channel, untyped voice) -> Integer?
 
-channel を声に結びつける
+channel をボイスに結びつける
 
 voice は `:pulse1` `:pulse2` `:triangle` `:noise` か 0〜3、nil なら
 その channel は鳴らさない。channel は 0〜15 の整数で、そうでなければ
@@ -74144,7 +74758,7 @@ note_off(Integer channel, Integer note) -> Integer?
 
 音を止める
 
-声が割り当ててない channel や、今鳴っていない音なら nil。
+ボイスが割り当ててない channel や、今鳴っていない音なら nil。
 ```ruby
 apu.note_off(0, 60)
 ```
@@ -74155,15 +74769,15 @@ note_on(Integer channel, Integer note, Integer velocity) -> Integer?
 
 音を鳴らす
 
-`MIDI::Device#note_on` を通さない直接の形。channel に声が割り当てて
-なければ何もせず nil。同じ声に重ねると新しい音が鳴り、離すと
+`MIDI::Device#note_on` を通さない直接の形。channel にボイスが割り当てて
+なければ何もせず nil。同じボイスに重ねると新しい音が鳴り、離すと
 押さえたままの前の音へ戻る。
 ```ruby
 apu.note_on(0, 60, 100)
 ```
 # MIDI
 
-中身は `MIDI::Device` だけ。アプリは直接作らず、`FmrbMidi.device(self)` から受け取る。
+中身は `MIDI::Device`。アプリは直接作らず、`FmrbMidi.device(self)` から受け取る。
 # MIDI::Device#all_notes_off
 
 all_notes_off(?channel: Integer) -> void
@@ -74332,7 +74946,7 @@ send_clock() -> void
 
 拍を知らせる合図を送る
 
-外の機械と拍を合わせるとき、四分音符あたり 24 回送る。
+外の機器と拍を合わせるとき、四分音符あたり 24 回送る。
 ```ruby
 dev.send_clock
 ```
@@ -74447,10 +75061,10 @@ dev.volume(90, channel: 0)
 
 add(Hash table) -> void
 
-言葉の表を足す
+言語の表を足す
 
-アプリごとに自分の表を足す。**表にない印は消さない**ので、デスクトップの
-表と並んで残る。**同じ言葉の同じ印は、後から足した方に置きかわる**。
+アプリごとに自分の表を足す。**表にないキーは消さない**ので、デスクトップの
+表と並んで残る。**同じ言語の同じキーは、後から足した方に置きかわる**。
 ```ruby
 FmrbI18n.add(
   "en" => { save: "Save" },
@@ -74461,10 +75075,10 @@ FmrbI18n.add(
 
 forget() -> nil
 
-覚えた言葉を忘れる
+覚えた言語を忘れる
 
 次の `lang` が端末の設定を読み直す。別の端末へ移されたアプリは
-**土台が自分で呼ぶ**ので、ふつうのアプリは呼ばない。常に nil を返す。
+**基底クラスが呼ぶ**ので、ふつうのアプリは呼ばない。常に nil を返す。
 ```ruby
 FmrbI18n.forget
 ```
@@ -74489,9 +75103,9 @@ FmrbI18n.half_kana?(s, 0, s.bytesize)
 
 lang() -> String
 
-今の言葉 ("ja" か "en")
+今の言語 ("ja" か "en")
 
-アプリを別の端末へ移すと、着いた側の言葉になります。
+アプリを別の端末へ移すと、着いた側の言語になります。
 ```ruby
 if FmrbI18n.lang == "ja"
   draw_ja
@@ -74502,9 +75116,9 @@ end
 
 strings() -> Hash[String, Hash[untyped, String]]
 
-言葉の表そのもの
+言語の表そのもの
 
-言語 => 印 => 文 の Hash。`add` はここに書き込む。最初に聞かれたときに
+言語 => キー => 文 の Hash。`add` はここに書き込む。最初に聞かれたときに
 `{ "en" => {}, "ja" => {} }` として作られる。
 ```ruby
 FmrbI18n.strings["ja"][:save]
@@ -74514,9 +75128,9 @@ FmrbI18n.strings["ja"][:save]
 
 t(Symbol key) -> String
 
-印から今の言葉の文を引く
+キーから今の言語の文を引く
 
-印が表に無ければ印の名前がそのまま返る (落ちない)。
+キーが表に無ければキーの名前がそのまま返る (落ちない)。
 ```ruby
 @ui.set_text(:save, FmrbI18n.t(:save))
 ```
@@ -74550,7 +75164,7 @@ s = FmrbI18n.truncate_to(name, 120)
 # Log
 
 Log はクラスごと本体との境界に載る (%a{fmrb.boundary}、doc/app_boundary)。
-info などは包みで、隣に省略なしの _raw の形がある (mruby の包みは C で、
+info などはラッパーで、隣に省略なしの _raw の形がある (mruby のラッパーは C で、
 前に書いたタグを 1 つめに受ける形 `Log.info("TAG", msg)` も読む)。
 
 # Log.debug
@@ -74570,7 +75184,7 @@ debug_raw(String msg) -> void
 
 debug の省略なしの形
 
-細かい様子 (D) の 1 行を書く。包みは debug。
+細かい様子 (D) の 1 行を書く。ラッパーは debug。
 ```ruby
 Log.debug_raw("ready")
 ```
@@ -74592,7 +75206,7 @@ error_raw(String msg) -> void
 
 error の省略なしの形
 
-エラー (E) の 1 行を書く。包みは error。
+エラー (E) の 1 行を書く。ラッパーは error。
 ```ruby
 Log.error_raw("ready")
 ```
@@ -74614,7 +75228,7 @@ info_raw(String msg) -> void
 
 info の省略なしの形
 
-ふつうの知らせ (I) の 1 行を書く。包みは info。
+ふつうの知らせ (I) の 1 行を書く。ラッパーは info。
 ```ruby
 Log.info_raw("ready")
 ```
@@ -74636,7 +75250,7 @@ warn_raw(String msg) -> void
 
 warn の省略なしの形
 
-注意 (W) の 1 行を書く。包みは warn。
+注意 (W) の 1 行を書く。ラッパーは warn。
 ```ruby
 Log.warn_raw("ready")
 ```
@@ -74909,7 +75523,7 @@ FmrbColors.to_text(28)   #=> "0x1C" か名前
 ```
 # FmrbNet
 
-WiFi の接続は端末が受け持つので、アプリは**状態を見るだけ** (`connected?`・`ip_address`・
+WiFi の接続は端末が受け持つので、アプリは**状態を読む** (`connected?`・`ip_address`・
 `hostname`・`ssid`)。取得は `FmrbNet.request` で、**ブラウザ版でも同じ書き方**ができる。
 **Linux sim・ネイティブ版・ブラウザ版は、いつも「つながっている」(`127.0.0.1`・`localhost`)** と答える。
 ```ruby
@@ -74951,7 +75565,7 @@ FmrbNet.ip_address   #=> "0.0.0.0" など
 
 # FmrbNet.request
 
-request(String url) -> FmrbNet::Request
+request(String url) ?{ (String piece) -> untyped } -> FmrbNet::Request
 
 URL の取得を始める
 
@@ -74962,8 +75576,13 @@ URL の取得を始める
 動き続ける。**実機・Linux sim・ネイティブ版は `request` の中で取り終えるので、**
 **サーバが答えるまでアプリのタスクが止まる** (`done?` は最初から true)。Net::HTTP の GET だけで、
 失敗は例外でなく `error` に入る。
+
+**大きくなりうる本文はブロックで受ける**: 2xx の答えの本文が、届いた分ずつ渡る (`body` は nil の
+まま)。渡された文字列はブロックを出ると空になるので、要る分はその中で書き出す。false を返すと
+そこで止まる (失敗ではない)。途中で切れたら、届いた分を渡した後に `error` に理由が入る。
 ```ruby
 @req = FmrbNet.request("https://example.org/a")
+@req = FmrbNet.request("https://example.org/big") { |piece| @file.write(piece) }
 ```
 
 # FmrbNet.ssid
@@ -75079,7 +75698,7 @@ url() -> String
 ```
 # P5
 
-`@p5 = P5.new(@gfx)` で作る。FmrbGfx を包むだけなので、同じ絵に両方から描いてよい。
+`@p5 = P5.new(@gfx)` で作る。中で FmrbGfx を呼ぶラッパーなので、同じ絵に両方から描いてよい。
 `fill`・`stroke` で色を決めてから `rect`・`circle`・`line`・`text` などで形を描き、
 最後に `present` で出す。`background` で塗りつぶす。ふちだけにするなら `no_fill`。
 
@@ -75197,7 +75816,7 @@ curve(Integer x1, Integer y1, Integer x2, Integer y2, Integer x3, Integer y3, In
 
 点をつないだ曲線を描く
 
-**真ん中の 2 点の間だけ**が描かれる。両端は曲がり方を決めるだけ。
+**真ん中の 2 点の間だけ**が描かれる。両端の点は曲がり方を決める。
 ```ruby
 @p5.curve(0, 60, 10, 60,
           90, 60, 100, 60)
@@ -75297,7 +75916,7 @@ new(FmrbGfx gfx) -> P5
 
 p5 の書き方の道具を作る
 
-**FmrbGfx を包むだけ**なので、同じ絵に P5 と FmrbGfx の両方から
+中で FmrbGfx を呼ぶラッパーなので、同じ絵に P5 と FmrbGfx の両方から
 描いてよい。
 ```ruby
 @p5 = P5.new(@gfx)
@@ -75951,7 +76570,7 @@ new(FmrbGfx gfx) -> SpriteImage
 `transparent_color:` の色の画素が抜ける。**0 以外の色**は、Modern の
 ESP32・Linux 版・ブラウザ版では 3.5.3 より後のファームで効き、それまでは
 0 しか抜けない (sim と Retro は前から効く)。0 以外を使うアプリは
-.app.toml の `app_min_os` を 3.5.3 より後の版にする。
+.app.toml の `app_min_os` を 3.5.3 より後のバージョンにする。
 ```ruby
 img = SpriteImage.new(gfx,
       width: 16, height: 16,
@@ -75991,7 +76610,7 @@ set_transparent(Integer color, ?bool use) -> SpriteImage
 
 これから置く・押すとき color の画素が抜ける。use に false を渡すと
 全部の画素を描く。前に頼んだ描画は前の色のまま。0 以外の色が
-スプライトで効く版は `SpriteImage.new` の説明。
+スプライトで効くファームのバージョンは `SpriteImage.new` の説明。
 ```ruby
 img.set_transparent(0xE3)
 img.set_transparent(0, false)
@@ -76336,7 +76955,7 @@ new(FmrbGfx gfx) -> GfxBlock
 
 下書きを作る (ブロックに描き方を書く)
 
-描き方を一度きり組み立てて覚えさせ、あとは数を変えて描き直す。
+描き方を 1 回組み立てて覚えさせ、あとは数を変えて描き直す。
 毎回 Ruby から命令を送るより速い。
 
 **ブロックの外側のローカル変数は掴めない** (Spinel)。渡したい値は
@@ -76366,6 +76985,16 @@ system_conf に今の消音と音量を自分で書いた後に呼ぶ。待っ�
 FmrbSystem.audio_conf_saved
 ```
 
+# FmrbSystem.ble_auto_start?
+
+ble_auto_start?() -> bool
+
+起動時に Bluetooth をはじめる設定か
+
+```ruby
+FmrbSystem.ble_auto_start?
+```
+
 # FmrbSystem.ble_settings_left
 
 ble_settings_left() -> Integer
@@ -76393,7 +77022,7 @@ ble_start() -> bool
 
 Bluetooth をはじめる
 
-BLE を手で起動する。Retro 用。
+BLE を手で起動する。起動したあとに始められない機種では false。
 ```ruby
 ok = FmrbSystem.ble_start
 ```
@@ -76439,6 +77068,81 @@ Bluetooth を入れる・切る
 ```ruby
 FmrbSystem.bt_power(true)
 ```
+
+# FmrbSystem.c6_line
+
+c6_line() -> Integer
+
+合う C6 の最初の数字
+
+Modern だけ。1 か 2 。C6 が無ければ 0 。
+
+# FmrbSystem.c6_notice
+
+c6_notice() -> Integer
+
+C6 について知らせる状態
+
+デスクトップが使う。起動ごとに 1 回だけ c6_state の値を返し、あとは 0 。
+
+# FmrbSystem.c6_state
+
+c6_state() -> Integer
+
+無線チップ (C6) の状態
+
+Modern だけ。-1 C6 が無い、0 まだ分からない、1 使える、2 古い、3 新しい、
+4 バージョンが分からない、5 分からず WiFi もつながらない、6 応答なし。
+
+# FmrbSystem.c6_update_done
+
+c6_update_done() -> String
+
+直前に送った C6 のバージョン
+
+デスクトップが使う。更新の後の起動で 1 回だけ、送ったバージョンを返す。
+あとは "" 。
+
+# FmrbSystem.c6_update_file
+
+c6_update_file() -> String
+
+C6 の更新に使えるファイル
+
+デスクトップが使う。更新できるファイルのバージョン。無ければ "" 。
+
+# FmrbSystem.c6_update_start
+
+c6_update_start(String version) -> bool
+
+C6 の更新を始める
+
+デスクトップだけ。利用者が画面で「更新」を選んだときに呼ぶ。ほかの
+アプリからは何も起きず false 。
+
+# FmrbSystem.c6_update_status
+
+c6_update_status() -> String
+
+C6 の更新の進み具合
+
+デスクトップが使う。「状態 百分率 理由の番号」。
+
+# FmrbSystem.c6_version
+
+c6_version() -> String
+
+C6 のバージョン
+
+Modern だけ。分からないときは "" 。
+
+# FmrbSystem.camera_in_use?
+
+camera_in_use?() -> bool
+
+アプリがカメラを使用中か
+
+カメラの無い機種では、いつも false。
 
 # FmrbSystem.crt_set
 
@@ -76527,7 +77231,7 @@ FmrbSystem.linux_settings("wifi")
 
 notice_dismiss(Integer id) -> void
 
-PC の知らせを消す
+PC の通知を消す
 
 ```ruby
 FmrbSystem.notice_dismiss(id)
@@ -76537,7 +77241,7 @@ FmrbSystem.notice_dismiss(id)
 
 notices() -> String
 
-PC の知らせの一覧
+PC の通知の一覧
 
 1 行に 1 つ "id\t種類\tアプリ\t文\t本文"。無い端末では "" 。
 ```ruby
@@ -76549,12 +77253,12 @@ lines = text.split("\n")
 
 notices_gen() -> Integer
 
-PC の知らせが変わった回数
+PC の通知が変わった回数
 
-知らせの無い端末では -1。
+通知の無い端末では -1。
 ```ruby
 g = FmrbSystem.notices_gen
-# 知らせの無い端末では -1
+# 通知の無い端末では -1
 ```
 
 # FmrbSystem.power
@@ -76607,9 +77311,9 @@ FmrbSystem.rd_stream_state > 0
 
 reboot() -> void
 
-機械を再起動する
+端末を再起動する
 
-機械ごと再起動する。**戻ってこない**。端末専用。
+端末全体を再起動する。**戻ってこない**。端末専用。
 ```ruby
 FmrbSystem.reboot
 ```
@@ -76689,6 +77393,18 @@ set_audio_volume(Integer step) -> void
 FmrbSystem.set_audio_volume(5)
 ```
 
+# FmrbSystem.set_ble_auto_start
+
+set_ble_auto_start(bool on) -> bool
+
+Bluetooth の入・切
+
+すぐに効く機種では true。false の機種では何も変わらず、設定
+ファイルの値が次の起動から効く。設定ファイルには書かない。
+```ruby
+FmrbSystem.set_ble_auto_start(false)
+```
+
 # FmrbSystem.set_remote_access
 
 set_remote_access(bool on) -> void
@@ -76726,6 +77442,18 @@ FmrbSystem.set_wallclock(2026, 9, 1,
                          12, 0, 0)
 ```
 
+# FmrbSystem.set_wifi_power_save
+
+set_wifi_power_save(bool on) -> bool
+
+Wi-Fi の省電力の入・切
+
+切ると端末への通信がすぐ届き、電力は増える。設定ファイルには
+書かない (再起動で元に戻る)。
+```ruby
+FmrbSystem.set_wifi_power_save(false)
+```
+
 # FmrbSystem.settings_page
 
 settings_page() -> Integer
@@ -76743,7 +77471,7 @@ page = n & 3
 
 wifi_connect(String ssid, String password) -> bool
 
-Wi-Fi の網につなぐ
+Wi-Fi ネットワークにつなぐ
 
 ```ruby
 FmrbSystem.wifi_connect("home",
@@ -76754,7 +77482,7 @@ FmrbSystem.wifi_connect("home",
 
 wifi_disconnect() -> bool
 
-Wi-Fi の網から離れる
+Wi-Fi ネットワークから切断する
 
 ```ruby
 FmrbSystem.wifi_disconnect
@@ -76764,7 +77492,7 @@ FmrbSystem.wifi_disconnect
 
 wifi_forget(String ssid) -> bool
 
-覚えた Wi-Fi の網を忘れる
+保存した Wi-Fi ネットワークを消す
 
 ```ruby
 FmrbSystem.wifi_forget("home")
@@ -76774,12 +77502,22 @@ FmrbSystem.wifi_forget("home")
 
 wifi_networks(bool scan) -> String
 
-Wi-Fi の網の一覧
+Wi-Fi ネットワークの一覧
 
-Wi-Fi の画面の文。Family mruby が網を選ばない所 (sim・ブラウザ版) では
+Wi-Fi の画面の文。Family mruby がネットワークを選ばない所 (sim・ブラウザ版) では
 "" 。true を渡すと探し直しも頼む。
 ```ruby
 FmrbSystem.wifi_networks(true)
+```
+
+# FmrbSystem.wifi_power_save?
+
+wifi_power_save?() -> bool
+
+Wi-Fi の省電力が入か
+
+```ruby
+FmrbSystem.wifi_power_save?
 ```
 
 # FmrbSystem.wl_close
@@ -76810,19 +77548,19 @@ key = FmrbSystem.wl_key
 
 wl_window() -> (String | bool | nil)
 
-代役の Linux の Window の題
+代役の Linux の Window のタイトル
 
-Linux の Window があれば題、閉じたら false、代役でなければ nil。
+Linux の Window があればタイトル、閉じたら false、代役でなければ nil。
 ネイティブ版にだけある。
 ```ruby
 st = FmrbSystem.wl_window
-# 題。閉じたら false、
+# タイトル。閉じたら false、
 # 代役でなければ nil
 ```
 # FmrbAsterism::TableClient
 
 ゲームホスト (アプリ名 "games") が持つ卓の一覧を探し、卓に入り (join)、
-見え (view) を取り、卓を出る (leave)。つなぎ直しは中の Link が行い、ホストが
+ビュー (view) を取り、卓を出る (leave)。つなぎ直しは中の Link が行い、ホストが
 ネットワークから消えて戻る場合も扱う。
 
 **使い方**: on_create で作り、on_update で毎回 `update` が true の間に
@@ -76834,19 +77572,19 @@ on_destroy で `close`。
 - `table_state(path, state)` 卓の状態 (Hash) の put が来た。一覧が覚える値を返す (tables[path])
 - `table_joined(reply)` join に token が返った (token は設定済み。続けて view を取りに行く)
 - `table_refused(why)` join が断られた (why はホストの言葉)・答えが無い (why が nil)。table は nil に戻る
-- `table_view(view)` 見え (Hash) が届いた
+- `table_view(view)` ビュー (Hash) が届いた
 無くてよい (持っていれば呼ぶ):
 - `table_link_up(link)` つながるたび (購読と on_join / on_leave は設定済み)
 - `table_link_down(link)` つなぎそこなった・切れた
 - `table_watch` つながっている間の update ごと (状態を読む前)
 - `tables_changed(added)` 卓が一覧に増えた (true)・ホストの卓が消えた (false)
 - `table_host_gone` 入っている卓のホストが去った
-- `table_host_back` そのホストが戻った (見えはまた取る)
-- `table_view_failed` 見えに答えが無かった
+- `table_host_back` そのホストが戻った (ビューはまた取る)
+- `table_view_failed` ビューに答えが無かった
 - `table_dropped` ホストが自分を知らなくなった。無いと leave する
-- `table_ask_view(px, token)` 見えの問い合わせを自分で出す (px は卓の async プロキシ)。Future を返す
+- `table_ask_view(px, token)` ビューの問い合わせを自分で出す (px は卓の async プロキシ)。Future を返す
 **卓から出る・忘れるとき、入る答えを待っていると、その答えは捨てられる**
-(次の join はすぐ出る)。見えの答えは、エラーでも「ホストはいる」の印になる。
+(次の join はすぐ出る)。ビューの答えは、エラーでも「ホストはいる」の印になる。
 
 ```ruby
 def on_create
@@ -76868,7 +77606,7 @@ end
 
 ask_view() -> void
 
-見えを今取りに行く
+ビューを今取りに行く
 
 前の問い合わせが済んでいない・卓に入っていない (token が nil) と何も
 しない。問い合わせが出せなければ黙ってやめる。アプリに
@@ -76945,9 +77683,9 @@ show("host gone") if @tc.host_gone?
 
 host_gone_view_ms() -> Integer
 
-ホストが去っている間の見えの間隔 (ms)
+ホストが不在の間のビューの間隔 (ms)
 
-ホストが戻ったと知らせが来なくても、この間隔で見えを取りに行って確かめる。
+ホストが戻ったと知らせが来なくても、この間隔でビューを取りに行って確認する。
 ```ruby
 @tc.host_gone_view_ms = 10000
 ```
@@ -76956,7 +77694,7 @@ host_gone_view_ms() -> Integer
 
 host_gone_view_ms=(Integer ms) -> Integer
 
-去ったホストへの見えの間隔を決める (ms)
+去ったホストへのビューの間隔を決める (ms)
 
 値は読み書きのどちらでも同じ単位。
 ```ruby
@@ -77081,9 +77819,9 @@ proxy(?String path) -> Asterism::Proxy
 
 卓の相手に呼び出す入口
 
-`proxy` は入っている卓、`proxy(path)` は別の道。呼び出しの待ち時間は
+`proxy` は入っている卓、`proxy(path)` は別のパス。呼び出しの待ち時間は
 call_timeout。待たずに呼ぶなら `proxy.async`。つながっていないと
-Asterism::Disconnected、道が無い (卓に入っていない) と ArgumentError。
+Asterism::Disconnected、パスが無い (卓に入っていない) と ArgumentError。
 ```ruby
 f = @tc.proxy.async.play(@tc.token, 3)
 ```
@@ -77102,7 +77840,7 @@ dim if @tc.reconnecting?
 
 refresh_view() -> void
 
-見えを取り直す
+ビューを取り直す
 
 ゲーム自分の呼び出し (手を打つなど) の答えが届いたあとに呼ぶ。
 ```ruby
@@ -77155,7 +77893,7 @@ rescan_step_ms=(Integer ms) -> Integer
 
 table() -> String?
 
-入っている (入ろうとしている) 卓の道
+入っている (入ろうとしている) 卓のパス
 
 join した時点から決まり、leave・forget・断られた・答えが無いと nil に戻る。
 ```ruby
@@ -77166,7 +77904,7 @@ return unless @tc.table
 
 table_list() -> Array[String]
 
-卓の道の一覧 (並べ替え済み)
+卓のパスの一覧 (並べ替え済み)
 
 ホストが去ると、その卓は消える。
 ```ruby
@@ -77177,9 +77915,9 @@ table_list() -> Array[String]
 
 tables() -> Hash
 
-卓の一覧 (道 => 持っている値)
+卓の一覧 (パス => 持っている値)
 
-table_state が返した値 (まだ来ていなければ blank のコピー)。道は
+table_state が返した値 (まだ来ていなければ blank のコピー)。パスは
 "<ホスト>/games/<卓>"。
 ```ruby
 st = @tc.tables[@tc.table]
@@ -77191,7 +77929,7 @@ token() -> String?
 
 卓での自分の印
 
-ホストが join の答えで渡す。見えや手のたびにこれを渡す。
+ホストが join の答えで渡す。ビューや手のたびにこれを渡す。
 ```ruby
 px.play(@tc.token, 3)
 ```
@@ -77215,9 +77953,9 @@ end
 
 update_view(?Integer now) -> void
 
-見えを集めて、時が来たら取りに行く
+ビューを集めて、時が来たら取りに行く
 
-ゲーム自分の答えを集めたあとに呼ぶ。届いた見えを `table_view` に渡し、
+ゲーム自分の答えを集めたあとに呼ぶ。届いたビューを `table_view` に渡し、
 入っていて前の問い合わせが無く時が来ていれば、新しく問い合わせる。
 卓に入っていなければ何もしない。`now` (省略すると今の ms) は
 テスト用。
@@ -77229,7 +77967,7 @@ update_view(?Integer now) -> void
 
 view_every_ms() -> Integer
 
-見えを取り直す間隔 (ms)
+ビューを取り直す間隔 (ms)
 
 取り直しはホストに「まだいる」と知らせることにもなる。
 ```ruby
@@ -77240,7 +77978,7 @@ view_every_ms() -> Integer
 
 view_every_ms=(Integer ms) -> Integer
 
-見えを取り直す間隔を決める (ms)
+ビューを取り直す間隔を決める (ms)
 
 値は読み書きのどちらでも同じ単位。
 ```ruby
@@ -77251,9 +77989,9 @@ view_every_ms=(Integer ms) -> Integer
 
 view_min_ms() -> Integer
 
-見えを取る最短の間隔 (ms)
+ビューを取る最短の間隔 (ms)
 
-版が上がっても、前に取ってからこの時間が経つまでは待つ。
+バージョンが上がっても、前に取ってからこの時間が経つまでは待つ。
 ```ruby
 @tc.view_min_ms = 1000
 ```
@@ -77262,7 +78000,7 @@ view_min_ms() -> Integer
 
 view_min_ms=(Integer ms) -> Integer
 
-見えの最短の間隔を決める (ms)
+ビューの最短の間隔を決める (ms)
 
 値は読み書きのどちらでも同じ単位。
 ```ruby
@@ -77273,7 +78011,7 @@ view_min_ms=(Integer ms) -> Integer
 
 view_v() -> Integer
 
-取れた見えの版
+取れたビューのバージョン
 
 ```ruby
 v = @tc.view_v
@@ -77283,9 +78021,9 @@ v = @tc.view_v
 
 want_v() -> Integer
 
-知らされた卓の版
+知らされた卓のバージョン
 
-これが view_v より大きいと、見えを取り直す時になる。
+これが view_v より大きいと、ビューを取り直す。
 ```ruby
 stale = @tc.want_v > @tc.view_v
 ```
@@ -77814,9 +78552,9 @@ draw_picture
 
 focus(Symbol id) -> void
 
-焦点を当てる
+フォーカスを当てる
 
-nil を渡すと焦点を外します。文字入力欄とタブ以外を渡した場合も外れます。
+nil を渡すとフォーカスを外します。文字入力欄とタブ以外を渡した場合も外れます。
 ```ruby
 @ui.focus(:name)
 @ui.focus(nil)
@@ -77826,7 +78564,7 @@ nil を渡すと焦点を外します。文字入力欄とタブ以外を渡し�
 
 focused() -> Symbol?
 
-焦点のある部品の名前
+フォーカスのある部品の名前
 
 ```ruby
 return if @ui.focused == :name
@@ -77943,6 +78681,22 @@ Enum が今見せている文字列です。添字は value で読みます。
 name = @ui.option_text(:mode)
 ```
 
+# FmrbUI#paint
+
+paint() -> bool
+
+部品を描くだけで、画面には出さない
+
+flush と同じく変わった部品だけを描きますが、present は呼びません。
+何か描いたら true。部品のあとに自分の絵も描いてから、まとめて
+1 回で画面に出したいときに使います。最後に自分で present を呼びます。
+```ruby
+clear_user_area
+@ui.paint
+draw_picture
+@gfx.present
+```
+
 # FmrbUI#scrollbar
 
 scrollbar(Symbol id, Integer x, Integer y, Integer w, Integer h, Integer total, Integer visible, ?Integer scroll) -> FmrbUI::Scrollbar
@@ -77957,7 +78711,7 @@ x, y, w, h は**バーそのもの**の矩形で、動かす一覧のもので�
 ホイールには応えません (`wheel_rows` で自分で受ける)。
 
 **押した瞬間に** handle が id を返し (離したときではない)、押し続けても
-返るのは最初の 1 回だけです。1 回で 1 つ動き、端で押したときは返りません。
+返るのは最初の 1 回です。1 回で 1 つ動き、端で押したときは返りません。
 押している間の向きは `direction` で読み、繰り返しはアプリがします。
 全部が見えている (total が visible 以下の) 間は何も描かず、
 **クリックも後ろの一覧へ通ります**。作るのは on_create が前提です (作る
@@ -78078,8 +78832,8 @@ labels の 1 つにタブ 1 つを x から左詰めで並べ、下の線を w �
 中身とつながります。タブの幅は文字に合わせます (最小幅あり。文字は切らない
 ので短く)。`selected:` (省略すると 0) は最初に選ぶ添字です。
 **選びが変わったときだけ** handle が id を返し、`value` が添字です。
-クリックで選び (離したとき)、クリックしたあとは焦点を持ち、左右のキーで
-隣へ移ります (端で止まり、巡回しません)。`focus` で焦点を渡すこともできます。
+クリックで選び (離したとき)、クリックしたあとはフォーカスを持ち、左右のキーで
+隣へ移ります (端で止まり、巡回しません)。`focus` でフォーカスを渡すこともできます。
 描くのはタブの所と下の線だけで、最後のタブより右 (線の上) はアプリの物
 です。小さな部品 (再読み込みの印など) を置けて、そこへのクリックも
 アプリに届きます。初めて使うときに読み込むので、使わないアプリの VM は
@@ -78096,11 +78850,11 @@ text_field(Symbol id, Integer x, Integer y, Integer w, Integer h, ?String text, 
 
 1 行の文字入力欄を置く
 
-クリックで焦点が移り、焦点のある欄にキーが入ります。Enter で handle が
-id を返し (確定)、Esc で焦点が外れます。日本語 (かな・漢字の確定) も
+クリックでフォーカスが移り、フォーカスのある欄にキーが入ります。Enter で handle が
+id を返し (確定)、Esc でフォーカスが外れます。日本語 (かな・漢字の確定) も
 入ります。max は半角の桁で数えます (全角の字は 2 桁)。
 カーソルは点滅しません (点滅は毎フレーム描くことになるため)。
-矢印キーによる欄内の移動はありません。追加と後退 (1 字ずつ) だけです。
+矢印キーによる欄内の移動はありません。末尾に足すか、末尾から 1 字ずつ消します。
 
 ```ruby
 @ui.text_field(:name, 40, 100, 120, 10, "song", max: 24)
@@ -78368,7 +79122,7 @@ s = field.field_text
 
 focused?() -> bool
 
-焦点があるか
+フォーカスがあるか
 
 ```ruby
 draw_caret if field.focused?
@@ -78503,7 +79257,7 @@ n = stepper.value
 ```
 # FmrbUI::Scrollbar
 
-一覧のことは何も知らず、全部の数・見える数・今の位置の 3 つの整数だけで
+全部の数・見える数・今の位置の 3 つの整数で
 動きます。位置を持つのはアプリで、バーは写しです。`FmrbUI#scrollbar` で
 作り、値の出し入れは `FmrbUI#set_value` / `set_range` でもできます。
 
@@ -78664,7 +79418,7 @@ new() -> FmrbUI::HitAreas
 ```
 # GC
 
-ふつうのアプリは触らなくてよい。拍を守るアプリ (演奏・アニメ) が、回収の止まる時間を
+ふつうのアプリは触らなくてよい。一定の間隔で動くアプリ (演奏・アニメ) が、回収の止まる時間を
 避けるために使う。まとめて切り替えるなら `FmrbApp#idle_gc=` (中で `scheduler_driven`・
 `debt_limit`・`step_limit`・`malloc_threshold` を合わせて設定する) を使う。
 ```ruby
@@ -78772,7 +79526,7 @@ GC.interval_ratio = 150
 
 malloc_threshold() -> Integer
 
-回収を始めるバイト増加の線
+回収を始めるバイト増加のしきい値
 
 0 は使わない。
 ```ruby
@@ -78783,7 +79537,7 @@ n = GC.malloc_threshold
 
 malloc_threshold=(Integer bytes) -> Integer
 
-回収を始めるバイト増加の線を決める
+回収を始めるバイト増加のしきい値を決める
 
 確保したバイトがこれだけ増えたら 1 回分の回収を進める。文字列や配列の中身のように、
 **オブジェクトの数に出ない大きな確保**を拾う。0 で使わない。**負は ArgumentError**
@@ -78848,13 +79602,13 @@ stat() -> Hash[Symbol, untyped]
 回収の状態の数を返す
 
 キーは Symbol。**どのビルドにもあるキー**: `:live` (生きているオブジェクトの数)・
-`:debt` (回収が遅れている分のオブジェクト数)・`:state` (回収の段。0 = 待ち、1 = 印を付ける、
-2 = 掃く)・`:generational` (世代別か)・`:full` (全体の回収か)・`:step_limit`・
+`:debt` (回収が遅れている分のオブジェクト数)・`:state` (回収の段。0 = 待ち、1 = マーク、
+2 = スイープ)・`:generational` (世代別か)・`:full` (全体の回収か)・`:step_limit`・
 `:malloc_increase`・`:malloc_threshold` (どちらもバイト)・`:symbol_count`・
 `:dynamic_symbol_count`。
 
 **計測用のビルドにだけあるキー**: `:total`・`:minor`・`:major` (回収の回数。`MRB_GC_STATS`)、
-`:prof_` で始まる停止時間の統計 (`FMRB_GC_PROFILE=1` で作った版だけ)。ふつうのビルドでは
+`:prof_` で始まる停止時間の統計 (`FMRB_GC_PROFILE=1` で作ったビルドだけ)。ふつうのビルドでは
 無いので、読むときは `GC.stat[:total] || 0` のように nil を考える。
 ```ruby
 live = GC.stat[:live] || 0
@@ -78890,7 +79644,7 @@ step_limit=(Integer limit) -> Integer
 1 段の仕事の上限を決める
 
 0 は上限なし。**負は ArgumentError** ("step_limit must be non-negative")。渡した値を返す。
-**途中で止められない 1 段の長さの上限**になるので、拍を守りたいアプリが小さくする
+**途中で止められない 1 段の長さの上限**になるので、一定の間隔で動くアプリが小さくする
 (`FmrbApp#idle_gc=` は 512 にする)。
 ```ruby
 GC.step_limit = 512
@@ -79001,7 +79755,7 @@ open_drain_at(Integer pin) -> Integer
 
 ピン番号でオープンドレインにする (何もしない)
 
-この端末のつなぎは何もせず、戻り値は 0。出力と同じく台帳に照らす (断られると IOError)。
+この端末の実装は何もせず、戻り値は 0。出力と同じく台帳に照らす (断られると IOError)。
 ```ruby
 GPIO.open_drain_at(7)
 ```
@@ -79080,7 +79834,7 @@ set_function_at(Integer pin, Integer function) -> Integer
 
 ピン番号で代替機能にする (何もしない)
 
-この端末のつなぎは何もせず、戻り値は 0。出力と同じく台帳に照らす (断られると IOError)。
+この端末の実装は何もせず、戻り値は 0。出力と同じく台帳に照らす (断られると IOError)。
 ```ruby
 GPIO.set_function_at(7, 1)
 ```
@@ -79139,8 +79893,8 @@ GPIO::Error.peripheral_error(-1, "uart")
 ```
 # Hash
 
-`Enumerable` を取り込む。`[]` で無い印を読むと nil (例外にならない)。無いときの値を
-決めるなら `fetch(key, 既定値)` か `Hash.new(既定値)`。String の印と Symbol の印は別物。
+`Enumerable` を取り込む。`[]` で無いキーを読むと nil (例外にならない)。無いときの値を
+決めるなら `fetch(key, 既定値)` か `Hash.new(既定値)`。String のキーと Symbol のキーは別物。
 
 # Hash#assoc
 
@@ -79240,7 +79994,7 @@ each() { (untyped key, untyped value) -> untyped } -> self
 
 キーと値の組ごとにブロックを実行する
 
-**ブロックは印と値の 2 つ**を受け取る。
+**ブロックはキーと値の 2 つ**を受け取る。
 ```ruby
 h.each do |k, v|
   puts k.to_s + "=" + v.to_s
@@ -79306,7 +80060,7 @@ has_key?(untyped key) -> bool
 
 そのキーがあるかどうか
 
-**値が nil の印**と、印が無いのを見分けるときに使う。
+**値が nil のキー**と、キーが無いのを見分けるときに使う。
 ```ruby
 if h.has_key?(:name)
 ```
@@ -79356,9 +80110,9 @@ invert() -> Hash[untyped, untyped]
 
 key(untyped value) -> (untyped | nil)
 
-値から印を逆に引く
+値からキーを逆に引く
 
-値から印を逆に引く。無ければ nil。
+値からキーを逆に引く。無ければ nil。
 ```ruby
 k = h.key(v)
 ```
@@ -79411,7 +80165,7 @@ merge(Hash other) -> self
 
 他のハッシュと合わせた新しいハッシュを返す
 
-**同じ印は相手が勝つ**。設定の上書きに使う。
+**同じキーは相手の値になる**。設定の上書きに使う。
 ```ruby
 conf = defaults.merge(user)
 ```
@@ -79435,9 +80189,9 @@ new(?untyped default) ?{ (Hash[untyped, untyped] hash, untyped key) -> untyped }
 
 空の Hash を作る
 
-既定値を渡すと、無い印を読んだときにそれが返る (数え上げに便利)。
-ブロックを渡すと、無い印のたびに `{ |h, k| ... }` の値が返る。
-**既定値は 1 つを使い回す**ので、配列や文字列を渡すと全部の印で
+既定値を渡すと、無いキーを読んだときにそれが返る (数え上げに使う)。
+ブロックを渡すと、無いキーのたびに `{ |h, k| ... }` の値が返る。
+**既定値は 1 つを使い回す**ので、配列や文字列を渡すと全部のキーで
 同じ物になる。そのときはブロックで作る。
 ```ruby
 count = Hash.new(0)
@@ -79451,7 +80205,7 @@ lists = Hash.new { |h, k| h[k] = [] }
 
 そのキーの値を返す
 
-**無い印は nil**。落ちない。
+**無いキーは nil**。落ちない。
 ```ruby
 h[:name]
 h["name"]
@@ -79463,7 +80217,7 @@ h["name"]
 
 そのキーに値を入れる
 
-**印は文字列と Symbol で別物**。混ぜると引けなくなる。
+**キーは文字列と Symbol で別物**。混ぜると引けなくなる。
 ```ruby
 h[:name] = "a"
 ```
@@ -79653,7 +80407,7 @@ h.values.each { |v| p v }
 ```
 # I2C
 
-`I2C.new` で線を開き、`write` と `read` でバイトを送り受ける。7 ビットのアドレスで話す。
+`I2C.new` でバスを開き、`write` と `read` でバイトを送り受ける。7 ビットのアドレスで話す。
 **ユニットは `:ESP32_I2C0` と `:ESP32_I2C1` だけ**。ピンは `FmrbHw::PIN_I2C1_SDA`・`PIN_I2C1_SCL`
 を使う。**失敗はすべて IOError**。
 ```ruby
@@ -79666,7 +80420,7 @@ i2c = I2C.new(unit: :ESP32_I2C1,
 
 close() -> nil
 
-線を手放す
+バスを手放す
 
 持っていたピンとユニットの所有を手放す (**バスそのものは閉じず残る**ので、同じアプリでも
 別のアプリでも、続けて `I2C.new` で開き直せる)。nil を返し、失敗しても例外にしない。
@@ -79678,7 +80432,7 @@ i2c.close
 
 new(unit: Symbol | String, ?frequency: Integer, ?sda_pin: Integer, ?scl_pin: Integer, ?timeout: Integer) -> I2C
 
-I2C の線を開く
+I2C のバスを開く
 
 `unit:` は必須 (`:ESP32_I2C0` か `:ESP32_I2C1`。文字列でもよい)。`frequency:` (省略すると 100000 Hz)、
 `sda_pin:`・`scl_pin:` (省略すると -1)、`timeout:` (省略すると 500。以後の `read`・`write` の
@@ -79688,7 +80442,7 @@ I2C の線を開く
 知らないユニット名は "Invalid I2C unit: 名前"、**すでに別のアプリが持っている**は
 "I2C unit 名前 is in use by another app"、**画面を持つ機種で I2C1 に別のピンを渡した**は
 "I2C unit 名前 is fixed to other pins on this board (not SDA n / SCL n)"、画面の準備前は
-"I2C unit 名前 is not ready yet"、そのピンで線を始められなかったは
+"I2C unit 名前 is not ready yet"、そのピンでバスを始められなかったは
 "I2C unit 名前 did not start on SDA n / SCL n"。画面を持つ機種 (Tab5・NARYA v4・AtomS3R) の
 I2C1 は本体の配線に固定で、`FmrbHw::PIN_I2C1_SDA`・`PIN_I2C1_SCL` 以外は断られる。
 `frequency:` は開くときには調べない。ピンの台帳 (`FmrbHw.pin_status`) も見ない。
@@ -79974,7 +80728,7 @@ n + 1
 
 ビットごとの論理積を求める
 
-ビットの and。旗を調べるのに使う。
+ビットの and。フラグを調べるのに使う。
 ```ruby
 if flags & 0x04 != 0
 ```
@@ -80048,7 +80802,7 @@ if n > 0
 
 ビットを反転する
 
-**ビットをぜんぶ反転**する。旗を下ろすのに使う。
+**ビットをぜんぶ反転**する。フラグを下ろすのに使う。
 ```ruby
 flags = flags & ~0x04
 ```
@@ -80102,7 +80856,7 @@ n * 1.5  # Float
 
 ビットごとの論理和を求める
 
-ビットの or。旗を立てるのに使う。
+ビットの or。フラグを立てるのに使う。
 ```ruby
 flags = flags | 0x04
 ```
@@ -80123,7 +80877,7 @@ flags = flags | 0x04
 
 ビットを左にずらす
 
-**左にずらす** = 2 のべき乗を掛ける。旗を作るのに使う。
+**左にずらす** = 2 のべき乗を掛ける。フラグを作るのに使う。
 ```ruby
 1 << 3  #=> 8
 ```
@@ -80609,7 +81363,7 @@ broadcast_message(Integer msg_type, String data, ?Integer timeout_ms) -> Integer
 
 全部の待ち行列に送る
 
-登録されている**全部の行列**に同じ伝言を入れ、入った数を返す。行列が
+登録されている**全部の行列**に同じメッセージを入れ、入った数を返す。行列が
 満杯なら 1 つにつき `timeout_ms` (省略すると 10) まで待つ。data は
 64 バイトまで (超えると ArgumentError)。
 ```ruby
@@ -80772,7 +81526,7 @@ rand(?Integer | Float | Range max) -> (Integer | Float)
 CRuby と同じ (`Random.rand` と同じ並びから引く)。**max を省くか 0 なら 0 以上 1 未満の
 Float**。整数の max なら **0 以上 max 未満**の整数 (負の max は絶対値、Float の max は
 整数に切り捨てる)。範囲なら範囲の中の数 (`rand(1..6)`)。`srand` で種を与えると、同じ並びを
-作り直せる。並びは端末の語の幅 (ESP32・ブラウザ版の 32 ビットと sim・ネイティブ版の 64
+作り直せる。並びは端末の語長 (ESP32・ブラウザ版の 32 ビットと sim・ネイティブ版の 64
 ビット) で違う。
 ```ruby
 x = rand(10)    #=> 0..9
@@ -80864,7 +81618,7 @@ yield(*untyped arguments) -> untyped
 渡されたブロックを呼ぶ
 
 渡されたブロックを呼ぶ。**無いのに呼ぶと落ちる**ので `block_given?` で
-確かめる。
+確認する。
 ```ruby
 yield(v) if block_given?
 ```
@@ -80919,7 +81673,7 @@ CPU を回して待つ (ms)
 
 ms が負だと ArgumentError。戻り値は渡した ms。
 
-**ESP32 では他の仕事を止めて CPU を回す** (`ets_delay_us(1000 * ms)`)。長い待ちには
+**ESP32 では他のタスクを止めて CPU を回す** (`ets_delay_us(1000 * ms)`)。長い待ちには
 使わず、`delay_ms` か `sleep_ms` を使う。Linux・ネイティブ版は `nanosleep` を 1 回呼ぶだけで、
 CPU は回さず、シグナルで割り込まれると**短く切り上がる**ことがある。
 ```ruby
@@ -81017,7 +81771,7 @@ poll_signal() -> (Symbol | nil)
 
 受け取った Ctrl-C を Symbol で返す
 
-`check_signal` の例外を出さない版。Ctrl-C なら `:INT`、Ctrl-Z なら `:TSTP`、何も無ければ nil。
+`check_signal` の例外を出さない形。Ctrl-C なら `:INT`、Ctrl-Z なら `:TSTP`、何も無ければ nil。
 ```ruby
 case Machine.poll_signal
 when :INT then stop
@@ -81040,7 +81794,7 @@ Machine.pop_signal_self_manage #=> true
 
 posix?() -> bool
 
-Linux 系 (POSIX) の版か
+Linux 系 (POSIX) のビルドか
 
 **Linux・ネイティブ版・ブラウザ版で true、ESP32 の実機で false**
 (`RUBY_PLATFORM` が "ESP32" でなければ true)。実機にしか無い呼び出し
@@ -81057,8 +81811,8 @@ read_memory(Integer address, Integer size) -> String
 
 生のアドレスからバイトを読む
 
-address 番地から size バイトを新しい文字列 (バイナリ) にして返す。**番地は確かめない**ので、
-読めない番地を渡すと本体ごと落ちる。デバッグ用。
+address のアドレスから size バイトを新しい文字列 (バイナリ) にして返す。**アドレスは検査しない**ので、
+読めないアドレスを渡すと本体ごと落ちる。デバッグ用。
 ```ruby
 s = Machine.read_memory(addr, 16)
 ```
@@ -81106,7 +81860,7 @@ Machine.signal_self_manage  #=> true
 
 sleep(Integer sec) -> Integer
 
-秒単位で眠る (軽いスリープ)
+秒単位で眠る (ライトスリープ)
 
 sec は秒で、**2 以上 86399 以下**。負や 86400 以上は ArgumentError。**2 未満は眠らず**、
 警告 ("Cannot sleep less than 2 sec") を出して戻る。眠る前にも警告を出す。戻り値は渡した sec。
@@ -81146,7 +81900,7 @@ tud_task() -> nil
 
 USB デバイスの処理を 1 回回す
 
-**この版では中身が空** (ESP32・Linux とも何もせず nil)。
+**このビルドでは中身が空** (ESP32・Linux とも何もせず nil)。
 ```ruby
 Machine.tud_task  #=> nil
 ```
@@ -81193,7 +81947,7 @@ dt = Machine.uptime_us - t
 
 wifi_available?() -> bool
 
-Wi-Fi を使える版か
+Wi-Fi を使えるビルドか
 
 `Network::WiFi` が定義されていれば true。
 **Family mruby にはこの定義が見つからず、今は常に false** (Wi-Fi の状態は `FmrbApp` と `FmrbNet` で調べる)。
@@ -81540,6 +82294,95 @@ bin 型はバイナリ印の付いた String で戻る。
 ```ruby
 v = MessagePack.unpack(bin)
 ```
+# NativeLib
+
+PC で機械語にした C のライブラリ (`.fnl`) を、ファームを変えずに開いて呼ぶ。
+ふつうは gem の Ruby の中で使う (例: `quirc`)。作り方は
+tools/native_lib/fnl.rb、C の書き方は sdk/c/fmrb_nlib.h。
+
+コードは同じライブラリを開いたアプリの間で 1 つ。ライブラリが確保する
+メモリは、開いたアプリのプールから出て、`close` かアプリの終わりで返る。
+
+**機械語なので、信頼できるファイルだけを置く**。まちがったライブラリは
+端末ごと止めうる。ブラウザ版では使えない (`NativeLib::LoadError`)。
+```ruby
+lib = NativeLib.open(
+  "/home/lib/ruby/gems/x-1/native")
+lib.call(:add, 1, 2)
+lib.close
+```
+
+# NativeLib#call
+
+call(Symbol name, *untyped args) -> untyped
+
+ライブラリの関数を呼ぶ
+
+引数は 8 個まで。何を取り何を返すかは関数が決める (Integer・Float・
+String・nil、ライブラリの物を指す番号)。数がちがう・無い関数は
+ArgumentError、型がちがうと TypeError、ライブラリの失敗は
+`NativeLib::Error`。終わるまでこのアプリは止まる。
+```ruby
+lib.call(:add, 40, 2)  # => 42
+```
+
+# NativeLib#close
+
+close() -> nil
+
+閉じて、使ったメモリを返す
+
+閉じなくても、使わなくなれば GC が、アプリが終われば OS が片付ける。
+2 回呼んでもよい。
+```ruby
+lib.close
+```
+
+# NativeLib.cpu
+
+cpu() -> String?
+
+この端末の CPU の名前
+
+開くファイルの名前 (`esp32p4` など)。機械語を実行できないブラウザ版は nil。
+```ruby
+NativeLib.cpu  # => "esp32p4"
+```
+
+# NativeLib.open
+
+open(String dir) -> NativeLib
+
+この端末用のファイルを開く
+
+中の `esp32p4.fnl`・`esp32s3.fnl`・`x86_64.fnl` から CPU に合う物を選ぶ。
+開けなければ `NativeLib::LoadError`。
+```ruby
+dir = File.dirname(__dir__)
+lib = NativeLib.open("#{dir}/native")
+```
+# NativeLib::LoadError
+
+理由は `message` にある: ファイルが無い・別の CPU や別のバージョンの物・壊れて
+いる・PSRAM が足りない・このビルドでは使えない・movable のアプリ。
+```ruby
+begin
+  NativeLib.open(dir)
+rescue NativeLib::LoadError => e
+  puts e.message
+end
+```
+# NativeLib::Error
+
+`message` はライブラリの文 (メモリ不足の "no memory" など)。閉じた後の
+`call` と、スタックが足りないときもこれになる。
+```ruby
+begin
+  lib.call(:decode, gray, 320, 240)
+rescue NativeLib::Error => e
+  puts e.message
+end
+```
 # NilClass
 
 偽として扱われる。`nil?` で調べる。`to_i` は 0、`to_f` は 0.0、`to_s` は空文字列、
@@ -81711,7 +82554,7 @@ f[3]  #=> 6
 # Random
 
 `Random.new(seed)` で種を固定すると、同じ並びを作り直せる (ゲームの面の再現・試験)。
-並びは端末の語の幅で違う (ESP32・ブラウザ版の 32 ビットと sim・ネイティブ版の 64 ビット)。
+並びは端末の語長で違う (ESP32・ブラウザ版の 32 ビットと sim・ネイティブ版の 64 ビット)。
 `Random.new_seed` と `Random::DEFAULT` は無い。
 ```ruby
 r = Random.new(42)
@@ -82729,7 +83572,7 @@ end
 
 文字列を指定の回数くり返す
 
-**区切り線や埋め草を作る**のに使う。0 を渡すと空になる。
+区切り線や桁そろえの埋め文字を作るのに使う。0 を渡すと空になる。
 ```ruby
 "-" * 39
 "\x00" * 16  # 16 バイトの入れ物
@@ -83008,7 +83851,7 @@ strip() -> String
 
 前後の空白を取り除いた文字列を返す
 
-設定ファイルを読むときの定番。
+設定ファイルを読むときに使う。
 ```ruby
 key = parts[0].strip
 ```
@@ -83125,7 +83968,7 @@ to_sym() -> Symbol
 
 シンボルに変える
 
-**作った印は消えない**ので、外から来た文字列を次々に変えない。
+**作ったシンボルは消えない**ので、外から来た文字列を次々に変えない。
 ```ruby
 "name".to_sym  #=> :name
 ```
@@ -83226,7 +84069,7 @@ upto(String last, ?bool exclusive) { (String s) -> untyped } -> self
 ```
 # Struct
 
-`Struct.new(:x, :y)` が新しいクラスを返す。欄は読み書きできる (読むだけなら `Data`)。
+`Struct.new(:x, :y)` が新しいクラスを返す。フィールドは読み書きできる (読み取り専用なら `Data`)。
 ブロックを渡すとメソッドを足せる。
 ```ruby
 Point = Struct.new(:x, :y)
@@ -83239,7 +84082,7 @@ pt.to_a  #=> [2, 2]
 
 each() { (untyped value) -> untyped } -> self
 
-欄の値を順に渡す
+フィールドの値を順に渡す
 
 ```ruby
 pt.each { |v| p v }
@@ -83249,7 +84092,7 @@ pt.each { |v| p v }
 
 members() -> Array[Symbol]
 
-欄の名前の配列
+フィールドの名前の配列
 
 ```ruby
 pt.members  #=> [:x, :y]
@@ -83259,7 +84102,7 @@ pt.members  #=> [:x, :y]
 
 new(*Symbol fields, ?keyword_init: bool) ?{ () -> untyped } -> Class
 
-欄の名前からクラスを作る
+フィールドの名前からクラスを作る
 
 `keyword_init: true` で `new(x: 1, y: 2)` の形にする。
 ```ruby
@@ -83272,7 +84115,7 @@ Cfg = Struct.new(:w, :h,
 
 [](Symbol | String | Integer field) -> untyped
 
-名前か位置で欄を読む
+名前か位置でフィールドを読む
 
 ```ruby
 pt[:x]
@@ -83283,7 +84126,7 @@ pt[0]
 
 []=(Symbol | String | Integer field, untyped value) -> untyped
 
-名前か位置で欄に書く
+名前か位置でフィールドに書く
 
 ```ruby
 pt[:x] = 5
@@ -83293,7 +84136,7 @@ pt[:x] = 5
 
 ==(untyped other) -> bool
 
-全部の欄が == か
+全部のフィールドが == か
 
 ```ruby
 Point.new(1, 2) == Point.new(1, 2)
@@ -83303,7 +84146,7 @@ Point.new(1, 2) == Point.new(1, 2)
 
 size() -> Integer
 
-欄の数
+フィールドの数
 
 ```ruby
 pt.size  #=> 2
@@ -83313,7 +84156,7 @@ pt.size  #=> 2
 
 to_a() -> Array[untyped]
 
-欄の値の配列
+フィールドの値の配列
 
 ```ruby
 x, y = pt.to_a
@@ -83323,7 +84166,7 @@ x, y = pt.to_a
 
 to_h() ?{ (Symbol name, untyped value) -> Array[untyped] } -> Hash[Symbol, untyped]
 
-欄の名前と値のハッシュ
+フィールドの名前と値のハッシュ
 
 ```ruby
 pt.to_h  #=> {x: 1, y: 2}
@@ -83333,7 +84176,7 @@ pt.to_h  #=> {x: 1, y: 2}
 
 values() -> Array[untyped]
 
-欄の値の配列 (to_a と同じ)
+フィールドの値の配列 (to_a と同じ)
 
 ```ruby
 pt.values
@@ -83341,7 +84184,7 @@ pt.values
 # Symbol
 
 同じ名前は同じ物なので、比べるのは速い。ここに載せているのは `<=>`・`==`・
-`===`・`inspect`・`to_sym`。Hash の印には String と別物として扱われる。
+`===`・`inspect`・`to_sym`。Hash のキーには String と別物として扱われる。
 
 # Symbol#inspect
 
@@ -83391,7 +84234,7 @@ a <=> b
 
 等しいかどうか
 
-**同じ印は同じ物**なので、比べるのは速い。
+**同じシンボルは同じ物**なので、比べるのは速い。
 ```ruby
 if k == :name
 ```
@@ -84010,8 +84853,9 @@ true ^ true  #=> false
 | Tab5 | 1・2・3・4 | Grove の G53・G54 |
 | NARYA v4 (P4-Nano) | 1・2・3・4 | 拡張のピンヘッダ |
 | AtomS3R・StickS3・StopWatch | 1・2 | Grove |
+| StackChan | 2 (1 はサーボ) | PORT.A の 2・1、PORT.C の 17・18 |
 | NARYA v3 | 2 | GROVE 2 の 47・48 |
-| Linux sim | 2 (偽物) | 47・48 など |
+| Linux sim | 2 (模擬) | 47・48 など |
 
 UART0 (コンソール) と NARYA v3 の UART1 (描画側とのリンク) は本体の物で、開くと IOError。
 ブラウザ版・ネイティブ版には UART が無く、開くと IOError ("not available in this environment")。
@@ -84019,7 +84863,7 @@ UART0 (コンソール) と NARYA v3 の UART1 (描画側とのリンク) は本
 **シリアルの MIDI 出力と同時には使えない** (MIDI は一度開くと再起動まで UART2 と TX のピンを
 持つ)。アプリが終わると本体が閉じる。
 
-Linux sim の UART は偽物: 書いた物がそのまま読める (ループバック)。プロジェクトの直下に
+Linux sim の UART は模擬: 書いた物がそのまま読める (ループバック)。プロジェクトの直下に
 `uart2_in.fifo`・`uart2_out.fifo` があれば、そちらから読み、そちらへ書く。
 ```ruby
 # 番号とピンは例 (Tab5 の Grove)
@@ -84033,7 +84877,7 @@ line = u.gets   # 来ていなければ nil
 
 baudrate() -> Integer
 
-速さ (ボー)
+ボーレート
 
 `UART.new` で頼んだ値か、`setmode` で変えた後の値。
 ```ruby
@@ -84066,7 +84910,7 @@ n = u.bytes_available
 
 clear_rx_buffer() -> UART
 
-受信の箱を空にする
+受信バッファを空にする
 
 ```ruby
 u.clear_rx_buffer
@@ -84076,9 +84920,9 @@ u.clear_rx_buffer
 
 clear_tx_buffer() -> UART
 
-送信の箱を空にする (何もしない)
+送信バッファを空にする (何もしない)
 
-一度渡したバイトは取り消せない (上流の ESP32 版と同じ)。
+一度渡したバイトは取り消せない (上流の ESP32 向けの実装と同じ)。
 ```ruby
 u.clear_tx_buffer
 ```
@@ -84109,7 +84953,7 @@ u.closed?   #=> false
 
 dropped() -> Integer
 
-受信の箱が一杯で捨てたバイト数
+受信バッファが一杯で捨てたバイト数
 
 開いてからの合計。増えるなら、もっと頻繁に読むか `rx_buffer_size` を大きくする。
 ```ruby
@@ -84144,7 +84988,7 @@ gets() -> String?
 1 行読む ("\n" まで、待たない)
 
 `"\n"` が届いていれば、それを含めた 1 行。まだなら nil (取らない)。`line_ending` に
-よらず区切りは `"\n"`。受信の箱より長い行は返らない (箱が一杯になり、後のバイトが捨てられる)。
+よらず区切りは `"\n"`。受信バッファより長い行は返らない (バッファが一杯になり、後のバイトが捨てられる)。
 ```ruby
 line = u.gets
 ```
@@ -84171,11 +85015,11 @@ UART を開く
 片方だけなら -1 (受けるだけ・送るだけ)。省略したときの値: `baudrate: 9600`、`data_bits: 8`、
 `stop_bits: 1`、`parity: PARITY_NONE`、`rx_buffer_size: 4096`。`rts_pin:`・`cts_pin:` は使わない。
 
-受けたバイトは開いている間だけ取る受信の箱 (`rx_buffer_size` バイト、16〜16384 の 2 のべき乗、
-PSRAM) に入る。箱が一杯のときに届いたバイトは捨て、`dropped` で数える。
+受けたバイトは開いている間だけ確保する受信バッファ (`rx_buffer_size` バイト、16〜16384 の 2 のべき乗、
+PSRAM) に入る。バッファが一杯のときに届いたバイトは捨て、`dropped` で数える。
 
 間違った引数は ArgumentError: 知らない名前 ("unknown unit")、その機種に無い番号・ピン、
-ピンが両方 -1、TX と RX が同じ、速さが 300〜5000000 の外、形式の誤り、箱の大きさ、
+ピンが両方 -1、TX と RX が同じ、速さが 300〜5000000 の外、形式の誤り、バッファの大きさ、
 `FLOW_CONTROL_NONE` 以外。開けないときは IOError で理由が付く: 本体の番号
 ("UART0 is used by the system")、ほかのアプリが開いている、MIDI が使っている、
 システムのピン、入力だけの線 (チップの割り込みの線) を TX にした、ピンが使用中、
@@ -84237,7 +85081,7 @@ s = u.readpartial(256)
 
 set_flow_control(Integer flow_control, Integer rts_pin, Integer cts_pin) -> nil
 
-流れの制御を決める (無しだけ)
+フロー制御を決める (無しだけ)
 
 `FLOW_CONTROL_NONE` のときだけ通る。ほかは ArgumentError。
 ```ruby
@@ -84264,7 +85108,7 @@ setmode(?baudrate: Integer?, ?data_bits: Integer?, ?stop_bits: Integer?, ?parity
 速さと形式をまとめて変える
 
 渡した物だけを変える。ただし形式 (`data_bits`・`stop_bits`・`parity`) は省くと
-8・1・`PARITY_NONE` に戻る (上流と同じ)。流れの制御は `FLOW_CONTROL_NONE` だけ。
+8・1・`PARITY_NONE` に戻る (上流と同じ)。フロー制御は `FLOW_CONTROL_NONE` だけ。
 速さが 300〜5000000 の外なら ArgumentError。
 ```ruby
 u.setmode(baudrate: 9600)
@@ -84274,9 +85118,9 @@ u.setmode(baudrate: 9600)
 
 ungetbyte(Integer byte) -> nil
 
-1 バイトを受信の箱の先頭へ戻す
+1 バイトを受信バッファの先頭へ戻す
 
-下の 8 ビットだけを戻す。次の `getbyte`・`read` がそれを返す。箱が一杯なら IOError
+下の 8 ビットだけを戻す。次の `getbyte`・`read` がそれを返す。バッファが一杯なら IOError
 ("rx buffer is full")。nil を返す。
 ```ruby
 u.ungetbyte(0x41)
@@ -84297,7 +85141,7 @@ u.write("AT\r\n")
 `UART` クラスの下の層。番号 (`unit`) で呼び、開いたアプリだけが使える (ほかのアプリの
 番号は RuntimeError)。Ruby のアプリはふつう `UART` を使う。ほかの言語 (C・Lua・
 MicroPython・wasm) はこの形がそのまま見える。読む関数は待たない。`unit_mask` で
-その端末が開ける番号を先に確かめられる (ブラウザ版・ネイティブ版は 0)。
+その端末が開ける番号を先に調べられる (ブラウザ版・ネイティブ版は 0)。
 ```ruby
 r = FmrbUart.open(2, 47, 48, 115200,
                   8, 1, 0, 4096)
@@ -84318,7 +85162,7 @@ n = FmrbUart.bytes_available(2)
 
 clear_rx(Integer unit) -> void
 
-受信の箱を空にする
+受信バッファを空にする
 
 ```ruby
 FmrbUart.clear_rx(2)
@@ -84328,7 +85172,7 @@ FmrbUart.clear_rx(2)
 
 clear_tx(Integer unit) -> void
 
-送信の箱を空にする (何もしない)
+送信バッファを空にする (何もしない)
 
 ```ruby
 FmrbUart.clear_tx(2)
@@ -84349,7 +85193,7 @@ FmrbUart.close(2)
 
 dropped(Integer unit) -> Integer
 
-受信の箱が一杯で捨てたバイト数
+受信バッファが一杯で捨てたバイト数
 
 ```ruby
 FmrbUart.dropped(2)
@@ -84374,7 +85218,7 @@ UART を開く (0 で成功、ほかは理由の番号)
 
 引数は全部要る (`parity` は 0 無し・1 偶数・2 奇数、`rx_buffer_size` は 16〜16384 の
 2 のべき乗)。ピンの片方は -1 でよい。答えの番号 (下位 8 ビット): 1 番号が無い・2 ピンが無い・
-3 ピンが両方 -1・4 TX と RX が同じ・5 速さ・6 形式・7 箱の大きさ (ここまで引数の誤り)、
+3 ピンが両方 -1・4 TX と RX が同じ・5 速さ・6 形式・7 バッファの大きさ (ここまで引数の誤り)、
 8 本体の番号・9 ほかのアプリが使用中・10 MIDI が使用中・11 システムのピン・12 入力だけの線を
 TX に・13 ピンが使用中・14 開けなかった・15 この環境に無い。ピンについての答えは次の
 バイトにどちらか (1 TX、2 RX) が入る (`r >> 8`)。
@@ -84389,8 +85233,8 @@ read(Integer unit, Integer max) -> bin
 
 届いた分を max バイトまで読む (待たない)
 
-無ければ空の文字列。C などで呼ぶ側の箱が答えより小さいと、何も取らずに全体の長さを返し、
-次にその長さの箱で呼ぶと同じバイトを取る。
+無ければ空の文字列。C などで呼ぶ側のバッファが答えより小さいと、何も取らずに全体の長さを返し、
+次にその長さのバッファで呼ぶと同じバイトを取る。
 ```ruby
 s = FmrbUart.read(2, 64)
 ```
@@ -90481,7 +91325,7 @@ App Store から入れる (AI Helper。ブラウザ版には初めから入っ�
 使い方 (上の段)
 
 上の段はメニューバーの形で、左から 質問・ヒント・作成 (選んでいるものが反転する。
-押すと次に送るものの種類が変わるだけ)、区切りの後に 修正 と 編集 がある。
+押すと次に送るものの種類が変わる)、区切りの後に 修正 と 編集 がある。
 
 - 質問: 下の行に質問を打って Enter か「送信」。エディタの文書は変わらない。
   エディタで開いている文書に中身があれば、文書も一緒に送る (既定)。下の段の
@@ -90521,14 +91365,14 @@ App Store から入れる (AI Helper。ブラウザ版には初めから入っ�
 - 答えは上下の矢印・PageUp・PageDown・ホイールで読み返せる。
 - Window の右下の角をつかむと、大きさを変えられる (最初の大きさより小さくはならない)。
   答えは新しい幅で折り返し直す。打ちかけの文は残る。
-- かなと漢字は、いつものかな入力 (Ctrl+Space) で打てる。ブラウザ版と PC (Linux) の版では、
+- かなと漢字は、いつものかな入力 (Ctrl+Space) で打てる。ブラウザ版と Linux 版では、
   PC の日本語入力 (IME) でも打てる (入力の行に変換中の文字と候補が出る)。
 
 気をつけること
 
-- 入れたヒントや作ったコードは、まだ保存されていない。よければエディタで保存する。
-- 答えを待っている間に文書を書きかえても大丈夫。ヒントは今の文書に合わせ直して入れ、
-  作成はもう一度聞く。黙って上書きはしない。
+- 入れたヒントや作ったコードは、まだ保存されていない。残すときはエディタで保存する。
+- 答えを待っている間に文書を書きかえてよい。ヒントは今の文書に合わせ直して入れ、
+  作成は上書きする前にもう一度聞く。
 - エディタでダイアログやメニュー・ヘルプ (F1) が開いているときは入れられない。
   閉じてから「もう一度」を押す。
 - 答えを待っている間にこのアプリを閉じても、もう一度開くと答えを受け取れる。
@@ -90635,7 +91479,7 @@ App Store から入れる (Chat。ブラウザ版には初めから入ってい�
 部屋の中
 
 - 下の行に打って Enter か「送信」で送る。かなと漢字は、いつものかな入力 (Ctrl+Space) で
-  打てる。ブラウザ版と PC (Linux) の版では、PC の日本語入力 (IME) でも打てる。
+  打てる。ブラウザ版と Linux 版では、PC の日本語入力 (IME) でも打てる。
 - 発言は「月/日 時刻 名前: 本文」の形 (年は出さない)。自分の発言は色が違う。時刻はチャットホストの時計。
 - 上下の矢印・PageUp・PageDown・ホイールで読み返せる。いちばん上でさらに上へ行くと、
   前の発言を取ってくる。端末が一度に持つのは 1 部屋 50 件まで (遠くの分は取り直す)。
@@ -90668,7 +91512,7 @@ Window の大きさ
 - 「この端末は、このチャットを使えるように登録されていません」: 家の人に、出ている
   端末の名前を伝えて、使えるようにしてもらう。
 - 「長すぎます」: 1 つの発言は 200 文字まで (チャットホストの設定で変わる)。
-- 「今日送れる数を使い切りました」: 1 日に送れる数には上限がある。また明日。
+- 「今日送れる数を使い切りました」: 1 日に送れる数には上限がある。翌日にまた送れる。
 - 「今日送れる新しい絵の数を使い切りました」: 新しい絵 (チャットホストがまだ持っていない絵) は
   1 日に送れる枚数が決まっている。前に送った絵は送れる。
 - 「チャットホストの絵の置き場がいっぱいです」: 家の人に伝える。
@@ -90768,7 +91612,7 @@ the row is not there.
 Opening and closing
 
 - File > Open opens the file beside the ones already open. If the file is
-  already open, the editor just switches to it. If the file you are on is
+  already open, the editor switches to it. If the file you are on is
   new and empty, the file opens in its place.
 - File > New (Ctrl+N) adds an empty file.
 - File > Template puts the skeleton into a new file, or into the file you
@@ -90859,10 +91703,10 @@ F5 で実行したアプリの名前はファイルごとに覚えていて、AI
 
 /home is yours. Everything you write -- programs, slide decks, your service
 list, the settings the machine remembers for you -- lives there, and nothing
-under it is ever replaced by a firmware update. It starts empty.
+under it is replaced by a firmware update. It starts empty.
 
 Everything the machine ships with lives outside /home, and an update replaces
-it wholesale:
+all of it:
 
 - /usr/share/samples/ruby/       small Ruby program samples
 - /usr/share/samples/slides/     PicoRabbit slide decks
@@ -90879,22 +91723,22 @@ it wholesale:
                                  (serial: wiring, units and pins, apps)
 - /app/                          the installed apps (tests under /app/test)
 
-To play with a sample, copy it into /home first and edit your copy. That way
+To change a sample, copy it into /home first and edit your copy. That way
 the original is still there when you want to start again, and your copy
 survives the next update.
 # /home について
 
 /home はあなたのものです。書いたプログラム、スライド、自分のサービス一覧、
-機械が覚えている設定は、すべてここに置かれます。ファームウェアを更新しても
+端末が覚えている設定は、すべてここに置かれます。ファームウェアを更新しても
 /home の中身は書き換わりません。最初は空です。
 
-機械に同梱されているものは /home の外にあり、更新のたびにまるごと
+端末に同梱されているものは /home の外にあり、更新のたびにまるごと
 入れ替わります:
 
 - /usr/share/samples/ruby/       小さな Ruby プログラムのサンプル
 - /usr/share/samples/slides/     PicoRabbit のスライド見本
 - /usr/share/samples/services/   写して使うサービス一覧と本体 2 つ
-- /usr/share/services/           この機械が動かしているサービスの本体
+- /usr/share/services/           この端末が動かしているサービスの本体
 - /usr/share/doc/                この文書と kanji_ja.md (漢字変換: SD に置く
                                  辞書とキー)、wifi_ja.md (Wi-Fi: 画面と
                                  wifi.toml)、editor_ja.md (エディタで
@@ -90906,7 +91750,7 @@ survives the next update.
                                  端子・アプリの書き方)
 - /app/                          インストール済みアプリ (試験用は /app/test)
 
-サンプルで遊ぶときは、まず /home へ写してから自分の写しを編集してください。
+サンプルを書き換えて試すときは、/home へ写してから自分の写しを編集してください。
 元のサンプルはそのまま残るのでやり直せますし、写した方は次の更新でも消えません。
 # Image Viewer: look at a picture
 
@@ -91093,7 +91937,7 @@ Neither needs this dictionary.
   most common words go in up to 1 MB (about 79,000 words), or 4 MB (about
   340,000) for the larger one.
 - It does not learn: candidates always come in the same order.
-- Words that are just their reading in katakana (センセイ) are not in it:
+- Words that are their reading in katakana (センセイ) are not in it:
   the katakana form is added to the candidates instead.
 
 ## 7. Small kana and sounds of loanwords
@@ -91135,7 +91979,7 @@ start one of these is typed as the letter, as before.
 - 開発する人は、ソースから作れます。fmruby-core で
   `rake kanji:dict_release` を実行すると (元データを取ってきて作ります)、
   tools/kanji/work/out/ に 2 つの辞書と LICENSE ができます
-  (`rake kanji:dict` は 1 MB の辞書だけ)。同じ版のソースから作れば、
+  (`rake kanji:dict` は 1 MB の辞書だけ)。同じバージョンのソースから作れば、
   リリースの添付と同じファイルになります。
 
 ## 2. SD カードに置く
@@ -91158,7 +92002,7 @@ kanji_dict でその場所を指します (4)。
 3. カードを端末に戻し、端末を再起動する。
 
 開発する人は `rake kanji:place DEST=<カードの一番上>` で、辞書が壊れて
-いないかを確かめながら写せます (dict フォルダも作ります。4 MB の辞書を
+いないかを確認しながら写せます (dict フォルダも作ります。4 MB の辞書を
 作ってあれば、それも写します)。
 
 ### ネットワークで送る (Asterism)
@@ -91308,7 +92152,7 @@ Only someone who has both of these comes in:
 - the console's permission: its admin lets that person use the remote
   shell (read only, or read and change).
 
-And only over a checked connection: a tls/ router with certificates, or a
+The connection must be a verified one: a tls/ router with certificates, or a
 browser build opened from the console.
 
 ## 2. The mark while someone is in
@@ -91368,14 +92212,14 @@ until it is opened from the console again.
 選んだ状態は /home/asterism/receive.toml に書かれ、端末を起動し直しても
 残ります。
 
-入れるのは、次の両方がそろった人だけです。
+入れるのは、次の両方がそろった人です。
 
 - 「シェル」のタブの一覧にある相手。ふつうは「console から」の 1 つで、
   console の管理者がこの端末に印を付けると、console から届きます。
 - その console で、管理者がその人にリモートシェルを許していること
   (見るだけ、または変えるまで)。
 
-また、確かめられた接続 (証明書のある tls/ のルータ、または console から
+また、確認済みの接続 (証明書のある tls/ のルータ、または console から
 開いたブラウザ版) でなければ入れません。
 
 ## 2. 入られている間の印
@@ -91387,7 +92231,7 @@ until it is opened from the console again.
 ## 3. 見られること・変えられること
 
 - 見る: フォルダの一覧、ファイルの中身、空き容量、メモリ、動いている
-  アプリの一覧、端末の版。
+  アプリの一覧、端末のバージョン。
 - 変える (許された人だけ): ファイルの写し・名前の変更・削除、フォルダを
   作る、ファイルを console へ取り出す・console から置く、アプリを起動する・
   止める。
@@ -91396,7 +92240,7 @@ until it is opened from the console again.
 
 /home の外 (/usr・/etc など本体の領域) も読み書きできます。本体のファイルを
 消すと起動しなくなることがあるので、そこを変える前には console が相手に
-一度確かめます。
+一度確認します。
 
 ## 4. 鍵の場所は対象外
 
@@ -91533,7 +92377,7 @@ Window の大きさ
 # Serial (UART)
 
 Apps can exchange text and bytes with a serial device wired to the board's
-pins (a LoRa radio, a GPS, another microcontroller ...). To just try it, open
+pins (a LoRa radio, a GPS, another microcontroller ...). To try it, open
 "Serial Terminal" from the menu, pick the unit, the pins and the speed, press
 Open, then type a line in the box at the bottom and press Enter to send it.
 What arrives is listed in the middle.
@@ -91541,7 +92385,7 @@ What arrives is listed in the middle.
 ## Wiring
 
 - **Cross TX and RX**: our TX goes to the other side's RX, our RX to its TX.
-- **Always connect GND** (so both sides share the same reference).
+- **Connect GND** (so both sides share the same reference).
 - The signals are **3.3 V**. A device with 5 V signals (an older Arduino and
   the like) can damage the board when wired directly: put a level shifter in
   between.
@@ -91616,7 +92460,7 @@ MIDI output does not open.
 # シリアル (UART)
 
 端子につないだシリアルの機器 (LoRa の無線・GPS・ほかのマイコンなど) と、
-アプリから文字やバイトをやりとりできます。試すだけなら、メニューの
+アプリから文字やバイトをやりとりできます。動作を試すときは、メニューの
 「シリアルターミナル」で番号とピンと速さを選んで Open を押し、下の欄に
 打った 1 行を Enter で送れます。届いた文字は真ん中に並びます。
 
@@ -91624,10 +92468,10 @@ MIDI output does not open.
 
 - **TX と RX は相手と交差させます**: こちらの TX を相手の RX に、こちらの
   RX を相手の TX につなぎます。
-- **GND を必ずつなぎます** (2 台の基準をそろえるため)。
+- **GND をつなぎます** (2 台の基準をそろえるため)。
 - 信号は **3.3 V** です。5 V の信号の機器 (古い Arduino など) を直接
   つなぐと端末を壊すことがあるので、レベル変換を挟んでください。
-- 速さ (ボー) は相手と同じにします。よく使うのは 9600 と 115200 です。
+- 速さ (ボーレート) は相手と同じにします。よく使うのは 9600 と 115200 です。
 
 ## 機種ごとの番号と端子
 
@@ -91642,7 +92486,7 @@ MIDI output does not open.
 | StickS3 | 1・2 | Grove の 9・10 |
 | NARYA v3 | 2 | GROVE 2 の 47・48 |
 
-- UART0 (コンソール) と、NARYA v3 の UART1 (描画側とのつながり) は本体が
+- UART0 (コンソール) と、NARYA v3 の UART1 (描画側との通信) は本体が
   使っているので開けません。
 - 画面・SD・無線・音などに使っているピンは選べません。理由が出ます。
 - Linux sim では UART2 だけが開け、書いた物がそのまま届きます (相手の
@@ -91685,7 +92529,7 @@ MIDI のアプリが出力先を serial にしている間は、その番号や�
 ## うまくいかないとき
 
 - **何も届かない**: TX と RX が交差しているか、GND をつないだか、速さが
-  相手と同じかを確かめます。
+  相手と同じかを確認します。
 - **文字化けする**: 速さか形式 (データ 8 ビット・パリティ無し・ストップ
   1 ビットが普通) が相手と違います。
 - **"in use by another app"**: ほかのアプリが同じ番号を開いています。
@@ -92689,7 +93533,7 @@ Family mruby OS
 
 {:.center}
 ---
-title: Family mruby<br>ちいさな Ruby の機械
+title: Family mruby<br>ちいさな Ruby の端末
 subtitle: 日本語の発表サンプル
 author: Family mruby プロジェクト
 theme: default
@@ -92699,12 +93543,12 @@ allotted_time: 5m
 
 # はじめに
 
-Family mruby は、Ruby だけで動く小さなコンピュータです。電源を入れると
+Family mruby は、Ruby で動く小さな端末です。電源を入れると
 Ruby が立ち上がり、そのまま書いて動かせます。
 
 - キーボードとテレビだけで完結する
   - 母艦の PC は要らない
-- ぜんぶ Ruby で書いてある
+- アプリと OS の多くは Ruby で書いてある
 
 # 中身のはなし
 
@@ -92713,7 +93557,7 @@ Ruby が立ち上がり、そのまま書いて動かせます。
 1. 画面と音は別のマイコンが担当する
 2. 二つは UART でつながっている
 
-> 小さいけれど、{侮|あなど}れない性能です。
+> 計算と{描画|びょうが}を、2 つのマイコンで分担します。
 
 # 積みかさね
 
@@ -92743,7 +93587,7 @@ $fmrb_y = y + layers.length * (bh + 2) + 4
 
 {::wait/}
 
-**下から上まで、境目なく Ruby です**
+**VM の上の層は Ruby で書いてあります**
 
 # 書きかた
 
@@ -92791,7 +93635,7 @@ Family mruby
 `github.com/family-mruby`
 {:.center}
 ---
-title: Family mruby<br>Ruby だけで動く小さな機械
+title: Family mruby<br>Ruby で動く小さな端末
 subtitle: 日本語での発表サンプル
 author: Family mruby プロジェクト
 theme: default
@@ -92814,32 +93658,32 @@ chime: true
 
 電源を入れると Ruby が立ち上がる、小さなコンピュータです。
 
-- キーボードと画面があれば、それだけで完結する
+- キーボードと画面があれば使える
   - 母艦の PC は要らない
   - {書|か}いて、{動|うご}かして、{直|なお}す、を手元で回せる
-- OS もアプリも、ぜんぶ Ruby
+- OS とアプリの多くは Ruby で書く
 
-# 二つの機械
+# 2 種類の端末
 
-- **Retro** は遊ぶ機械
+- **Retro** は遊ぶための端末
   - テレビ (NTSC) につないで、ESP32-S3 で動く
-- **Modern** は作る機械
+- **Modern** は作るための端末
   - HDMI か内蔵パネルで、ESP32-P4 で動く
 
 {::wait/}
 
-> 遊ぶ機械と作る機械。どちらも同じ Ruby が動きます
+> どちらの端末でも、同じ Ruby が動きます
 
 # 中身のはなし
 
 {基板|きばん}の上に ESP32 が載り、その上で mruby が動きます。
 
-画面と音は別の仕事です。アプリは描画命令を送るだけ。
-命令はまとめて送られるので、転送で詰まりません。
+画面と音は別の仕事です。アプリは描画命令を送ります。
+命令はまとめて送られ、転送の回数が減ります。
 
 {::wait/}
 
-**座標と色を並べれば、絵になる**
+**座標と色を渡すと、絵が出る**
 
 # アプリはこう書く
 
@@ -92873,9 +93717,9 @@ end
 
 # これから
 
-- 日本語の入力と表示を、もっと当たり前に
-- 作ったものを、そのまま人に渡せるように
-- {迷|まよ}ったら、小さいほうを選ぶ
+- 日本語の入力と表示を改善する
+- 作ったものを人に渡せるようにする
+- {軽|かる}く動く作りを保つ
 
 {::goal/}
 

@@ -181,10 +181,9 @@ Log.info("#{h[:free]} free")
 
 直前に落ちたアプリのエラー
 
-最後に失敗したアプリの名前とエラーの文を `{name:, error:}` の Hash で返す。値が入るのは、Ruby のアプリが例外で終わったとき・コンパイルできなかったとき・起動を断られたとき・イメージから戻せなかったときと、Python のアプリを 2 つ目に起動したとき。**どのアプリのものでも 1 つだけ**で、次に失敗したアプリが上書きする。消えることはなく、起動してからまだどのアプリも失敗していなければ nil。
+最後に失敗したアプリの名前とエラーの文、起きた場所を `{name:, error:, path:, line:}` の Hash で返す。値が入るのは、Ruby のアプリが例外で終わったとき・コンパイルできなかったとき・起動を断られたとき・イメージから戻せなかったときと、Python のアプリを 2 つ目に起動したとき。**どのアプリのものでも 1 つだけ**で、次に失敗したアプリが上書きする。消えることはなく、起動してからまだどのアプリも失敗していなければ nil。
 `name` はアプリの名前 (31 バイトまで)、`error` は例外の文と、あればその後に
-1 行ずつバックトレース (合わせて 1023 バイトまで)。自分のエラーかどうかは
-`name` で見分ける。
+1 行ずつバックトレース (合わせて 1023 バイトまで)。`path` と `line` は直すファイルと行で、バックトレースのうちアプリのフォルダにある最初の行 (無ければ最初の行)。場所が分からないときは `""` と 0。自分のエラーかどうかは `name` で見分ける。
 ```ruby
 e = FmrbApp.last_error
 Log.info("#{e[:name]}: #{e[:error]}") if e
@@ -934,6 +933,38 @@ end
 def on_resume
   @paused = false
   draw_screen
+end
+```
+
+### FmrbApp#on_focus
+
+<pre class="fmrb-sig"><code>on_focus() -&gt; void</code></pre>
+
+キーの届く先になったとき
+
+キーボードとコントローラの届く先が、このアプリに移ったときに呼ばれます。Window のクリック、Ctrl+Tab、起動などで移ります。起動したときの 1 回目は、`on_create` の後に来ます。起動してすぐのキーは、これより先に `on_event` に届くことがあります。画面のないアプリと、Ruby 以外の言語のアプリには来ません。
+```ruby
+def on_focus
+  @active = true
+end
+```
+
+### FmrbApp#on_blur
+
+<pre class="fmrb-sig"><code>on_blur() -&gt; void</code></pre>
+
+キーが届かなくなったとき
+
+キーボードとコントローラの届く先が、ほかのアプリやデスクトップに移ったときに呼ばれます。Window は見えたままで、アプリも動き続けます。
+
+**押されていたキー・ボタン・スティックは、離された物として扱ってください。** この後に離しても、`:key_up` などは届きません。押している間だけ何かを動かすアプリは、ここで止めます。スティックは、戻ったときに倒れたままのことがあります。
+
+全画面から裏に回されるアプリには、止まる前に来ます。ただし待つのは
+0.1 秒までで、終わらなければ途中で止まり、続きは動き出した後です。終わるアプリには来ません (`on_destroy` で片付けます)。
+```ruby
+def on_blur
+  @held = {}
+  stop_moving
 end
 ```
 
@@ -1749,15 +1780,22 @@ sync_file("/home/a.wav",
 
 ### FmrbApp#request_file_select
 
-<pre class="fmrb-sig"><code>request_file_select(<a href="../String/">String</a> mode, ?dir: <a href="../String/">String</a>) -&gt; void</code></pre>
+<pre class="fmrb-sig"><code>request_file_select(
+  <a href="../String/">String</a> mode,
+  ?dir: <a href="../String/">String</a>,
+  ?types: <a href="../Array/">Array</a>[<a href="../String/">String</a>],
+  ?name: <a href="../String/">String</a>
+) -&gt; void</code></pre>
 
 ファイルを選ぶ Window を出してもらう
 
 ファイル選択の Window を開くよう頼む。選ばれたパスは `on_control` に届く。
-"open" か "save" を渡す。dir: で最初に開くフォルダを渡せる (無ければ有る所まで親へ戻る。省くと今までどおり)。
+"open" か "save" を渡す。dir: で最初に開くフォルダを渡せる (無ければ有る所まで親へ戻る。省くと、そのアプリが前に選んだフォルダか /home)。
+types: で並べる拡張子を絞り (画面で「すべて」に戻せる)、name: で保存の名前の欄に最初から入れておく名前を渡す。保存で types: のどれでもない名前には、types: の先頭の拡張子が付く。
 ```ruby
 request_file_select("open")
 request_file_select("save", dir: "/home/stamps")
+request_file_select("save", types: ["png", "bmp"], name: "hero.png")
 ```
 
 ### FmrbApp#request_file_select_raw
@@ -1848,4 +1886,4 @@ idle_gc   #=> false (まだ頼んでいない)
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

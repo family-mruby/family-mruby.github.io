@@ -282,6 +282,23 @@ end
 同梱の 6 軸センサアプリ (`/app/modern/imu.app.rb`) が見本です。センサの無い基板では擬似的な
 傾きで描画し、その旨を状態行に出します。
 
+## カメラ (Tab5 のみ)
+
+Tab5 のアプリは、内蔵カメラで撮影できます **(3.9.0 から)**。ほかの機種に `Camera` はありません。
+
+```ruby
+cam = Camera.open(320, 180)
+px = cam.capture(:rgb332)
+@gfx.put_picture("cam", 320, 180, px)
+@gfx.draw_picture("cam", 0, 0)
+cam.save("/home/photo.bmp")
+cam.close
+```
+
+- `capture` は 1 点 1 バイトの文字列を返します。`:rgb332` は画面の色、`:gray` は解析用の明るさです。
+- カメラを使えるアプリは一度に 1 つです。使っている間は、メニューバーに印が出ます。
+- 使えないときは `Camera::Error` になり、理由は `message` に入ります。
+
 ## UART (シリアル)
 
 端子につないだシリアルの機器 (LoRa の無線・GPS・ほかのマイコンなど) と、アプリから文字やバイトをやりとりできます。

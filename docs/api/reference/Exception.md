@@ -104,4 +104,4 @@ Log.error(bt[0]) if bt && bt[0]
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

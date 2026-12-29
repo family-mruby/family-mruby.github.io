@@ -76,7 +76,7 @@ ok = FmrbNet.wait_for_ip(2000)
 
 ### FmrbNet.request
 
-<pre class="fmrb-sig"><code>request(<a href="../String/">String</a> url) -&gt; <a href="../FmrbNet__Request/">FmrbNet::Request</a></code></pre>
+<pre class="fmrb-sig"><code>request(<a href="../String/">String</a> url) ?{ (<a href="../String/">String</a> piece) -&gt; untyped } -&gt; <a href="../FmrbNet__Request/">FmrbNet::Request</a></code></pre>
 
 Start fetching a URL
 
@@ -88,10 +88,16 @@ stays false for a while and the screen keeps moving. **A real board, the Linux s
 **native build finish inside `request`, so the app's task stops until the server answers**
 (`done?` is true from the start). It is a Net::HTTP GET only, and a failure goes
 into `error`, not an exception.
+
+**Take a body that may be large with a block**: the body of a 2xx answer is handed over as
+it arrives (`body` stays nil). The String is emptied when the block returns, so write out
+what is needed there. Returning false stops the fetch (not a failure). When the answer is
+cut short, the reason is in `error` after the pieces that came.
 ```ruby
 @req = FmrbNet.request("https://example.org/a")
+@req = FmrbNet.request("https://example.org/big") { |piece| @file.write(piece) }
 ```
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

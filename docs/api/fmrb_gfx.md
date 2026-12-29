@@ -89,7 +89,7 @@ All take a `color` (RGB332) as the last argument.
 
 Angles for `draw_arc` / `fill_arc` are integers in degrees. `r0` is the inner radius, `r1` is the outer radius.
 
-## Many lines at once, and 3D lines
+## Many lines at once, and 3D shapes
 
 With many lines, one call that takes them all is faster than `draw_line` for each **(since 3.8.0)**.
 
@@ -98,6 +98,8 @@ With many lines, one call that takes them all is faster than `draw_line` for eac
 | `draw_lines(coords, colors)` | Draws the lines `[x0, y0, x1, y1, ...]`. `colors` is one colour, or an array with one a line |
 | `draw_mesh(mesh, cam, x, y, z, yaw:, pitch:, roll:, scale:, color:)` | Places and turns a 3D shape and draws its lines as the camera sees them |
 | `draw_lines3d(coords, cam, colors)` | Draws the 3D lines `[x0, y0, z0, x1, y1, z1, ...]`, for a ground grid and the like |
+| `fill_triangles(coords, colors)` | Fills the triangles `[x0, y0, x1, y1, x2, y2, ...]`. `colors` is one colour, or an array with one a triangle **(since 3.9.0)** |
+| `fill_mesh(mesh, cam, x, y, z, yaw:, pitch:, roll:, scale:, color:, light:)` | Like `draw_mesh`, but fills the faces. The mesh needs `faces:`; `light:` is the direction the light comes from **(since 3.9.0)** |
 
 A shape is an `FmrbGfx::Mesh` (its points and lines) and the view an `FmrbGfx::Camera3D`; make each once
 and keep it. Angles are 1024 a turn. One call takes up to `FmrbGfx.draw_lines_max` lines: 4096 on
@@ -127,6 +129,8 @@ end
 ```
 
 - With `faces:`, a `Mesh` leaves out lines that are only on faces turned away.
+- `fill_mesh` puts the faces of one shape in order. For several shapes that overlap, `fill_meshes` sorts the faces
+  of all of them together **(since 3.9.0)**.
 - `fog_near:`, `fog_far:` and `fog_color:` of `Camera3D` bring deeper lines nearer the background's colour.
 - `cam.project(x, y, z)` returns where a point is on the screen, for hit tests and labels.
 

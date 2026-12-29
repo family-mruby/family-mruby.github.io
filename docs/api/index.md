@@ -105,7 +105,7 @@ Lists all public Ruby APIs provided by Family mruby. Click each API name to jump
 | `draw_triangle` / `fill_triangle(x0,y0,x1,y1,x2,y2,color)` | Triangle |
 | `draw_arc` / `fill_arc(x, y, r0, r1, ang0, ang1, color)` | Arc |
 | `draw_lines(coords, colors)` | Many lines in one call |
-| `draw_mesh` / `draw_lines3d` | [3D lines](fmrb_gfx.md#many-lines-at-once-and-3d-lines) |
+| `draw_mesh` / `draw_lines3d` | [3D lines](fmrb_gfx.md#many-lines-at-once-and-3d-shapes) |
 | `blend_rect(x, y, w, h, color, mode:)` | Semi-transparent rectangle (mode: 0=ADD, 1=XOR) |
 | `set_text_size(size)` | Text size (1 to 4) |
 | `draw_text(x, y, text, color [, bg_color])` | Text drawing |

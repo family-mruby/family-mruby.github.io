@@ -122,7 +122,7 @@ This is the difference that surprises people.
 
 | Machine | Wi-Fi and BLE |
 |---|---|
-| **Modern** (Tab5) | Both at once. The ESP32-C6 handles them together, so the BLE web console keeps working while Wi-Fi is up |
+| **Modern** (Tab5) | Both at once. The ESP32-C6 handles them together, so the BLE web console keeps working while Wi-Fi is up. BLE is off by default on the Tab5 (since 3.9.0): Wi-Fi answers more slowly while it runs |
 | **Retro** (narya-board) | One or the other. The ESP32-S3 has a single radio |
 
 On Retro, if BLE started at boot, Wi-Fi will not start — the log says so. To use Wi-Fi

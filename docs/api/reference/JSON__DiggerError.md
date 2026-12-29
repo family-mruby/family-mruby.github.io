@@ -11,4 +11,4 @@ position is past the end ("Array index out of range").
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

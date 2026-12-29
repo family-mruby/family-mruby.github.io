@@ -63,4 +63,4 @@ b.receiver
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

@@ -322,6 +322,21 @@ draw_picture
 @gfx.present unless @ui.flush
 ```
 
+### FmrbUI#paint
+
+<pre class="fmrb-sig"><code>paint() -&gt; bool</code></pre>
+
+部品を描くだけで、画面には出さない
+
+flush と同じく変わった部品だけを描きますが、present は呼びません。何か描いたら true。部品のあとに自分の絵も描いてから、まとめて
+1 回で画面に出したいときに使います。最後に自分で present を呼びます。
+```ruby
+clear_user_area
+@ui.paint
+draw_picture
+@gfx.present
+```
+
 ### FmrbUI#invalidate_all
 
 <pre class="fmrb-sig"><code>invalidate_all() -&gt; void</code></pre>
@@ -497,4 +512,4 @@ c = @ui.bg
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

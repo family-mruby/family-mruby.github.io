@@ -6,13 +6,13 @@ Every class an app can use, with every method, constant and example the API sign
 
 | Class / module | What it is | Methods |
 |---|---|---|
-| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | The base of every app; inherit from it | 142 |
+| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | The base of every app; inherit from it | 144 |
 | <span class="fmrb-name">[`FmrbAssoc`](FmrbAssoc.md)</span> | Which app opens which file | 5 |
 | <span class="fmrb-name">[`FmrbColors`](FmrbColors.md)</span> | The colour-name table, and /home/colors.toml | 11 |
 | <span class="fmrb-name">[`FmrbConst`](FmrbConst.md)</span> | Constants: machine, build, keys, theme | 2 |
 | <span class="fmrb-name">[`FmrbI18n`](FmrbI18n.md)</span> | Switch the display between Japanese and English | 8 |
 | <span class="fmrb-name">[`FmrbReceiveConf`](FmrbReceiveConf.md)</span> | Read and write the receive settings | 19 |
-| <span class="fmrb-name">[`FmrbSystem`](FmrbSystem.md)</span> | The machine's settings and services | 40 |
+| <span class="fmrb-name">[`FmrbSystem`](FmrbSystem.md)</span> | The machine's settings and services | 53 |
 | <span class="fmrb-name">[`FmrbToml`](FmrbToml.md)</span> | Read TOML; rewrite it by line | 7 |
 | <span class="fmrb-name">[`FmrbToml::Raw`](FmrbToml__Raw.md)</span> | Holds a value to write unquoted | 2 |
 | <span class="fmrb-name">[`Log`](Log.md)</span> | The log (goes to the serial port and the sim's terminal) | 8 |
@@ -24,12 +24,12 @@ Every class an app can use, with every method, constant and example the API sign
 |---|---|---|
 | <span class="fmrb-name">[`BMP332`](BMP332.md)</span> | RGB332 pictures (8-bit BMP and palette PNG) | 7 |
 | <span class="fmrb-name">[`Fmrb::Raycast`](Fmrb__Raycast.md)</span> | Ray casting over a grid map | 14 |
-| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 106 |
-| <span class="fmrb-name">[`FmrbGfx::Camera3D`](FmrbGfx__Camera3D.md)</span> | The camera a 3D scene is seen from | 34 |
+| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | A canvas: shapes, text, images, sprites | 111 |
+| <span class="fmrb-name">[`FmrbGfx::Camera3D`](FmrbGfx__Camera3D.md)</span> | The camera a 3D scene is seen from | 35 |
 | <span class="fmrb-name">[`FmrbGfx::Mesh`](FmrbGfx__Mesh.md)</span> | A 3D shape: its points and the lines between them | 4 |
 | <span class="fmrb-name">[`FmrbHitMask`](FmrbHitMask.md)</span> | The hit shape of a frameless window, per pixel | 7 |
 | <span class="fmrb-name">[`FmrbText`](FmrbText.md)</span> | Fit and wrap a text in pixels | 3 |
-| <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | Widget container | 31 |
+| <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | Widget container | 32 |
 | <span class="fmrb-name">[`FmrbUI::Button`](FmrbUI__Button.md)</span> | A push button | 1 |
 | <span class="fmrb-name">[`FmrbUI::Enum`](FmrbUI__Enum.md)</span> | A choice picker | 1 |
 | <span class="fmrb-name">[`FmrbUI::HitAreas`](FmrbUI__HitAreas.md)</span> | Click targets of a screen redrawn every time | 5 |
@@ -196,6 +196,14 @@ Every class an app can use, with every method, constant and example the API sign
 | <span class="fmrb-name">[`TypeError`](TypeError.md)</span> | A value of the wrong type | 0 |
 | <span class="fmrb-name">[`ZeroDivisionError`](ZeroDivisionError.md)</span> | Integer division by zero | 0 |
 
+## Other
+
+| Class / module | What it is | Methods |
+|---|---|---|
+| <span class="fmrb-name">[`NativeLib`](NativeLib.md)</span> | A C library that was added later | 4 |
+| <span class="fmrb-name">[`NativeLib::Error`](NativeLib__Error.md)</span> | A failure that the library reported | 0 |
+| <span class="fmrb-name">[`NativeLib::LoadError`](NativeLib__LoadError.md)</span> | A library that cannot be opened | 0 |
+
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

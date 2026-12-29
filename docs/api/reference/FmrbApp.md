@@ -194,15 +194,17 @@ Log.info("#{h[:free]} free")
 
 The error of the app that failed last
 
-The name and the error text of the last app that failed, as a Hash
-`{name:, error:}`. It is filled when a Ruby app ends on an exception,
+The name, the error text and the place of the last app that failed, as a
+Hash `{name:, error:, path:, line:}`. It is filled when a Ruby app ends on an exception,
 does not compile, is refused at start or cannot be restored from an
 image, and when a second Python app is started.
 **There is one for all apps**: the next app that fails replaces it. It is never cleared, and is
 nil until some app has failed since boot. `name` is the app's name (up to
 31 bytes); `error` is the exception's text followed by the backtrace, one
-line each, if there is one (1023 bytes in all at most). Tell whether it is
-your own by `name`.
+line each, if there is one (1023 bytes in all at most). `path` and `line`
+are the file and the line to look at: the first backtrace line in the
+app's own folder, else the first one; `""` and 0 when unknown. Tell
+whether it is your own by `name`.
 ```ruby
 e = FmrbApp.last_error
 Log.info("#{e[:name]}: #{e[:error]}") if e
@@ -1000,6 +1002,47 @@ redraw here.
 def on_resume
   @paused = false
   draw_screen
+end
+```
+
+### FmrbApp#on_focus
+
+<pre class="fmrb-sig"><code>on_focus() -&gt; void</code></pre>
+
+Called when keys begin to come to this app
+
+Called when the keyboard and the controllers come to this app: a click
+on its window, Ctrl+Tab, its launch. The first one, at the launch, comes
+after `on_create`. A key pressed during the launch may reach
+`on_event` before it. An app without a screen, or in another language
+than Ruby, does not get it.
+```ruby
+def on_focus
+  @active = true
+end
+```
+
+### FmrbApp#on_blur
+
+<pre class="fmrb-sig"><code>on_blur() -&gt; void</code></pre>
+
+Called when keys go to another app
+
+Called when the keyboard and the controllers go to another app or to the
+desktop. The window stays on the screen and the app keeps running.
+
+**Take every key, button and stick that was held as let go.** When it is
+let go later, no `:key_up` comes here. An app that moves something while
+a key is held stops it here. A stick may still be tilted when the focus
+comes back.
+
+An app that is put behind from the full screen gets it before it is
+stopped. That waits for 0.1 s at most: what is not done by then goes on
+when the app does. An app that ends does not get it (`on_destroy`).
+```ruby
+def on_blur
+  @held = {}
+  stop_moving
 end
 ```
 
@@ -1911,17 +1954,26 @@ sync_file("/home/a.wav",
 
 ### FmrbApp#request_file_select
 
-<pre class="fmrb-sig"><code>request_file_select(<a href="../String/">String</a> mode, ?dir: <a href="../String/">String</a>) -&gt; void</code></pre>
+<pre class="fmrb-sig"><code>request_file_select(
+  <a href="../String/">String</a> mode,
+  ?dir: <a href="../String/">String</a>,
+  ?types: <a href="../Array/">Array</a>[<a href="../String/">String</a>],
+  ?name: <a href="../String/">String</a>
+) -&gt; void</code></pre>
 
 Ask for a file chooser
 
 Asks for the file dialog; the chosen path arrives at `on_control`.
 Pass "open" or "save". dir: names the folder it opens in (one that does
 not exist gives way to its nearest parent that does; left out, the
-dialog opens where it always has).
+dialog opens in the folder this app last chose in, or in /home).
+types: lists only files with these extensions (the user can switch to
+all of them), name: is what the name field of a save dialog starts with.
+A name saved without one of the types gets the first one's extension.
 ```ruby
 request_file_select("open")
 request_file_select("save", dir: "/home/stamps")
+request_file_select("save", types: ["png", "bmp"], name: "hero.png")
 ```
 
 ### FmrbApp#request_file_select_raw
@@ -2025,4 +2077,4 @@ idle_gc   #=> false (not asked for yet)
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

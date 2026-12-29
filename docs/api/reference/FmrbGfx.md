@@ -341,6 +341,42 @@ coords holds four int16 a line (little-endian); colors is one byte
 (every line's color) or a byte a line. Returns how many lines it drew.
 Use draw_lines.
 
+### FmrbGfx#fill_triangles
+
+<pre class="fmrb-sig"><code>fill_triangles(
+  <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] coords,
+  <a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] colors
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Fill many triangles in one call
+
+coords is an Array of Integers, `[x0, y0, x1, y1, x2, y2, ...]` (six a
+triangle). colors is one color for all, or an Array with one a triangle
+(as long as the triangles). Returns how many it filled. They are filled
+in this order, with the pixels of one fill_triangle each; it is faster,
+without the cost of one call a triangle.
+
+The most in one call is FmrbGfx.draw_lines_max (4096 on Modern, 1024 on
+Retro and Mini). Past it, with a coords length that is not a multiple of
+6, or with a color count that is not the triangle count, it raises
+ArgumentError.
+```ruby
+n = @gfx.fill_triangles(
+  [0, 0, 60, 0, 0, 60,
+   60, 0, 60, 60, 0, 60],
+  [FmrbGfx::RED, FmrbGfx::BLUE])
+```
+
+### FmrbGfx#fill_triangles_raw
+
+<pre class="fmrb-sig"><code>fill_triangles_raw(bin coords, bin colors) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+What fill_triangles sends, packed
+
+coords holds six int16 a triangle (little-endian); colors is one byte
+(every triangle's color) or a byte a triangle. Returns how many it filled.
+Use fill_triangles.
+
 ### FmrbGfx#draw_mesh
 
 <pre class="fmrb-sig"><code>draw_mesh(
@@ -378,6 +414,86 @@ machine.
 ```ruby
 n = @gfx.draw_mesh(@cube, @cam,
   0, 0, 300, yaw: @t, scale: 512)
+```
+
+### FmrbGfx#fill_mesh
+
+<pre class="fmrb-sig"><code>fill_mesh(
+  <a href="../FmrbGfx__Mesh/">FmrbGfx::Mesh</a> mesh,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> z,
+  ?yaw: <a href="../Integer/">Integer</a>,
+  ?pitch: <a href="../Integer/">Integer</a>,
+  ?roll: <a href="../Integer/">Integer</a>,
+  ?scale: <a href="../Integer/">Integer</a>,
+  ?color: <a href="../Integer/">Integer</a>?,
+  ?light: (<a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] | bool)?
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Fill a 3D shape's faces, placed and turned
+
+Fills mesh's faces (Mesh.new's faces:), put as draw_mesh puts it (x, y, z,
+yaw, pitch, roll, scale). Returns how many triangles it sent. The
+calculation is the firmware's integer C: the same pixels on every
+machine.
+
+- A face is a flat convex polygon. Those turned away are not filled. They
+  are cut at the near and far planes; faces off the area, and a shape
+  wholly off it, are not sent
+- The faces of one shape are filled from the farthest to the nearest. The
+  order of the shapes is yours: call it for the farthest first, as the
+  camera's depth tells
+- The color is color when given, else the Mesh's face_colors:, else the
+  Mesh's one color (white when it has one a line)
+- light is where the light comes from, `[x, y, z]` (a direction in the
+  world, of any length). A face turned to it has its own color, and the
+  farther it is turned away the darker it is. Two more numbers say how
+  much is left on one turned straight away (0-256) and how many steps
+  there are (1-64): `[x, y, z, 32, 16]`. Left out it is
+  `[-1, 3, -2, 32, 16]` (from the upper left, on your side). false: no
+  shading
+- The camera's fog comes after the light, by the face's depth (the middle
+  of its points')
+- A Mesh without faces: raises ArgumentError
+```ruby
+far = shapes.sort_by { |s|
+  -@cam.depth(s.x, s.y, s.z) }
+far.each { |s| @gfx.fill_mesh(
+  s.mesh, @cam, s.x, s.y, s.z) }
+```
+
+### FmrbGfx#fill_meshes
+
+<pre class="fmrb-sig"><code>fill_meshes(
+  <a href="../Array/">Array</a>[<a href="../Array/">Array</a>[untyped]] shapes,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  ?light: (<a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] | bool)?
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+Fill many 3D shapes in one order
+
+shapes is an Array of `[mesh, x, y, z, yaw, pitch, roll, scale, color]`, one
+a shape; from yaw on they can be left out (they mean what they do in
+fill_mesh). Which faces are filled, how they are cut, their colors, light
+and the fog are fill_mesh's too. The order differs: **the faces of all
+the shapes are put in one order, the farthest face first**. For bent tubes,
+joined parts and other shapes that no order of whole shapes gets right.
+Returns how many triangles it sent.
+
+- How deep a face is, is the middle of its points. A large face close to a
+  small one can come out wrong: cut long faces in pieces, and fill a wide
+  one like the ground before, on its own
+- Faces as deep as each other: in the order given
+- 1024 shapes at most. A Mesh without faces, or an Array too short: raises
+  ArgumentError
+- Keep the Arrays and change the numbers in them, and a frame makes nothing
+  new
+```ruby
+@arm = [[@base, 0, 0, 0],
+        [@link, 0, 50, 0, 0, @up, 0]]
+@gfx.fill_meshes(@arm, @cam)
 ```
 
 ### FmrbGfx#draw_lines3d
@@ -420,6 +536,25 @@ line, colors one byte or one a line, cull the shape's bounding sphere and
 faces (made by the firmware's C; empty for no culling), pose 8 int32 (x
 y z yaw pitch roll scale color; color -1 for the shape's). All
 little-endian. Use draw_mesh.
+
+### FmrbGfx#fill_mesh_raw
+
+<pre class="fmrb-sig"><code>fill_mesh_raw(
+  bin cam,
+  bin points,
+  bin faces,
+  bin colors,
+  bin cull,
+  bin pose,
+  bin light
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+What fill_mesh sends, its numbers packed
+
+cam, points, cull and pose as for draw_mesh_raw (cull not empty). faces
+is each face's point count, then its point numbers (uint16); colors one
+byte or one a face; light 5 int32 (x y z dark steps; empty for the
+default, x y z 0 for no shading). Use fill_mesh.
 
 ### FmrbGfx#draw_lines3d_raw
 
@@ -1855,4 +1990,4 @@ st[:size]
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

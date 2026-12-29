@@ -35,7 +35,7 @@ pressing a letter on the desktop.
 | Shell | `S` | A command line ([its commands](shell.md)) |
 | [Editor](editor.md) | `E` | Write, run (`F5`) and debug your code |
 | [App Store](#the-app-store) | | Fetches published apps and installs them |
-| File Manager | | Browse the flash filesystem. Copies and pastes files, and folders with everything in them (folders since 3.8.0) |
+| File Manager | | Browse the flash filesystem. Copies and pastes files, and folders with everything in them (folders since 3.8.0). Places to jump to are listed on the left **(since 3.9.0)** |
 | Log Viewer | | The system log |
 | Monitor | | Running tasks, memory and services, and the WebAssembly runtime on its WASM page |
 | HID Inspector | `I` | Works out the report layout of a misbehaving USB mouse and writes it to [`/etc/hid_devices.toml`](../file_formats/hid_devices.md) |

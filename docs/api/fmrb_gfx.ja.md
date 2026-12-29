@@ -89,7 +89,7 @@ FmrbGfx.hsv_to_rgb(120, 255, 255) # → [r, g, b] (各 0..255)
 
 `draw_arc` / `fill_arc` の角度は整数（度数）。`r0` が内径、`r1` が外径。
 
-## 線をまとめて引く・3D の線
+## 線をまとめて引く・3D の形
 
 線が多いときは、1 本ずつ `draw_line` を呼ぶより、まとめて渡す方が速くなります **(3.8.0 から)**。
 
@@ -98,6 +98,8 @@ FmrbGfx.hsv_to_rgb(120, 255, 255) # → [r, g, b] (各 0..255)
 | `draw_lines(coords, colors)` | `[x0, y0, x1, y1, ...]` の線をまとめて引く。`colors` は色 1 つか、線ごとの色の配列 |
 | `draw_mesh(mesh, cam, x, y, z, yaw:, pitch:, roll:, scale:, color:)` | 3D の形を置いて、回して、カメラから見た線で描く |
 | `draw_lines3d(coords, cam, colors)` | `[x0, y0, z0, x1, y1, z1, ...]` の 3D の線をまとめて引く。地面の格子などに |
+| `fill_triangles(coords, colors)` | `[x0, y0, x1, y1, x2, y2, ...]` の三角形をまとめて塗る。`colors` は色 1 つか、三角形ごとの色の配列 **(3.9.0 から)** |
+| `fill_mesh(mesh, cam, x, y, z, yaw:, pitch:, roll:, scale:, color:, light:)` | `draw_mesh` と同じ置き方で、面を塗る。`Mesh` に `faces:` が要る。`light:` は光の来る向き **(3.9.0 から)** |
 
 形は `FmrbGfx::Mesh` (点と線の表)、見る位置は `FmrbGfx::Camera3D` で、どちらも 1 回作って使い回します。
 角度は 1 周が 1024 です。1 回に引ける本数の上限は `FmrbGfx.draw_lines_max` で、Modern とブラウザ版は 4096、
@@ -127,6 +129,8 @@ end
 ```
 
 - `Mesh` に `faces:` を渡すと、裏を向いた面だけの線を描きません。
+- `fill_mesh` は 1 つの形の中で面の前後を並べます。重なる形がいくつもあるときは、`fill_meshes` が全部の面を
+  まとめて並べます **(3.9.0 から)**。
 - `Camera3D` の `fog_near:`・`fog_far:`・`fog_color:` で、奥の線ほど背景の色に近づきます。
 - `cam.project(x, y, z)` は、その点の画面の位置を返します。当たり判定や文字の位置に使えます。
 

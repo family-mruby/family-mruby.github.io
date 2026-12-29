@@ -244,6 +244,12 @@ Module.ja.md
 Module.md
 NameError.ja.md
 NameError.md
+NativeLib.ja.md
+NativeLib.md
+NativeLib__Error.ja.md
+NativeLib__Error.md
+NativeLib__LoadError.ja.md
+NativeLib__LoadError.md
 NilClass.ja.md
 NilClass.md
 NoMemoryError.ja.md

@@ -20,7 +20,7 @@ This differs between the two machines, and it is the thing people get wrong.
 
 | Machine | Chips to flash | Buttons in the installer |
 |---|---|---|
-| **Modern** (M5Stack Tab5) | One — the ESP32-P4 | `Connect & Flash Tab5 firmware` |
+| **Modern** (M5Stack Tab5) | One — the ESP32-P4 | `Connect & Flash Tab5 firmware` (two kinds from 3.9.0) |
 | **Retro** (narya-board) | Two — the ESP32-S3 and the ESP32-WROVER, separately | `Connect & Flash fmruby-core`, `Connect & Flash fmruby-graphics-audio` |
 
 The installer checks the chip family before writing (ESP32-P4 / ESP32-S3 / ESP32), so
@@ -39,12 +39,37 @@ pressing the wrong button gives you an error, not a broken device.
 2. Connect the Tab5 to your PC with a USB-C data cable
 3. Go to the Family mruby Modern (Tab5) section
 4. Choose a version (newest is preselected)
-5. Press Connect & Flash Tab5 firmware and pick the port
+5. Press the button and pick the port. From 3.9.0 there are two kinds, "with the C6 update" and "without
+   the update" — see [below](#the-wireless-chip-c6)
 6. Wait for it to finish, then let the device restart
 
 The Tab5 connects over USB-Serial-JTAG, so no button has to be held to enter download
 mode. If the device sits in download mode after flashing — the serial log shows
 `waiting for download` — press reset once.
+
+### The wireless chip (C6)
+
+From 3.9.0 the Tab5's wireless chip (ESP32-C6) has to run a newer firmware of its own for Wi-Fi and
+Bluetooth to work. It is updated once, from the Tab5's screen.
+
+| Kind in the installer | For |
+|---|---|
+| With the C6 update | A Tab5 in its factory state, or one that has run Family mruby 3.8.0 or earlier. Also when you do not know |
+| Without the update | A Tab5 whose C6 is already updated |
+
+1. Flash the kind "with the C6 update"
+2. A notice about the wireless chip's version appears after start-up. Press **Update**. If you closed it, use
+   **Update C6** in the Network dialog
+3. Press **Update** in the confirmation. It takes about 20 seconds. Do not turn the power off; keep the USB cable connected
+4. The Tab5 restarts and says the C6 was updated
+
+The C6's version is in the Network dialog and in About.
+
+!!! warning "3.8.0 and earlier after the update"
+    Once the C6 is updated, Wi-Fi and Bluetooth do not work with Family mruby 3.8.0 or earlier.
+    Family mruby has no way to put the old C6 firmware back.
+
+If the update stops part way, the C6 starts with its old firmware and the screen shows the reason. Try again.
 
 ## Retro (narya-board)
 

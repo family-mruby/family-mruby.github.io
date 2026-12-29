@@ -71,7 +71,7 @@ ok = FmrbNet.wait_for_ip(2000)
 
 ### FmrbNet.request
 
-<pre class="fmrb-sig"><code>request(<a href="../String/">String</a> url) -&gt; <a href="../FmrbNet__Request/">FmrbNet::Request</a></code></pre>
+<pre class="fmrb-sig"><code>request(<a href="../String/">String</a> url) ?{ (<a href="../String/">String</a> piece) -&gt; untyped } -&gt; <a href="../FmrbNet__Request/">FmrbNet::Request</a></code></pre>
 
 URL の取得を始める
 
@@ -80,10 +80,13 @@ URL の取得を始める
 
 **待ち方が環境で違う**: ブラウザ版は裏で取るので `done?` はしばらく false で、画面は動き続ける。**実機・Linux sim・ネイティブ版は `request` の中で取り終えるので、**
 **サーバが答えるまでアプリのタスクが止まる** (`done?` は最初から true)。Net::HTTP の GET だけで、失敗は例外でなく `error` に入る。
+
+**大きくなりうる本文はブロックで受ける**: 2xx の答えの本文が、届いた分ずつ渡る (`body` は nil のまま)。渡された文字列はブロックを出ると空になるので、要る分はその中で書き出す。false を返すとそこで止まる (失敗ではない)。途中で切れたら、届いた分を渡した後に `error` に理由が入る。
 ```ruby
 @req = FmrbNet.request("https://example.org/a")
+@req = FmrbNet.request("https://example.org/big") { |piece| @file.write(piece) }
 ```
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

@@ -59,7 +59,9 @@ take effect at startup.
 | `uart_log` | string | `"auto"` | What goes out on the serial line: `"all"`, `"warn"` (warnings and errors only) or `"auto"` (`"warn"` on a release firmware, else `"all"`). The log viewer shows the same either way **(since 3.8.0)** |
 | `uart_stats` | bool | `false` | Send the tables of tasks and memory and other statistics to the serial line regularly **(since 3.8.0)**. It replaces `debug_mode`; an old `debug_mode` line is ignored |
 | `max_apps` | int | (the build's ceiling) | How many app slots this machine hands out. A value above what the firmware was built for is clamped, not refused |
-| `ble_auto_start` | bool | `true` | Start BLE at boot. It means different things on the two machines -- see below |
+| `ble_auto_start` | bool | `true` (Tab5: `false`) | Start BLE at boot. It means different things on the two machines -- see below |
+| `wifi_power_save` | bool | `true` | Wi-Fi power save. `false` answers faster and uses more power. Changing it in Config takes effect at once. The P4-Nano and the CoreP4X have it `false` **(since 3.9.0)** |
+| `partial_present` | bool | `true` | Draw only what changed on the screen. `false` draws the whole frame every time **(since 3.9.0)** |
 | `wifi_auto_start` | bool | `false` | Start Wi-Fi at boot |
 | `app_spawn_margin_kb` | int | `30` | Internal RAM, in KB, a starting app has to leave for the rest of the machine. A start that would eat into it is refused. Boards only |
 | `boot_splash` | bool | `true` | The logo and the chord at power-on. `false` skips both and saves about 1.2 seconds (2.7 in 3.0.0) |
@@ -81,8 +83,9 @@ take effect at startup.
     On Retro it means BLE never starts, and the desktop menu can start it later. On Modern
     the radio is on the C6 rather than on this chip, so `false` only means that nothing is
     advertised and nothing can connect: the link to the C6 is still raised, because Wi-Fi
-    needs it. Set `wifi_auto_start` to false as well to leave the C6 down entirely. Either
-    way the change takes effect at the next boot.
+    needs it. Set `wifi_auto_start` to false as well to leave the C6 down entirely.
+    On the Tab5 and the CoreP4X, changing BLE Auto Start in Config starts or stops BLE at once
+    **(since 3.9.0)**; elsewhere the change takes effect at the next boot.
 
 ### `[theme]`
 

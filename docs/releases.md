@@ -8,6 +8,20 @@ runs the newest one.
 Every release replaces the whole flash image, `/home` included. Copy anything you want to
 keep off the device before flashing — see [Console](tools/console.md).
 
+## 3.9.0 — 2026-12-30
+
+File Open and Save windows show folders and file kinds and ask before overwriting, and the error window
+opens the line of the error in the editor. The screen draws only what changed. Tab5 apps can take pictures
+with the built-in camera, Retro has `Regexp`, and drawing gained filled triangles and filled 3D shapes.
+USB keyboards, mice and gamepads work through a hub on
+the Modern machines, and the App Store installs large apps without running out of memory.
+
+**Tab5:** the wireless chip (ESP32-C6) needs an update for Wi-Fi and Bluetooth. Flash the kind "with the C6
+update" and press **Update** on the screen — see [Firmware Update](getting_started/firmware_update.md#the-wireless-chip-c6).
+After it, Wi-Fi and Bluetooth do not work with 3.8.0 or earlier. Bluetooth is off by default on the Tab5 now.
+
+NARYA v3's WROVER must be rewritten (display firmware 3.9.0); the flash layout does not change.
+
 ## 3.8.0 — 2026-12-24
 
 Two new games, Swing Adventure and Vector Wing, are in the App Store, and the links on the

@@ -5,7 +5,8 @@
 使い方は [描画](../fmrb_gfx.md) のページにあります。
 
 作るときに一度だけ数を確認して、本体の C の配列の形 (アプリの VM の中)
-に写す。外接球 (形を囲む球) と面の向きもこのときに 1 回だけ求める。毎フレーム作り直さない。描くのは FmrbGfx#draw_mesh。
+に写す。外接球 (形を囲む球) と面の向きもこのときに 1 回だけ求める。毎フレーム作り直さない。線で描くのは FmrbGfx#draw_mesh、塗るのは
+FmrbGfx#fill_mesh。
 
 ## クラスメソッド
 
@@ -15,7 +16,8 @@
   <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] points,
   <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] edges,
   ?(<a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>])? color,
-  ?faces: <a href="../Array/">Array</a>[<a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>]]?
+  ?faces: <a href="../Array/">Array</a>[<a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>]]?,
+  ?face_colors: (<a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>])?
 ) -&gt; FmrbGfx::Mesh</code></pre>
 
 点と線から形を作る
@@ -24,7 +26,9 @@ points は `[x, y, z, ...]` の整数 (点 1 つに 3 つ)、edges は
 `[a, b, ...]` の点の番号の組 (線 1 本に 2 つ)。color は 1 つ (省略すると白) か、線ごとの配列。点の数と線の数の上限は FmrbGfx.draw_lines_max。数が合わない・番号が点の外・上限を超えたときは ArgumentError。
 Float は整数に丸める。
 
-faces: は面の表 (面ごとに 3 つ以上の点の番号の配列)。点は、面を表から見て画面の上で左回り (反時計回り) の順に並べる。渡すと、裏を向いた面だけにある線を描かない (両側に面のある線は両方が裏のとき、片側だけの線はその面が裏のとき)。どの面の辺でもない線はいつも描く。面の数の上限も FmrbGfx.draw_lines_max。
+faces: は面の表 (面ごとに 3 つ以上の点の番号の配列)。点は、面を表から見て画面の上で左回り (反時計回り) の順に並べる。渡すと、裏を向いた面だけにある線を描かない (両側に面のある線は両方が裏のとき、片側だけの線はその面が裏のとき)。どの面の辺でもない線はいつも描く。面の数の上限も FmrbGfx.draw_lines_max。FmrbGfx#fill_mesh はこの面を塗る。色は
+face_colors: (1 つか面ごとの配列)、省略すると color。塗るだけなら edges は
+`[]` でよい。
 ```ruby
 sq = FmrbGfx::Mesh.new(
   [0, 0, 0, 40, 0, 0, 40, 40, 0],
@@ -66,4 +70,4 @@ sq.face_count  #=> 1
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

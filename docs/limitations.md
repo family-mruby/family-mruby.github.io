@@ -11,7 +11,7 @@ writes, since 3.1.0): it stays closed until the owner opens it and pairs a PC.
 |---|---|
 | **Remote desktop** | Release builds: closed until the owner turns on **Remote control** in Config, and then open only to paired PCs, which send a token. The traffic is plain HTTP, so the screen, the input and the token itself can be read on the network. Development builds: no authentication; anyone on the same network can watch the screen and send keyboard and mouse input. → [Remote Desktop](tools/remote_desktop.md#who-can-connect) |
 | **The file and app endpoints beside it** | Behind the same switch. Release builds write only under `/home`, `/app` and `/mnt/sd`, and never serve keys or passwords. Development builds have no authentication and reach every path. Anyone let in can list, read, write and delete files, and start or stop apps |
-| **BLE console and debug service** | Starts at boot by default on Retro and on Modern (Tab5, NARYA v4); turn it off with the BLE Auto Start setting (`ble_auto_start`). The headless AtomS3R and StickS3 run it only in setup mode. While it runs it uses no pairing, no bonding and no encryption (pairing breaks Web Bluetooth on Windows): anyone in radio range can connect, look at running apps and their variables, start or stop them, read the log, and read and write ordinary files. It cannot be stopped without a reboot |
+| **BLE console and debug service** | Starts at boot by default on Retro and on a NARYA v4; turn it off with the BLE Auto Start setting (`ble_auto_start`). On the Tab5 and the CoreP4X it is off by default (since 3.9.0). The headless AtomS3R and StickS3 run it only in setup mode. While it runs it uses no pairing, no bonding and no encryption (pairing breaks Web Bluetooth on Windows): anyone in radio range can connect, look at running apps and their variables, start or stop them, read the log, and read and write ordinary files. The Tab5 and the CoreP4X can stop it with BLE Auto Start; on the others it runs until a reboot |
 | **Remote debugger over TCP** | Linux builds only. No authentication. The simulator listens on all interfaces; the Linux program's package has it off, and listens only on 127.0.0.1 when it is turned on |
 | **Wi-Fi credentials** | Stored in plain text on the device, in `/home/wifi.toml` (what the Wi-Fi page writes) or `/etc/wifi.toml`. Release builds do not serve them over HTTP. Development builds do: the file endpoints reach every path, keys and passwords included, so that `/home` can be backed up and restored over Wi-Fi. Over BLE they are readable only while BLE Setup is open on the machine |
 | **Service keys** | An API key for the speech service sits in plain text in `/home/secrets.toml`, kept like the Wi-Fi password: on development builds the file endpoints serve it over HTTP too, as they serve the rest of `/home` |
@@ -19,8 +19,8 @@ writes, since 3.1.0): it stays closed until the owner opens it and pairs a PC.
 
 Use these features only on a network you trust, and at your own risk. Do not forward a port
 to the device from the internet. Wi-Fi can be kept off at boot with `wifi_auto_start` in
-Config, and BLE likewise with `ble_auto_start` (BLE Auto Start); once BLE is running it
-cannot be stopped without a reboot.
+Config, and BLE likewise with `ble_auto_start` (BLE Auto Start). Once BLE is running it cannot
+be stopped without a reboot, except on the Tab5 and the CoreP4X (since 3.9.0).
 
 ## Differences from R2P2
 

@@ -176,7 +176,7 @@ FmrbSystem.revoke_remote_access
 
 Start Bluetooth
 
-Starts BLE by hand. For Retro.
+Starts BLE by hand. false on a board that only starts it at boot.
 ```ruby
 ok = FmrbSystem.ble_start
 ```
@@ -228,6 +228,14 @@ Whether anyone is watching over the remote desktop.
 FmrbSystem.rd_stream_state > 0
 # someone is watching
 ```
+
+### FmrbSystem.camera_in_use?
+
+<pre class="fmrb-sig"><code>camera_in_use?() -&gt; bool</code></pre>
+
+Whether an app is using the camera
+
+Always false on a machine without a camera.
 
 ### FmrbSystem.power_actions
 
@@ -342,6 +350,119 @@ Forget a saved Wi-Fi network
 ```ruby
 FmrbSystem.wifi_forget("home")
 ```
+
+### FmrbSystem.wifi_power_save?
+
+<pre class="fmrb-sig"><code>wifi_power_save?() -&gt; bool</code></pre>
+
+Whether Wi-Fi power save is on
+
+```ruby
+FmrbSystem.wifi_power_save?
+```
+
+### FmrbSystem.set_wifi_power_save
+
+<pre class="fmrb-sig"><code>set_wifi_power_save(bool on) -&gt; bool</code></pre>
+
+Turn Wi-Fi power save on or off
+
+Off: what is sent to the board arrives at once, for more power.
+Not written to the settings file (a restart brings the old one back).
+```ruby
+FmrbSystem.set_wifi_power_save(false)
+```
+
+### FmrbSystem.ble_auto_start?
+
+<pre class="fmrb-sig"><code>ble_auto_start?() -&gt; bool</code></pre>
+
+Whether Bluetooth starts at boot
+
+```ruby
+FmrbSystem.ble_auto_start?
+```
+
+### FmrbSystem.set_ble_auto_start
+
+<pre class="fmrb-sig"><code>set_ble_auto_start(bool on) -&gt; bool</code></pre>
+
+Turn Bluetooth on or off
+
+true where it takes effect at once. Where it answers false nothing
+changes: the settings file counts from the next boot. Not written to
+the file.
+```ruby
+FmrbSystem.set_ble_auto_start(false)
+```
+
+### FmrbSystem.c6_state
+
+<pre class="fmrb-sig"><code>c6_state() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+State of the wireless chip (C6)
+
+Modern only. -1 no C6, 0 not known yet, 1 usable, 2 too old, 3 too new,
+4 version unknown, 5 unknown and WiFi fails, 6 no answer.
+
+### FmrbSystem.c6_version
+
+<pre class="fmrb-sig"><code>c6_version() -&gt; <a href="../String/">String</a></code></pre>
+
+The C6's version
+
+Modern only. "" when it is not known.
+
+### FmrbSystem.c6_line
+
+<pre class="fmrb-sig"><code>c6_line() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+The major version a C6 must have
+
+Modern only. 1 or 2, 0 without a C6.
+
+### FmrbSystem.c6_notice
+
+<pre class="fmrb-sig"><code>c6_notice() -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+The C6 state to tell the user
+
+For the desktop: a c6_state value once per boot, 0 otherwise.
+
+### FmrbSystem.c6_update_file
+
+<pre class="fmrb-sig"><code>c6_update_file() -&gt; <a href="../String/">String</a></code></pre>
+
+The file the C6 can be updated with
+
+For the desktop: the version of the file it can be updated with, "" for
+none.
+
+### FmrbSystem.c6_update_start
+
+<pre class="fmrb-sig"><code>c6_update_start(<a href="../String/">String</a> version) -&gt; bool</code></pre>
+
+Starts the update of the C6
+
+The desktop only, after the user said yes. From any other app nothing
+happens and it answers false.
+
+### FmrbSystem.c6_update_status
+
+<pre class="fmrb-sig"><code>c6_update_status() -&gt; <a href="../String/">String</a></code></pre>
+
+How the update of the C6 is getting on
+
+For the desktop: "state percent reason-number".
+
+### FmrbSystem.c6_update_done
+
+<pre class="fmrb-sig"><code>c6_update_done() -&gt; <a href="../String/">String</a></code></pre>
+
+The version sent to the C6 last
+
+For the desktop: once in the boot after an update, the version that was
+sent, "" otherwise.
 
 ### FmrbSystem.bt_devices
 
@@ -511,4 +632,4 @@ FmrbSystem.crt_set(true, 55, 30,
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

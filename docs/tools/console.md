@@ -29,7 +29,7 @@ Open the following URL in your browser.
     Windows, and it also means the connection asks nothing of whoever makes it. Anyone with a
     browser in radio range can read and write the files on the board, read its log, and start
     or stop apps. You can keep BLE off at boot with `ble_auto_start` (BLE Auto Start) in
-    Config; once it is running it cannot be stopped without a reboot. See
+    Config. Once it is running it cannot be stopped without a reboot, except on the Tab5 (since 3.9.0). See
     [Security](../limitations.md#security).
 
 !!! warning "If you have trouble connecting on Windows"
@@ -90,7 +90,8 @@ and Asterism settings get onto them. The simulator, the Linux program and the br
 have no BLE, so the console does not reach them.
 
 If the device does not appear in the browser's dialog, BLE may not be running. Check
-`ble_auto_start` in Config, or start it by hand from the system menu (Retro only).
+`ble_auto_start` in Config: on the Tab5 it is off by default **(since 3.9.0)**, and turning it on starts BLE at
+once. On Retro BLE can also be started by hand from the system menu.
 
 ## Notes
 

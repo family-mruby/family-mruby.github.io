@@ -316,6 +316,37 @@ coords は線ごとに int16 を 4 つ (リトルエンディアン)、colors �
 (全部の線の色) か線ごとに 1 バイト。返り値は引いた本数。ふつうは
 draw_lines を使う。
 
+### FmrbGfx#fill_triangles
+
+<pre class="fmrb-sig"><code>fill_triangles(
+  <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] coords,
+  <a href="../Integer/">Integer</a> | <a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] colors
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+三角形をまとめて塗る
+
+coords は `[x0, y0, x1, y1, x2, y2, ...]` の整数の配列 (1 枚に 6 つ)。
+colors は全部の色 1 つか、1 枚ごとの色の配列 (枚数と同じ長さ)。返り値は塗った枚数。並びの順に塗り、fill_triangle を枚数だけ呼ぶのと同じ画素になる。1 枚ごとの手間が無いぶん速い。
+
+1 回の枚数の上限は FmrbGfx.draw_lines_max (Modern 4096、Retro と Mini
+1024)。超えたとき、coords の数が 6 の倍数でないとき、色の数が枚数と合わないときは ArgumentError。
+```ruby
+n = @gfx.fill_triangles(
+  [0, 0, 60, 0, 0, 60,
+   60, 0, 60, 60, 0, 60],
+  [FmrbGfx::RED, FmrbGfx::BLUE])
+```
+
+### FmrbGfx#fill_triangles_raw
+
+<pre class="fmrb-sig"><code>fill_triangles_raw(bin coords, bin colors) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+fill_triangles の中身 (詰めた数のまま)
+
+coords は 1 枚ごとに int16 を 6 つ (リトルエンディアン)、colors は
+1 バイト (全部の色) か 1 枚ごとに 1 バイト。返り値は塗った枚数。ふつうは
+fill_triangles を使う。
+
 ### FmrbGfx#draw_mesh
 
 <pre class="fmrb-sig"><code>draw_mesh(
@@ -347,6 +378,70 @@ mesh (FmrbGfx::Mesh) を (x, y, z) に置き、yaw・pitch・roll で回し、sc
 ```ruby
 n = @gfx.draw_mesh(@cube, @cam,
   0, 0, 300, yaw: @t, scale: 512)
+```
+
+### FmrbGfx#fill_mesh
+
+<pre class="fmrb-sig"><code>fill_mesh(
+  <a href="../FmrbGfx__Mesh/">FmrbGfx::Mesh</a> mesh,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  <a href="../Integer/">Integer</a> x,
+  <a href="../Integer/">Integer</a> y,
+  <a href="../Integer/">Integer</a> z,
+  ?yaw: <a href="../Integer/">Integer</a>,
+  ?pitch: <a href="../Integer/">Integer</a>,
+  ?roll: <a href="../Integer/">Integer</a>,
+  ?scale: <a href="../Integer/">Integer</a>,
+  ?color: <a href="../Integer/">Integer</a>?,
+  ?light: (<a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] | bool)?
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+3D の形を置いて面を塗る
+
+mesh の面 (Mesh.new の faces:) を塗る。置き方 (x・y・z・yaw・pitch・roll・
+scale) は draw_mesh と同じ。返り値は送った三角形の数。計算は本体の C の整数で、どの機種でも同じ画素になる。
+
+- 面は平らな凸の多角形。裏を向いた面は塗らない。手前と奥の面で切り、
+  描く区画の外の面と、まるごと外の形は送らない
+- 1 つの形の面は、奥から手前の順に塗る。形どうしの順は決めないので、
+  カメラの depth で遠い形から順に呼ぶ
+- 色は、color を渡せばそれ、無ければ Mesh の face_colors:、それも無ければ
+  Mesh の 1 つの色 (線ごとの色のときは白)
+- light は光の来る向き `[x, y, z]` (世界の向き、長さは自由)。光の方を
+  向いた面は元の色で、背けるほど暗い。続けて、真後ろの面に残る明るさ
+  (0-256) と段の数 (1-64) を書ける: `[x, y, z, 32, 16]`。省略すると
+  `[-1, 3, -2, 32, 16]` (左上の手前から)。false なら明るさをつけない
+- カメラの霧は、面の奥行き (点の平均) で、明るさの後に効く
+- faces: の無い Mesh は ArgumentError
+```ruby
+far = shapes.sort_by { |s|
+  -@cam.depth(s.x, s.y, s.z) }
+far.each { |s| @gfx.fill_mesh(
+  s.mesh, @cam, s.x, s.y, s.z) }
+```
+
+### FmrbGfx#fill_meshes
+
+<pre class="fmrb-sig"><code>fill_meshes(
+  <a href="../Array/">Array</a>[<a href="../Array/">Array</a>[untyped]] shapes,
+  <a href="../FmrbGfx__Camera3D/">FmrbGfx::Camera3D</a> cam,
+  ?light: (<a href="../Array/">Array</a>[<a href="../Integer/">Integer</a>] | bool)?
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+3D の形をまとめて塗る
+
+shapes は形ごとの配列 `[mesh, x, y, z, yaw, pitch, roll, scale, color]` の配列。yaw からは省ける (意味は fill_mesh と同じ)。塗る面・切り方・色・
+light・霧も fill_mesh と同じで、順が違う: **全部の形の面を 1 つに並べ、いちばん奥の面から塗る**。曲がった筒や、つながった部品のように、形ごとの順では前後が決まらない物に使う。返り値は送った三角形の数。
+
+- 面 1 枚の奥行きは、点の平均。大きな面と小さな面が近いと前後が狂う
+  ことがあるので、長い面は分けておく。地面のような広い面は先に別に塗る
+- 同じ奥行きの面は、渡した順
+- 形は 1024 個まで。faces: の無い Mesh や、短すぎる配列は ArgumentError
+- 配列を使い回して中の数だけ書き換えれば、毎フレーム新しい物を作らずに済む
+```ruby
+@arm = [[@base, 0, 0, 0],
+        [@link, 0, 50, 0, 0, @up, 0]]
+@gfx.fill_meshes(@arm, @cam)
 ```
 
 ### FmrbGfx#draw_lines3d
@@ -383,6 +478,24 @@ draw_mesh の中身 (詰めた数のまま渡す)
 cam は int32 を 15 (x y z yaw pitch roll focal cx cy near far fog_near
 fog_far fog_color fog_steps)、points は点ごとに int32 を 3、edges は線ごとに uint16 を 2、colors は 1 バイトか線ごとに 1 バイト、cull は形の外接球と面 (本体の C が作る。空なら省かない)、pose は int32 を 8 (x y z
 yaw pitch roll scale color。color は -1 で形の色)。どれもリトルエンディアン。ふつうは draw_mesh を使う。
+
+### FmrbGfx#fill_mesh_raw
+
+<pre class="fmrb-sig"><code>fill_mesh_raw(
+  bin cam,
+  bin points,
+  bin faces,
+  bin colors,
+  bin cull,
+  bin pose,
+  bin light
+) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+fill_mesh の中身 (詰めた数のまま渡す)
+
+cam・points・cull・pose は draw_mesh_raw と同じ (cull は空にできない)。
+faces は面ごとに点の数と点の番号 (uint16)、colors は 1 バイトか面ごとに
+1 バイト、light は int32 を 5 (x y z dark steps。空なら既定、x y z が 0 なら明るさなし)。ふつうは fill_mesh を使う。
 
 ### FmrbGfx#draw_lines3d_raw
 
@@ -1680,4 +1793,4 @@ st[:size]
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

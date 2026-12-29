@@ -283,6 +283,23 @@ end
 The bundled IMU app (`/app/modern/imu.app.rb`) is an example. On a board without the part it draws with
 a synthetic tilt and says so on its status line.
 
+## Camera (Tab5 only)
+
+An app on the Tab5 takes pictures with the built-in camera **(since 3.9.0)**. Other machines have no `Camera`.
+
+```ruby
+cam = Camera.open(320, 180)
+px = cam.capture(:rgb332)
+@gfx.put_picture("cam", 320, 180, px)
+@gfx.draw_picture("cam", 0, 0)
+cam.save("/home/photo.bmp")
+cam.close
+```
+
+- `capture` returns one byte a pixel: `:rgb332` is the screen's colours, `:gray` is for analysis.
+- One app has the camera at a time, and a mark shows in the menu bar while it is open.
+- `Camera::Error` is raised when it cannot be used; `message` says why.
+
 ## UART (serial)
 
 Apps can exchange text and bytes with a serial device wired to the board's pins (a LoRa radio, a GPS, another

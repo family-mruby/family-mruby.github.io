@@ -339,6 +339,22 @@ draw_picture
 @gfx.present unless @ui.flush
 ```
 
+### FmrbUI#paint
+
+<pre class="fmrb-sig"><code>paint() -&gt; bool</code></pre>
+
+Draw changed widgets without showing them
+
+Draws the same widgets as flush but does not call present; returns true
+when anything was drawn. Use it when your own picture is drawn after the
+widgets and both should appear at once. Call present yourself at the end.
+```ruby
+clear_user_area
+@ui.paint
+draw_picture
+@gfx.present
+```
+
 ### FmrbUI#invalidate_all
 
 <pre class="fmrb-sig"><code>invalidate_all() -&gt; void</code></pre>
@@ -521,4 +537,4 @@ The widgets placed so far
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

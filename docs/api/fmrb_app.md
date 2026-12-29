@@ -33,6 +33,7 @@ Window size and other settings are specified in a `.app.toml` file or a `#---fmr
 | `on_create` | Once when the app starts | Any (ignored) |
 | `on_update` | Repeatedly within the main loop | Wait time in milliseconds until the next `on_update`. Default 330ms |
 | `on_event(ev)` | On keyboard / mouse / gamepad / HID input | Any |
+| `on_focus` / `on_blur` | When the app gets the keyboard, and when it loses it. A key released after `on_blur` is not reported, so stop whatever a held key was moving there **(since 3.9.0)** | Any |
 | `on_suspend` | When switching to a fullscreen app | Any |
 | `on_resume` | When returning from a suspended state | Any |
 | `on_resize(w, h)` | When the window changes size — a drag on the corner, or a switch to or from fullscreen. `fullscreen?` and the user area are already updated | Any |
@@ -167,7 +168,7 @@ when :gamepad_axis
 | `present_window` | Draw the window frame again and present, as the last line of a drawing pass **(since 3.5.2)** |
 | `window_gfx` | A second `FmrbGfx` on the same canvas whose (0, 0) is the window's top-left, for drawing outside the area — a frame or title of the app's own. Call `set_font` on `@gfx`; the font belongs to the canvas |
 | `request_fullscreen(on)` / `toggle_fullscreen` | Switch between windowed and fullscreen. The VM keeps running, so app state survives; the answer arrives as `on_resize`, with `fullscreen?` and the user area already updated |
-| `request_file_select(mode = "open")` | Invoke the system file selection dialog |
+| `request_file_select(mode = "open", dir:, types:, name:)` | Open the system's file dialog (`"open"` or `"save"`). `dir:` is the folder it starts in, `types: ["png", "bmp"]` the kinds it lists, `name:` the name a save starts with **(the keywords since 3.9.0)** |
 | `sync_file(path, dest: nil)` | Make the graphics/audio side's copy of a file match this one, transferring it only when it differs. A headless app can do this too |
 | `request_reload` | Reload the script (the window menu's Reload) |
 | `FmrbApp.set_cursor_visible(false)` | Hide the mouse pointer, from `on_create` of a fullscreen game played without the mouse. The system shows it again when the app ends or is put behind |

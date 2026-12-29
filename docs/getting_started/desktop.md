@@ -93,14 +93,14 @@ the PC's. The guide on the device, `/usr/share/doc/kanji.md`, says where to get 
 
 | Appearance | Meaning |
 |---|---|
-| Nothing | BLE is off |
-| Gray box, white `B` | BLE is on, waiting for something to connect |
-| White box, inverted `B` | A client is connected — the [web console](../tools/console.md), typically |
+| Bluetooth mark, gray with a red slash | BLE is off |
+| Bluetooth mark, gray | BLE is on, waiting for something to connect |
+| Bluetooth mark, white | A client is connected — the [web console](../tools/console.md), typically |
 
 On Retro the system menu starts BLE and `ble_auto_start` in Config decides whether it comes
-up at boot; there is no way to stop it again short of a reboot. Modern has the same setting,
-and `false` there means nothing is advertised and nothing can connect — the link to the C6
-still comes up, because Wi-Fi needs it.
+up at boot; there is no way to stop it again short of a reboot. On the Tab5 BLE is off by default
+**(since 3.9.0)**: BLE Auto Start in Config turns it on and off without a restart, and BLE Setup in the
+menu starts it for as long as its window is open.
 
 ### Wi-Fi
 

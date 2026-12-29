@@ -7,8 +7,8 @@ How to use it: [Drawing](../fmrb_gfx.md).
 The camera looks down +z, x to the right and y up; a point (x, y, z), as
 the camera sees it, is at `(cx + x * focal / z, cy - y * focal / z)`.
 Angles are 1024 a turn, turned roll, then pitch, then yaw. Every value is
-an integer (a Float is rounded). Give it to FmrbGfx#draw_mesh and
-FmrbGfx#draw_lines3d.
+an integer (a Float is rounded). Give it to FmrbGfx#draw_mesh,
+FmrbGfx#fill_mesh and FmrbGfx#draw_lines3d.
 
 ## Class methods
 
@@ -84,6 +84,19 @@ draw_mesh.
 pos = @cam.project(0, 0, 300)
 @gfx.draw_text(pos[0], pos[1],
   "A", FmrbGfx::WHITE) if pos
+```
+
+### FmrbGfx::Camera3D#depth
+
+<pre class="fmrb-sig"><code>depth(<a href="../Integer/">Integer</a> x, <a href="../Integer/">Integer</a> y, <a href="../Integer/">Integer</a> z) -&gt; <a href="../Integer/">Integer</a></code></pre>
+
+How deep a 3D point is
+
+The distance along the way the camera looks (an integer), negative
+behind it. For calling fill_mesh for the farthest shape first. Draws
+nothing.
+```ruby
+@cam.depth(0, 0, 300)  #=> 300
 ```
 
 ### FmrbGfx::Camera3D#x
@@ -389,4 +402,4 @@ Set fog_steps
 
 ---
 
-*Generated from the API signatures (`sig/`) of fmruby-core develop@d378a1c5.*
+*Generated from the API signatures (`sig/`) of fmruby-core develop@90c2bb8f.*

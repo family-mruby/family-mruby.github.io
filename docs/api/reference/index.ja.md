@@ -6,13 +6,13 @@
 
 | クラス / モジュール | 中身 | メソッド数 |
 |---|---|---|
-| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | アプリの土台。 | 142 |
+| <span class="fmrb-name">[`FmrbApp`](FmrbApp.md)</span> | アプリの土台。 | 144 |
 | <span class="fmrb-name">[`FmrbAssoc`](FmrbAssoc.md)</span> | 拡張子から、そのファイルを開く先を引く | 5 |
 | <span class="fmrb-name">[`FmrbColors`](FmrbColors.md)</span> | 色の名前の表と、/home/colors.toml の読み書き | 11 |
 | <span class="fmrb-name">[`FmrbConst`](FmrbConst.md)</span> | 端末・ビルド・キー・テーマの定数の入れもの | 2 |
 | <span class="fmrb-name">[`FmrbI18n`](FmrbI18n.md)</span> | 日本語と英語で表示を切りかえる | 8 |
 | <span class="fmrb-name">[`FmrbReceiveConf`](FmrbReceiveConf.md)</span> | ファイルや app の受け取りの設定を読み書きする | 19 |
-| <span class="fmrb-name">[`FmrbSystem`](FmrbSystem.md)</span> | 端末の設定とサービス | 40 |
+| <span class="fmrb-name">[`FmrbSystem`](FmrbSystem.md)</span> | 端末の設定とサービス | 53 |
 | <span class="fmrb-name">[`FmrbToml`](FmrbToml.md)</span> | TOML の設定を読む・行ごとに書き換える | 7 |
 | <span class="fmrb-name">[`FmrbToml::Raw`](FmrbToml__Raw.md)</span> | 引用符なしで書く値の入れもの | 2 |
 | <span class="fmrb-name">[`Log`](Log.md)</span> | ログ (シリアルと sim の端末に出る) | 8 |
@@ -24,12 +24,12 @@
 |---|---|---|
 | <span class="fmrb-name">[`BMP332`](BMP332.md)</span> | RGB332 の絵 (8 ビット BMP・パレット PNG) | 7 |
 | <span class="fmrb-name">[`Fmrb::Raycast`](Fmrb__Raycast.md)</span> | 格子の地図を壁までの距離で見る | 14 |
-| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | 絵を描く画面。 | 106 |
-| <span class="fmrb-name">[`FmrbGfx::Camera3D`](FmrbGfx__Camera3D.md)</span> | 3D を見るカメラ | 34 |
+| <span class="fmrb-name">[`FmrbGfx`](FmrbGfx.md)</span> | 絵を描く画面。 | 111 |
+| <span class="fmrb-name">[`FmrbGfx::Camera3D`](FmrbGfx__Camera3D.md)</span> | 3D を見るカメラ | 35 |
 | <span class="fmrb-name">[`FmrbGfx::Mesh`](FmrbGfx__Mesh.md)</span> | 3D の形 (点と線の表) | 4 |
 | <span class="fmrb-name">[`FmrbHitMask`](FmrbHitMask.md)</span> | 枠なし Window の当たりの形 (画素単位) | 7 |
 | <span class="fmrb-name">[`FmrbText`](FmrbText.md)</span> | 文字を px で測って詰める・折る道具 | 3 |
-| <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | 部品の入れ物 | 31 |
+| <span class="fmrb-name">[`FmrbUI`](FmrbUI.md)</span> | 部品の入れ物 | 32 |
 | <span class="fmrb-name">[`FmrbUI::Button`](FmrbUI__Button.md)</span> | 押しボタン | 1 |
 | <span class="fmrb-name">[`FmrbUI::Enum`](FmrbUI__Enum.md)</span> | 選択肢を選ぶ部品 | 1 |
 | <span class="fmrb-name">[`FmrbUI::HitAreas`](FmrbUI__HitAreas.md)</span> | 毎回描く画面の押せる範囲 | 5 |
@@ -196,6 +196,14 @@
 | <span class="fmrb-name">[`TypeError`](TypeError.md)</span> | 型が合わない | 0 |
 | <span class="fmrb-name">[`ZeroDivisionError`](ZeroDivisionError.md)</span> | 整数の 0 での割り算 | 0 |
 
+## その他
+
+| クラス / モジュール | 中身 | メソッド数 |
+|---|---|---|
+| <span class="fmrb-name">[`NativeLib`](NativeLib.md)</span> | 後から入れた C のライブラリ | 4 |
+| <span class="fmrb-name">[`NativeLib::Error`](NativeLib__Error.md)</span> | ライブラリが返した失敗 | 0 |
+| <span class="fmrb-name">[`NativeLib::LoadError`](NativeLib__LoadError.md)</span> | ライブラリを開けない | 0 |
+
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*

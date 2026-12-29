@@ -35,7 +35,7 @@ App Store は **＋ストア** から開きます。残りはシステムの側�
 | Shell | `S` | コマンド行 ([コマンドの一覧](shell.md)) |
 | [Editor](editor.md) | `E` | 書いて、実行して (`F5`)、デバッグする |
 | [App Store](#app-store) | | 公開されているアプリを取ってきて入れる |
-| File Manager | | フラッシュの中を見る。ファイルのほか、フォルダも中身ごとコピーして貼り付けられる (フォルダは 3.8.0 から) |
+| File Manager | | フラッシュの中を見る。ファイルのほか、フォルダも中身ごとコピーして貼り付けられる (フォルダは 3.8.0 から)。左によく使う場所が並ぶ **(3.9.0 から)** |
 | Log Viewer | | システムログ |
 | Monitor | | 動いているタスク、メモリ、サービス。WASM のページに WebAssembly のランタイムの様子 |
 | HID Inspector | `I` | 正しく動かない USB マウスのレポート形式を調べて [`/etc/hid_devices.toml`](../file_formats/hid_devices.md) に書き出す |

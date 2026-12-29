@@ -15,6 +15,7 @@
 | Tab5 | 1・2・3・4 | Grove の G53・G54 |
 | NARYA v4 (P4-Nano) | 1・2・3・4 | 拡張のピンヘッダ |
 | AtomS3R・StickS3・StopWatch | 1・2 | Grove |
+| StackChan | 2 (1 はサーボ) | PORT.A の 2・1、PORT.C の 17・18 |
 | NARYA v3 | 2 | GROVE 2 の 47・48 |
 | Linux sim | 2 (模擬) | 47・48 など |
 
@@ -328,4 +329,4 @@ u.closed?   #=> false
 
 ---
 
-*このページは fmruby-core の develop@d378a1c5 の API の型定義 (`sig/`) から自動で作っています。*
+*このページは fmruby-core の develop@90c2bb8f の API の型定義 (`sig/`) から自動で作っています。*
